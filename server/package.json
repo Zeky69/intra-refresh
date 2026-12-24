@@ -1,1 +1,1 @@
-{ "name": "42beauty", "private": true, "type": "module", "engines": { "node": ">=22.13" }, "scripts": { "start": "node --env-file=.env server.js" } }
+{ "name": "42beauty", "private": true, "type": "module", "engines": { "node": ">=22.13" }, "scripts": { "start": "node --env-file=.env server.js", "test": "node --test", "rotate-secret": "node rotate-secret.js", "set-intra-credentials": "node set-intra-credentials.js" } }

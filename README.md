@@ -126,3 +126,15 @@ Il faut Firefox 140 ou plus récent, sur ordinateur.
 ```bash
 gh release create v2.6.0 --title "v2.6.0" --generate-notes
 ```
+
+### Secret de l'application 42
+
+Le secret de l'[application 42](https://profile.intra.42.fr/oauth/applications/81110) expire chaque mois. Le serveur le renouvelle tout seul : il vérifie au démarrage, chaque jour à minuit, et dès que 42 le refuse pendant une connexion. À moins de 48 h de l'expiration, il lit le « Next secret » sur l'intra et l'écrit dans `server/.env`, sans redémarrage.
+
+Une seule fois, sur le Pi, enregistre tes identifiants intra dans `server/.env` (la double authentification n'est pas gérée) :
+
+```bash
+cd server && npm run set-intra-credentials
+```
+
+Pour tester sans changer le secret : `npm run rotate-secret -- --dry-run`. Pour tout couper : `SECRET_ROTATION=off` dans `server/.env`.

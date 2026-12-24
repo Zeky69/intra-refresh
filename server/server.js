@@ -8,6 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import "../clean.js";
 import "../config.js";
 import { home, signedIn, problem } from "./pages.js";
+import { getClientSecrets, startSecretRotationScheduler, triggerSecretRotation } from "./secret-rotation.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(here, "public");
@@ -94,6 +95,19 @@ function start(url) {
   to.search = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: "code", scope: "public", state });
   return { status: 302, headers: { location: to.href, "set-cookie": `state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${SECURE ? "; Secure" : ""}` } };
 }
+// Les secrets sont relus dans .env à chaque connexion : un renouvellement compte tout de suite. S'il est refusé, le suivant est essayé.
+async function tokenFor(code, signal) {
+  let reason = "no secret";
+  for (const key of await getClientSecrets()) {
+    const answer = await fetch(new URL("/oauth/token", API_42), { method: "POST", signal, body: new URLSearchParams({ grant_type: "authorization_code", client_id: CLIENT_ID, client_secret: key, code, redirect_uri: REDIRECT }) });
+    const body = await answer.json().catch(() => ({}));
+    if (answer.ok && body.access_token) return body.access_token;
+    reason = `${answer.status} ${body.error ?? ""}`.trim();
+    if (body.error !== "invalid_client") break;
+    triggerSecretRotation();
+  }
+  throw new Error(`token ${reason}`);
+}
 async function callback(request, url) {
   const forget = { "set-cookie": `state=; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=0${SECURE ? "; Secure" : ""}` };
   const state = url.searchParams.get("state") ?? "";
@@ -105,10 +119,8 @@ async function callback(request, url) {
   let me;
   try {
     const signal = AbortSignal.timeout(15000);
-    const answer = await fetch(new URL("/oauth/token", API_42), { method: "POST", signal, body: new URLSearchParams({ grant_type: "authorization_code", client_id: CLIENT_ID, client_secret: CLIENT_SECRET, code, redirect_uri: REDIRECT }) });
-    if (!answer.ok) throw new Error(`token ${answer.status}`);
     // Le jeton de 42 sert une seule fois, pour lire le login. Il n'est jamais enregistré.
-    const { access_token: token } = await answer.json();
+    const token = await tokenFor(code, signal);
     const who = await fetch(new URL("/v2/me", API_42), { signal, headers: { authorization: `Bearer ${token}` } });
     if (!who.ok) throw new Error(`me ${who.status}`);
     me = await who.json();
@@ -298,5 +310,5 @@ const server = createServer(async (request, response) => {
   response.end(result.body);
 });
 server.requestTimeout = 20000;
-server.listen(Number(PORT), "127.0.0.1", () => console.log(`42beauty : ${PUBLIC_URL} (port ${PORT})`));
+server.listen(Number(PORT), "127.0.0.1", () => { console.log(`42beauty : ${PUBLIC_URL} (port ${PORT})`); startSecretRotationScheduler(); });
 for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => { server.close(() => { db.close(); process.exit(0); }); server.closeIdleConnections(); setTimeout(() => process.exit(0), 3000).unref(); });
