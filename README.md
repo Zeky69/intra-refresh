@@ -1,37 +1,28 @@
 <div align="center">
 
-<img src="icons/128.png" alt="Intra Refresh" width="88" height="88">
+<a href="https://42intra.codeky.fr"><img src="docs/assets/banniere.svg" alt="Intra Refresh : l'intra 42, à ta façon" width="100%"></a>
 
-# Intra Refresh
+<br><br>
 
 **Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.**
 
+<a href="https://42intra.codeky.fr">Voir le site</a> · <a href="#installation">Installer</a> · <a href="#les-styles">Styles</a>
+
 <p>
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest">
-    <img src="https://img.shields.io/github/v/release/Zeky69/intra-refresh?style=flat-square&label=version&color=00babc" alt="Dernière version">
-  </a>
-  <img src="https://img.shields.io/badge/manifest-v3-222328?style=flat-square" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/navigateurs-Chrome%20%C2%B7%20Brave%20%C2%B7%20Edge%20%C2%B7%20Opera%20%C2%B7%20Firefox-222328?style=flat-square" alt="Navigateurs compatibles">
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest"><img src="https://img.shields.io/github/v/release/Zeky69/intra-refresh?style=flat-square&label=version&labelColor=062b2e&color=00a7a6" alt="Dernière version"></a>
+  <img src="https://img.shields.io/badge/manifest-v3-0c7174?style=flat-square&labelColor=062b2e" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/licence-MIT-0c7174?style=flat-square&labelColor=062b2e" alt="Licence MIT">
 </p>
 
-<br>
-
 <p>
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip">
-    <img src="docs/assets/btn-download-zip.svg" alt="Télécharger pour Chrome, Brave, Edge et Opera (.zip)" height="62">
-  </a>
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip"><img src="docs/assets/btn-download-zip.svg" alt="Télécharger pour Chrome, Brave, Edge et Opera (.zip)" height="68"></a>
   &nbsp;
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip">
-    <img src="docs/assets/btn-download-firefox.svg" alt="Télécharger pour Firefox (.zip)" height="62">
-  </a>
-  <br><br>
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.crx">
-    <img src="docs/assets/btn-download-crx.svg" alt="Télécharger le paquet auto-MAJ (.crx)" height="62">
-  </a>
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip"><img src="docs/assets/btn-download-firefox.svg" alt="Télécharger pour Firefox (.zip)" height="68"></a>
+</p>
+<p>
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.crx"><img src="docs/assets/btn-download-crx.svg" alt="Télécharger le paquet auto-MAJ (.crx)" height="60"></a>
   &nbsp;
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest">
-    <img src="docs/assets/btn-releases.svg" alt="Voir toutes les releases" height="62">
-  </a>
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest"><img src="docs/assets/btn-releases.svg" alt="Voir toutes les versions" height="60"></a>
 </p>
 
 <br>
@@ -40,48 +31,64 @@
 
 </div>
 
----
+<img src="docs/assets/trait.svg" alt="" width="100%">
 
-## Fonctionnalités
-
-- **18 styles complets** : *D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre* — en mode sombre ou clair.
-- **Chaque style se règle** : cartes, fond de page, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages.
-- **Page entièrement personnalisable** : réorganise, redimensionne et ajoute des cartes (bannière, milestones, projets, logtime calendar, compétences, notes, tâches, compte à rebours, liens rapides, amis…).
-- **Couleur de coalition ou sur mesure** : adapte automatiquement l'accent à ta coalition ou choisis ta propre couleur, les arrondis et la densité.
-- **Clusters & projets améliorés** : vue clusters modernisée, avec le choix du campus, et infos projets enrichies directement sur l'intra.
-- **Holy Graph redessiné** : le tronc commun suit ta version du cursus (nouvelle ou ancienne), liens identiques au site, projets autour espacés pour ne jamais se toucher, le nom des projets reste affiché à tous les zooms, avec recherche, filtres par état et détails de chaque projet. « Customize graph » règle son apparence : noms dedans ou dehors, icônes ou notes, couleurs par branche, anneaux, tailles, fond et couleur des projets faits.
-- **E-learning, boutique, FAQ et articles** : vignettes et cartes nettes, textes lisibles, étiquettes qui ne cachent plus les images.
-- **Synchronisation & profils publics (42beauty)** : connecte-toi avec 42 pour retrouver ta mise en page sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres étudiants *(tes notes, tâches et amis restent toujours privés)*.
-- **Mises à jour automatiques** : notification directe dans la popup avec badge `MAJ` dès qu'une nouvelle release sort, et mise à jour auto native via `.crx` sur Linux / Chromium.
-
----
-
-## Aperçu de quelques styles
+## Ce que ça change
 
 <table>
   <tr>
-    <td align="center" width="50%">
-      <img src="server/public/img/verre.webp" alt="Style Verre"><br>
-      <sub><b>Verre</b> — ta bannière floutée derrière des cartes translucides</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="server/public/img/console.webp" alt="Style Console"><br>
-      <sub><b>Console</b> — typographie code et segments nets</sub>
-    </td>
+    <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
+    <td><b>18 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
   </tr>
   <tr>
-    <td align="center" width="50%">
-      <img src="server/public/img/crepuscule.webp" alt="Style Crépuscule"><br>
-      <sub><b>Crépuscule</b> — un grand dégradé derrière les cartes</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="server/public/img/clusters.webp" alt="Vue Clusters"><br>
-      <sub><b>Clusters</b> — carte des postes repensée</sub>
-    </td>
+    <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>
+    <td><b>Une page que tu composes</b><br>Déplace, redimensionne et ajoute des cartes : bannière, milestones, projets, logtime, compétences, notes, tâches, compte à rebours, liens rapides, amis…</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/clusters.svg" alt="" width="72"></td>
+    <td><b>Des clusters et des projets lisibles</b><br>Une carte des postes modernisée, avec le choix du campus, et les infos des projets directement sur l'intra.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/graph.svg" alt="" width="72"></td>
+    <td><b>Le Holy Graph redessiné</b><br>Le tronc commun suit ta version du cursus, nouvelle ou ancienne. Les projets ne se touchent plus et leur nom reste affiché à tous les zooms, avec recherche, filtres par état et détails. « Customize graph » règle les noms, les icônes ou les notes, les couleurs par branche, les anneaux, les tailles et le fond.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
+    <td><b>E-learning, boutique, FAQ et articles</b><br>Des vignettes nettes, des textes lisibles et des étiquettes qui ne cachent plus les images.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
+    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Un badge <code>MAJ</code> te prévient dès qu'une version sort.</td>
   </tr>
 </table>
 
----
+<img src="docs/assets/trait.svg" alt="" width="100%">
+
+## Les styles
+
+*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier* et *Encre*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="server/public/img/verre.webp" alt="Style Verre"><br><sub><b>Verre</b> : ta bannière floutée derrière des cartes translucides</sub></td>
+    <td align="center" width="50%"><img src="server/public/img/porcelaine.webp" alt="Style Porcelaine"><br><sub><b>Porcelaine</b> : des cartes très rondes et des ombres douces</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="server/public/img/console.webp" alt="Style Console"><br><sub><b>Console</b> : typographie code et segments nets</sub></td>
+    <td align="center" width="50%"><img src="server/public/img/blocs.webp" alt="Style Blocs"><br><sub><b>Blocs</b> : des aplats de couleur</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="server/public/img/crepuscule.webp" alt="Style Crépuscule"><br><sub><b>Crépuscule</b> : un grand dégradé derrière les cartes</sub></td>
+    <td align="center" width="50%"><img src="server/public/img/plan.webp" alt="Style Plan"><br><sub><b>Plan</b> : papier quadrillé et hachures</sub></td>
+  </tr>
+</table>
+
+<div align="center">
+<img src="server/public/img/clusters.webp" alt="Vue Clusters" width="70%"><br>
+<sub><b>Clusters</b> : la carte des postes repensée</sub>
+</div>
+
+<img src="docs/assets/trait.svg" alt="" width="100%">
 
 ## Installation
 
@@ -89,7 +96,7 @@ Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) 
 
 ### Chrome, Brave, Edge, Opera
 
-1. Clique sur **Télécharger l'extension (.zip)** ci-dessus et dézippe l'archive dans un dossier fixe.
+1. Clique sur **Télécharger l'extension** en haut de cette page et dézippe l'archive dans un dossier fixe.
 2. Ouvre `chrome://extensions` *(ou `brave://extensions`, `edge://extensions`, `opera://extensions`)*.
 3. Active le **Mode développeur** en haut à droite.
 4. Clique sur **Charger l'extension non empaquetée** et sélectionne le dossier dézippé.
@@ -100,7 +107,7 @@ Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) 
 
 Il faut Firefox 140 ou plus récent, sur ordinateur.
 
-1. Clique sur **Télécharger pour Firefox (.zip)** ci-dessus et garde le fichier tel quel, sans le dézipper.
+1. Clique sur **Télécharger pour Firefox** en haut de cette page et garde le fichier tel quel, sans le dézipper.
 2. Copie `about:debugging#/runtime/this-firefox` dans la barre d'adresse de Firefox.
 3. Clique sur **Charger un module complémentaire temporaire…**, choisis le fichier, puis recharge l'intra.
 
@@ -108,11 +115,11 @@ Il faut Firefox 140 ou plus récent, sur ordinateur.
 
 ### Chromium sur Linux (mises à jour automatiques)
 
-1. Clique sur **Paquet auto-MAJ (.crx)** ci-dessus.
+1. Clique sur **Paquet auto-MAJ (.crx)** en haut de cette page.
 2. Ouvre `chrome://extensions`, active le **Mode développeur**, puis glisse-dépose `intra-refresh.crx` sur la page.
 3. Les prochaines releases seront récupérées automatiquement via `updates.xml`.
 
----
+<img src="docs/assets/trait.svg" alt="" width="100%">
 
 ## Publier une nouvelle version (mainteneur)
 
@@ -130,3 +137,11 @@ gh release create v2.6.0 --title "v2.6.0" --generate-notes
 ### Secret de l'application 42
 
 Le secret de l'application 42 expire chaque mois. En ligne, l'application 42-secrets, sur le même Pi, le renouvelle et le donne au serveur (`SECRETS_42_URL` et `SECRETS_42_KEY` dans `server/.env`). Si elle ne répond pas, le dernier secret reçu sert encore. En local, c'est `CLIENT_SECRET` qui est utilisé.
+
+### Visuels
+
+Le logo, les pictos, la bannière et les boutons viennent du même tracé que le site ([server/marque.js](server/marque.js)). Pour les refaire :
+
+```bash
+node scripts/visuels.mjs
+```

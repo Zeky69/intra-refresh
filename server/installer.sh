@@ -3,7 +3,8 @@
 # On peut le relancer sans risque : ce qui est déjà fait est laissé tel quel.
 set -euo pipefail
 cd "$(dirname "$0")"
-NOM=42beauty; SITE=42beauty.codeky.fr; PORT=4244; CADDY=/etc/caddy/Caddyfile
+# NOM reste « 42beauty », comme la base de données : le changer perdrait le serveur déjà lancé.
+NOM=42beauty; SITE=42intra.codeky.fr; PORT=4244; CADDY=/etc/caddy/Caddyfile
 export PATH="$HOME/.nvm/versions/node/v22.23.5/bin:$PATH"
 
 if [ ! -f .env ]; then
@@ -12,6 +13,11 @@ if [ ! -f .env ]; then
   read -rsp "SECRET (rien ne s'affiche, c'est normal) : " cle; echo
   if [ -z "$id" ] || [ -z "$cle" ]; then echo "Il manque une valeur. Relance le script."; exit 1; fi
   (umask 077; printf 'CLIENT_ID=%s\nCLIENT_SECRET=%s\nPORT=%s\nPUBLIC_URL=https://%s\n' "$id" "$cle" "$PORT" "$SITE" > .env)
+fi
+# Un .env d'avant le changement de domaine garde l'ancienne adresse : on la met à jour.
+if ! grep -q "^PUBLIC_URL=https://$SITE$" .env; then
+  sed -i "s|^PUBLIC_URL=.*|PUBLIC_URL=https://$SITE|" .env
+  echo "Adresse du site : https://$SITE. Ajoute https://$SITE/auth/callback dans ton application 42, et garde l'ancienne adresse à côté."
 fi
 
 if pm2 describe "$NOM" > /dev/null 2>&1; then pm2 restart "$NOM" > /dev/null; else pm2 start server.js --name "$NOM" --node-args="--env-file=.env" > /dev/null; fi

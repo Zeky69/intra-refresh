@@ -12,7 +12,7 @@ Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur
    - **Catégorie** : *Productivité* ou *Outils de développement*
    - **Icône** : `icons/128.png`
    - **Captures d'écran** : convertis quelques aperçus de `server/public/img/` en PNG `1280×800`
-   - **Politique de confidentialité** : `https://42beauty.codeky.fr/`
+   - **Politique de confidentialité** : `https://42intra.codeky.fr/`
 
 ### Justifications des permissions (à copier-coller dans l'onglet *Confidentialité*)
 
@@ -24,7 +24,7 @@ Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur
   > Periodically checks for updates when the extension is installed outside the Chrome Web Store.
 - **`declarativeNetRequestWithHostAccess`** :
   > Adjusts headers required for reading project details on `https://projects.intra.42.fr/*`.
-- **Host permissions (`https://projects.intra.42.fr/*`, `https://42beauty.codeky.fr/*`)** :
+- **Host permissions (`https://projects.intra.42.fr/*`, `https://42intra.codeky.fr/*`)** :
   > Reads project information on the 42 Intra and communicates with the optional 42beauty sync/public-profile server when the user chooses to sign in or view public styles.
 - **Remote code** : **Non** *(tous les scripts sont inclus dans le paquet)*.
 

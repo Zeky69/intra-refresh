@@ -1,10 +1,26 @@
-// Choix du style (toute la page le porte), mini-page à réorganiser, et adresse à copier selon le navigateur.
+// Couleur du site, choix du style (la section Styles le porte), mini-page à réorganiser, et adresse à copier selon le navigateur.
 (() => {
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const $ = (selector) => document.querySelector(selector);
 
+  // ---------- Couleur : le site suit, et le 42 se redessine ----------
+  const big = $(".hero .mark");
+  const paint = (color) => { root.style.setProperty("--seed", color); try { sessionStorage.setItem("seed", color); } catch {} };
+  for (const input of document.querySelectorAll(".seeds input")) {
+    input.addEventListener("change", () => {
+      paint(input.value);
+      for (const drawn of big.getAnimations({ subtree: true })) { drawn.cancel(); drawn.play(); }
+    });
+    try { if (sessionStorage.getItem("seed") === input.value) { input.checked = true; paint(input.value); } } catch {}
+  }
+
+  // ---------- Signature de fin : elle s'écrit quand on y arrive ----------
+  const signature = $(".signature");
+  if (!calm.matches) new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { signature.classList.add("drawn"); watch.disconnect(); } }, { threshold: .35 }).observe(signature);
+
   // ---------- Styles ----------
+  const stage = $(".stage");
   const picture = $(".stage picture");
   const [small, large] = [picture.querySelector("source"), picture.querySelector("img")];
   const mobile = matchMedia("(max-width: 640px)");
@@ -21,7 +37,7 @@
     await load(look);
     if (wanted !== look) return; // un autre style a été choisi entre-temps
     const change = () => {
-      root.dataset.look = look;
+      stage.dataset.look = look;
       small.srcset = `/img/${look}-mobile.webp`;
       large.src = `/img/${look}.webp`;
     };

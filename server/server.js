@@ -17,7 +17,10 @@ try { VERSION = JSON.parse(readFileSync(resolve(here, "../manifest.json"), "utf8
 const { PORT = "4242", PUBLIC_URL = "http://localhost:4242", CLIENT_ID, CLIENT_SECRET, DATA = resolve(here, "data/42beauty.db"), API_42 = "https://api.intra.42.fr", GITHUB_REPO = globalThis.I42_REPO ?? "", GITHUB_TOKEN = "" } = process.env;
 if (!CLIENT_ID || !CLIENT_SECRET) { console.error("CLIENT_ID et CLIENT_SECRET manquent : remplis server/.env (modèle : server/.env.example)."); process.exit(1); }
 const SECURE = PUBLIC_URL.startsWith("https:");
-const REDIRECT = `${PUBLIC_URL}/auth/callback`;
+// Les extensions installées avant le changement de domaine passent encore par l'ancien : la connexion y commence et y finit.
+const OLD_URL = "https://42beauty.codeky.fr";
+const isOld = (request) => PUBLIC_URL !== OLD_URL && request.headers.host === new URL(OLD_URL).host;
+const backTo = (request) => `${isOld(request) ? OLD_URL : PUBLIC_URL}/auth/callback`;
 const { cleanProfile } = globalThis.I42_CLEAN;
 
 // ---------- Données ----------
@@ -86,19 +89,20 @@ function userOf(request) {
 
 // ---------- Connexion avec 42 ----------
 // L'extension garde une clé secrète et n'envoie que son empreinte : seul le navigateur qui a commencé peut terminer.
-function start(url) {
+function start(request, url) {
   const challenge = url.searchParams.get("c");
   if (!isKey(challenge)) throw new Refusal(400, "Start from the extension.");
   const state = secret();
-  states.set(state, challenge);
+  const back = backTo(request);
+  states.set(state, { challenge, back });
   const to = new URL("/oauth/authorize", API_42);
-  to.search = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: REDIRECT, response_type: "code", scope: "public", state });
+  to.search = new URLSearchParams({ client_id: CLIENT_ID, redirect_uri: back, response_type: "code", scope: "public", state });
   return { status: 302, headers: { location: to.href, "set-cookie": `state=${state}; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=600${SECURE ? "; Secure" : ""}` } };
 }
 // Le secret vient de 42-secrets. Si 42 le refuse, il est renouvelé puis la demande est réessayée.
-async function tokenFor(code) {
+async function tokenFor(code, back) {
   const { access_token: token, error } = await withClientSecret(async (key) => {
-    const answer = await fetch(new URL("/oauth/token", API_42), { method: "POST", signal: AbortSignal.timeout(15000), body: new URLSearchParams({ grant_type: "authorization_code", client_id: CLIENT_ID, client_secret: key, code, redirect_uri: REDIRECT }) });
+    const answer = await fetch(new URL("/oauth/token", API_42), { method: "POST", signal: AbortSignal.timeout(15000), body: new URLSearchParams({ grant_type: "authorization_code", client_id: CLIENT_ID, client_secret: key, code, redirect_uri: back }) });
     const body = await answer.json().catch(() => ({}));
     return body.access_token || body.error ? body : { error: String(answer.status) };
   });
@@ -109,14 +113,14 @@ async function callback(request, url) {
   const forget = { "set-cookie": `state=; Path=/auth; HttpOnly; SameSite=Lax; Max-Age=0${SECURE ? "; Secure" : ""}` };
   const state = url.searchParams.get("state") ?? "";
   const cookie = request.headers.cookie?.match(/(?:^|; )state=([\w-]{43})(?:;|$)/)?.[1] ?? "";
-  const challenge = states.take(state);
+  const { challenge, back } = states.take(state) ?? {};
   if (!challenge || !same(state, cookie)) return page(400, problem("This sign-in has expired."), forget);
   const code = url.searchParams.get("code");
   if (!code) return page(400, problem("You did not allow the sign-in."), forget);
   let me;
   try {
     // Le jeton de 42 sert une seule fois, pour lire le login. Il n'est jamais enregistré.
-    const token = await tokenFor(code);
+    const token = await tokenFor(code, back);
     const who = await fetch(new URL("/v2/me", API_42), { signal: AbortSignal.timeout(15000), headers: { authorization: `Bearer ${token}` } });
     if (!who.ok) throw new Error(`me ${who.status}`);
     me = await who.json();
@@ -226,8 +230,8 @@ async function latestRelease() {
 }
 
 // ---------- Fichiers statiques du site ----------
-const ASSET_ROUTE = /^\/(?:site\.(?:css|js)|icon\.png|fonts\/[\w-]+\.woff2|img\/[\w-]+\.webp)$/;
-const MIME = { ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
+const ASSET_ROUTE = /^\/(?:site\.(?:css|js)|icon\.(?:png|svg)|partage\.png|fonts\/[\w-]+\.woff2|img\/[\w-]+\.webp)$/;
+const MIME = { ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 function staticAsset(pathname) {
   if (!ASSET_ROUTE.test(pathname)) return null;
   try {
@@ -266,15 +270,16 @@ async function answer(request) {
   // Le serveur n'écoute que la machine elle-même : cet en-tête vient forcément de Caddy.
   const ip = request.headers["x-real-ip"] ?? request.socket.remoteAddress;
   limit(ip, 1500); // tout un campus peut partager la même adresse
+  if (isOld(request) && (route === "GET /" || route === "GET /en")) return { status: 301, body: "", headers: { location: PUBLIC_URL + url.pathname, "cache-control": "public, max-age=3600" } };
   switch (route) {
-    case "GET /": return page(200, home("fr", releaseCache.data?.version || VERSION), { "cache-control": "public, max-age=60" });
-    case "GET /en": return page(200, home("en", releaseCache.data?.version || VERSION), { "cache-control": "public, max-age=60" });
+    case "GET /": return page(200, home("fr", releaseCache.data?.version || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60" });
+    case "GET /en": return page(200, home("en", releaseCache.data?.version || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60" });
     case "GET /download": return downloadRedirect("intra-refresh.zip");
     case "GET /download/crx": return downloadRedirect("intra-refresh.crx");
     case "GET /download/firefox": return firefoxDownload();
     case "GET /health": sql("SELECT 1").get(); return json({ ok: true });
     case "GET /api/update": return json(await latestRelease(), { "cache-control": "public, max-age=300" });
-    case "GET /auth/start": limit(`auth ${ip}`, 60); return start(url);
+    case "GET /auth/start": limit(`auth ${ip}`, 60); return start(request, url);
     case "GET /auth/callback": limit(`auth ${ip}`, 60); return callback(request, url);
     case "POST /api/claim": limit(`auth ${ip}`, 60); return json(await claim(request));
     case "POST /api/sync": { const user = userOf(request); return json(sync(user, await bodyOf(request, 1e6))); }

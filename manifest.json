@@ -111,7 +111,7 @@
     },
     {
       "matches": [
-        "https://42beauty.codeky.fr/auth/callback*",
+        "https://42intra.codeky.fr/auth/callback*",
         "http://localhost:4242/auth/callback*"
       ],
       "js": [
@@ -132,7 +132,7 @@
   ],
   "host_permissions": [
     "https://projects.intra.42.fr/*",
-    "https://42beauty.codeky.fr/*",
+    "https://42intra.codeky.fr/*",
     "http://localhost:4242/*"
   ],
   "declarative_net_request": {

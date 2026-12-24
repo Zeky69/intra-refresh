@@ -51,7 +51,7 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 > Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
 >
-> If you turn on "Voir le style des autres" (see other people's style), the add-on downloads the list of shared profiles from https://42beauty.codeky.fr. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
+> If you turn on "Voir le style des autres" (see other people's style), the add-on downloads the list of shared profiles from https://42intra.codeky.fr. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
 > If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, your friends list, your notes and your tasks, so you can get them back in another browser. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
@@ -65,9 +65,9 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 > The add-on only works on intra.42.fr, which needs a 42 student account, so most pages cannot be opened without one. Screenshots of every main page are in the listing. The code is not minified or bundled; the full project is at https://github.com/Zeky69/intra-refresh.
 >
-> Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42beauty.codeky.fr is for the optional account and shared styles.
+> Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42intra.codeky.fr is for the optional account and shared styles.
 >
-> No request is sent to 42beauty.codeky.fr until the matching data permission is granted: see allowed() in background.js. Removing the permission signs the add-on out.
+> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in background.js. Removing the permission signs the add-on out.
 
 ## Ce qui change par rapport à Chrome
 

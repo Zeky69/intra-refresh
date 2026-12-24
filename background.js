@@ -183,7 +183,7 @@ const VALID_VER = /^\d+(\.\d+){0,3}$/;
 const safeLink = (value) => {
   try {
     const url = new URL(String(value ?? ""));
-    return url.protocol === "https:" && /(^|\.)(github\.com|githubusercontent\.com|42beauty\.codeky\.fr)$/.test(url.hostname) ? url.href : "";
+    return url.protocol === "https:" && /(^|\.)(github\.com|githubusercontent\.com|42intra\.codeky\.fr)$/.test(url.hostname) ? url.href : "";
   } catch { return ""; }
 };
 const cleanVersion = (raw) => {
