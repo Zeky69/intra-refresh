@@ -1,6 +1,6 @@
 // Compte 42beauty : connexion, synchronisation entre navigateurs, profils publics. Seul ce fichier parle au serveur.
-// Firefox charge ces deux fichiers depuis son manifeste.
-if (typeof importScripts === "function") importScripts("config.js", "clean.js");
+// Firefox charge ces trois fichiers depuis son manifeste.
+if (typeof importScripts === "function") importScripts("config.js", "clean.js", "langs.js");
 const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 const SERVER = globalThis.I42_SERVER;
 const REPO = globalThis.I42_REPO ?? "";
@@ -203,11 +203,13 @@ function newer(latest, current) {
 async function paintBadge(update) {
   const current = chrome.runtime.getManifest().version;
   const available = Boolean(update?.version && newer(update.version, current) && update.dismissed !== update.version);
-  await chrome.action.setBadgeText({ text: available ? "MAJ" : "" });
+  const { lang } = await sync.get({ lang: "" });
+  const words = globalThis.I42_LANGS.TEXTS[globalThis.I42_LANGS.pick(lang, chrome.i18n.getUILanguage())];
+  await chrome.action.setBadgeText({ text: available ? words.badge : "" });
   if (available) {
     await chrome.action.setBadgeBackgroundColor({ color: "#007a80" });
     await chrome.action.setBadgeTextColor?.({ color: "#ffffff" });
-    await chrome.action.setTitle({ title: `Intra Refresh — Mise à jour v${update.version} disponible` });
+    await chrome.action.setTitle({ title: `Intra Refresh — ${words.update(update.version)}` });
   } else {
     await chrome.action.setTitle({ title: "Intra Refresh" });
   }

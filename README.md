@@ -6,6 +6,8 @@
 
 **Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.**
 
+**Français** · <a href="README.en.md">English</a>
+
 <a href="https://42intra.codeky.fr">Voir le site</a> · <a href="#installation">Installer</a> · <a href="#les-styles">Styles</a>
 
 <p>
@@ -138,9 +140,18 @@ gh release create v2.6.0 --title "v2.6.0" --generate-notes
 
 Le secret de l'application 42 expire chaque mois. En ligne, l'application 42-secrets, sur le même Pi, le renouvelle et le donne au serveur (`SECRETS_42_URL` et `SECRETS_42_KEY` dans `server/.env`). Si elle ne répond pas, le dernier secret reçu sert encore. En local, c'est `CLIENT_SECRET` qui est utilisé.
 
+### Langues
+
+Le site et l'extension existent en français, anglais, espagnol, portugais, allemand, italien et turc. Les textes ajoutés aux pages de l'intra restent en anglais, comme l'intra.
+
+- L'extension suit la langue du navigateur ; « Langue », en bas de sa fenêtre, permet d'en choisir une autre.
+- Le site aussi, et chaque langue a son adresse (`/fr`, `/en`, `/es`…).
+
+Pour en ajouter une : ses textes dans [langs.js](langs.js) (extension) et [server/langues.js](server/langues.js) (site), sa description dans `_locales/`, puis `node scripts/visuels.mjs` et l'export de `docs/assets/partage-xx.svg` en `server/public/partage-xx.png`. En ligne, `langs.js` se place à côté de `clean.js` et `config.js`.
+
 ### Visuels
 
-Le logo, les pictos, la bannière et les boutons viennent du même tracé que le site ([server/marque.js](server/marque.js)). Pour les refaire :
+Le logo, les pictos, la bannière et les boutons viennent du même tracé que le site ([server/marque.js](server/marque.js)). Pour les refaire, avec les textes de chaque langue :
 
 ```bash
 node scripts/visuels.mjs

@@ -8,6 +8,7 @@ import { DatabaseSync } from "node:sqlite";
 import "../clean.js";
 import "../config.js";
 import { home, signedIn, problem } from "./pages.js";
+import { LANGS, preferred } from "./langues.js";
 import { withClientSecret } from "./client-secrets.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -230,7 +231,7 @@ async function latestRelease() {
 }
 
 // ---------- Fichiers statiques du site ----------
-const ASSET_ROUTE = /^\/(?:site\.(?:css|js)|icon\.(?:png|svg)|partage\.png|fonts\/[\w-]+\.woff2|img\/[\w-]+\.webp)$/;
+const ASSET_ROUTE = /^\/(?:site\.(?:css|js)|icon\.(?:png|svg)|partage(?:-[a-z]{2})?\.png|fonts\/[\w-]+\.woff2|img\/[\w-]+\.webp)$/;
 const MIME = { ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2" };
 function staticAsset(pathname) {
   if (!ASSET_ROUTE.test(pathname)) return null;
@@ -264,16 +265,24 @@ const SAFE = {
 const page = (status, body, headers = {}) => ({ status, body, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...headers } });
 const json = (value, headers = {}) => ({ status: 200, body: JSON.stringify(value), headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers } });
 
+const homePage = (lang, headers = {}) => page(200, home(lang, releaseCache.data?.version || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60", ...headers });
+
 async function answer(request) {
   const url = new URL(request.url, "http://local");
   const route = `${request.method} ${url.pathname}`;
+  const spoken = LANGS.find((lang) => url.pathname === `/${lang}`);
   // Le serveur n'écoute que la machine elle-même : cet en-tête vient forcément de Caddy.
   const ip = request.headers["x-real-ip"] ?? request.socket.remoteAddress;
   limit(ip, 1500); // tout un campus peut partager la même adresse
-  if (isOld(request) && (route === "GET /" || route === "GET /en")) return { status: 301, body: "", headers: { location: PUBLIC_URL + url.pathname, "cache-control": "public, max-age=3600" } };
+  if (isOld(request) && request.method === "GET" && (url.pathname === "/" || spoken)) return { status: 301, body: "", headers: { location: PUBLIC_URL + url.pathname, "cache-control": "public, max-age=3600" } };
+  // « / » suit la langue du navigateur ; chaque langue a aussi son adresse.
+  if (route === "GET /") {
+    const lang = preferred(request.headers["accept-language"]);
+    if (lang !== "fr") return { status: 302, body: "", headers: { location: `/${lang}`, vary: "Accept-Language", "cache-control": "no-store" } };
+    return homePage("fr", { vary: "Accept-Language" });
+  }
+  if (request.method === "GET" && spoken) return homePage(spoken);
   switch (route) {
-    case "GET /": return page(200, home("fr", releaseCache.data?.version || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60" });
-    case "GET /en": return page(200, home("en", releaseCache.data?.version || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60" });
     case "GET /download": return downloadRedirect("intra-refresh.zip");
     case "GET /download/crx": return downloadRedirect("intra-refresh.crx");
     case "GET /download/firefox": return firefoxDownload();

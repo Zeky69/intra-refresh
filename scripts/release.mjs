@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "docs", "dist", "node_modules", "README.md", "LICENSE"]);
+const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "docs", "dist", "node_modules", "LICENSE"]);
 const EXCLUDE_FILE = /\.(pem|crx|zip|md)$/i;
 
 function parseArgs(argv) {
@@ -75,6 +75,7 @@ function verifyManifestFiles(dir, manifest) {
   for (const rule of manifest.declarative_net_request?.rule_resources ?? []) {
     if (rule.path) files.add(rule.path);
   }
+  if (manifest.default_locale) files.add(`_locales/${manifest.default_locale}/messages.json`);
   const missing = [...files].filter((rel) => !existsSync(join(dir, rel)));
   if (missing.length) throw new Error(`Fichiers manquants dans le paquet : ${missing.join(", ")}`);
 }
@@ -84,7 +85,7 @@ function verifyManifestFiles(dir, manifest) {
 function toFirefox(dir, base) {
   const { minimum_chrome_version, background, ...manifest } = base;
   manifest.permissions = base.permissions.filter((name) => name !== "alarms"); // sert aux mises à jour, que Firefox gère seul
-  manifest.background = { scripts: ["config.js", "clean.js", background.service_worker] };
+  manifest.background = { scripts: ["config.js", "clean.js", "langs.js", background.service_worker] };
   manifest.browser_specific_settings = {
     gecko: {
       id: "intra-refresh@42beauty.codeky.fr",

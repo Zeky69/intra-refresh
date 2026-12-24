@@ -89,6 +89,16 @@ header { position: relative; z-index: 2; display: flex; align-items: center; jus
 header nav { display: flex; align-items: center; gap: 28px; font-size: 16px; font-weight: 550; }
 header nav a { padding: 10px 0; text-decoration: none; }
 header nav a:hover, footer a:hover { text-decoration: underline; }
+.langs { position: relative; }
+.langs summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 44px; background: var(--n1); list-style: none; cursor: pointer; }
+.langs summary::-webkit-details-marker { display: none; }
+.langs summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid; border-width: 0 2px 2px 0; rotate: 45deg; }
+.langs[open] summary::after { margin-top: 4px; rotate: 225deg; }
+.langs summary:hover, .langs summary:focus-visible { box-shadow: 0 0 0 3px var(--n3); outline: 0; }
+.langs div { position: absolute; top: calc(100% + 10px); right: 0; display: grid; min-width: 190px; padding: 8px; border-radius: 24px; background: #fff; color: var(--n0); box-shadow: 0 0 0 6px var(--n3), 0 0 0 12px var(--n2); }
+.langs div a { padding: 10px 14px; border-radius: 16px; }
+.langs div a:hover { background: var(--pale); text-decoration: none; }
+.langs div a[aria-current] { font-weight: 750; background: var(--pale); }
 .opening { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 16px 0 calc(var(--h) * .95); }
 .words { position: relative; z-index: 1; }
 .lead { max-width: 33em; margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
@@ -264,7 +274,7 @@ footer a { text-decoration: none; }
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
-  header nav a:not(.lang) { display: none; }
+  header nav > a { display: none; }
   .hero { min-height: 0; }
   .opening { grid-template-columns: minmax(0, 1fr); gap: 56px; padding: 36px 0 calc(var(--h) + 24px); }
   .opening .mark { order: -1; justify-self: center; width: min(66vw, 340px); }

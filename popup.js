@@ -3,10 +3,31 @@ const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density:
 const LOOKS = globalThis.I42_LOOKS;
 const TUNES = globalThis.I42_TUNES;
 const systemLight = matchMedia("(prefers-color-scheme: light)");
-const ACCENTS = [["auto", "Ma coalition"], ["#d4d4d8", "Neutre"], ["#3b82e0", "Bleu"], ["#e0574f", "Rouge"], ["#e08a2e", "Orange"], ["#3fa65a", "Vert"], ["#d1579b", "Rose"]];
 const CHECKS = ["on", "track", "calendar", "skills", "friendsCard", "seeOthers"];
 const RADIOS = ["theme", "density"];
 const $ = (id) => document.getElementById(id);
+
+// ---------- Langue ----------
+// Ton choix est synchronisé par le navigateur. Une copie locale évite d'afficher d'abord une autre langue.
+const { NAMES, TEXTS, pick } = globalThis.I42_LANGS;
+let chosen = localStorage.getItem("lang") ?? "";
+const lang = pick(chosen, chrome.i18n.getUILanguage());
+const T = TEXTS[lang];
+document.documentElement.lang = lang;
+for (const node of document.querySelectorAll("[data-t]")) node.textContent = T[node.dataset.t];
+for (const node of document.querySelectorAll("[data-t-label]")) node.ariaLabel = T[node.dataset.tLabel];
+$("lang").append(new Option(T.auto, ""), ...Object.entries(NAMES).map(([code, name]) => new Option(name, code)));
+$("lang").value = chosen;
+function speak(next) {
+  if (next === chosen) return;
+  chosen = next;
+  localStorage.setItem("lang", next);
+  if (pick(next, chrome.i18n.getUILanguage()) === lang) $("lang").value = next; else location.reload();
+}
+$("lang").addEventListener("change", async ({ target }) => { await chrome.storage.sync.set({ lang: target.value }); speak(target.value); });
+chrome.storage.sync.get({ lang: "" }, (saved) => speak(TEXTS[saved.lang] ? saved.lang : ""));
+
+const ACCENTS = ["auto", "#d4d4d8", "#3b82e0", "#e0574f", "#e08a2e", "#3fa65a", "#d1579b"].map((value, i) => [value, T.accents[i]]);
 const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 // Firefox demande l'accord avant tout envoi (voir « Accord » dans background.js).
 const DATA = ["personallyIdentifyingInfo", "authenticationInfo", "browsingActivity"];
@@ -24,15 +45,15 @@ function draw() {
   // Un style du site a ses propres arrondis, et seulement une version sombre et une claire.
   const look = LOOKS[state.look] ? state.look : "";
   const shade = look ? state.shade || LOOKS[look].shade : "";
-  $("look-name").textContent = LOOKS[look].fr;
+  $("look-name").textContent = T.looks[look];
   $("shades").hidden = !look;
   $("themes").hidden = Boolean(look);
   const tune = tuneNow();
-  $("tune-name").textContent = Object.keys(tune).length ? "Réglé" : "";
+  $("tune-name").textContent = Object.keys(tune).length ? T.tuned : "";
   for (const { key } of TUNES) $(`tune-${key}`).value = tune[key] ?? "";
   $("tints").hidden = Boolean(LOOKS[look].seeded);
   $("tint").value = tune.tint ?? 0;
-  $("tint-value").textContent = `${tune.tint ?? 0} %`;
+  $("tint-value").textContent = ((tune.tint ?? 0) / 100).toLocaleString(lang, { style: "percent" });
   $("hue-row").hidden = !tune.tint;
   $("hue").value = tune.hue ?? (/^#[\da-f]{6}$/i.test(state.accent) ? state.accent : "#00babc");
   $("untune").disabled = !Object.keys(tune).length;
@@ -43,11 +64,11 @@ function draw() {
     button.firstChild.classList.toggle("i42-light", (key === look ? (shade === "system" ? (systemLight.matches ? "light" : "dark") : shade) : LOOKS[key].shade) === "light");
   }
   const preset = ACCENTS.find(([value]) => value === state.accent);
-  $("accent-name").textContent = preset ? preset[1] : "Personnalisée";
+  $("accent-name").textContent = preset ? preset[1] : T.custom;
   $("custom").classList.toggle("on", !preset);
   $("custom").style.setProperty("--c", preset ? "transparent" : state.accent);
   $("radius").value = look ? tune.r ?? 14 : state.radius;
-  $("radius-value").textContent = look && tune.r === undefined ? "Du style" : `${look ? tune.r : state.radius} px`;
+  $("radius-value").textContent = look && tune.r === undefined ? T.own : `${look ? tune.r : state.radius} px`;
   const root = document.documentElement.style;
   root.colorScheme = { dark: "dark", gray: "dark", light: "light" }[shade || state.theme] ?? "light dark";
   root.setProperty("--radius", `${state.radius}px`);
@@ -91,23 +112,23 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
       input.addEventListener("change", () => save({ accent: value }));
     }
     const picker = Object.assign(document.createElement("input"), { type: "color", value: /^#[\da-f]{6}$/i.test(state.accent) ? state.accent : "#7c9cf0" });
-    Object.assign(dot("+", "Autre couleur", picker), { id: "custom", className: "custom" });
+    Object.assign(dot("+", T.pick, picker), { id: "custom", className: "custom" });
     // « change » et non « input » : le stockage synchronisé limite le nombre d'écritures.
     picker.addEventListener("change", () => save({ accent: picker.value }));
-    for (const [key, { fr }] of Object.entries(LOOKS)) {
+    for (const key of Object.keys(LOOKS)) {
       const button = Object.assign(document.createElement("button"), { type: "button" });
       button.dataset.look = key;
-      button.append(globalThis.I42_MINI(key, LOOKS[key].shade === "light"), fr);
+      button.append(globalThis.I42_MINI(key, LOOKS[key].shade === "light"), T.looks[key]);
       button.addEventListener("click", () => save({ look: key, shade: state.shade === "system" ? "system" : "" }));
       $("looks").append(button);
     }
     for (const radio of document.querySelectorAll("[name=shade]")) radio.addEventListener("change", () => save({ shade: radio.value === LOOKS[state.look].shade ? "" : radio.value }));
-    for (const { key, fr, options } of TUNES) {
+    for (const { key, options } of TUNES) {
       const select = Object.assign(document.createElement("select"), { id: `tune-${key}` });
-      select.append(...options.map(([value, name]) => new Option(name, value)));
+      select.append(...options.map(([value], i) => new Option(T.tunes[key][i + 1], value)));
       select.addEventListener("change", () => save(tuned({ [key]: select.value })));
       const label = document.createElement("label");
-      label.append(fr, select);
+      label.append(T.tunes[key][0], select);
       $("tunes").append(label);
     }
     for (const id of CHECKS) $(id).addEventListener("change", async (e) => {
@@ -142,20 +163,19 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
 
 // ---------- Compte ----------
 const ask = async (message) => { const answer = await chrome.runtime.sendMessage(message).catch(() => null); if (!answer || answer.error) throw new Error(answer?.error ?? "offline"); return answer.value; };
-const OFFLINE = "Serveur injoignable";
 let sure = 0;
 function ago(at) {
   const minutes = Math.floor((Date.now() - at) / 6e4);
-  return !at ? "Synchronisation…" : minutes < 1 ? "Synchronisé" : minutes < 60 ? `Synchronisé il y a ${minutes} min` : `Synchronisé il y a ${Math.floor(minutes / 60)} h`;
+  return !at ? T.syncing : minutes < 1 ? T.synced : minutes < 60 ? T.minutes(minutes) : T.hours(Math.floor(minutes / 60));
 }
 function drawAccount(account) {
   const signed = Boolean(account?.token);
   $("in").hidden = !signed;
   $("out").hidden = signed;
-  if (account?.expired) $("out-text").textContent = "Ta connexion a expiré. Reconnecte-toi pour reprendre la synchronisation.";
+  if (account?.expired) $("out-text").textContent = T.expired;
   $("who").textContent = signed ? account.login : "";
   if (!signed) return;
-  $("when").textContent = account.pending ? "Choix à faire" : account.error ? OFFLINE : ago(account.at);
+  $("when").textContent = account.pending ? T.choice : account.error ? T.offline : ago(account.at);
   $("share").checked = Boolean(account.public);
   $("share").disabled = Boolean(account.pending);
 }
@@ -174,23 +194,23 @@ $("signin").addEventListener("click", async () => {
       // La demande doit partir directement du clic, avant toute attente.
       const asked = chrome.permissions.request({ data_collection: DATA });
       chrome.storage.local.set({ wantSignin: Date.now() });
-      if (!await asked) { $("out-text").textContent = "Sans cet accord, tout reste dans ce navigateur. L'extension marche quand même."; return; }
+      if (!await asked) { $("out-text").textContent = T.refused; return; }
       await ask({ i42: "consented" });
     } else await ask({ i42: "signin" });
     window.close();
-  } catch { $("out-text").textContent = `${OFFLINE}. Réessaie dans un moment.`; }
+  } catch { $("out-text").textContent = T.retry; }
 });
 $("share").addEventListener("change", async ({ target }) => {
   target.disabled = true;
-  try { await ask({ i42: "share", on: target.checked }); } catch { $("when").textContent = OFFLINE; }
+  try { await ask({ i42: "share", on: target.checked }); } catch { $("when").textContent = T.offline; }
   readAccount();
 });
 $("signout").addEventListener("click", () => ask({ i42: "signout" }).catch(() => {}));
 // Deux clics : la suppression est définitive.
 $("erase").addEventListener("click", async () => {
-  if (Date.now() - sure > 5000) { sure = Date.now(); $("erase").textContent = "Confirmer ?"; setTimeout(() => { $("erase").textContent = "Tout effacer"; }, 5000); return; }
+  if (Date.now() - sure > 5000) { sure = Date.now(); $("erase").textContent = T.sure; setTimeout(() => { $("erase").textContent = T.erase; }, 5000); return; }
   sure = 0;
-  try { await ask({ i42: "erase" }); } catch { $("when").textContent = OFFLINE; }
+  try { await ask({ i42: "erase" }); } catch { $("when").textContent = T.offline; }
 });
 
 // ---------- Mises à jour ----------
@@ -213,7 +233,7 @@ function drawUpdate(update) {
   const show = !MANAGED_UPDATE && Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
   $("update").hidden = !show;
   if (!show) return;
-  $("update-title").textContent = `Mise à jour v${update.version} disponible`;
+  $("update-title").textContent = T.update(update.version);
   const summary = (update.notes ?? "").replace(/^#+\s*/gm, "").replace(/^[-*]\s+/gm, "• ").replace(/\s+/g, " ").trim();
   $("update-notes").textContent = summary;
   $("update-notes").hidden = !summary;
@@ -237,19 +257,19 @@ $("check-update").addEventListener("click", async () => {
   const btn = $("check-update");
   clearTimeout(checkReset);
   btn.disabled = true;
-  btn.textContent = "Vérification…";
+  btn.textContent = T.checking;
   try {
     const result = await ask({ i42: "checkUpdate", force: true });
     if (result?.managed) {
-      btn.textContent = result.status === "update_available" ? `MAJ v${result.version} en cours…` : result.status === "throttled" ? "Déjà vérifié" : "À jour";
+      btn.textContent = result.status === "update_available" ? T.updating(result.version) : result.status === "throttled" ? T.already : T.latest;
     } else {
       drawUpdate(result);
-      btn.textContent = result?.version && newer(result.version, VERSION) ? `v${result.version} disponible` : "À jour";
+      btn.textContent = result?.version && newer(result.version, VERSION) ? T.available(result.version) : T.latest;
     }
   } catch (error) {
-    btn.textContent = error.message === "unconfigured" ? "Dépôt non configuré" : error.message === "no-release" ? "Aucune release" : "Hors ligne";
+    btn.textContent = error.message === "unconfigured" ? T.unconfigured : error.message === "no-release" ? T.norelease : T.unreachable;
   } finally {
     btn.disabled = false;
-    checkReset = setTimeout(() => { btn.textContent = "Vérifier les MAJ"; }, 3500);
+    checkReset = setTimeout(() => { btn.textContent = T.check; }, 3500);
   }
 });

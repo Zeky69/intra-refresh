@@ -667,10 +667,17 @@
 
   // Formulaire de feedback : des boutons de 0 à 4 pilotent les curseurs d'origine, qui restent les champs envoyés.
   // L'extension ne valide jamais le formulaire à ta place.
-  const WORDS = ["Pas du tout", "Un peu", "Moyennement", "Plutôt", "Tout à fait"];
+  // Il est dans ta langue : il t'aide à noter, il ne fait pas partie de la page.
+  let feedback = null;
+  chrome.storage.sync.get({ lang: "" }, ({ lang }) => {
+    const { TEXTS, pick } = globalThis.I42_LANGS;
+    feedback = TEXTS[pick(lang, chrome.i18n.getUILanguage())];
+    scan();
+  });
   function enhanceFeedback() {
     const form = document.querySelector("#feedback_form:not([data-i42])");
-    if (!form) return;
+    if (!form || !feedback) return;
+    const WORDS = feedback.words;
     form.dataset.i42 = "";
     const ranges = [...form.querySelectorAll('input[type="range"]')];
     const pips = ranges.map(() => el("i", ""));
@@ -680,7 +687,7 @@
     const rated = new Set();
     const count = () => {
       const left = ranges.length - rated.size;
-      message.textContent = left ? `${rated.size} sur ${ranges.length} notés. Sans choix, la note envoyée est 0.` : "Tout est noté, tu peux envoyer.";
+      message.textContent = left ? feedback.rated(rated.size, ranges.length) : feedback.complete;
       pips.forEach((pip, i) => pip.classList.toggle("on", rated.has(ranges[i])));
       status.classList.toggle("complete", !left);
     };
@@ -698,7 +705,7 @@
         bar.style.setProperty("--i-k", steps > 1 ? i / (steps - 1) : 1);
         return bar;
       });
-      const verdict = el("span", "", "À noter");
+      const verdict = el("span", "", feedback.rate);
       const group = el("div", "i42-rate");
       for (let n = min; n <= Number(range.max); n++) {
         const button = el("button", "", String(n));
@@ -722,7 +729,7 @@
       shown.setAttribute("aria-hidden", "true");
       group.append(shown, el("div", "i42-cells", buttons));
       group.setAttribute("role", "group");
-      group.setAttribute("aria-label", main || "Note");
+      group.setAttribute("aria-label", main || feedback.mark);
       (question || range).after(group);
     }
     if (ranges.length) { count(); form.querySelector('[type="submit"]')?.before(status); }

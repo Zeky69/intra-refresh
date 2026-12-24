@@ -1136,7 +1136,7 @@
       if (!Object.keys(next).length) delete tunes[slot];
       wear({ tunes }, tag);
     };
-    const list = (keys) => TUNES.filter(({ key }) => keys.includes(key)).map(({ key, en, options }) => pick(key, en, options.map(([v, , text]) => [v, text]), tune[key] ?? "", (v) => set({ [key]: v })));
+    const list = (keys) => TUNES.filter(({ key }) => keys.includes(key)).map(({ key, en, options }) => pick(key, en, options, tune[key] ?? "", (v) => set({ [key]: v })));
     const bright = now
       ? pick("shade", "Brightness", [["dark", "Dark"], ["light", "Light"], ["system", "System"]], state.shade || LOOKS[now].shade, (v) => wear({ shade: v === LOOKS[now].shade ? "" : v }))
       : pick("theme", "Brightness", [["dark", "Black"], ["gray", "Grey"], ["light", "Light"], ["system", "System"]], state.theme, (v) => wear({ theme: v }));

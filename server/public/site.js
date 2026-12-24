@@ -19,6 +19,11 @@
   const signature = $(".signature");
   if (!calm.matches) new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { signature.classList.add("drawn"); watch.disconnect(); } }, { threshold: .35 }).observe(signature);
 
+  // ---------- Langues : le menu se ferme en cliquant ailleurs ou avec Échap ----------
+  const langs = $(".langs");
+  document.addEventListener("click", (event) => { if (!langs.contains(event.target)) langs.open = false; });
+  langs.addEventListener("keydown", (event) => { if (event.key === "Escape") { langs.open = false; langs.firstElementChild.focus(); } });
+
   // ---------- Styles ----------
   const stage = $(".stage");
   const picture = $(".stage picture");
