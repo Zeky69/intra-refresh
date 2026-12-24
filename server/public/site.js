@@ -28,13 +28,13 @@
     if (document.startViewTransition && !calm.matches) document.startViewTransition(change); else change();
     try { sessionStorage.setItem("look", look); } catch {}
   }
-  for (const input of document.querySelectorAll(".pick input")) {
+  for (const input of document.querySelectorAll(".stage .pick input")) {
     input.addEventListener("change", () => { wear(input.value); input.parentElement.scrollIntoView({ block: "nearest", inline: "center", behavior: calm.matches ? "auto" : "smooth" }); });
     input.parentElement.addEventListener("pointerenter", () => load(input.value));
   }
   let kept = "";
   try { kept = sessionStorage.getItem("look") ?? ""; } catch {}
-  const before = kept && [...document.querySelectorAll(".pick input")].find((input) => input.value === kept);
+  const before = kept && [...document.querySelectorAll(".stage .pick input")].find((input) => input.value === kept);
   if (before) { before.checked = true; wear(kept); }
 
   // ---------- Mini-page : on échange deux cartes ----------
@@ -94,20 +94,28 @@
   });
 
   // ---------- Installation ----------
-  const code = $(".address code");
+  const code = $(".for-chrome .address code");
   const agent = navigator.userAgent;
   const scheme = navigator.brave ? "brave" : /Edg\//.test(agent) ? "edge" : /OPR\//.test(agent) ? "opera" : "chrome";
   code.textContent = `${scheme}://extensions`;
   const phone = /Android|iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
   const warn = $(".warn");
   if (phone) warn.textContent = warn.dataset.phone;
-  else if (/Firefox\//.test(agent) || (/Safari\//.test(agent) && !/Chrome\//.test(agent))) warn.textContent = warn.dataset.other;
-  const copy = $(".address button");
-  copy.addEventListener("click", async () => {
+  else if (/Safari\//.test(agent) && !/Chrome\//.test(agent)) warn.textContent = warn.dataset.other;
+  else if (/Firefox\//.test(agent)) {
+    const get = $(".hero .get");
+    get.href = "/download/firefox";
+    get.textContent = get.dataset.firefox;
+    $('.browsers [value="firefox"]').checked = true;
+  }
+  for (const copy of document.querySelectorAll(".address button")) {
     const text = copy.textContent;
-    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.done; } catch { getSelection().selectAllChildren(code); return; }
-    setTimeout(() => { copy.textContent = text; }, 1600);
-  });
+    copy.addEventListener("click", async () => {
+      const address = copy.previousElementSibling;
+      try { await navigator.clipboard.writeText(address.textContent); copy.textContent = copy.dataset.done; } catch { getSelection().selectAllChildren(address); return; }
+      setTimeout(() => { copy.textContent = text; }, 1600);
+    });
+  }
   // Le téléchargement démarre, et la page montre la suite.
   $(".hero .get").addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
 })();

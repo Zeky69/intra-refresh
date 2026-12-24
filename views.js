@@ -654,7 +654,7 @@
     evals: {
       name: "Evaluations", pages: HOME, min: [6, 9], grow: true,
       find: block("evals"), mount: (root) => $(".boxed", root),
-      sample: () => [["You will evaluate elsahin on ft_printf", 0.6], ["You will be evaluated on Agent Smith", 26], ["You will evaluate fermis on Libft", 50]].map(([line, hours]) => ({ at: Math.round((Date.now() + hours * 36e5) / 9e5) * 9e5, body: h("div", "", line), text: line, actions: [] })),
+      sample: () => [["You will evaluate mleroy on ft_printf", 0.6], ["You will be evaluated on Agent Smith", 26], ["You will evaluate tnguyen on Libft", 50]].map(([line, hours]) => ({ at: Math.round((Date.now() + hours * 36e5) / 9e5) * 9e5, body: h("div", "", line), text: line, actions: [] })),
       read: readEvals, key: (d) => [d.map((e) => [e.at, e.text]), Math.floor(Date.now() / 6e4)],
       styles: {
         classic: { name: "List" },

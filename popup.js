@@ -92,6 +92,7 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
 // ---------- Compte ----------
 const ask = async (message) => { const answer = await chrome.runtime.sendMessage(message).catch(() => null); if (!answer || answer.error) throw new Error(answer?.error ?? "offline"); return answer.value; };
 const OFFLINE = "Serveur injoignable";
+const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 let sure = 0;
 function ago(at) {
   const minutes = Math.floor((Date.now() - at) / 6e4);
@@ -117,7 +118,18 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (changes.account) drawAccount(changes.account.newValue);
   if (changes.update) drawUpdate(changes.update.newValue);
 });
-$("signin").addEventListener("click", () => ask({ i42: "signin" }).then(() => window.close(), () => { $("out-text").textContent = `${OFFLINE}. Réessaie dans un moment.`; }));
+$("signin").addEventListener("click", async () => {
+  try {
+    if (FIREFOX) {
+      // La demande doit partir directement du clic, avant toute attente.
+      const asked = chrome.permissions.request({ data_collection: ["personallyIdentifyingInfo"] });
+      chrome.storage.local.set({ wantSignin: Date.now() });
+      if (!await asked) { $("out-text").textContent = "Sans cet accord, tout reste dans ce navigateur. L'extension marche quand même."; return; }
+      await ask({ i42: "consented" });
+    } else await ask({ i42: "signin" });
+    window.close();
+  } catch { $("out-text").textContent = `${OFFLINE}. Réessaie dans un moment.`; }
+});
 $("share").addEventListener("change", async ({ target }) => {
   target.disabled = true;
   try { await ask({ i42: "share", on: target.checked }); } catch { $("when").textContent = OFFLINE; }
@@ -134,7 +146,7 @@ $("erase").addEventListener("click", async () => {
 // ---------- Mises à jour ----------
 const MANIFEST = chrome.runtime.getManifest();
 const VERSION = MANIFEST.version;
-const MANAGED_UPDATE = Boolean(MANIFEST.update_url);
+const MANAGED_UPDATE = FIREFOX || Boolean(MANIFEST.update_url);
 let latestUpdate = null;
 $("version").textContent = `v${VERSION}`;
 function newer(latest, current) {

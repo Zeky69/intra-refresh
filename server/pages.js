@@ -31,9 +31,10 @@ const COPY = {
     heroTitle: "L'intra 42, à ta façon.",
     lead: "Un design moderne, 15 styles complets, un tableau de bord modulable et une vue clusters repensée — sans rien perdre de ton intra.",
     cta: "Télécharger l'extension",
-    fine: "Chrome, Brave, Edge, Opera · Gratuit & open source",
+    fine: "Chrome, Brave, Edge, Opera, Firefox · Gratuit & open source",
+    ctaFirefox: "Télécharger pour Firefox",
     warnPhone: "Intra Refresh est une extension pour ordinateur : ouvre cette page sur ton PC ou Mac pour l'installer.",
-    warnOther: "Intra Refresh fonctionne sur Chrome, Brave, Edge et Opera (navigateurs Chromium).",
+    warnOther: "Safari ne peut pas installer Intra Refresh. Ouvre cette page dans Chrome, Brave, Edge, Opera ou Firefox.",
     stageAlt: "Aperçu d'Intra Refresh sur l'intra 42",
     pickLegend: "Choisis un style — toute la page change en direct.",
     boardTitle: "Chaque carte à sa place.",
@@ -55,6 +56,13 @@ const COPY = {
       { title: "Ouvrir les extensions", text: "Copie l'adresse ci-dessous dans la barre d'adresse de ton navigateur, puis active le « Mode développeur ».", extra: `<div class="address"><code>chrome://extensions</code><button type="button" data-done="Copié">Copier</button></div>` },
       { title: "Charger le dossier", text: "Clique sur « Charger l'extension non empaquetée », sélectionne le dossier dézippé et recharge l'intra 42.", extra: "" },
     ],
+    browserLegend: "Ton navigateur",
+    stepsFirefox: [
+      { title: "Télécharger", text: "Récupère la version Firefox et garde le fichier .zip tel quel, sans le dézipper. Il faut Firefox 140 ou plus récent.", extra: `<a class="get" href="/download/firefox">Télécharger pour Firefox</a>` },
+      { title: "Ouvrir la page de test", text: "Copie l'adresse ci-dessous dans la barre d'adresse de Firefox.", extra: `<div class="address"><code>about:debugging#/runtime/this-firefox</code><button type="button" data-done="Copié">Copier</button></div>` },
+      { title: "Charger le fichier", text: "Clique sur « Charger un module complémentaire temporaire… », choisis le fichier .zip et recharge l'intra 42.", extra: "" },
+    ],
+    installNoteFirefox: "Firefox retire l'extension quand tu le fermes, car Mozilla ne l'a pas encore signée. Il faut alors refaire l'étape 3. Connecte-toi avec 42 dans l'extension pour retrouver tes réglages.",
     installNote: `Les mises à jour sont signalées directement dans l'extension (badge « MAJ »). Sur Linux / Chromium (postes 42), le paquet <a href="/download/crx">.crx auto-mis à jour</a> est aussi disponible sur <a href="https://github.com/Zeky69/intra-refresh/releases/latest">GitHub Releases</a>.`,
     privacyTitle: "Compte 42beauty & vie privée.",
     privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert uniquement à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres.",
@@ -82,9 +90,10 @@ const COPY = {
     heroTitle: "42 Intra, your way.",
     lead: "A clean modern look, 15 full styles, an editable dashboard, and a redesigned clusters map — without losing anything from the intra.",
     cta: "Download extension",
-    fine: "Chrome, Brave, Edge, Opera · Free & open source",
+    fine: "Chrome, Brave, Edge, Opera, Firefox · Free & open source",
+    ctaFirefox: "Download for Firefox",
     warnPhone: "Intra Refresh is a desktop browser extension: open this page on your computer to install it.",
-    warnOther: "Intra Refresh works on Chrome, Brave, Edge, and Opera (Chromium browsers).",
+    warnOther: "Safari cannot install Intra Refresh. Open this page in Chrome, Brave, Edge, Opera or Firefox.",
     stageAlt: "Intra Refresh preview on the 42 Intranet",
     pickLegend: "Pick a style — the whole page switches live.",
     boardTitle: "Every card where you want it.",
@@ -106,6 +115,13 @@ const COPY = {
       { title: "Open extensions", text: "Paste the address below into your browser bar and enable “Developer mode”.", extra: `<div class="address"><code>chrome://extensions</code><button type="button" data-done="Copied">Copy</button></div>` },
       { title: "Load unpacked", text: "Click “Load unpacked”, pick the unzipped folder, and reload the 42 Intra.", extra: "" },
     ],
+    browserLegend: "Your browser",
+    stepsFirefox: [
+      { title: "Download", text: "Get the Firefox version and keep the .zip file as it is, without unzipping it. You need Firefox 140 or newer.", extra: `<a class="get" href="/download/firefox">Download for Firefox</a>` },
+      { title: "Open the testing page", text: "Paste the address below into the Firefox address bar.", extra: `<div class="address"><code>about:debugging#/runtime/this-firefox</code><button type="button" data-done="Copied">Copy</button></div>` },
+      { title: "Load the file", text: "Click “Load Temporary Add-on…”, pick the .zip file, and reload the 42 Intra.", extra: "" },
+    ],
+    installNoteFirefox: "Firefox removes the extension when you close it, because Mozilla has not signed it yet. You then need to do step 3 again. Sign in with 42 in the extension to get your settings back.",
     installNote: `Updates are highlighted directly inside the extension popup. On Linux / Chromium (42 campus), an auto-updating <a href="/download/crx">.crx package</a> is also available on <a href="https://github.com/Zeky69/intra-refresh/releases/latest">GitHub Releases</a>.`,
     privacyTitle: "42beauty account & privacy.",
     privacyLead: "Signing in with 42 is completely optional. It keeps your Intra Refresh page the same in every browser, and lets others see your profile the way you styled it.",
@@ -129,7 +145,7 @@ export function home(lang = "fr", version = "") {
   const ver = version ? ` · v${safe(version)}` : "";
   const picks = LOOKS.map(([id, fr, en], i) => `<label><input type="radio" name="look" value="${id}"${i === 0 ? " checked" : ""}><span>${safe(lang === "en" ? en : fr)}</span></label>`).join("");
   const tiles = t.tiles.map((tile) => `<div class="tile surface" tabindex="0" aria-label="${safe(tile.label)}"><span class="grip" aria-hidden="true"></span><strong>${safe(tile.title)}</strong>${tile.body}</div>`).join("");
-  const steps = t.steps.map((step) => `<li class="surface"><h3>${safe(step.title)}</h3><p>${safe(step.text)}</p>${step.extra}</li>`).join("");
+  const stepsOf = (list) => list.map((step) => `<li class="surface"><h3>${safe(step.title)}</h3><p>${safe(step.text)}</p>${step.extra}</li>`).join("");
   const privacy = t.privacyList.map(([dt, dd]) => `<div><dt>${safe(dt)}</dt><dd>${safe(dd)}</dd></div>`).join("");
   const footerLinks = t.footerLinks.map(([href, label]) => `<a href="${href}">${safe(label)}</a>`).join(" · ");
 
@@ -161,7 +177,7 @@ export function home(lang = "fr", version = "") {
       <h1>${safe(t.heroTitle)}</h1>
       <div>
         <p class="lead">${safe(t.lead)}</p>
-        <a class="get" href="/download">${safe(t.cta)}</a>
+        <a class="get" href="/download" data-firefox="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
         <p class="fine">${safe(t.fine)}${ver}</p>
         <p class="fine warn" data-phone="${safe(t.warnPhone)}" data-other="${safe(t.warnOther)}"></p>
       </div>
@@ -197,8 +213,19 @@ export function home(lang = "fr", version = "") {
 
     <section id="install">
       <h2>${safe(t.installTitle)}</h2>
-      <ol class="steps">${steps}</ol>
-      <p class="note">${t.installNote}</p>
+      <fieldset class="pick browsers">
+        <legend>${safe(t.browserLegend)}</legend>
+        <label><input type="radio" name="browser" value="chrome" checked><span>Chrome, Brave, Edge, Opera</span></label>
+        <label><input type="radio" name="browser" value="firefox"><span>Firefox</span></label>
+      </fieldset>
+      <div class="for-chrome">
+        <ol class="steps">${stepsOf(t.steps)}</ol>
+        <p class="note">${t.installNote}</p>
+      </div>
+      <div class="for-firefox">
+        <ol class="steps">${stepsOf(t.stepsFirefox)}</ol>
+        <p class="note">${safe(t.installNoteFirefox)}</p>
+      </div>
     </section>
 
     <section id="privacy">

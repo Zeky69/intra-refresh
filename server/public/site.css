@@ -110,6 +110,11 @@ section { padding: 104px 0 0; }
 .list > div { padding: 22px 0; border-top: 1px solid var(--line); }
 .list dt { font-weight: 650; }
 .list dd { margin: 4px 0 0; color: var(--soft); }
+.browsers { justify-content: flex-start; margin: 26px 0 0; }
+.browsers legend { width: auto; margin: 0; position: absolute; clip-path: inset(50%); }
+.browsers + div .steps, .for-firefox .steps { margin-top: 20px; }
+.for-firefox, .browsers:has([value="firefox"]:checked) ~ .for-chrome { display: none; }
+.browsers:has([value="firefox"]:checked) ~ .for-firefox { display: block; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 40px 0 0; padding: 0; list-style: none; counter-reset: step; }
 .steps li { padding: 28px; counter-increment: step; }
 .steps h3::before { content: counter(step) ". "; color: var(--accent); }
@@ -121,6 +126,7 @@ section { padding: 104px 0 0; }
 .note { margin-top: 22px; max-width: 68ch; color: var(--soft); font-size: 16px; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 110px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--soft); font-size: 14.5px; }
 
+::view-transition { pointer-events: none; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 @media (hover: none) { .tile { cursor: default; } .tile .grip { display: block; } }

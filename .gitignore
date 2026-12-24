@@ -4,3 +4,4 @@ _metadata/
 dist/
 *.pem
 .DS_Store
+server/public/*.zip

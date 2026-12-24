@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/github/v/release/Zeky69/intra-refresh?style=flat-square&label=version&color=00babc" alt="Dernière version">
   </a>
   <img src="https://img.shields.io/badge/manifest-v3-222328?style=flat-square" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/navigateurs-Chrome%20%C2%B7%20Brave%20%C2%B7%20Edge%20%C2%B7%20Opera-222328?style=flat-square" alt="Navigateurs compatibles">
+  <img src="https://img.shields.io/badge/navigateurs-Chrome%20%C2%B7%20Brave%20%C2%B7%20Edge%20%C2%B7%20Opera%20%C2%B7%20Firefox-222328?style=flat-square" alt="Navigateurs compatibles">
 </p>
 
 <br>
@@ -93,6 +93,14 @@
 2. Ouvre `chrome://extensions`, active le **Mode développeur**, puis glisse-dépose `intra-refresh.crx` sur la page.
 3. Les prochaines releases seront récupérées automatiquement via `updates.xml`.
 
+### Option 3 — Firefox (140 ou plus récent)
+
+1. Télécharge [intra-refresh-firefox.zip](https://42beauty.codeky.fr/download/firefox), sans le dézipper.
+2. Ouvre `about:debugging#/runtime/this-firefox`.
+3. Clique sur **Charger un module complémentaire temporaire…** et choisis le fichier.
+
+> Firefox retire l'extension à sa fermeture tant que Mozilla ne l'a pas signée. Voir [docs/firefox.md](docs/firefox.md).
+
 ---
 
 ## Publier une nouvelle version (mainteneur)
@@ -102,6 +110,7 @@
 - `intra-refresh.zip` et `intra-refresh-vX.Y.Z.zip`
 - `intra-refresh.crx` (signé avec le secret `CRX_PRIVATE_KEY`)
 - `updates.xml`
+- `intra-refresh-firefox.zip`
 
 ```bash
 gh release create v2.6.0 --title "v2.6.0" --generate-notes

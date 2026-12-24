@@ -1,5 +1,7 @@
 // Compte 42beauty : connexion, synchronisation entre navigateurs, profils publics. Seul ce fichier parle au serveur.
-importScripts("config.js", "clean.js");
+// Firefox charge ces deux fichiers depuis son manifeste.
+if (typeof importScripts === "function") importScripts("config.js", "clean.js");
+const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 const SERVER = globalThis.I42_SERVER;
 const REPO = globalThis.I42_REPO ?? "";
 const SETTINGS = ["on", "theme", "accent", "radius", "density", "track", "calendar", "skills", "look", "shade", "friendsCard", "seeOthers", "friends"];
@@ -117,6 +119,14 @@ async function signIn() {
   await local.set({ signing: { verifier, at: Date.now() } });
   await chrome.tabs.create({ url: `${SERVER}/auth/start?c=${challenge}` });
 }
+// Firefox demande l'accord avant tout envoi de données. Sa fenêtre peut fermer le popup : la connexion continue donc d'ici.
+async function consented() {
+  const { wantSignin } = await local.get({ wantSignin: 0 });
+  await local.remove("wantSignin");
+  if (Date.now() - wantSignin < 5 * 6e4) await signIn();
+}
+if (FIREFOX) chrome.permissions.onAdded.addListener(({ data_collection: data }) => { if (data?.length) inLine(consented); });
+
 // Appelé par connect.js, sur la page affichée après la connexion avec 42.
 async function finish(code) {
   const { signing } = await local.get({ signing: null });
@@ -148,7 +158,7 @@ async function settle(choice) {
 }
 
 // ---------- Mises à jour (Chrome Web Store / auto-MAJ ou GitHub Releases) ----------
-const MANAGED_UPDATE = Boolean(chrome.runtime.getManifest().update_url);
+const MANAGED_UPDATE = FIREFOX || Boolean(chrome.runtime.getManifest().update_url);
 const UPDATE_ALARM = "i42-update";
 const UPDATE_PERIOD = 360; // toutes les 6 heures
 const UPDATE_FRESH = 30 * 6e4;
@@ -306,6 +316,7 @@ const TASKS = {
   dismissUpdate: ({ version } = {}) => dismissUpdate(version),
   now: () => inLine(syncNow),
   signin: signIn,
+  consented: () => inLine(consented),
   finish: ({ code }) => inLine(() => finish(code)),
   settle: ({ choice }) => inLine(() => settle(choice)),
   share: ({ on }) => inLine(() => share(on)),

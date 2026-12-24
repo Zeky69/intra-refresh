@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Empaquette l'extension en .zip propre, et optionnellement en .crx (CRX3) + updates.xml si une clé privée RSA est fournie.
+// Empaquette l'extension en .zip propre pour Chrome et pour Firefox, et optionnellement en .crx (CRX3) + updates.xml si une clé privée RSA est fournie.
 // Aucune dépendance externe (Node >= 22 + utilitaire système « zip »).
 import { createHash, createPrivateKey, createPublicKey, createSign } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -77,6 +77,27 @@ function verifyManifestFiles(dir, manifest) {
   }
   const missing = [...files].filter((rel) => !existsSync(join(dir, rel)));
   if (missing.length) throw new Error(`Fichiers manquants dans le paquet : ${missing.join(", ")}`);
+}
+
+// ---------- Firefox ----------
+// Même code, seul l'emballage change : pas de service worker, un identifiant fixe et l'adresse interne des polices.
+function toFirefox(dir, base) {
+  const { minimum_chrome_version, background, ...manifest } = base;
+  manifest.background = { scripts: ["config.js", "clean.js", background.service_worker] };
+  manifest.browser_specific_settings = {
+    gecko: {
+      id: "intra-refresh@42beauty.codeky.fr",
+      strict_min_version: "140.0",
+      // Rien n'est envoyé sans compte. L'accord est demandé au moment de se connecter.
+      data_collection_permissions: { required: ["none"], optional: ["personallyIdentifyingInfo"] },
+    },
+  };
+  writeFileSync(join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith(".css"))) {
+    const css = readFileSync(join(dir, file), "utf8");
+    writeFileSync(join(dir, file), css.replaceAll("chrome-extension://", "moz-extension://"));
+  }
+  verifyManifestFiles(dir, manifest);
 }
 
 function zipDir(dir, outputZip) {
@@ -193,6 +214,13 @@ try {
   zipDir(stage, latestZip);
   cpSync(latestZip, versionedZip);
   console.log(`ZIP générés : ${latestZip} et ${versionedZip} (v${version})`);
+
+  const firefoxStage = join(work, "firefox");
+  cpSync(stage, firefoxStage, { recursive: true });
+  toFirefox(firefoxStage, manifest);
+  const firefoxZip = join(args.out, "intra-refresh-firefox.zip");
+  zipDir(firefoxStage, firefoxZip);
+  console.log(`ZIP Firefox généré : ${firefoxZip}`);
 
   const privateKey = loadPrivateKey(args.key);
   if (privateKey) {

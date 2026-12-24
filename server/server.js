@@ -174,6 +174,7 @@ function publish(user, body) {
 
 // ---------- Dernière release GitHub (mise en cache pour tout le campus) ----------
 const RELEASE_TTL = 5 * 6e4;
+const FIREFOX_ZIP = "intra-refresh-firefox.zip";
 let releaseCache = { at: 0, etag: "", data: null };
 let releasePending = null;
 async function latestRelease() {
@@ -200,6 +201,7 @@ async function latestRelease() {
         url: raw.html_url || `https://github.com/${GITHUB_REPO}/releases/latest`,
         download: zip?.browser_download_url || raw.zipball_url || raw.html_url || "",
         crx: crx?.browser_download_url || "",
+        firefox: assets.some((a) => a.name === FIREFOX_ZIP),
         notes: typeof raw.body === "string" ? raw.body.trim().slice(0, 1200) : "",
         at: raw.published_at || "",
       };
@@ -232,6 +234,15 @@ function downloadRedirect(asset) {
   return { status: 302, body: "", headers: { location: `https://github.com/${GITHUB_REPO}/releases/latest/download/${asset}`, "cache-control": "no-store" } };
 }
 
+// La version Firefox vient de la release GitHub dès qu'elle y est. Sinon, du fichier posé à côté du site.
+async function firefoxDownload() {
+  const release = await latestRelease().catch(() => null);
+  if (release?.firefox) return downloadRedirect(FIREFOX_ZIP);
+  try {
+    return { status: 200, body: readFileSync(resolve(PUBLIC_DIR, FIREFOX_ZIP)), headers: { "content-type": "application/zip", "content-disposition": `attachment; filename="${FIREFOX_ZIP}"`, "cache-control": "no-cache" } };
+  } catch { throw new Refusal(404, "Not found."); }
+}
+
 // ---------- Réponses ----------
 const SAFE = {
   "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "cross-origin-opener-policy": "same-origin",
@@ -252,6 +263,7 @@ async function answer(request) {
     case "GET /en": return page(200, home("en", releaseCache.data?.version || VERSION), { "cache-control": "public, max-age=60" });
     case "GET /download": return downloadRedirect("intra-refresh.zip");
     case "GET /download/crx": return downloadRedirect("intra-refresh.crx");
+    case "GET /download/firefox": return firefoxDownload();
     case "GET /health": sql("SELECT 1").get(); return json({ ok: true });
     case "GET /api/update": return json(await latestRelease(), { "cache-control": "public, max-age=300" });
     case "GET /auth/start": limit(`auth ${ip}`, 60); return start(url);
