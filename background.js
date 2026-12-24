@@ -147,7 +147,8 @@ async function settle(choice) {
   return syncNow();
 }
 
-// ---------- Mises à jour (GitHub Releases) ----------
+// ---------- Mises à jour (Chrome Web Store / auto-MAJ ou GitHub Releases) ----------
+const MANAGED_UPDATE = Boolean(chrome.runtime.getManifest().update_url);
 const UPDATE_ALARM = "i42-update";
 const UPDATE_PERIOD = 360; // toutes les 6 heures
 const UPDATE_FRESH = 30 * 6e4;
@@ -231,6 +232,13 @@ async function fetchLatestRelease(etag) {
 }
 let checkingUpdate = null;
 async function checkUpdate(force = false) {
+  // Si l'extension vient du Chrome Web Store (ou d'un .crx avec update_url), le navigateur gère les MAJ lui-même.
+  if (MANAGED_UPDATE) {
+    await chrome.action.setBadgeText({ text: "" });
+    if (!force || !chrome.runtime.requestUpdateCheck) return { managed: true, status: "no_update" };
+    const result = await chrome.runtime.requestUpdateCheck();
+    return { managed: true, status: result?.status ?? "no_update", version: result?.version ?? "" };
+  }
   if (checkingUpdate && !force) return checkingUpdate;
   const run = (async () => {
     const { update: prev } = await local.get({ update: null });
@@ -274,6 +282,7 @@ async function dismissUpdate(version) {
   return next;
 }
 function ensureUpdateAlarm() {
+  if (MANAGED_UPDATE) return;
   chrome.alarms?.get(UPDATE_ALARM, (existing) => {
     if (!existing) chrome.alarms.create(UPDATE_ALARM, { delayInMinutes: 1, periodInMinutes: UPDATE_PERIOD });
   });

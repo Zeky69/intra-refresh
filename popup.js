@@ -132,7 +132,9 @@ $("erase").addEventListener("click", async () => {
 });
 
 // ---------- Mises à jour ----------
-const VERSION = chrome.runtime.getManifest().version;
+const MANIFEST = chrome.runtime.getManifest();
+const VERSION = MANIFEST.version;
+const MANAGED_UPDATE = Boolean(MANIFEST.update_url);
 let latestUpdate = null;
 $("version").textContent = `v${VERSION}`;
 function newer(latest, current) {
@@ -145,7 +147,7 @@ function newer(latest, current) {
 }
 function drawUpdate(update) {
   latestUpdate = update;
-  const show = Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
+  const show = !MANAGED_UPDATE && Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
   $("update").hidden = !show;
   if (!show) return;
   $("update-title").textContent = `Mise à jour v${update.version} disponible`;
@@ -175,8 +177,12 @@ $("check-update").addEventListener("click", async () => {
   btn.textContent = "Vérification…";
   try {
     const result = await ask({ i42: "checkUpdate", force: true });
-    drawUpdate(result);
-    btn.textContent = result?.version && newer(result.version, VERSION) ? `v${result.version} disponible` : "À jour";
+    if (result?.managed) {
+      btn.textContent = result.status === "update_available" ? `MAJ v${result.version} en cours…` : result.status === "throttled" ? "Déjà vérifié" : "À jour";
+    } else {
+      drawUpdate(result);
+      btn.textContent = result?.version && newer(result.version, VERSION) ? `v${result.version} disponible` : "À jour";
+    }
   } catch (error) {
     btn.textContent = error.message === "unconfigured" ? "Dépôt non configuré" : error.message === "no-release" ? "Aucune release" : "Hors ligne";
   } finally {

@@ -167,6 +167,14 @@ try {
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
   const version = normalizeVersion(args.tag, manifest.version);
   manifest.version = version;
+  // Retire http://localhost:* des paquets publiés (requis pour passer la revue du Chrome Web Store).
+  const isLocal = (pattern) => /^http:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(pattern);
+  if (Array.isArray(manifest.host_permissions)) {
+    manifest.host_permissions = manifest.host_permissions.filter((p) => !isLocal(p));
+  }
+  for (const cs of manifest.content_scripts ?? []) {
+    if (Array.isArray(cs.matches)) cs.matches = cs.matches.filter((p) => !isLocal(p));
+  }
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
   const configPath = join(stage, "config.js");
