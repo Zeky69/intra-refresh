@@ -5,11 +5,17 @@ const ACCENTS = [["auto", "Ma coalition"], ["#d4d4d8", "Neutre"], ["#3b82e0", "B
 const CHECKS = ["on", "track", "calendar", "skills", "friendsCard", "seeOthers"];
 const RADIOS = ["theme", "density"];
 const $ = (id) => document.getElementById(id);
+const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
+// Firefox demande l'accord avant tout envoi (voir « Accord » dans background.js).
+const DATA = ["personallyIdentifyingInfo", "authenticationInfo", "browsingActivity"];
+let seeing = !FIREFOX; // accord donné pour voir le style des autres
+const readConsent = async () => { if (FIREFOX) { seeing = ((await chrome.permissions.getAll()).data_collection ?? []).includes("browsingActivity"); draw(); } };
 let state = { ...DEFAULTS };
 let coalition = "";
 
 function draw() {
   for (const id of CHECKS) $(id).checked = state[id];
+  $("seeOthers").checked = state.seeOthers && seeing;
   for (const name of [...RADIOS, "accent"]) {
     for (const radio of document.querySelectorAll(`[name=${name}]`)) radio.checked = radio.value === state[name];
   }
@@ -73,7 +79,15 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
       $("looks").append(button);
     }
     for (const radio of document.querySelectorAll("[name=shade]")) radio.addEventListener("change", () => save({ shade: radio.value === LOOKS[state.look].shade ? "" : radio.value }));
-    for (const id of CHECKS) $(id).addEventListener("change", (e) => save({ [id]: e.target.checked }));
+    for (const id of CHECKS) $(id).addEventListener("change", async (e) => {
+      const { checked } = e.target;
+      if (id === "seeOthers" && checked && !seeing) {
+        seeing = await chrome.permissions.request({ data_collection: ["browsingActivity"] }).catch(() => false);
+        if (!seeing) return draw();
+      }
+      save({ [id]: checked });
+    });
+    readConsent();
     for (const name of RADIOS) for (const radio of document.querySelectorAll(`[name=${name}]`)) radio.addEventListener("change", () => save({ [name]: radio.value }));
     $("radius").addEventListener("input", (e) => { state.radius = Number(e.target.value); draw(); });
     $("radius").addEventListener("change", (e) => save({ radius: Number(e.target.value) }));
@@ -92,7 +106,6 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
 // ---------- Compte ----------
 const ask = async (message) => { const answer = await chrome.runtime.sendMessage(message).catch(() => null); if (!answer || answer.error) throw new Error(answer?.error ?? "offline"); return answer.value; };
 const OFFLINE = "Serveur injoignable";
-const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 let sure = 0;
 function ago(at) {
   const minutes = Math.floor((Date.now() - at) / 6e4);
@@ -122,7 +135,7 @@ $("signin").addEventListener("click", async () => {
   try {
     if (FIREFOX) {
       // La demande doit partir directement du clic, avant toute attente.
-      const asked = chrome.permissions.request({ data_collection: ["personallyIdentifyingInfo"] });
+      const asked = chrome.permissions.request({ data_collection: DATA });
       chrome.storage.local.set({ wantSignin: Date.now() });
       if (!await asked) { $("out-text").textContent = "Sans cet accord, tout reste dans ce navigateur. L'extension marche quand même."; return; }
       await ask({ i42: "consented" });
@@ -149,6 +162,7 @@ const VERSION = MANIFEST.version;
 const MANAGED_UPDATE = FIREFOX || Boolean(MANIFEST.update_url);
 let latestUpdate = null;
 $("version").textContent = `v${VERSION}`;
+$("check-update").hidden = FIREFOX; // Firefox met à jour lui-même
 function newer(latest, current) {
   const parse = (v) => String(v ?? "").trim().replace(/^v/i, "").split("-")[0].split(".").map((n) => parseInt(n, 10) || 0);
   const [a, b] = [parse(latest), parse(current)];

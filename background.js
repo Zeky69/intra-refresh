@@ -44,10 +44,19 @@ async function write(values) {
   }
 }
 
+// ---------- Accord (Firefox) ----------
+// Firefox demande l'accord de la personne avant tout envoi, et elle peut le retirer dans ses réglages. Ailleurs, se connecter suffit.
+const DATA = ["personallyIdentifyingInfo", "authenticationInfo", "browsingActivity"];
+async function allowed(types = DATA) {
+  if (!FIREFOX) return true;
+  const { data_collection: given = [] } = await chrome.permissions.getAll();
+  return types.every((type) => given.includes(type));
+}
+
 // ---------- Synchronisation ----------
 async function syncNow() {
   let account = await accountOf();
-  if (!account?.token || account.pending) return account;
+  if (!account?.token || account.pending || !await allowed()) return account;
   try {
     const values = await current();
     const seen = account.seen ?? {};
@@ -83,7 +92,7 @@ function hex(color) {
 }
 async function share(on) {
   const account = await accountOf();
-  if (!account?.token) throw new Error("Signed out");
+  if (!account?.token || (on && !await allowed())) throw new Error("Signed out");
   if (on) await publish({ ...account, published: "" });
   else { await ask("DELETE", "/api/profile", { token: account.token }); await keep({ public: false, published: "" }); }
 }
@@ -92,7 +101,7 @@ async function share(on) {
 const FRESH = 10 * 6e4;
 async function profileOf(login) {
   const { seeOthers } = await sync.get({ seeOthers: true });
-  if (!seeOthers) return null;
+  if (!seeOthers || !await allowed(["browsingActivity"])) return null; // le profil demandé dit quelle page est ouverte
   let { publicProfiles: kept } = await local.get({ publicProfiles: { at: 0, list: {}, bodies: {} } });
   if (Date.now() - kept.at > FRESH) {
     // Serveur absent : on garde l'ancienne liste et on réessaie dans dix minutes.
@@ -125,7 +134,11 @@ async function consented() {
   await local.remove("wantSignin");
   if (Date.now() - wantSignin < 5 * 6e4) await signIn();
 }
-if (FIREFOX) chrome.permissions.onAdded.addListener(({ data_collection: data }) => { if (data?.length) inLine(consented); });
+if (FIREFOX) {
+  chrome.permissions.onAdded.addListener(({ data_collection: data }) => { if (data?.length) inLine(consented); });
+  // Accord retiré : ce navigateur oublie le compte.
+  chrome.permissions.onRemoved.addListener(({ data_collection: data }) => { if (data?.length) inLine(async () => { if ((await accountOf())?.token) await forget(true); await local.remove("publicProfiles"); }); });
+}
 
 // Appelé par connect.js, sur la page affichée après la connexion avec 42.
 async function finish(code) {

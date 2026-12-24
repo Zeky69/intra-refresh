@@ -83,13 +83,14 @@ function verifyManifestFiles(dir, manifest) {
 // Même code, seul l'emballage change : pas de service worker, un identifiant fixe et l'adresse interne des polices.
 function toFirefox(dir, base) {
   const { minimum_chrome_version, background, ...manifest } = base;
+  manifest.permissions = base.permissions.filter((name) => name !== "alarms"); // sert aux mises à jour, que Firefox gère seul
   manifest.background = { scripts: ["config.js", "clean.js", background.service_worker] };
   manifest.browser_specific_settings = {
     gecko: {
       id: "intra-refresh@42beauty.codeky.fr",
       strict_min_version: "140.0",
       // Rien n'est envoyé sans compte. L'accord est demandé au moment de se connecter.
-      data_collection_permissions: { required: ["none"], optional: ["personallyIdentifyingInfo"] },
+      data_collection_permissions: { required: ["none"], optional: ["personallyIdentifyingInfo", "authenticationInfo", "browsingActivity"] },
     },
   };
   writeFileSync(join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
