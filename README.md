@@ -18,9 +18,13 @@
 
 <p>
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip">
-    <img src="docs/assets/btn-download-zip.svg" alt="Télécharger l'extension (.zip)" height="62">
+    <img src="docs/assets/btn-download-zip.svg" alt="Télécharger pour Chrome, Brave, Edge et Opera (.zip)" height="62">
   </a>
   &nbsp;
+  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip">
+    <img src="docs/assets/btn-download-firefox.svg" alt="Télécharger pour Firefox (.zip)" height="62">
+  </a>
+  <br><br>
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.crx">
     <img src="docs/assets/btn-download-crx.svg" alt="Télécharger le paquet auto-MAJ (.crx)" height="62">
   </a>
@@ -81,7 +85,9 @@
 
 ## Installation
 
-### Option 1 — Via le `.zip` (macOS, Windows, Linux — recommandé)
+Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) · [Firefox](#firefox) · [Chromium sur Linux](#chromium-sur-linux-mises-à-jour-automatiques)
+
+### Chrome, Brave, Edge, Opera
 
 1. Clique sur **Télécharger l'extension (.zip)** ci-dessus et dézippe l'archive dans un dossier fixe.
 2. Ouvre `chrome://extensions` *(ou `brave://extensions`, `edge://extensions`, `opera://extensions`)*.
@@ -90,19 +96,21 @@
 
 > **Mise à jour :** dès qu'une nouvelle version est publiée, un badge `MAJ` apparaît sur l'icône de l'extension. Télécharge le nouveau `.zip` depuis la popup, remplace les fichiers du dossier puis clique sur l'icône de rechargement dans `chrome://extensions`.
 
-### Option 2 — Via le `.crx` (Linux / Chromium — mises à jour automatiques)
+### Firefox
+
+Il faut Firefox 140 ou plus récent, sur ordinateur.
+
+1. Clique sur **Télécharger pour Firefox (.zip)** ci-dessus et garde le fichier tel quel, sans le dézipper.
+2. Copie `about:debugging#/runtime/this-firefox` dans la barre d'adresse de Firefox.
+3. Clique sur **Charger un module complémentaire temporaire…**, choisis le fichier, puis recharge l'intra.
+
+> **À savoir :** Firefox retire l'extension quand tu le fermes, car Mozilla ne l'a pas encore signée. Il faut alors refaire les étapes 2 et 3. Connecte-toi avec 42 dans l'extension pour retrouver tes réglages.
+
+### Chromium sur Linux (mises à jour automatiques)
 
 1. Clique sur **Paquet auto-MAJ (.crx)** ci-dessus.
 2. Ouvre `chrome://extensions`, active le **Mode développeur**, puis glisse-dépose `intra-refresh.crx` sur la page.
 3. Les prochaines releases seront récupérées automatiquement via `updates.xml`.
-
-### Option 3 — Firefox (140 ou plus récent)
-
-1. Télécharge [intra-refresh-firefox.zip](https://42beauty.codeky.fr/download/firefox), sans le dézipper.
-2. Ouvre `about:debugging#/runtime/this-firefox`.
-3. Clique sur **Charger un module complémentaire temporaire…** et choisis le fichier.
-
-> Firefox retire l'extension à sa fermeture tant que Mozilla ne l'a pas signée. Voir [docs/firefox.md](docs/firefox.md).
 
 ---
 

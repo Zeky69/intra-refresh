@@ -29,7 +29,7 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 > Intra Refresh restyles the intranet of the 42 school (intra.42.fr). You need a 42 student account to use it.
 >
-> - 15 site styles, dark or light
+> - 18 site styles, dark or light
 > - Move, resize, hide and restyle every card on your home page and on profiles
 > - Extra cards: friends online, finished projects, notes, tasks, countdown and more
 > - A cluster map you can zoom, with a short profile when you point at someone
