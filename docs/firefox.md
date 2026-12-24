@@ -1,5 +1,7 @@
 # Publier Intra Refresh pour Firefox
 
+> Envoyée à Mozilla le 24 décembre 2026 (version 2.7.1, en attente de vérification). Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
+
 Firefox n'installe durablement que les extensions signées par Mozilla. La signature est gratuite, mais il faut un compte Mozilla.
 
 1. Crée un compte sur [addons.mozilla.org/developers](https://addons.mozilla.org/developers/).
@@ -11,7 +13,7 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 ## Fiche à copier
 
-**Fichier** : `server/public/intra-refresh-firefox.zip`. **Plateforme** : Firefox pour ordinateur seulement. **Code source à fournir** : non, rien n'est minifié ni assemblé.
+**Fichier** : `server/public/intra-refresh-firefox.zip`. **Plateforme** : Firefox pour ordinateur seulement. **Code source à fournir** : oui, car `scripts/release.mjs` adapte le manifeste et les CSS. Joindre les fichiers de l'extension, `scripts/release.mjs`, `LICENSE` et un `README.md` avec la commande de construction, sans `server/` ni `propositions/`.
 
 **Name** : Intra Refresh
 

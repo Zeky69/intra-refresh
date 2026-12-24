@@ -5,3 +5,5 @@ dist/
 *.pem
 .DS_Store
 server/public/*.zip
+# Captures du vrai intra : seulement sur ce Mac
+propositions/styles/*.png
