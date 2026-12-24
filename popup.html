@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intra Refresh</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  @font-face { font-family: "Host Grotesk"; font-weight: 300 800; src: url("fonts/host-grotesk-latin.woff2") format("woff2"); }
+  :root {
+    color-scheme: light dark; --radius: 14px; --seed: #00babc;
+    --bg: light-dark(#fff, #141415); --raise: light-dark(#eeeef0, #1f1f21); --on: light-dark(#fff, #353539);
+    --line: light-dark(#dededf, #2a2a2d); --ink: light-dark(#18181a, #f0f0f1); --soft: light-dark(#5f5f66, #a2a2a8);
+    --accent: light-dark(oklch(from var(--seed) min(l, .52) c h), oklch(from var(--seed) max(l, .72) c h));
+    --on-accent: light-dark(#fff, oklch(from var(--seed) .18 min(c, .04) h));
+  }
+  * { box-sizing: border-box; }
+  body { width: 320px; margin: 0; padding: 16px 18px 18px; background: var(--bg); color: var(--ink); font: 14px/1.4 "Host Grotesk", -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 16px; font-weight: 650; letter-spacing: -.01em; margin: 0; }
+  label.row { display: flex; justify-content: space-between; align-items: center; min-height: 34px; cursor: pointer; }
+  fieldset { border: 0; margin: 14px 0 0; padding: 0; min-width: 0; }
+  legend, .legend { display: flex; justify-content: space-between; width: 100%; padding: 0; margin-bottom: 7px; color: var(--soft); font-size: 13px; }
+  input[type=checkbox] { appearance: none; flex: none; width: 36px; height: 22px; margin: 0; border-radius: 22px; background: light-dark(#c9c9ce, #45454a); position: relative; cursor: pointer; transition: background .15s; }
+  input[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: translate .15s; }
+  input[type=checkbox]:checked { background: var(--accent); }
+  input[type=checkbox]:checked::after { translate: 14px; background: var(--on-accent); }
+  .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 3px; background: var(--raise); border-radius: calc(var(--radius) * .7); }
+  .seg label, .dots label { position: relative; }
+  .seg span { display: block; text-align: center; padding: 6px 0; border-radius: calc(var(--radius) * .7 - 2px); font-size: 13px; font-weight: 550; color: var(--soft); cursor: pointer; }
+  .seg span:hover { color: var(--ink); }
+  .seg input, .dots input[type=radio] { position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none; }
+  .seg input:checked + span { background: var(--on); color: var(--ink); }
+  .dots { display: flex; justify-content: space-between; align-items: center; }
+  .dots span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--c); cursor: pointer; }
+  .dots input:checked + span, .dots .custom.on span { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .custom span { border: 1.5px dashed var(--soft); color: var(--soft); line-height: 1; }
+  .custom.on span { border: 0; color: transparent; }
+  .custom input { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+  input[type=range] { display: block; width: 100%; margin: 0; accent-color: var(--accent); }
+  :focus-visible, .seg input:focus-visible + span, .dots input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .inline { display: grid; grid-template-columns: 1fr 164px; align-items: center; margin-top: 10px; }
+  .sections { border-top: 1px solid var(--line); padding-top: 8px; }
+  button { width: 100%; height: 34px; margin-top: 12px; border: 0; border-radius: calc(var(--radius) * .7); background: var(--raise); color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; }
+  button:hover { background: var(--line); }
+  .looks { margin-top: 14px; }
+  .looks summary { display: flex; align-items: center; justify-content: space-between; min-height: 34px; list-style: none; cursor: pointer; }
+  .looks summary::-webkit-details-marker { display: none; }
+  .looks summary span { display: flex; align-items: center; gap: 9px; color: var(--soft); font-size: 13px; }
+  .looks summary span::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid var(--soft); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+  .looks[open] summary span::after { margin-top: 3px; rotate: 225deg; }
+  #looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 6px; }
+  #looks button { height: auto; margin: 0; padding: 4px 4px 6px; font-size: 12.5px; }
+  #looks button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 0; }
+  #looks .i42-mini { grid-template-columns: minmax(0, 1fr); height: 56px; margin-bottom: 5px; padding: 7px; }
+  #looks .i42-mini > div:last-child { display: none; }
+  #looks .i42-mini strong { font-size: 9px !important; letter-spacing: -.02em !important; }
+  [hidden] { display: none !important; }
+  .actions { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
+  .actions.even { grid-template-columns: 1fr 1fr; }
+  .actions.even button { font-size: 13px; }
+  .account { margin-top: 4px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .account summary b { font-weight: 550; }
+  .account p { margin: 0; color: var(--soft); font-size: 13px; line-height: 1.45; }
+  .account #signin { background: var(--accent); color: var(--on-accent); }
+  .account #signin:hover { filter: brightness(1.1); }
+  .account #out { margin: 2px 0 8px; }
+  .account button { margin-top: 10px; }
+  .account #in .actions { margin-bottom: 8px; }
+  button:disabled { opacity: .5; cursor: default; }
+  #customize { background: var(--accent); color: var(--on-accent); }
+  #customize:hover { filter: brightness(1.1); }
+  .update { margin: 10px 0 6px; padding: 10px 12px; border: 1px solid color-mix(in oklch, var(--accent) 45%, var(--line)); border-radius: calc(var(--radius) * .7); background: color-mix(in oklch, var(--accent) 10%, var(--bg)); }
+  .update-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .update-head strong { font-size: 13px; font-weight: 650; }
+  .update p { margin: 5px 0 0; color: var(--soft); font-size: 12px; line-height: 1.4; }
+  #update-notes { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .update-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .update-actions button { height: 30px; margin: 0; font-size: 12.5px; }
+  .update-actions .primary { flex: 1; background: var(--accent); color: var(--on-accent); }
+  .update-actions .primary:hover { filter: brightness(1.1); background: var(--accent); }
+  .update-actions .secondary { width: auto; padding: 0 12px; }
+  .icon-btn { width: 22px; height: 22px; margin: 0; padding: 0; border-radius: 6px; background: none; color: var(--soft); font-size: 16px; line-height: 1; }
+  .icon-btn:hover { background: var(--raise); color: var(--ink); }
+  .update-hint { font-size: 11.5px !important; }
+  .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--soft); font-size: 12px; }
+  .link-btn { width: auto; height: auto; margin: 0; padding: 2px 0; background: none; color: var(--soft); font-size: 12px; font-weight: 500; }
+  .link-btn:hover { background: none; color: var(--ink); }
+  body:has(#on:not(:checked)) #options { opacity: .4; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <label class="row"><h1>Intra Refresh</h1><input type="checkbox" id="on"></label>
+  <section class="update" id="update" hidden role="status">
+    <div class="update-head">
+      <strong id="update-title"></strong>
+      <button type="button" id="update-dismiss" class="icon-btn" aria-label="Ignorer cette mise à jour">×</button>
+    </div>
+    <p id="update-notes" hidden></p>
+    <div class="update-actions">
+      <button type="button" id="update-get" class="primary">Télécharger (.zip)</button>
+      <button type="button" id="update-notes-btn" class="secondary">Notes</button>
+    </div>
+    <p class="update-hint">Dézippe le fichier puis recharge l'extension dans chrome://extensions.</p>
+  </section>
+  <details class="looks account" id="account">
+    <summary>Compte <span><b id="who"></b></span></summary>
+    <div id="out">
+      <p id="out-text">Connecte-toi pour retrouver ta page dans tous tes navigateurs et la montrer aux autres.</p>
+      <button type="button" id="signin">Se connecter avec 42</button>
+    </div>
+    <div id="in" hidden>
+      <p id="when" role="status"></p>
+      <label class="row">Montrer mon style aux autres<input type="checkbox" id="share"></label>
+      <p id="share-text">Les autres voient ton profil avec ta mise en page. Tes notes, tes tâches et tes amis ne sont jamais partagés.</p>
+      <div class="actions even">
+        <button type="button" id="signout">Se déconnecter</button>
+        <button type="button" id="erase">Tout effacer</button>
+      </div>
+    </div>
+    <label class="row">Voir le style des autres<input type="checkbox" id="seeOthers"></label>
+  </details>
+  <div id="options">
+    <details class="looks">
+      <summary>Style du site <span id="look-name"></span></summary>
+      <div id="looks"></div>
+    </details>
+    <fieldset id="shades" hidden>
+      <legend>Thème</legend>
+      <div class="seg">
+        <label><input type="radio" name="shade" value="dark"><span>Sombre</span></label>
+        <label><input type="radio" name="shade" value="light"><span>Clair</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="themes">
+      <legend>Thème</legend>
+      <div class="seg">
+        <label><input type="radio" name="theme" value="dark"><span>Noir</span></label>
+        <label><input type="radio" name="theme" value="gray"><span>Gris</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Clair</span></label>
+        <label><input type="radio" name="theme" value="system"><span>Système</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Couleur <span id="accent-name"></span></legend>
+      <div class="dots" id="accents"></div>
+    </fieldset>
+    <fieldset id="corners">
+      <label class="legend" for="radius">Arrondis <span id="radius-value"></span></label>
+      <input type="range" id="radius" min="6" max="26">
+    </fieldset>
+    <fieldset class="inline" aria-label="Espacement">
+      <span>Espacement</span>
+      <div class="seg">
+        <label><input type="radio" name="density" value="1"><span>Confort</span></label>
+        <label><input type="radio" name="density" value="0.75"><span>Compact</span></label>
+      </div>
+    </fieldset>
+    <fieldset class="sections">
+      <label class="row">Frise des milestones<input type="checkbox" id="track"></label>
+      <label class="row">Logtime calendar<input type="checkbox" id="calendar"></label>
+      <label class="row">Compétences<input type="checkbox" id="skills"></label>
+      <label class="row">Amis<input type="checkbox" id="friendsCard"></label>
+    </fieldset>
+    <div class="actions">
+      <button type="button" id="customize">Personnaliser la page</button>
+      <button type="button" id="reset">Réinitialiser</button>
+    </div>
+  </div>
+  <footer class="foot">
+    <span id="version"></span>
+    <button type="button" id="check-update" class="link-btn">Vérifier les MAJ</button>
+  </footer>
+  <script src="looks.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

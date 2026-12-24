@@ -1,0 +1,113 @@
+// Choix du style (toute la page le porte), mini-page à réorganiser, et adresse à copier selon le navigateur.
+(() => {
+  const root = document.documentElement;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const $ = (selector) => document.querySelector(selector);
+
+  // ---------- Styles ----------
+  const picture = $(".stage picture");
+  const [small, large] = [picture.querySelector("source"), picture.querySelector("img")];
+  const mobile = matchMedia("(max-width: 640px)");
+  const source = (look) => `/img/${look}${mobile.matches ? "-mobile" : ""}.webp`;
+  const ready = new Map();
+  function load(look) {
+    const url = source(look);
+    if (!ready.has(url)) { const image = new Image(); image.src = url; ready.set(url, image.decode().catch(() => {})); }
+    return ready.get(url);
+  }
+  let wanted = "origine";
+  async function wear(look) {
+    wanted = look;
+    await load(look);
+    if (wanted !== look) return; // un autre style a été choisi entre-temps
+    const change = () => {
+      root.dataset.look = look;
+      small.srcset = `/img/${look}-mobile.webp`;
+      large.src = `/img/${look}.webp`;
+    };
+    if (document.startViewTransition && !calm.matches) document.startViewTransition(change); else change();
+    try { sessionStorage.setItem("look", look); } catch {}
+  }
+  for (const input of document.querySelectorAll(".pick input")) {
+    input.addEventListener("change", () => { wear(input.value); input.parentElement.scrollIntoView({ block: "nearest", inline: "center", behavior: calm.matches ? "auto" : "smooth" }); });
+    input.parentElement.addEventListener("pointerenter", () => load(input.value));
+  }
+  let kept = "";
+  try { kept = sessionStorage.getItem("look") ?? ""; } catch {}
+  const before = kept && [...document.querySelectorAll(".pick input")].find((input) => input.value === kept);
+  if (before) { before.checked = true; wear(kept); }
+
+  // ---------- Mini-page : on échange deux cartes ----------
+  const board = $(".board");
+  const live = $(".live");
+  const tiles = () => [...board.children];
+  function swap(a, b) {
+    const from = new Map(tiles().map((tile) => [tile, tile.getBoundingClientRect()]));
+    a.style.transform = "";
+    const mark = document.createComment("");
+    a.replaceWith(mark);
+    b.replaceWith(a);
+    mark.replaceWith(b);
+    if (calm.matches) return;
+    for (const tile of [a, b]) {
+      const [old, now] = [from.get(tile), tile.getBoundingClientRect()];
+      tile.animate([{ transform: `translate(${old.left - now.left}px, ${old.top - now.top}px)` }, { transform: "none" }], { duration: 260, easing: "cubic-bezier(.2, .8, .2, 1)" });
+    }
+  }
+  board.addEventListener("pointerdown", (event) => {
+    const tile = event.target.closest(".tile");
+    // Au doigt, seule la poignée déplace : le reste laisse défiler la page.
+    if (!tile || event.button || (event.pointerType !== "mouse" && !event.target.closest(".grip"))) return;
+    const [x, y] = [event.clientX, event.clientY];
+    let over = null;
+    tile.setPointerCapture(event.pointerId);
+    tile.classList.add("held");
+    const move = (e) => {
+      tile.style.transform = `translate(${e.clientX - x}px, ${e.clientY - y}px)`;
+      const next = tiles().find((other) => { const r = other.getBoundingClientRect(); return other !== tile && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom; }) ?? null;
+      if (next !== over) { over?.classList.remove("over"); next?.classList.add("over"); over = next; }
+    };
+    const drop = (e) => {
+      tile.removeEventListener("pointermove", move);
+      for (const name of ["pointerup", "pointercancel"]) tile.removeEventListener(name, drop);
+      tile.classList.remove("held");
+      over?.classList.remove("over");
+      if (over && e.type === "pointerup") return swap(tile, over);
+      const away = tile.style.transform;
+      tile.style.transform = "";
+      if (away && !calm.matches) tile.animate([{ transform: away }, { transform: "none" }], { duration: 200, easing: "ease-out" });
+    };
+    tile.addEventListener("pointermove", move);
+    for (const name of ["pointerup", "pointercancel"]) tile.addEventListener(name, drop);
+  });
+  board.addEventListener("keydown", (event) => {
+    const step = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+    const tile = event.target.closest(".tile");
+    if (!step || !tile) return;
+    event.preventDefault();
+    const list = tiles();
+    const other = list[list.indexOf(tile) + step];
+    if (!other) return;
+    swap(tile, other);
+    tile.focus();
+    live.textContent = `${tile.getAttribute("aria-label")} : ${tiles().indexOf(tile) + 1} / ${list.length}`;
+  });
+
+  // ---------- Installation ----------
+  const code = $(".address code");
+  const agent = navigator.userAgent;
+  const scheme = navigator.brave ? "brave" : /Edg\//.test(agent) ? "edge" : /OPR\//.test(agent) ? "opera" : "chrome";
+  code.textContent = `${scheme}://extensions`;
+  const phone = /Android|iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
+  const warn = $(".warn");
+  if (phone) warn.textContent = warn.dataset.phone;
+  else if (/Firefox\//.test(agent) || (/Safari\//.test(agent) && !/Chrome\//.test(agent))) warn.textContent = warn.dataset.other;
+  const copy = $(".address button");
+  copy.addEventListener("click", async () => {
+    const text = copy.textContent;
+    try { await navigator.clipboard.writeText(code.textContent); copy.textContent = copy.dataset.done; } catch { getSelection().selectAllChildren(code); return; }
+    setTimeout(() => { copy.textContent = text; }, 1600);
+  });
+  // Le téléchargement démarre, et la page montre la suite.
+  $(".hero .get").addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
+})();

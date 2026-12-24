@@ -1,0 +1,1 @@
+{ "name": "42beauty", "private": true, "type": "module", "engines": { "node": ">=22.13" }, "scripts": { "start": "node --env-file=.env server.js" } }

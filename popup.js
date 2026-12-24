@@ -1,0 +1,186 @@
+// Mêmes valeurs par défaut que dans content.js.
+const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density: "1", track: true, calendar: true, skills: true, look: "", shade: "", friendsCard: true, seeOthers: true };
+const LOOKS = globalThis.I42_LOOKS;
+const ACCENTS = [["auto", "Ma coalition"], ["#d4d4d8", "Neutre"], ["#3b82e0", "Bleu"], ["#e0574f", "Rouge"], ["#e08a2e", "Orange"], ["#3fa65a", "Vert"], ["#d1579b", "Rose"]];
+const CHECKS = ["on", "track", "calendar", "skills", "friendsCard", "seeOthers"];
+const RADIOS = ["theme", "density"];
+const $ = (id) => document.getElementById(id);
+let state = { ...DEFAULTS };
+let coalition = "";
+
+function draw() {
+  for (const id of CHECKS) $(id).checked = state[id];
+  for (const name of [...RADIOS, "accent"]) {
+    for (const radio of document.querySelectorAll(`[name=${name}]`)) radio.checked = radio.value === state[name];
+  }
+  // Un style du site a ses propres arrondis, et seulement une version sombre et une claire.
+  const look = LOOKS[state.look] ? state.look : "";
+  const shade = look ? state.shade || LOOKS[look].shade : "";
+  $("look-name").textContent = LOOKS[look].fr;
+  $("shades").hidden = !look;
+  $("themes").hidden = $("corners").hidden = Boolean(look);
+  for (const radio of document.querySelectorAll("[name=shade]")) radio.checked = radio.value === shade;
+  for (const button of document.querySelectorAll("#looks button")) {
+    const { look: key } = button.dataset;
+    button.setAttribute("aria-pressed", String(key === look));
+    button.firstChild.classList.toggle("i42-light", (key === look ? shade : LOOKS[key].shade) === "light");
+  }
+  const preset = ACCENTS.find(([value]) => value === state.accent);
+  $("accent-name").textContent = preset ? preset[1] : "Personnalisée";
+  $("custom").classList.toggle("on", !preset);
+  $("custom").style.setProperty("--c", preset ? "transparent" : state.accent);
+  $("radius").value = state.radius;
+  $("radius-value").textContent = `${state.radius} px`;
+  const root = document.documentElement.style;
+  root.colorScheme = { dark: "dark", gray: "dark", light: "light" }[shade || state.theme] ?? "light dark";
+  root.setProperty("--radius", `${state.radius}px`);
+  root.setProperty("--i-seed", state.accent === "auto" ? coalition || "#00babc" : state.accent);
+  root.setProperty("--seed", state.accent === "auto" ? coalition || "#00babc" : state.accent);
+}
+
+function save(change) {
+  Object.assign(state, change);
+  draw();
+  chrome.storage.sync.set(change);
+}
+
+function dot(tag, title, input) {
+  const label = Object.assign(document.createElement("label"), { title });
+  input.ariaLabel = title;
+  label.append(input, Object.assign(document.createElement("span"), { textContent: tag }));
+  $("accents").append(label);
+  return label;
+}
+
+chrome.storage.sync.get(DEFAULTS, (saved) => {
+  chrome.storage.local.get({ coalition: "" }, (local) => {
+    state = saved;
+    coalition = local.coalition;
+    for (const [value, title] of ACCENTS) {
+      const input = Object.assign(document.createElement("input"), { type: "radio", name: "accent", value });
+      dot("", title, input).style.setProperty("--c", value === "auto" ? coalition || "#00babc" : value);
+      input.addEventListener("change", () => save({ accent: value }));
+    }
+    const picker = Object.assign(document.createElement("input"), { type: "color", value: /^#[\da-f]{6}$/i.test(state.accent) ? state.accent : "#7c9cf0" });
+    Object.assign(dot("+", "Autre couleur", picker), { id: "custom", className: "custom" });
+    // « change » et non « input » : le stockage synchronisé limite le nombre d'écritures.
+    picker.addEventListener("change", () => save({ accent: picker.value }));
+    for (const [key, { fr }] of Object.entries(LOOKS)) {
+      const button = Object.assign(document.createElement("button"), { type: "button" });
+      button.dataset.look = key;
+      button.append(globalThis.I42_MINI(key, LOOKS[key].shade === "light"), fr);
+      button.addEventListener("click", () => save({ look: key, shade: "" }));
+      $("looks").append(button);
+    }
+    for (const radio of document.querySelectorAll("[name=shade]")) radio.addEventListener("change", () => save({ shade: radio.value === LOOKS[state.look].shade ? "" : radio.value }));
+    for (const id of CHECKS) $(id).addEventListener("change", (e) => save({ [id]: e.target.checked }));
+    for (const name of RADIOS) for (const radio of document.querySelectorAll(`[name=${name}]`)) radio.addEventListener("change", () => save({ [name]: radio.value }));
+    $("radius").addEventListener("input", (e) => { state.radius = Number(e.target.value); draw(); });
+    $("radius").addEventListener("change", (e) => save({ radius: Number(e.target.value) }));
+    $("reset").addEventListener("click", () => save({ ...DEFAULTS }));
+    // Sur l'accueil ou un profil : ouvre l'édition dans l'onglet. Ailleurs : ouvre l'accueil en mode édition.
+    $("customize").addEventListener("click", async () => {
+      const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+      const opened = await chrome.tabs.sendMessage(tab.id, "customize").catch(() => false);
+      if (!opened) await chrome.tabs.create({ url: "https://profile.intra.42.fr/#customize" });
+      window.close();
+    });
+    draw();
+  });
+});
+
+// ---------- Compte ----------
+const ask = async (message) => { const answer = await chrome.runtime.sendMessage(message).catch(() => null); if (!answer || answer.error) throw new Error(answer?.error ?? "offline"); return answer.value; };
+const OFFLINE = "Serveur injoignable";
+let sure = 0;
+function ago(at) {
+  const minutes = Math.floor((Date.now() - at) / 6e4);
+  return !at ? "Synchronisation…" : minutes < 1 ? "Synchronisé" : minutes < 60 ? `Synchronisé il y a ${minutes} min` : `Synchronisé il y a ${Math.floor(minutes / 60)} h`;
+}
+function drawAccount(account) {
+  const signed = Boolean(account?.token);
+  $("in").hidden = !signed;
+  $("out").hidden = signed;
+  if (account?.expired) $("out-text").textContent = "Ta connexion a expiré. Reconnecte-toi pour reprendre la synchronisation.";
+  $("who").textContent = signed ? account.login : "";
+  if (!signed) return;
+  $("when").textContent = account.pending ? "Choix à faire" : account.error ? OFFLINE : ago(account.at);
+  $("share").checked = Boolean(account.public);
+  $("share").disabled = Boolean(account.pending);
+}
+const readAccount = () => chrome.storage.local.get({ account: null }, ({ account }) => drawAccount(account));
+// Ouvert tant que tu n'es pas connecté, replié ensuite.
+chrome.storage.local.get({ account: null }, ({ account }) => { $("account").open = !account?.token || Boolean(account.pending); drawAccount(account); });
+ask({ i42: "hello" }).catch(() => {});
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local") return;
+  if (changes.account) drawAccount(changes.account.newValue);
+  if (changes.update) drawUpdate(changes.update.newValue);
+});
+$("signin").addEventListener("click", () => ask({ i42: "signin" }).then(() => window.close(), () => { $("out-text").textContent = `${OFFLINE}. Réessaie dans un moment.`; }));
+$("share").addEventListener("change", async ({ target }) => {
+  target.disabled = true;
+  try { await ask({ i42: "share", on: target.checked }); } catch { $("when").textContent = OFFLINE; }
+  readAccount();
+});
+$("signout").addEventListener("click", () => ask({ i42: "signout" }).catch(() => {}));
+// Deux clics : la suppression est définitive.
+$("erase").addEventListener("click", async () => {
+  if (Date.now() - sure > 5000) { sure = Date.now(); $("erase").textContent = "Confirmer ?"; setTimeout(() => { $("erase").textContent = "Tout effacer"; }, 5000); return; }
+  sure = 0;
+  try { await ask({ i42: "erase" }); } catch { $("when").textContent = OFFLINE; }
+});
+
+// ---------- Mises à jour ----------
+const VERSION = chrome.runtime.getManifest().version;
+let latestUpdate = null;
+$("version").textContent = `v${VERSION}`;
+function newer(latest, current) {
+  const parse = (v) => String(v ?? "").trim().replace(/^v/i, "").split("-")[0].split(".").map((n) => parseInt(n, 10) || 0);
+  const [a, b] = [parse(latest), parse(current)];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) > (b[i] ?? 0);
+  }
+  return false;
+}
+function drawUpdate(update) {
+  latestUpdate = update;
+  const show = Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
+  $("update").hidden = !show;
+  if (!show) return;
+  $("update-title").textContent = `Mise à jour v${update.version} disponible`;
+  const summary = (update.notes ?? "").replace(/^#+\s*/gm, "").replace(/^[-*]\s+/gm, "• ").replace(/\s+/g, " ").trim();
+  $("update-notes").textContent = summary;
+  $("update-notes").hidden = !summary;
+  $("update-notes-btn").hidden = !update.url;
+}
+chrome.storage.local.get({ update: null }, ({ update }) => drawUpdate(update));
+$("update-get").addEventListener("click", () => {
+  const url = latestUpdate?.download || latestUpdate?.url;
+  if (url) chrome.tabs.create({ url });
+});
+$("update-notes-btn").addEventListener("click", () => {
+  if (latestUpdate?.url) chrome.tabs.create({ url: latestUpdate.url });
+});
+$("update-dismiss").addEventListener("click", () => {
+  if (!latestUpdate?.version) return;
+  $("update").hidden = true;
+  ask({ i42: "dismissUpdate", version: latestUpdate.version }).catch(() => {});
+});
+let checkReset = 0;
+$("check-update").addEventListener("click", async () => {
+  const btn = $("check-update");
+  clearTimeout(checkReset);
+  btn.disabled = true;
+  btn.textContent = "Vérification…";
+  try {
+    const result = await ask({ i42: "checkUpdate", force: true });
+    drawUpdate(result);
+    btn.textContent = result?.version && newer(result.version, VERSION) ? `v${result.version} disponible` : "À jour";
+  } catch (error) {
+    btn.textContent = error.message === "unconfigured" ? "Dépôt non configuré" : error.message === "no-release" ? "Aucune release" : "Hors ligne";
+  } finally {
+    btn.disabled = false;
+    checkReset = setTimeout(() => { btn.textContent = "Vérifier les MAJ"; }, 3500);
+  }
+});

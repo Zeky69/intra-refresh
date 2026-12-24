@@ -1,0 +1,6 @@
+server/.env
+server/data/
+_metadata/
+dist/
+*.pem
+.DS_Store

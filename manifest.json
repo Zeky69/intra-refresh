@@ -1,0 +1,124 @@
+{
+  "manifest_version": 3,
+  "name": "Intra Refresh",
+  "version": "2.6.0",
+  "description": "Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "alarms",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Intra Refresh"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.intra.42.fr/*"
+      ],
+      "exclude_matches": [
+        "https://signin.intra.42.fr/*",
+        "https://admin.intra.42.fr/*",
+        "https://profile-v3.intra.42.fr/*"
+      ],
+      "css": [
+        "intra.css",
+        "styles.css"
+      ],
+      "js": [
+        "looks.js",
+        "content.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://profile.intra.42.fr/*"
+      ],
+      "js": [
+        "clean.js",
+        "friends.js",
+        "views.js",
+        "board.js",
+        "account.js"
+      ],
+      "run_at": "document_start",
+      "css": [
+        "board.css"
+      ]
+    },
+    {
+      "matches": [
+        "https://meta.intra.42.fr/*"
+      ],
+      "js": [
+        "clusters.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://projects.intra.42.fr/*"
+      ],
+      "js": [
+        "projects.js",
+        "project.js"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://profile-v3.intra.42.fr/*"
+      ],
+      "js": [
+        "v3.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "https://42beauty.codeky.fr/auth/callback*",
+        "http://localhost:4242/auth/callback*"
+      ],
+      "js": [
+        "connect.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://*.intra.42.fr/*"
+      ]
+    }
+  ],
+  "host_permissions": [
+    "https://projects.intra.42.fr/*",
+    "https://42beauty.codeky.fr/*",
+    "http://localhost:4242/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "projects",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,212 @@
+#!/usr/bin/env node
+// Empaquette l'extension en .zip propre, et optionnellement en .crx (CRX3) + updates.xml si une clé privée RSA est fournie.
+// Aucune dépendance externe (Node >= 22 + utilitaire système « zip »).
+import { createHash, createPrivateKey, createPublicKey, createSign } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "dist", "node_modules", "README.md", "LICENSE"]);
+const EXCLUDE_FILE = /\.(pem|crx|zip|md)$/i;
+
+function parseArgs(argv) {
+  const args = { tag: "", repo: "", key: "", out: join(ROOT, "dist") };
+  for (let i = 0; i < argv.length; i++) {
+    const flag = argv[i];
+    if (flag === "--tag") args.tag = argv[++i] ?? "";
+    else if (flag === "--repo") args.repo = argv[++i] ?? "";
+    else if (flag === "--key") args.key = argv[++i] ?? "";
+    else if (flag === "--out") args.out = resolve(argv[++i] ?? args.out);
+    else if (flag === "--help" || flag === "-h") {
+      console.log("Usage: node scripts/release.mjs [--tag v2.7.0] [--repo owner/repo] [--key key.pem] [--out dist]");
+      process.exit(0);
+    } else {
+      throw new Error(`Option inconnue : ${flag}`);
+    }
+  }
+  return args;
+}
+
+function normalizeVersion(raw, fallback) {
+  if (!raw) return fallback;
+  const cleaned = raw.trim().replace(/^v/i, "").split("-")[0];
+  if (!/^\d+(\.\d+){0,3}$/.test(cleaned) || cleaned.split(".").some((n) => Number(n) > 65535)) {
+    throw new Error(`Version Chrome invalide depuis le tag « ${raw} » (attendu : X.Y.Z, entiers 0-65535).`);
+  }
+  return cleaned;
+}
+
+function validRepo(repo) {
+  return typeof repo === "string" && /^[\w.-]+\/[\w.-]+$/.test(repo) && repo !== "OWNER/REPO";
+}
+
+function readConfiguredRepo(configSource) {
+  const match = configSource.match(/I42_REPO\s*=\s*["']([^"']+)["']/);
+  return match && validRepo(match[1]) ? match[1] : "";
+}
+
+function copyExtension(dest) {
+  mkdirSync(dest, { recursive: true });
+  for (const entry of readdirSync(ROOT, { withFileTypes: true })) {
+    const name = entry.name;
+    if (name.startsWith(".") || EXCLUDE_ROOT.has(name)) continue;
+    if (!entry.isDirectory() && (EXCLUDE_FILE.test(name) || name === "updates.xml")) continue;
+    cpSync(join(ROOT, name), join(dest, name), {
+      recursive: true,
+      filter: (src) => {
+        const base = src.split(/[\\/]/).pop() ?? "";
+        return !base.startsWith(".") && !EXCLUDE_FILE.test(base) && base !== "updates.xml";
+      },
+    });
+  }
+}
+
+function verifyManifestFiles(dir, manifest) {
+  const files = new Set();
+  for (const icon of Object.values(manifest.icons ?? {})) files.add(icon);
+  if (manifest.action?.default_popup) files.add(manifest.action.default_popup);
+  if (manifest.background?.service_worker) files.add(manifest.background.service_worker);
+  for (const cs of manifest.content_scripts ?? []) {
+    for (const file of [...(cs.js ?? []), ...(cs.css ?? [])]) files.add(file);
+  }
+  for (const rule of manifest.declarative_net_request?.rule_resources ?? []) {
+    if (rule.path) files.add(rule.path);
+  }
+  const missing = [...files].filter((rel) => !existsSync(join(dir, rel)));
+  if (missing.length) throw new Error(`Fichiers manquants dans le paquet : ${missing.join(", ")}`);
+}
+
+function zipDir(dir, outputZip) {
+  if (existsSync(outputZip)) rmSync(outputZip);
+  execFileSync("zip", ["-qr", outputZip, "."], { cwd: dir, stdio: "inherit" });
+}
+
+// ---------- CRX3 (format officiel Google Chrome) ----------
+function varint(n) {
+  const bytes = [];
+  let v = n;
+  while (v >= 0x80) {
+    bytes.push((v & 0x7f) | 0x80);
+    v = Math.floor(v / 128);
+  }
+  bytes.push(v);
+  return Buffer.from(bytes);
+}
+
+function pbBytes(field, buf) {
+  return Buffer.concat([varint((field << 3) | 2), varint(buf.length), buf]);
+}
+
+function loadPrivateKey(keyArg) {
+  let raw = "";
+  if (keyArg) raw = readFileSync(resolve(keyArg), "utf8").trim();
+  else if (process.env.CRX_PRIVATE_KEY) raw = process.env.CRX_PRIVATE_KEY.trim();
+  if (!raw) return null;
+  if (!raw.includes("BEGIN ")) {
+    const decoded = Buffer.from(raw, "base64").toString("utf8").trim();
+    if (decoded.includes("BEGIN ")) raw = decoded;
+  }
+  const key = createPrivateKey(raw);
+  if (key.asymmetricKeyType !== "rsa") {
+    throw new Error("CRX_PRIVATE_KEY doit être une clé privée RSA (ex. : openssl genrsa 2048 > key.pem).");
+  }
+  return key;
+}
+
+function buildCrx3(zipBytes, privateKey) {
+  const pubDer = createPublicKey(privateKey).export({ type: "spki", format: "der" });
+  const crxId = createHash("sha256").update(pubDer).digest().subarray(0, 16);
+  const appId = [...crxId].map((b) => String.fromCharCode(97 + (b >> 4), 97 + (b & 0x0f))).join("");
+  const signedHeaderData = pbBytes(1, crxId);
+
+  const prefix = Buffer.from("CRX3 SignedData\0", "ascii");
+  const len = Buffer.alloc(4);
+  len.writeUInt32LE(signedHeaderData.length, 0);
+
+  const signer = createSign("RSA-SHA256");
+  signer.update(prefix);
+  signer.update(len);
+  signer.update(signedHeaderData);
+  signer.update(zipBytes);
+  const signature = signer.sign(privateKey);
+
+  const proof = Buffer.concat([pbBytes(1, pubDer), pbBytes(2, signature)]);
+  const header = Buffer.concat([pbBytes(2, proof), pbBytes(10000, signedHeaderData)]);
+
+  const magic = Buffer.from("Cr24", "ascii");
+  const ver = Buffer.alloc(4);
+  ver.writeUInt32LE(3, 0);
+  const headerLen = Buffer.alloc(4);
+  headerLen.writeUInt32LE(header.length, 0);
+
+  return { crx: Buffer.concat([magic, ver, headerLen, header, zipBytes]), appId };
+}
+
+function buildUpdatesXml(appId, codebase, version) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
+  <app appid="${appId}">
+    <updatecheck codebase="${codebase}" version="${version}" />
+  </app>
+</gupdate>
+`;
+}
+
+// ---------- Exécution ----------
+const args = parseArgs(process.argv.slice(2));
+const work = mkdtempSync(join(tmpdir(), "intra-refresh-build-"));
+
+try {
+  const stage = join(work, "ext");
+  copyExtension(stage);
+
+  const manifestPath = join(stage, "manifest.json");
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  const version = normalizeVersion(args.tag, manifest.version);
+  manifest.version = version;
+  writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+
+  const configPath = join(stage, "config.js");
+  let configSource = readFileSync(configPath, "utf8");
+  const repo = validRepo(args.repo) ? args.repo : readConfiguredRepo(configSource);
+  if (repo && configSource.includes('"OWNER/REPO"')) {
+    configSource = configSource.replace('"OWNER/REPO"', JSON.stringify(repo));
+    writeFileSync(configPath, configSource);
+  }
+
+  verifyManifestFiles(stage, manifest);
+
+  mkdirSync(args.out, { recursive: true });
+  const latestZip = join(args.out, "intra-refresh.zip");
+  const versionedZip = join(args.out, `intra-refresh-v${version}.zip`);
+  zipDir(stage, latestZip);
+  cpSync(latestZip, versionedZip);
+  console.log(`ZIP générés : ${latestZip} et ${versionedZip} (v${version})`);
+
+  const privateKey = loadPrivateKey(args.key);
+  if (privateKey) {
+    if (!repo) throw new Error("Passe --repo <utilisateur/repo> (ou configure I42_REPO dans config.js) pour générer updates.xml.");
+    const crxStage = join(work, "crx");
+    cpSync(stage, crxStage, { recursive: true });
+    const updateUrl = `https://github.com/${repo}/releases/latest/download/updates.xml`;
+    const crxManifest = { ...manifest, update_url: updateUrl };
+    writeFileSync(join(crxStage, "manifest.json"), `${JSON.stringify(crxManifest, null, 2)}\n`);
+
+    const crxZipPath = join(work, "crx.zip");
+    zipDir(crxStage, crxZipPath);
+    const { crx, appId } = buildCrx3(readFileSync(crxZipPath), privateKey);
+    const crxPath = join(args.out, "intra-refresh.crx");
+    const xmlPath = join(args.out, "updates.xml");
+    writeFileSync(crxPath, crx);
+    writeFileSync(xmlPath, buildUpdatesXml(appId, `https://github.com/${repo}/releases/latest/download/intra-refresh.crx`, version));
+    console.log(`CRX3 généré : ${crxPath} (appid=${appId})`);
+    console.log(`updates.xml généré : ${xmlPath}`);
+  } else {
+    console.log("Pas de clé CRX_PRIVATE_KEY fournie : seuls les .zip ont été générés.");
+  }
+} finally {
+  rmSync(work, { recursive: true, force: true });
+}

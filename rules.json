@@ -1,0 +1,8 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "redirect", "redirect": { "url": "https://projects.intra.42.fr/#projects" } },
+    "condition": { "urlFilter": "|https://projects.intra.42.fr/projects/list|", "resourceTypes": ["main_frame"] }
+  }
+]

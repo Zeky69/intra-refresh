@@ -1,0 +1,32 @@
+// Page affichée après la connexion avec 42 : termine la connexion dans ce navigateur.
+(() => {
+  const box = document.getElementById("i42-connect");
+  if (!box?.dataset.code) return;
+  const { code } = box.dataset;
+  delete box.dataset.code;
+  history.replaceState(null, "", "/"); // le code de 42 ne reste pas dans la barre d'adresse
+  const make = (tag, content) => { const node = document.createElement(tag); node.textContent = content; return node; };
+  const show = (title, line, choices = []) => {
+    const status = make("p", line);
+    status.setAttribute("role", "status");
+    const buttons = document.createElement("div");
+    buttons.className = "choices";
+    for (const [name, main, onClick] of choices) {
+      const button = make("button", name);
+      button.type = "button";
+      if (main) button.className = "main";
+      button.addEventListener("click", () => { for (const other of buttons.children) other.disabled = true; onClick(); });
+      buttons.append(button);
+    }
+    box.replaceChildren(make("h1", title), status, ...(choices.length ? [buttons] : []));
+  };
+  const send = async (message) => { const answer = await chrome.runtime.sendMessage(message); if (!answer || answer.error) throw new Error(answer?.error ?? "offline"); return answer.value; };
+  const open = () => { location.href = "https://profile.intra.42.fr/"; };
+  const failed = (error) => show("Sign-in failed", error.message === "expired" ? "This sign-in has expired. Start again from the extension." : "The server did not answer. Start again from the extension.");
+  const done = () => show("You are signed in", "Your page now follows you in every browser where you sign in.", [["Open the intra", true, open]]);
+  send({ i42: "finish", code }).then(({ login, choose }) => {
+    if (!choose) return done();
+    const pick = (choice) => () => send({ i42: "settle", choice }).then(done, failed);
+    show(`Hello ${login}`, "You already have a saved page, and this browser has its own. Which one do you want to keep? The other one is replaced.", [["Keep my saved page", true, pick("account")], ["Keep this browser's page", false, pick("here")]]);
+  }).catch(failed);
+})();

@@ -1,0 +1,51 @@
+name: Release extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Version à empaqueter (ex. v2.7.0, vide = version de manifest.json)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Construire les paquets (.zip et optionnellement .crx + updates.xml)
+        env:
+          CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
+          RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+          REPO_NAME: ${{ github.repository }}
+        run: |
+          if [ -n "$RELEASE_TAG" ]; then
+            node scripts/release.mjs --repo "$REPO_NAME" --tag "$RELEASE_TAG"
+          else
+            node scripts/release.mjs --repo "$REPO_NAME"
+          fi
+
+      - name: Joindre les fichiers à la release GitHub
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/* --clobber
+
+      - name: Archiver le build de test
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: intra-refresh-build
+          path: dist/
