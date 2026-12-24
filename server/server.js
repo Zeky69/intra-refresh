@@ -1,8 +1,8 @@
 // 42beauty : connexion avec 42, synchronisation des réglages, profils publics. Aucune dépendance (Node 22.13 ou plus).
 import { createServer } from "node:http";
 import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
-import { mkdirSync, chmodSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { mkdirSync, chmodSync, readFileSync } from "node:fs";
+import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { DatabaseSync } from "node:sqlite";
 import "../clean.js";
@@ -10,6 +10,9 @@ import "../config.js";
 import { home, signedIn, problem } from "./pages.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
+const PUBLIC_DIR = resolve(here, "public");
+let VERSION = "";
+try { VERSION = JSON.parse(readFileSync(resolve(here, "../manifest.json"), "utf8")).version ?? ""; } catch {}
 const { PORT = "4242", PUBLIC_URL = "http://localhost:4242", CLIENT_ID, CLIENT_SECRET, DATA = resolve(here, "data/42beauty.db"), API_42 = "https://api.intra.42.fr", GITHUB_REPO = globalThis.I42_REPO ?? "", GITHUB_TOKEN = "" } = process.env;
 if (!CLIENT_ID || !CLIENT_SECRET) { console.error("CLIENT_ID et CLIENT_SECRET manquent : remplis server/.env (modèle : server/.env.example)."); process.exit(1); }
 const SECURE = PUBLIC_URL.startsWith("https:");
@@ -212,10 +215,27 @@ async function latestRelease() {
   return releasePending;
 }
 
+// ---------- Fichiers statiques du site ----------
+const ASSET_ROUTE = /^\/(?:site\.(?:css|js)|icon\.png|fonts\/[\w-]+\.woff2|img\/[\w-]+\.webp)$/;
+const MIME = { ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2" };
+function staticAsset(pathname) {
+  if (!ASSET_ROUTE.test(pathname)) return null;
+  try {
+    const body = readFileSync(resolve(PUBLIC_DIR, pathname.slice(1)));
+    const ext = extname(pathname);
+    const cache = ext === ".css" || ext === ".js" ? "public, max-age=300" : "public, max-age=86400";
+    return { status: 200, body, headers: { "content-type": MIME[ext], "cache-control": cache } };
+  } catch { return null; }
+}
+function downloadRedirect(asset) {
+  if (!/^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPO) || GITHUB_REPO === "OWNER/REPO") throw new Refusal(404, "Not configured.");
+  return { status: 302, body: "", headers: { location: `https://github.com/${GITHUB_REPO}/releases/latest/download/${asset}`, "cache-control": "no-store" } };
+}
+
 // ---------- Réponses ----------
 const SAFE = {
   "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "cross-origin-opener-policy": "same-origin",
-  "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   ...(SECURE ? { "strict-transport-security": "max-age=31536000" } : {}),
 };
 const page = (status, body, headers = {}) => ({ status, body, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...headers } });
@@ -228,7 +248,10 @@ async function answer(request) {
   const ip = request.headers["x-real-ip"] ?? request.socket.remoteAddress;
   limit(ip, 1500); // tout un campus peut partager la même adresse
   switch (route) {
-    case "GET /": return page(200, home());
+    case "GET /": return page(200, home("fr", releaseCache.data?.version || VERSION), { "cache-control": "public, max-age=60" });
+    case "GET /en": return page(200, home("en", releaseCache.data?.version || VERSION), { "cache-control": "public, max-age=60" });
+    case "GET /download": return downloadRedirect("intra-refresh.zip");
+    case "GET /download/crx": return downloadRedirect("intra-refresh.crx");
     case "GET /health": sql("SELECT 1").get(); return json({ ok: true });
     case "GET /api/update": return json(await latestRelease(), { "cache-control": "public, max-age=300" });
     case "GET /auth/start": limit(`auth ${ip}`, 60); return start(url);
@@ -241,6 +264,10 @@ async function answer(request) {
     case "DELETE /api/account": { const user = userOf(request); sql("DELETE FROM users WHERE id = ?").run(user.id); return json({ ok: true }); }
     // La liste entière, pas une question par profil : le serveur n'apprend pas quels profils tu regardes.
     case "GET /api/profiles": return json(Object.fromEntries(sql("SELECT u.login, p.rev FROM profiles p JOIN users u ON u.id = p.user").all().map(({ login, rev }) => [login, rev])), { "cache-control": "public, max-age=60" });
+  }
+  if (request.method === "GET") {
+    const asset = staticAsset(url.pathname);
+    if (asset) return asset;
   }
   const login = request.method === "GET" && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})$/)?.[1];
   const found = login && sql("SELECT p.body, p.rev FROM profiles p JOIN users u ON u.id = p.user WHERE u.login = ?").get(login.toLowerCase());
