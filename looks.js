@@ -3,7 +3,7 @@ globalThis.I42_LOOKS = {
   "": { fr: "D'origine", en: "Original", hint: "The style you know" },
   ligne: { fr: "Ligne", en: "Line", hint: "No boxes, thin rules, magazine titles", shade: "dark" },
   relief: { fr: "Relief", en: "Relief", hint: "Matte surfaces and carved bars", shade: "dark" },
-  verre: { fr: "Verre", en: "Glass", hint: "Your banner photo behind frosted cards", shade: "dark" },
+  verre: { fr: "Verre", en: "Glass", hint: "Frosted cards on a calm gradient", shade: "dark" },
   contour: { fr: "Contour", en: "Outline", hint: "Thick strokes, bold titles, no fill", shade: "dark" },
   nuances: { fr: "Nuances", en: "Tones", hint: "Every card gets its own shade", shade: "dark" },
   console: { fr: "Console", en: "Console", hint: "Code font, dashes and segments", shade: "dark" },

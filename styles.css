@@ -40,20 +40,20 @@
   --l-day: #dcdfe4; --l-day-shadow: inset 0 1px 2px rgb(0 0 0 / .16); --l-month: #edeff2; --l-item: #cfd2d8;
 }
 
-/* Verre : la photo de bannière, très floue, derrière des cartes en verre dépoli. */
+/* Verre : des cartes en verre dépoli sur un dégradé calme, à peine teinté par l'accent. */
 :is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="verre"] {
-  --i-bg: #26282d; --i-card: rgb(16 17 20 / .6); --i-raise: rgb(255 255 255 / .14); --i-line: rgb(255 255 255 / .15); --i-soft: #cdcfd5; --i-ink: #fafafa; --i-radius: 20px;
-  --l-page: radial-gradient(70% 90% at 12% 10%, oklch(from var(--i-seed) .45 .08 h), transparent), radial-gradient(60% 80% at 90% 25%, oklch(from var(--i-seed) .4 .09 calc(h + 80)), transparent), radial-gradient(70% 70% at 60% 100%, oklch(from var(--i-seed) .5 .07 calc(h - 60)), transparent), #2a2c31;
-  --l-veil: rgb(12 13 16 / .4), rgb(12 13 16 / .52); --l-pop: #24262b;
+  --i-bg: oklch(from var(--i-seed) .22 .014 h); --i-card: rgb(255 255 255 / .065); --i-raise: rgb(255 255 255 / .11); --i-line: rgb(255 255 255 / .15); --i-soft: #cdcfd5; --i-ink: #fafafa; --i-radius: 20px;
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .3 .022 h), oklch(from var(--i-seed) .2 .012 h) 70%) fixed, var(--i-bg);
+  --l-pop: oklch(from var(--i-seed) .27 .016 h);
   --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .13), inset 0 1px 0 rgb(255 255 255 / .16); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .13);
   --l-bar-h: 10px; --l-bar-r: 10px; --l-track: rgb(255 255 255 / .17); --l-fill: #fff; --l-ring-track: rgb(255 255 255 / .17); --l-ring-on: #fff; --l-ring-w: 9; --l-ring-on-w: 7;
-  --l-top: rgb(16 17 20 / .55); --l-top-on: rgb(16 17 20 / .8); --l-top-border: 1px solid rgb(255 255 255 / .15); --l-top-r: 20px; --l-nav: rgb(255 255 255 / .17); --l-nav-ink: #fff; --l-side: #e2e3e7;
+  --l-top: rgb(255 255 255 / .07); --l-top-on: rgb(255 255 255 / .14); --l-top-border: 1px solid rgb(255 255 255 / .15); --l-top-r: 20px; --l-nav: rgb(255 255 255 / .17); --l-nav-ink: #fff; --l-side: #e2e3e7;
   --l-day: rgb(255 255 255 / .08); --l-chip: rgb(255 255 255 / .14); --l-chip-ink: #fff;
 }
 :is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="verre"].i42-light {
   --i-bg: #dfe2e6; --i-card: rgb(255 255 255 / .66); --i-raise: rgb(20 24 32 / .09); --i-line: rgb(20 24 32 / .13); --i-soft: #474c55; --i-ink: #15171b; --i-accent: oklch(from var(--i-seed) .42 c h);
-  --l-page: radial-gradient(70% 90% at 12% 10%, oklch(from var(--i-seed) .85 .07 h), transparent), radial-gradient(60% 80% at 90% 25%, oklch(from var(--i-seed) .85 .07 calc(h + 80)), transparent), radial-gradient(70% 70% at 60% 100%, oklch(from var(--i-seed) .88 .06 calc(h - 60)), transparent), #dfe2e6;
-  --l-veil: rgb(240 242 245 / .5), rgb(240 242 245 / .62); --l-pop: #f4f5f7;
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .9 .018 h), oklch(from var(--i-seed) .95 .007 h) 70%) fixed, var(--i-bg);
+  --l-pop: #f4f5f7;
   --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 10px 30px -12px rgb(20 24 32 / .2); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .6);
   --l-track: rgb(20 24 32 / .13); --l-fill: #1b1e24; --l-ring-track: rgb(20 24 32 / .13); --l-ring-on: #1b1e24;
   --l-top: rgb(255 255 255 / .66); --l-top-on: rgb(255 255 255 / .9); --l-top-border: 1px solid rgb(255 255 255 / .7); --l-nav: rgb(255 255 255 / .75); --l-nav-ink: #15171b; --l-side: #33373f;
@@ -305,8 +305,6 @@ html.i42.i42.i42.i42.i42[data-i42-look="relief"] {
 }
 
 html.i42.i42.i42.i42.i42[data-i42-look="verre"] {
-  & body::before { content: ""; position: fixed; inset: -120px; z-index: -1; background: linear-gradient(var(--l-veil)), var(--photo, none) center / cover; filter: blur(64px) brightness(1.6) saturate(1.4); pointer-events: none; }
-  &.i42-light body::before { filter: blur(64px) brightness(1.15) saturate(1.3); }
   & [data-i42-block="agenda"] .event-left { border-radius: 16px !important; background: color-mix(in oklab, currentcolor 62%, transparent) !important; }
   &.i42-light [data-i42-block="agenda"] .event-left { background: currentcolor !important; }
   & .v-tiles > * { background: var(--i-raise); }

@@ -8,7 +8,7 @@
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
   // Copie locale : lue avant le premier affichage, pour éviter un flash de l'ancien design.
-  let state = { ...DEFAULTS, coalition: "", photo: "", timeline: null, timelines: {}, tried: 0, failed: false };
+  let state = { ...DEFAULTS, coalition: "", timeline: null, timelines: {}, tried: 0, failed: false };
   try { Object.assign(state, JSON.parse(localStorage.getItem(CACHE) || "{}")); } catch {}
 
   // Profil de quelqu'un qui partage son style : ses réglages remplacent les tiens à l'écran, le temps de la visite. Rien n'est enregistré.
@@ -39,7 +39,6 @@
     root.classList.toggle("i42-no-logtime", !state.calendar);
     root.classList.toggle("i42-no-skills", !state.skills);
     if (look) root.style.removeProperty("--i-radius"); else root.style.setProperty("--i-radius", `${state.radius}px`);
-    if (look === "verre" && state.photo) root.style.setProperty("--photo", state.photo); else root.style.removeProperty("--photo");
     root.style.setProperty("--i-d", state.density);
     const accent = state.accent === "auto" ? state.coalition : state.accent;
     if (accent) root.style.setProperty("--i-seed", accent);
@@ -50,8 +49,8 @@
   apply();
 
   chrome.storage.sync.get(DEFAULTS, (saved) => {
-    chrome.storage.local.get({ coalition: "", photo: "", timeline: null, timelines: {}, tried: 0 }, (local) => {
-      Object.assign(state, saved, { timeline: local.timeline, timelines: local.timelines, tried: local.tried, failed: false }, local.coalition ? { coalition: local.coalition } : {}, local.photo ? { photo: local.photo } : {});
+    chrome.storage.local.get({ coalition: "", timeline: null, timelines: {}, tried: 0 }, (local) => {
+      Object.assign(state, saved, { timeline: local.timeline, timelines: local.timelines, tried: local.tried, failed: false }, local.coalition ? { coalition: local.coalition } : {});
       if (guest) overlay();
       apply();
       renderTrack(true);
@@ -105,17 +104,6 @@
     if (!color || color === state.coalition) return;
     state.coalition = color;
     chrome.storage.local.set({ coalition: color });
-    apply();
-  }
-
-  // Style « Verre » : ta photo de bannière sert de fond à toutes les pages. Gardée dans ce navigateur.
-  function readPhoto() {
-    if (state.look !== "verre" || !onMyProfile()) return;
-    const found = [".improved-intra-banner", ".profile-banner"].map((selector) => document.querySelector(selector)).filter(Boolean)
-      .map((node) => getComputedStyle(node).backgroundImage).find((image) => /^url\("https:[^"]+"\)$/.test(image));
-    if (!found || found === state.photo) return;
-    state.photo = found;
-    chrome.storage.local.set({ photo: found });
     apply();
   }
 
@@ -711,7 +699,7 @@
   const scan = () => {
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; nameBlocks(); fullTitles(); addClusters(); readCoalition(); readPhoto(); readPlace(); readSearch(); renderNotifications(); renderLogtime(); renderLevel(); enhanceFeedback(); renderTrack(); refreshTrack(); renderSkills(); });
+    requestAnimationFrame(() => { queued = false; nameBlocks(); fullTitles(); addClusters(); readCoalition(); readPlace(); readSearch(); renderNotifications(); renderLogtime(); renderLevel(); enhanceFeedback(); renderTrack(); refreshTrack(); renderSkills(); });
   };
   new MutationObserver(scan).observe(root, { childList: true, subtree: true });
   scan();
