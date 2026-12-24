@@ -1,4 +1,4 @@
-// Carte des clusters (meta.intra.42.fr/clusters) : même plan que le site, avec zoom, déplacement et bulle de profil.
+// Carte des clusters (meta.intra.42.fr/clusters) : même plan que le site, avec zoom, déplacement, bulle de profil et choix du campus.
 // Uniquement des lectures, avec ta session. La carte d'origine reste dans la page : elle revient si l'extension est coupée.
 (() => {
   if (!/^(\/campus\/[^/]+)?\/clusters\/?$/.test(location.pathname)) return;
@@ -6,6 +6,8 @@
   const PROFILE = "https://profile.intra.42.fr";
   const CACHE = "i42-clusters";
   const FLOOR = "i42-floor";
+  const CAMPUS = "i42-clusters-campus"; // campus regardé, seulement sur cette page ; vide = le tien
+  const NO_MAP = "i42-clusters-no-map"; // campus sans plan : { numéro: date }, retirés du choix pendant une semaine
   const POLL = 6e4;
   const NS = "http://www.w3.org/2000/svg";
   const MAX_ZOOM = 12;
@@ -26,27 +28,61 @@
   const recall = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+  // ---------- Campus ----------
+  // Campus qui ont un plan sur l'intra (numéros publics de l'API 42). Leurs étages et leurs plans sont toujours lus
+  // dans leur page /campus/<numéro>/clusters, l'adresse que prévoit aussi le script du site.
+  const CAMPUSES = {
+    36: "Adelaide", 43: "Abu Dhabi", 14: "Amsterdam", 31: "Angoulême", 65: "Antananarivo", 46: "Barcelona", 71: "Beirut", 21: "Benguerir", 51: "Berlin",
+    12: "Brussels (19)", 52: "Florence", 69: "Gyeongsan", 39: "Heilbronn", 13: "Helsinki", 49: "Istanbul", 16: "Khouribga", 50: "Kocaeli", 47: "Lausanne",
+    62: "Le Havre", 38: "Lisboa", 57: "London", 68: "Luanda", 59: "Luxembourg", 9: "Lyon", 22: "Madrid", 37: "Malaga", 48: "Mulhouse", 41: "Nice", 1: "Paris",
+    60: "Perpignan", 58: "Porto", 56: "Prague", 25: "Québec", 30: "Rome", 20: "São Paulo", 29: "Seoul", 64: "Singapore", 55: "Tétouan", 26: "Tokyo",
+    40: "Urduliz", 53: "Vienna", 67: "Warsaw", 44: "Wolfsburg",
+  };
+  const HOME = location.pathname.replace(/\/$/, "");
+  const own = HOME === "/clusters"; // sur /campus/<x>/clusters, l'adresse décide : le choix gardé ne s'applique pas
+  let homeId = ""; // campus de la page ouverte
+  let choice = ""; // campus regardé, "" = celui de la page
+  let turn = 0; // change à chaque choix : une réponse d'un ancien choix est ignorée
+  let trouble = ""; // "none" : pas de plan, "silent" : pas de réponse
+  // Un lien vers une place (#k2r1p8) parle toujours de ton campus.
+  if (own && location.hash.length < 2) { const saved = recall(CAMPUS); if (Object.hasOwn(CAMPUSES, saved ?? "")) choice = saved; }
+  const withoutMap = () => {
+    try { return Object.fromEntries(Object.entries(JSON.parse(recall(NO_MAP)) ?? {}).filter(([, at]) => Date.now() - at < 7 * 864e5)); } catch { return {}; }
+  };
+
   // ---------- Données ----------
   const json = (url) => fetch(url, { credentials: "include", headers: { Accept: "application/json" } }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
-  const listUrl = `${location.pathname.replace(/\/$/, "")}.json`;
+  const listUrl = () => `${choice ? `/campus/${choice}/clusters` : HOME}.json`;
   let people = null; // personnes connectées, null tant que rien n'est arrivé
   let updated = 0;
   let loading = null;
   let broken = false;
-  try {
-    const saved = JSON.parse(recall(CACHE));
-    if (saved?.url === listUrl && Date.now() - saved.at < 5 * 6e4) people = saved.list; // affichage immédiat, corrigé dès la réponse
-  } catch {}
+  function recallPeople() {
+    people = null;
+    try {
+      const saved = JSON.parse(recall(CACHE));
+      if (saved?.url === listUrl() && Date.now() - saved.at < 5 * 6e4) people = saved.list; // affichage immédiat, corrigé dès la réponse
+    } catch {}
+  }
+  recallPeople();
 
   function load() {
-    loading ??= json(listUrl).then((list) => {
+    if (loading) return loading;
+    const mine = turn;
+    const url = listUrl();
+    loading = json(url).then((list) => {
+      if (mine !== turn) return;
       if (!Array.isArray(list)) throw 0;
       people = list.filter((p) => p && !p.end_at && p.login && p.host)
         .map(({ host, login, begin_at, cdn_uri, campus_id }) => ({ host, login, begin_at, cdn_uri, campus_id }));
       updated = Date.now();
       broken = false;
-      remember(CACHE, JSON.stringify({ url: listUrl, at: updated, list: people }));
-    }).catch(() => { broken = true; }).finally(() => { loading = null; showPeople(); });
+      remember(CACHE, JSON.stringify({ url, at: updated, list: people }));
+    }).catch(() => { if (mine === turn) broken = true; }).finally(() => {
+      if (mine !== turn) return;
+      loading = null;
+      showPeople();
+    });
     return loading;
   }
 
@@ -284,7 +320,7 @@
   function showPeople() {
     if (!ui) return;
     ui.map.classList.toggle("i42-loading", !people);
-    const campus = document.querySelector("#cluster-map")?.dataset.campusId;
+    const campus = choice || homeId;
     const here = (people ?? []).filter((p) => !campus || String(p.campus_id) === campus);
     const me = document.querySelector(".main-navbar-user-nav .dropdown > a > span")?.textContent.trim();
     for (const entry of floors) {
@@ -304,7 +340,7 @@
     }
     if (floor?.box) showZones();
     const taken = floor?.shown?.size ?? 0;
-    ui.status.textContent = !people ? (broken ? "Could not load who is connected." : "Loading…")
+    ui.status.textContent = trouble ? "" : !people || !floors.length ? (broken ? "Could not load who is connected." : "Loading…")
       : floor?.seats ? `${taken} connected, ${plural(floor.seats.size - taken, "free seat")}` : "";
     if (card.seat && !card.seat.isConnected) hideCard();
     goToHash();
@@ -334,6 +370,7 @@
   // Lien « /clusters#k2r1p8 » : ouvre le bon étage et fait clignoter la place.
   let hash = null;
   function goToHash() {
+    if (choice) return; // les places d'un autre campus peuvent porter le même nom
     const target = decodeURIComponent(location.hash.slice(1));
     if (target === hash) return;
     const entry = target ? floors.find((f) => f.seats?.has(target)) : null;
@@ -526,16 +563,12 @@
       node.addEventListener("click", action);
       return node;
     };
-    floors = [...host.querySelectorAll(".map-container[data-image]")].map((box) => ({ name: box.dataset.floor || "Map", url: box.dataset.image }));
-    if (!floors.length) return false;
-    const tabs = el("div", "i42-floors", floors.map((entry) => {
-      entry.count = el("span", "", "");
-      entry.tab = el("button", "", [entry.name, entry.count]);
-      entry.tab.type = "button";
-      entry.tab.setAttribute("role", "tab");
-      entry.tab.addEventListener("click", () => { remember(FLOOR, entry.name); openFloor(entry); });
-      return entry.tab;
-    }));
+    const list = findFloors(host);
+    if (!list.length) return false;
+    homeId = host.dataset.campusId ?? "";
+    if (choice && choice === homeId) { choice = ""; recallPeople(); load(); } // le campus gardé est devenu le tien
+    maps.set("", list);
+    const tabs = el("div", "i42-floors", "");
     tabs.setAttribute("role", "tablist");
     tabs.addEventListener("keydown", (e) => {
       const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
@@ -544,7 +577,7 @@
       next.tab.click();
       next.tab.focus();
     });
-    ui = { status: el("p", "i42-map-status", ""), stage: el("div", "i42-stage", ""), percent: el("span", "", "100%") };
+    ui = { tabs, pick: el("select", "", ""), status: el("p", "i42-map-status", ""), stage: el("div", "i42-stage", ""), percent: el("span", "", "100%") };
     ui.out = button("Zoom out", "−", () => smoothZoom(1 / 1.6));
     ui.in = button("Zoom in", "+", () => smoothZoom(1.6));
     ui.frame = el("div", "i42-frame", [ui.stage, el("div", "i42-zoom", [ui.out, ui.percent, ui.in, button("Back to the main rows", "Reset", () => fit())])]);
@@ -556,16 +589,119 @@
     ui.zones.addEventListener("pointerleave", () => hover(null));
     ui.zones.addEventListener("focusin", (e) => { const face = e.target.closest(".i42-face"); if (face?.matches(":focus-visible")) showCard(face); });
     ui.zones.addEventListener("focusout", hideCard);
-    ui.map = el("div", "i42-map", [el("div", "i42-map-head", [tabs, ui.status]), ui.frame, ui.zones]);
+    ui.map = el("div", "i42-map", [el("div", "i42-map-head", [el("div", "i42-map-choice", [el("label", "i42-campus", [el("span", "", "Campus"), ui.pick]), tabs]), ui.status]), ui.frame, ui.zones]);
     host.append(ui.map);
     listen(ui.frame);
     new ResizeObserver(draw).observe(ui.frame);
-    const saved = recall(FLOOR);
-    openFloor(floors.find((f) => f.name === saved) ?? floors[0]);
-    for (const entry of floors) {
-      readFloor(entry).catch(() => { entry.failed = true; }).then(() => { if (floor === entry) openFloor(entry); else showPeople(); });
-    }
+    const off = withoutMap();
+    const option = (value, name) => { const node = el("option", "", name); node.value = value; return node; };
+    ui.pick.append(option("", CAMPUSES[homeId] ?? "Your campus"), ...Object.entries(CAMPUSES)
+      .filter(([id]) => id !== homeId && (id === choice || !off[id]))
+      .sort((a, b) => a[1].localeCompare(b[1], "en")).map(([id, name]) => option(id, name)));
+    ui.pick.value = choice;
+    ui.pick.addEventListener("change", () => {
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); // sinon le lien vers ta place reviendrait au rechargement
+      if (own) remember(CAMPUS, ui.pick.value);
+      choose(ui.pick.value);
+    });
+    openCampus();
     return true;
+  }
+
+  // ---------- Changement de campus ----------
+  const maps = new Map(); // campus -> ses étages, déjà lus
+  const floorKey = () => (choice ? `${FLOOR}-${choice}` : FLOOR);
+
+  // Étages écrits dans une page de clusters, avec leurs onglets.
+  function findFloors(host) {
+    return [...host.querySelectorAll(".map-container[data-image]")].map((box) => {
+      const entry = { name: box.dataset.floor || "Map", url: box.dataset.image, count: el("span", "", "") };
+      entry.tab = el("button", "", [entry.name, entry.count]);
+      entry.tab.type = "button";
+      entry.tab.setAttribute("role", "tab");
+      entry.tab.addEventListener("click", () => { remember(floorKey(), entry.name); openFloor(entry); });
+      return entry;
+    });
+  }
+
+  // Lit la page d'un autre campus. [] : ce campus n'a pas de plan ; une erreur : pas de réponse.
+  async function readCampus(id) {
+    const answer = await fetch(`/campus/${id}/clusters`, { credentials: "include", headers: { Accept: "text/html" } });
+    if (answer.status === 403 || answer.status === 404) return [];
+    if (!answer.ok) throw 0;
+    const host = new DOMParser().parseFromString(await answer.text(), "text/html").querySelector("#cluster-map");
+    return host?.dataset.campusId === id ? findFloors(host) : []; // un autre campus que celui demandé ne compte pas
+  }
+
+  function choose(id) {
+    choice = id;
+    turn++;
+    loading = null;
+    broken = false;
+    updated = 0;
+    hash = null;
+    recallPeople();
+    ui.pick.value = id;
+    openCampus(200); // au clavier, on peut passer plusieurs campus d'affilée : seul le dernier est demandé
+  }
+
+  function openCampus(delay = 0) {
+    const mine = turn;
+    const list = maps.get(choice);
+    trouble = "";
+    if (list) {
+      if (delay) load();
+      return openFloors(list);
+    }
+    blank(`Loading the ${CAMPUSES[choice]} map…`);
+    setTimeout(() => {
+      if (mine !== turn) return;
+      load();
+      const id = choice;
+      readCampus(id).then((found) => {
+        if (found.length) maps.set(id, found);
+        else remember(NO_MAP, JSON.stringify({ ...withoutMap(), [id]: Date.now() }));
+        if (mine !== turn) return;
+        if (found.length) return openFloors(found);
+        trouble = "none";
+        if (own) remember(CAMPUS, "");
+        blank(`${CAMPUSES[id]} has no cluster map on the intra.`);
+      }).catch(() => {
+        if (mine !== turn) return;
+        trouble = "silent";
+        const again = el("button", "", "Try again");
+        again.type = "button";
+        again.addEventListener("click", () => { ui.pick.focus(); choose(id); });
+        blank(`${CAMPUSES[id]} did not answer.`, again);
+      });
+    }, delay);
+  }
+
+  // Le cadre garde sa place, sans plan.
+  function blank(message, button) {
+    hideCard();
+    cancelAnimationFrame(glide);
+    floors = [];
+    floor = null;
+    ui.tabs.replaceChildren();
+    ui.tabs.classList.toggle("i42-none", Boolean(trouble));
+    ui.zones.hidden = true;
+    const note = el("div", "i42-map-note", [el("p", "", message), ...(button ? [button] : [])]);
+    if (trouble) note.setAttribute("role", "alert");
+    ui.stage.replaceChildren(note);
+    showPeople();
+  }
+
+  function openFloors(list) {
+    floors = list;
+    ui.tabs.classList.remove("i42-none");
+    ui.tabs.replaceChildren(...list.map((entry) => entry.tab));
+    for (const entry of list) if (entry.failed) entry.failed = entry.reading = null; // on retente
+    const saved = recall(floorKey());
+    openFloor(list.find((f) => f.name === saved) ?? list[0]);
+    for (const entry of list) {
+      entry.reading ??= readFloor(entry).catch(() => { entry.failed = true; }).then(() => { if (floor === entry) openFloor(entry); else showPeople(); });
+    }
   }
 
   // ---------- Démarrage ----------
@@ -573,7 +709,7 @@
   function start() {
     if (started || !root.classList.contains("i42")) return;
     started = true;
-    load(); // tout de suite, sans attendre les scripts du site
+    if (!choice) load(); // tout de suite, sans attendre les scripts du site
     // Le script du site, plus bas dans la page, n'a pas besoin d'avoir tourné : il suffit que tous les étages soient écrits.
     const ready = () => {
       const host = document.querySelector("#cluster-map");
@@ -584,10 +720,13 @@
       wait.observe(root, { childList: true, subtree: true });
       addEventListener("load", () => setTimeout(() => wait.disconnect(), 5000));
     }
-    const refresh = (age) => { if (!document.hidden && root.classList.contains("i42") && Date.now() - updated > age) load(); };
+    const refresh = (age) => { if (!document.hidden && root.classList.contains("i42") && !trouble && Date.now() - updated > age) load(); };
     setInterval(() => refresh(POLL - 1000), POLL);
     document.addEventListener("visibilitychange", () => refresh(POLL / 2));
-    addEventListener("hashchange", () => goToHash());
+    addEventListener("hashchange", () => {
+      if (ui && choice && location.hash.length > 1) choose("");
+      goToHash();
+    });
     addEventListener("scroll", hideCard, { passive: true });
   }
   start();

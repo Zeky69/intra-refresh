@@ -19,11 +19,11 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 **Summary** (anglais)
 
-> A cleaner, customizable 42 intranet: 15 styles, movable cards, a faster cluster map and project list. Unofficial, made by a student.
+> A cleaner, customizable 42 intranet: 18 styles, movable cards, a faster cluster map and project list. Unofficial, made by a student.
 
 **Summary** (français)
 
-> Un intra 42 plus clair et à ton goût : 15 styles, des cartes à déplacer, une carte des clusters et une liste des projets plus rapides. Non officiel, fait par un étudiant.
+> Un intra 42 plus clair et à ton goût : 18 styles, des cartes à déplacer, une carte des clusters et une liste des projets plus rapides. Non officiel, fait par un étudiant.
 
 **Description** (anglais)
 

@@ -1,0 +1,158 @@
+/* Holy Graph (graph.js). Le cadre, les onglets, le zoom et la bulle sont ceux de la carte des clusters (intra.css). */
+
+/* Le graphe d'origine garde sa taille mais ne se voit plus : il revient tel quel si la lecture échoue ou si l'extension est coupée. */
+html.i42.i42-graphing :is(canvas#view, canvas.graph-canvas) { position: fixed !important; top: 0 !important; left: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+html.i42.i42-graphing :is(#graph_cursus, #graph_cursus_versions, .graph-elem, #graph_description, #graph_help, .graph-legend, .i42-graph-old:not(canvas)) { display: none !important; }
+
+html.i42.i42.i42 {
+  /* Même marge que la carte des clusters. */
+  &.i42-graphing .page-content > .row > .row:has(.i42-graph-host) { margin: 20px 20px 0 !important; }
+  &.i42-graphing .i42-graph-host { position: static !important; height: auto !important; min-height: 0 !important; overflow: visible !important; background: none !important; }
+
+  & .i42-graph { height: auto !important; max-height: none !important; overflow: visible !important; padding: 18px !important; font-family: var(--i-font); text-align: left; }
+  & .i42-graph [hidden] { display: none !important; }
+  & .i42-graph .i42-map-head { min-height: 40px; gap: 10px 16px; margin-bottom: 10px; }
+  & .i42-graph .i42-frame { height: max(400px, calc(100vh - 215px)); }
+  & .i42-graph-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  & .i42-graph-picks + .i42-graph-picks { flex: 0 1 auto; flex-wrap: nowrap; min-width: 0; }
+  & .i42-graph .form-control { width: auto; max-width: 100%; height: 40px; margin: 0; padding: 0 12px; font: 14px/20px var(--i-font); }
+  & .i42-graph .i42-map-head input.form-control { flex: 0 1 260px; min-width: 0; }
+  & .i42-graph :is(.i42-floors button, .form-control, .i42-loose a):focus-visible { outline: 2px solid var(--i-accent); outline-offset: 1px; }
+
+  /* États : couleur, contour et signe, jamais la couleur seule. */
+  & .i42-graph-states button[aria-pressed="true"] { background: var(--i-card); color: var(--i-ink); }
+  & .i42-graph :is(.i42-graph-states, .i42-loose) i { flex: none; box-sizing: border-box; width: 12px; height: 12px; border: 2px solid var(--i-soft); border-radius: 50%; }
+  & .i42-graph i.done { border-color: var(--i-accent); background: var(--i-accent); }
+  & .i42-graph i.in_progress { border-color: var(--i-accent); background: linear-gradient(90deg, var(--i-accent) 50%, transparent 50%); }
+  & .i42-graph i.available { border-color: var(--i-ink); }
+  & .i42-graph i.fail { border-color: var(--i-bad); background: linear-gradient(45deg, transparent 38%, var(--i-bad) 38% 62%, transparent 62%); }
+  & .i42-graph i.not_recommended { border-style: dashed; }
+  & .i42-graph i.unavailable { border: 0; background: color-mix(in oklab, var(--i-soft) 45%, var(--i-raise)); }
+
+  /* Fond plus clair que la page : ronds et noms s'en détachent dans tous les styles. */
+  & .i42-graph { --g-acc: var(--g-accent, var(--i-accent)); --g-ink: var(--g-on, var(--i-on-accent)); --g-card: var(--i-card); --g-bg: color-mix(in oklab, var(--i-card), var(--i-ink) 7%); --g-node: color-mix(in oklab, var(--i-card), var(--i-ink) 21%); --g-edge: color-mix(in oklab, var(--i-card), var(--i-ink) 44%); --g-text: color-mix(in oklab, var(--i-ink), var(--i-soft) 30%); --g-line: color-mix(in oklab, var(--i-card), var(--i-ink) 28%); }
+  &.i42-light .i42-graph { --g-bg: color-mix(in oklab, var(--i-card), var(--i-ink) 4%); --g-node: color-mix(in oklab, var(--i-card), var(--i-ink) 9%); --g-line: color-mix(in oklab, var(--i-card), var(--i-ink) 20%); }
+  /* Styles aux cartes transparentes : ici, un trait ne doit pas se voir à travers un rond. */
+  &:is([data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-look="plan"]) .i42-graph { --g-card: color-mix(in oklab, var(--i-bg), var(--i-ink) 5%); --g-bg: color-mix(in oklab, var(--i-bg), var(--i-ink) 9%); --g-node: color-mix(in oklab, var(--i-bg), var(--i-ink) 24%); --g-edge: color-mix(in oklab, var(--i-bg), var(--i-ink) 46%); --g-line: color-mix(in oklab, var(--i-bg), var(--i-ink) 32%); }
+  &.i42-light:is([data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-look="plan"]) .i42-graph { --g-card: color-mix(in oklab, var(--i-bg), #fff 75%); --g-node: color-mix(in oklab, var(--i-bg), var(--i-ink) 9%); --g-bg: color-mix(in oklab, var(--i-bg), #fff 40%); }
+  & .i42-graph-view { display: flex; gap: 14px; margin-top: 14px; }
+  & .i42-graph .i42-frame { flex: 1 1 0; min-width: 0; background: var(--g-bg); }
+  & .i42-graph .i42-zoom { background: var(--g-card); }
+  & .i42-graph .i42-zoom button:nth-last-child(-n+2) { font-size: 13px; }
+
+  & .i42-graph-svg { --px: 1; display: block; width: 100%; height: 100%; }
+  & .i42-graph-svg text { font-family: var(--i-font); font-weight: 600; text-anchor: middle; }
+  & .i42-speck { fill: var(--g-line); }
+  & .i42-band { fill: var(--i-ink); fill-opacity: .016; }
+  & .i42-band.odd { fill-opacity: .03; }
+  & .i42-graph-svg :is(.i42-orbit, .i42-share, .i42-wire) { fill: none; stroke: var(--g-line); stroke-width: 9; transition: opacity .2s; }
+  & .i42-graph-svg .i42-wire { stroke-width: 6; }
+  & .i42-graph-svg .i42-share { stroke-linecap: round; }
+  & .i42-graph-svg :is(.i42-orbit.done, .i42-share, .i42-wire.done) { stroke: var(--g-acc); }
+  & .i42-graph-svg .i42-wire.i42-tinted { stroke: var(--branch); }
+  & .i42-graph-svg .i42-wire.on { stroke: var(--i-ink); stroke-width: 9; }
+  & .i42-ring rect { fill: var(--g-bg); stroke: var(--g-edge); stroke-width: 4; }
+  & .i42-ring:is(.done, .begun) rect { stroke: var(--g-acc); }
+  & .i42-ring text { fill: var(--g-text); font-weight: 700; }
+  & .i42-graph-svg .i42-block circle { fill: color-mix(in oklab, var(--g-bg), var(--i-ink) 7%); }
+  & .i42-graph-svg .i42-block text { fill: var(--i-ink); font-weight: 680; }
+
+  & .i42-node { cursor: pointer; outline: none; text-decoration: none; transition: opacity .2s; }
+  & .i42-node .i42-body { fill: var(--g-node); stroke: var(--g-edge); stroke-width: 5; }
+  & .i42-node.i42-tinted .i42-body { fill: color-mix(in oklab, var(--g-bg), var(--branch) 38%); stroke: var(--branch); }
+  & .i42-node.done .i42-body { fill: var(--g-acc); stroke: var(--g-acc); }
+  & .i42-node.done.i42-tinted .i42-body { fill: var(--branch); stroke: var(--branch); }
+  & .i42-node.in_progress .i42-body { fill: var(--g-bg); stroke: var(--g-acc); stroke-width: 9; }
+  & .i42-node.in_progress.i42-tinted .i42-body { stroke: var(--branch); }
+  & .i42-node.available .i42-body { fill: var(--g-bg); stroke: var(--i-ink); stroke-width: 9; }
+  & .i42-node.fail .i42-body { fill: var(--i-bad); stroke: var(--i-bad); }
+  & .i42-node.not_recommended .i42-body { fill: var(--g-bg); stroke-dasharray: 14 10; stroke: var(--g-text); }
+  & .i42-node:is(:hover, .i42-tied) .i42-body { filter: brightness(1.22); stroke-dasharray: none; }
+  &.i42-light .i42-node:is(:hover, .i42-tied) .i42-body { filter: brightness(.9); }
+  &.i42-keys .i42-node:focus-visible .i42-body { stroke: var(--i-ink); stroke-width: 11; stroke-dasharray: none; }
+  & .i42-sign { fill: none; stroke: var(--g-ink); stroke-width: .27; stroke-linecap: round; stroke-linejoin: round; }
+  & .i42-node.fail .i42-sign { stroke: var(--g-bg); }
+  & .i42-node.in_progress .i42-sign { fill: var(--g-acc); stroke: none; }
+  & .i42-node.done.i42-tinted .i42-sign { stroke: #14171c; }
+  & .i42-node.in_progress.i42-tinted .i42-sign { fill: var(--branch); }
+  /* Couleur claire sur fond clair : foncée pour rester visible. */
+  &.i42-light .i42-graph[style*="--g-accent"] .i42-node.in_progress:not(.i42-tinted) { & .i42-body { stroke: color-mix(in oklab, var(--g-accent), var(--i-ink) 42%); } & .i42-sign { fill: color-mix(in oklab, var(--g-accent), var(--i-ink) 42%); } }
+  &.i42-light .i42-node.in_progress.i42-tinted { & .i42-body { stroke: color-mix(in oklab, var(--branch), var(--i-ink) 42%); } & .i42-sign { fill: color-mix(in oklab, var(--branch), var(--i-ink) 42%); } }
+  & .i42-node .i42-mark { fill: var(--i-ink); font-weight: 720; font-variant-numeric: tabular-nums; }
+  & .i42-node.done .i42-mark { fill: var(--g-ink); }
+  & .i42-node.done.i42-tinted .i42-mark { fill: #14171c; }
+  & .i42-node.fail .i42-mark { fill: var(--g-bg); }
+  /* Nom dehors : un liseré de la couleur du fond le détache des traits qu'il croise. */
+  & .i42-node .i42-name { fill: var(--i-ink); stroke: var(--g-bg); stroke-width: 11; stroke-linejoin: round; paint-order: stroke; }
+  & .i42-node:is(.unavailable, .not_recommended) .i42-name { fill: var(--g-text); }
+  & .i42-names-in .i42-node .i42-name, & .i42-node .i42-within { stroke: none; font-weight: 660; }
+  & .i42-names-in .i42-node.done .i42-name, & .i42-node.done .i42-within { fill: var(--g-ink); }
+  & .i42-names-in .i42-node.done.i42-tinted .i42-name, & .i42-node.done.i42-tinted .i42-within { fill: #14171c; }
+  & .i42-names-in .i42-node.fail .i42-name, & .i42-node.fail .i42-within { fill: var(--g-bg); }
+  &.i42-light .i42-names-in .i42-node.unavailable .i42-name, &.i42-light .i42-node.unavailable .i42-within { fill: var(--i-ink); }
+
+  & .i42-sorting :is(.i42-node.i42-off, .i42-wire, .i42-orbit, .i42-share) { opacity: .2; }
+  & .i42-sorting .i42-node:not(.i42-off) .i42-body { stroke: var(--i-ink); }
+  & .i42-sorting .i42-node.i42-off:is(:hover, :focus-visible) { opacity: .7; }
+
+  /* Panneau de réglages : à côté du graphe, pour voir chaque changement. */
+  & .i42-graph-tune { height: 40px; padding: 0 16px; border: 0; border-radius: var(--i-r); background: var(--i-raise); color: var(--i-ink); font: 600 14px/20px var(--i-font); white-space: nowrap; cursor: pointer; }
+  & .i42-graph-tune:hover:not(:disabled) { background: var(--i-line); }
+  & .i42-graph-tune:disabled { opacity: .45; cursor: default; }
+  & .i42-graph-panel { flex: 0 0 312px; box-sizing: border-box; height: max(400px, calc(100vh - 215px)); overflow-y: auto; overscroll-behavior: contain; padding: 14px; border-radius: var(--i-r); background: var(--g-bg); color: var(--i-ink); font: 14px/20px var(--i-font); }
+  & .i42-graph-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 15px; }
+  & .i42-graph-close { height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--i-soft); font: 600 13px/1 var(--i-font); cursor: pointer; }
+  & .i42-graph-close:hover { background: var(--i-raise); color: var(--i-ink); }
+  & .i42-graph-row { margin-bottom: 14px; }
+  & .i42-graph-row > span { display: block; margin-bottom: 6px; color: var(--g-text); font-size: 13px; }
+  & .i42-graph-row .i42-floors { flex-wrap: nowrap; gap: 2px; padding: 3px; background: color-mix(in oklab, var(--g-bg), var(--i-ink) 8%); }
+  & .i42-graph-row .i42-floors button { flex: 1 1 auto; justify-content: center; min-width: 0; height: 30px; padding: 0 6px; font-size: 13px; white-space: nowrap; }
+  & .i42-graph-ready { display: flex; flex-wrap: wrap; gap: 6px; }
+  & .i42-graph-ready button { height: 32px; padding: 0 12px; border: 1.5px solid var(--g-line); border-radius: var(--i-r); background: transparent; color: var(--i-ink); font: 600 13px/1 var(--i-font); cursor: pointer; }
+  & .i42-graph-ready button:hover { border-color: var(--g-edge); }
+  & .i42-graph-ready button[aria-pressed="true"] { border-color: var(--i-ink); background: color-mix(in oklab, var(--g-bg), var(--i-ink) 8%); }
+  & .i42-graph-tints { display: flex; flex-wrap: wrap; gap: 8px; padding: 3px; }
+  & .i42-graph-tints :is(button, input) { box-sizing: border-box; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: var(--tint); cursor: pointer; }
+  & .i42-graph-tints input { appearance: none; overflow: hidden; background: conic-gradient(#e07a72, #e6ac55, #8fc97a, #58c4a8, #6fa6ee, #c394e0, #e07a72); }
+  & .i42-graph-tints input::-webkit-color-swatch-wrapper { padding: 6px; }
+  & .i42-graph-tints input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+  & .i42-graph-tints :is(button[aria-pressed="true"], input.on) { box-shadow: 0 0 0 2px var(--g-bg), 0 0 0 4px var(--i-ink); }
+  & :is(.i42-graph-tune, .i42-graph-panel button, .i42-graph-panel input):focus-visible { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+
+  & .i42-graph-wait { display: block; width: 100%; height: 100%; padding: 12%; box-sizing: border-box; }
+  & .i42-graph-wait circle { fill: var(--i-raise); animation: i42-wait 1s ease-in-out infinite alternate; }
+
+  & .i42-loose { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+  & .i42-loose > span { margin-right: 4px; color: var(--i-soft); }
+  & .i42-loose a { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 12px; border-radius: var(--i-r); background: var(--i-raise); color: var(--i-ink) !important; text-decoration: none; }
+  & .i42-loose a:hover { background: var(--i-line); }
+
+  /* Bulle */
+  & .i42-graph-card .i42-card-name { display: block; overflow: visible; white-space: normal; overflow-wrap: anywhere; }
+  & .i42-graph-card p { margin: 10px 0 0; color: var(--i-soft); }
+  & .i42-graph-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  & .i42-graph-tags span { padding: 1px 9px; border-radius: 6px; background: var(--i-raise); color: var(--i-soft); font-size: 13px; font-weight: 600; }
+  & .i42-graph-tags .i42-graph-state { color: var(--i-ink); }
+  & .i42-graph-tags .i42-graph-state.done { background: var(--i-accent); color: var(--i-on-accent); }
+  & .i42-graph-tags .i42-graph-state.in_progress { background: color-mix(in oklab, var(--i-accent) 20%, transparent); }
+  & .i42-graph-tags .i42-graph-state.fail { background: color-mix(in oklab, var(--i-bad) 18%, transparent); color: var(--i-bad); }
+  & .i42-graph-card .i42-card-facts { justify-content: flex-start; gap: 24px; }
+  & .i42-graph-needs { margin-top: 14px; }
+  & .i42-graph-needs > span { font-size: 13px; line-height: 18px; color: var(--i-soft); }
+  & .i42-graph-needs ul { margin: 2px 0 0; padding: 0; list-style: none; }
+  & .i42-graph-needs li { overflow-wrap: anywhere; }
+
+  @media (max-width: 768px) {
+    &.i42-graphing .page-content > .row > .row:has(.i42-graph-host) { margin: 8px 8px 0 !important; }
+    & .i42-graph { padding: 12px !important; }
+    & .i42-graph .i42-map-head input.form-control { flex: 1 1 150px; }
+    & .i42-graph-view { flex-direction: column; }
+    & .i42-graph .i42-frame { flex: none; }
+    & .i42-graph-panel { flex: none; height: auto; }
+    & .i42-graph .i42-frame { height: max(340px, calc(100vh - 340px)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .i42-graph :is(.i42-node, .i42-wire, .i42-orbit) { transition: none; }
+    & .i42-graph-wait circle { animation: none; }
+  }
+}

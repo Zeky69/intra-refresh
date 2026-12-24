@@ -1,6 +1,8 @@
 // Mêmes valeurs par défaut que dans content.js.
-const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density: "1", track: true, calendar: true, skills: true, look: "", shade: "", friendsCard: true, seeOthers: true };
+const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density: "1", track: true, calendar: true, skills: true, look: "", shade: "", tunes: {}, friendsCard: true, seeOthers: true };
 const LOOKS = globalThis.I42_LOOKS;
+const TUNES = globalThis.I42_TUNES;
+const systemLight = matchMedia("(prefers-color-scheme: light)");
 const ACCENTS = [["auto", "Ma coalition"], ["#d4d4d8", "Neutre"], ["#3b82e0", "Bleu"], ["#e0574f", "Rouge"], ["#e08a2e", "Orange"], ["#3fa65a", "Vert"], ["#d1579b", "Rose"]];
 const CHECKS = ["on", "track", "calendar", "skills", "friendsCard", "seeOthers"];
 const RADIOS = ["theme", "density"];
@@ -24,25 +26,46 @@ function draw() {
   const shade = look ? state.shade || LOOKS[look].shade : "";
   $("look-name").textContent = LOOKS[look].fr;
   $("shades").hidden = !look;
-  $("themes").hidden = $("corners").hidden = Boolean(look);
+  $("themes").hidden = Boolean(look);
+  const tune = tuneNow();
+  $("tune-name").textContent = Object.keys(tune).length ? "Réglé" : "";
+  for (const { key } of TUNES) $(`tune-${key}`).value = tune[key] ?? "";
+  $("tints").hidden = Boolean(LOOKS[look].seeded);
+  $("tint").value = tune.tint ?? 0;
+  $("tint-value").textContent = `${tune.tint ?? 0} %`;
+  $("hue-row").hidden = !tune.tint;
+  $("hue").value = tune.hue ?? (/^#[\da-f]{6}$/i.test(state.accent) ? state.accent : "#00babc");
+  $("untune").disabled = !Object.keys(tune).length;
   for (const radio of document.querySelectorAll("[name=shade]")) radio.checked = radio.value === shade;
   for (const button of document.querySelectorAll("#looks button")) {
     const { look: key } = button.dataset;
     button.setAttribute("aria-pressed", String(key === look));
-    button.firstChild.classList.toggle("i42-light", (key === look ? shade : LOOKS[key].shade) === "light");
+    button.firstChild.classList.toggle("i42-light", (key === look ? (shade === "system" ? (systemLight.matches ? "light" : "dark") : shade) : LOOKS[key].shade) === "light");
   }
   const preset = ACCENTS.find(([value]) => value === state.accent);
   $("accent-name").textContent = preset ? preset[1] : "Personnalisée";
   $("custom").classList.toggle("on", !preset);
   $("custom").style.setProperty("--c", preset ? "transparent" : state.accent);
-  $("radius").value = state.radius;
-  $("radius-value").textContent = `${state.radius} px`;
+  $("radius").value = look ? tune.r ?? 14 : state.radius;
+  $("radius-value").textContent = look && tune.r === undefined ? "Du style" : `${look ? tune.r : state.radius} px`;
   const root = document.documentElement.style;
   root.colorScheme = { dark: "dark", gray: "dark", light: "light" }[shade || state.theme] ?? "light dark";
   root.setProperty("--radius", `${state.radius}px`);
   root.setProperty("--i-seed", state.accent === "auto" ? coalition || "#00babc" : state.accent);
   root.setProperty("--seed", state.accent === "auto" ? coalition || "#00babc" : state.accent);
 }
+
+// Chaque style garde ses réglages, rangés sous son nom (« base » pour celui d'origine).
+const slot = () => (LOOKS[state.look] && state.look) || "base";
+const tuneNow = () => state.tunes?.[slot()] ?? {};
+function tuned(change) {
+  const next = { ...tuneNow(), ...change };
+  for (const key in next) if (next[key] === "" || next[key] === undefined || (key === "tint" && !next[key])) delete next[key];
+  const tunes = { ...state.tunes, [slot()]: next };
+  if (!Object.keys(next).length) delete tunes[slot()];
+  return { tunes };
+}
+const rounded = (value) => (state.look && LOOKS[state.look] ? tuned({ r: value }) : { radius: value });
 
 function save(change) {
   Object.assign(state, change);
@@ -75,10 +98,18 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
       const button = Object.assign(document.createElement("button"), { type: "button" });
       button.dataset.look = key;
       button.append(globalThis.I42_MINI(key, LOOKS[key].shade === "light"), fr);
-      button.addEventListener("click", () => save({ look: key, shade: "" }));
+      button.addEventListener("click", () => save({ look: key, shade: state.shade === "system" ? "system" : "" }));
       $("looks").append(button);
     }
     for (const radio of document.querySelectorAll("[name=shade]")) radio.addEventListener("change", () => save({ shade: radio.value === LOOKS[state.look].shade ? "" : radio.value }));
+    for (const { key, fr, options } of TUNES) {
+      const select = Object.assign(document.createElement("select"), { id: `tune-${key}` });
+      select.append(...options.map(([value, name]) => new Option(name, value)));
+      select.addEventListener("change", () => save(tuned({ [key]: select.value })));
+      const label = document.createElement("label");
+      label.append(fr, select);
+      $("tunes").append(label);
+    }
     for (const id of CHECKS) $(id).addEventListener("change", async (e) => {
       const { checked } = e.target;
       if (id === "seeOthers" && checked && !seeing) {
@@ -89,14 +120,20 @@ chrome.storage.sync.get(DEFAULTS, (saved) => {
     });
     readConsent();
     for (const name of RADIOS) for (const radio of document.querySelectorAll(`[name=${name}]`)) radio.addEventListener("change", () => save({ [name]: radio.value }));
-    $("radius").addEventListener("input", (e) => { state.radius = Number(e.target.value); draw(); });
-    $("radius").addEventListener("change", (e) => save({ radius: Number(e.target.value) }));
+    $("radius").addEventListener("input", (e) => { Object.assign(state, rounded(Number(e.target.value))); draw(); });
+    $("radius").addEventListener("change", (e) => save(rounded(Number(e.target.value))));
+    $("tint").addEventListener("input", (e) => { Object.assign(state, tuned({ tint: Number(e.target.value) })); draw(); });
+    $("tint").addEventListener("change", (e) => save(tuned({ tint: Number(e.target.value) })));
+    $("hue").addEventListener("change", (e) => save(tuned({ hue: e.target.value })));
+    $("untune").addEventListener("click", () => save(tuned(Object.fromEntries(Object.keys(tuneNow()).map((key) => [key, ""])))));
+    systemLight.addEventListener("change", draw);
     $("reset").addEventListener("click", () => save({ ...DEFAULTS }));
     // Sur l'accueil ou un profil : ouvre l'édition dans l'onglet. Ailleurs : ouvre l'accueil en mode édition.
     $("customize").addEventListener("click", async () => {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       const opened = await chrome.tabs.sendMessage(tab.id, "customize").catch(() => false);
-      if (!opened) await chrome.tabs.create({ url: "https://profile.intra.42.fr/#customize" });
+      // Chez quelqu'un d'autre, la réponse est l'adresse de ton profil.
+      if (opened !== true) await chrome.tabs.create({ url: `https://profile.intra.42.fr${typeof opened === "string" && opened ? opened : "/"}#customize` });
       window.close();
     });
     draw();

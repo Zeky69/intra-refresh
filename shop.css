@@ -1,0 +1,123 @@
+/* Boutique (shop.intra.42.fr). Le site ne montre la description, le stock et les avertissements qu'au survol d'une photo rognée :
+   ici tout se lit d'un coup, dans une grille de cartes. Aucun texte du site n'est caché ni coupé.
+   Le filtre du site écrit display:none ou display:block sur chaque produit : on n'y touche pas. */
+html.i42.i42.i42.i42 {
+  --s-pad: calc(12px * var(--i-d));
+  --s-r: var(--l-r, var(--i-r-card));
+  /* Fond des photos : clair partout, car presque toutes sont sur fond blanc et les autres sont détourées. */
+  --s-tile: oklch(from var(--i-ink) .9 min(c, .012) h);
+  --s-face: var(--l-card, var(--i-card));
+  --s-edge: var(--t-edge, var(--l-shadow, inset 0 0 0 1px var(--i-line)));
+  &.i42-light { --s-tile: oklch(from var(--i-ink) .955 min(c, .008) h); }
+  &[data-i42-look] { --s-edge: var(--t-edge, var(--l-shadow, none)); }
+  &[data-i42-tune*="cards-"] { --s-face: var(--t-card); }
+  &[data-i42-tune~="cards-clear"] { --s-face: transparent; }
+
+  /* ---------- Page ---------- */
+  & .page-content > .row:has(> .shop-list) { margin: 0; padding: 0 0 80px; }
+  & .shop-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 238px), 1fr)); gap: calc(20px * var(--i-d)) calc(18px * var(--i-d));
+    float: none; width: auto; margin: var(--i-gap) 0 0; padding: 0;
+  }
+  & .shop-list::before, & .shop-list::after { content: none; }
+  & .shop-list > div:not(.modal) { float: none; width: auto; min-width: 0; min-height: 0; margin: 0; padding: 0; }
+
+  /* ---------- Carte d'un produit ----------
+     Les blocs du site s'effacent (display: contents) pour ranger photo, nom, description, stock et bouton dans l'ordre de lecture. */
+  & .shop-item {
+    box-sizing: border-box; display: flex; flex-direction: column; height: 100%; margin: 0; padding: var(--s-pad); overflow: visible;
+    background: var(--s-face) !important; border: 0 !important; border-radius: var(--s-r) !important; box-shadow: var(--s-edge) !important; color: var(--i-ink) !important;
+  }
+  & .shop-item :is(.shop-item--overlay, .shop-item--description, .shop-item--body, .pull-right) { display: contents; }
+  & .shop-item .shop-item--image {
+    order: 0; flex: none; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0 !important; opacity: 1;
+    border-radius: max(0px, calc(var(--s-r) - var(--s-pad) * .6)) !important; background-color: var(--s-tile) !important; background-blend-mode: multiply;
+  }
+  /* Photos détourées ou en hauteur : entières, avec un peu d'air. */
+  & .shop-item .shop-item--image[style*=".png" i] { padding: 10px; background-size: contain; background-origin: content-box; }
+  & .shop-item .shop-item--body span.name {
+    order: 1; margin: calc(14px * var(--i-d)) 4px 0; overflow: visible; overflow-wrap: anywhere; text-align: left; text-wrap: balance; color: var(--i-ink) !important;
+    font: var(--l-head-w, 650) 16px/22px var(--l-font, var(--i-font)) !important; letter-spacing: -.01em;
+  }
+  & .shop-item .shop-item--description .shop-item--top-description { order: 2; margin: 5px 4px 0; padding: 0; overflow: visible; overflow-wrap: anywhere; text-align: left; text-wrap: pretty; color: var(--i-soft) !important; font-size: 14px; line-height: 21px; }
+  & .shop-item .shop-item--description .shop-item--bottom-description { order: 3; width: auto; margin: 10px 4px 0; padding: 0 0 calc(14px * var(--i-d)); border: 0; overflow-wrap: anywhere; text-align: left; color: var(--i-soft) !important; font-size: 12.5px; line-height: 19px; }
+  & .shop-item .shop-item--bottom-description > span { color: var(--i-ink) !important; font-size: 13.5px; font-weight: 600; line-height: 21px; }
+  & .shop-item .shop-item--description span.text-danger { padding: 0; background: none !important; color: var(--i-bad) !important; font-weight: 600; }
+  & .shop-item .shop-item--top-description:empty { display: none; }
+
+  /* Prix : toujours en bas, au même endroit d'une carte à l'autre. */
+  & .shop-item .shop-item--body .btn {
+    order: 4; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 4px 8px; flex-wrap: wrap; float: none; width: 100%; min-width: 0; min-height: 40px; margin: auto 0 0; padding: 8px 12px;
+    border: 0 !important; border-radius: var(--l-r, var(--i-r)) !important; font: 650 15px/20px var(--i-font) !important; font-variant-numeric: tabular-nums; white-space: normal;
+  }
+  /* Teinté au repos, plein sous la souris : douze boutons pleins côte à côte criaient. Le bouton de la fenêtre d'achat, seul, reste plein. */
+  & .shop-item .shop-item--body .btn-primary { background: color-mix(in oklab, var(--i-accent) 22%, transparent) !important; color: var(--i-ink) !important; }
+  & .shop-item .shop-item--body .btn-primary:is(:hover, :focus-visible, :active) { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
+
+  /* On ne peut pas l'acheter : plus de bouton plein, un cadre en tirets et des mots. */
+  & .shop-item .shop-item--body .btn[disabled] { background: transparent !important; color: var(--i-ink) !important; opacity: 1; outline: 1.5px dashed color-mix(in oklab, var(--i-soft) 60%, transparent) !important; outline-offset: -1.5px; cursor: not-allowed; }
+  & .shop-item .shop-item--body .btn[disabled]::after { color: var(--i-soft); font-weight: 500; }
+  & .shop-item .shop-item--body .btn-danger[disabled]::after { content: "Out of stock"; }
+  & .shop-item .shop-item--body .btn-warning[disabled]::after { content: "Can’t buy now"; }
+  & .shop-item .no-stock + .shop-item--image { opacity: .5; filter: grayscale(1); }
+
+  /* Petites icônes de gestion (réservées au personnel) : elles gardent leur taille. */
+  & .shop-item .shop-item--body .btn:is(.iconf-setting-gear, .icon-eye, .icon-hide) { order: 5; width: auto; min-height: 32px; margin: 8px 0 0; }
+
+  /* ---------- Colonne de gauche ---------- */
+  & .shop-sidebar .shop-wallet { gap: 12px; padding: 14px 0 18px; border-bottom: 1px solid var(--i-line) !important; color: var(--i-ink) !important; }
+  & .shop-sidebar .shop-wallet span.icon-piggy-bank { padding: 0; color: var(--i-accent) !important; font-size: 34px; line-height: 1; }
+  & .shop-sidebar .shop-wallet span.wallet { margin: 0; color: var(--i-ink) !important; font-size: 16px; font-weight: 650; line-height: 22px; font-variant-numeric: tabular-nums; }
+  & .shop-sidebar .shop-nav-title { margin: 0; padding: 20px 0 6px; color: var(--i-soft) !important; font-size: 13px; font-weight: 600; line-height: 20px; }
+  & .shop-sidebar .shop-sidebar-item { margin: 0 0 2px; }
+  & .shop-sidebar .shop-sidebar-item a { display: block; margin: 0 -10px; padding: 8px 10px; color: var(--i-ink) !important; font-size: 14px; font-weight: 500; line-height: 20px; text-decoration: none; }
+  & .shop-sidebar .shop-manage { margin-top: 14px; border-top: 1px solid var(--i-line); }
+  & .shop-sidebar .shop-manage .shop-nav-title { padding: 12px 0 0; }
+
+  /* ---------- Fenêtre d'achat ----------
+     Titre, conditions, options et bouton dans une seule carte ; le site mettait un bandeau noir au-dessus d'un bloc blanc. */
+  & .modal-backdrop { background: var(--i-bg) !important; }
+  & .modal-backdrop.in { opacity: .82; }
+  & .modal:focus-visible { outline: none !important; }
+  & .modal-v2 .modal-dialog {
+    box-sizing: border-box; width: auto; max-width: 480px; margin: min(14vh, 120px) auto 30px; padding: calc(26px * var(--i-d));
+    border-radius: var(--s-r); background: var(--l-pop, var(--i-card)); box-shadow: inset 0 0 0 1px var(--i-line), 0 16px 40px rgb(0 0 0 / .28); color: var(--i-ink);
+  }
+  & .modal-v2 .modal-header { min-height: 0; padding: 0 0 12px; border: 0 !important; border-image: none !important; background: none !important; text-transform: none; }
+  & .modal-v2 .modal-header h3 { margin: 0; overflow-wrap: anywhere; color: var(--i-ink) !important; font: var(--l-head-w, 700) 21px/28px var(--l-font, var(--i-font)) !important; letter-spacing: -.015em; }
+  & .modal-v2 .modal-dialog .modal-content { padding: 0; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; text-align: left; font-size: 15px; line-height: 23px; }
+  & .modal-v2 .modal-content p { margin: 0 0 10px; color: var(--i-ink) !important; font-size: 15px; line-height: 23px; text-align: left !important; text-wrap: pretty; }
+  & .modal-v2 .modal-content b { font-weight: 650; }
+  & .modal-v2 .modal-content table { margin: 0; background: none !important; }
+  & .modal-v2 .modal-content table:not(:has(*)) { display: none; }
+  & .modal-v2 .modal-content table :is(th, td) { padding: 8px 0; border: 0 !important; background: none !important; color: var(--i-ink) !important; }
+  & .modal-v2 .modal-content table > tbody > tr > th { padding-right: 14px; color: var(--i-soft) !important; font-weight: 500; text-align: left; text-transform: none; white-space: normal; }
+  & .modal-v2 .modal-content form :is(input[type="text"], input[type="number"], input:not([type]), textarea, select) { box-sizing: border-box; width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important; background: var(--i-raise) !important; color: var(--i-ink) !important; font-size: 15px; }
+  & .modal-v2 .modal-footer { padding: 14px 0 0; border: 0 !important; }
+  & .modal-v2 .modal-footer button { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0 !important; border-radius: var(--l-r, var(--i-r)) !important; font: 650 16px/24px var(--i-font) !important; font-variant-numeric: tabular-nums; text-transform: none; white-space: normal; }
+
+  /* ---------- Téléphone : photo à gauche, texte à droite ---------- */
+  @media (max-width: 600px) {
+    & .page-content:has(> .row > .shop-list) { box-sizing: border-box; padding: 0 14px !important; }
+    & .shop-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    & .shop-item { display: grid; grid-template-columns: 104px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 12px; }
+    & .shop-item .shop-item--image { grid-area: 1 / 1 / span 4; align-self: start; aspect-ratio: 1; }
+    & .shop-item .shop-item--image[style*=".png" i] { padding: 6px; }
+    & .shop-item .shop-item--body span.name { grid-column: 2; margin-top: 2px; }
+    & .shop-item .shop-item--description :is(.shop-item--top-description, .shop-item--bottom-description) { grid-column: 2; }
+    & .shop-item .shop-item--body .btn { grid-column: 2; align-self: end; }
+    & .modal-v2 .modal-dialog { margin: 24px 14px; padding: 20px; }
+  }
+}
+
+/* Détails propres à certains styles, les mêmes que pour les cartes des autres pages. Les réglages « Cartes » de la personne passent devant. */
+html.i42.i42.i42.i42.i42:not([data-i42-tune*="cards-"]) {
+  &:is([data-i42-look="ligne"], [data-i42-look="suisse"]) .shop-item { padding-inline: 0; border-top: 1px solid var(--i-soft) !important; }
+  &[data-i42-look="suisse"] .shop-item { border-top: 4px solid var(--i-ink) !important; }
+  &[data-i42-look="console"] .shop-item { outline: 1px dashed var(--l-dash); outline-offset: -1px; }
+  &[data-i42-look="billet"] .shop-item {
+    --n: 13px; background:
+      radial-gradient(circle at 0 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 0 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 100% / 51% 51% no-repeat !important;
+  }
+}

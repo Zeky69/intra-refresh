@@ -35,6 +35,19 @@
   const nameOf = (item) => optionsOf(item).label || defOf(item.id).name;
   const known = (list) => (Array.isArray(list) ? list.filter((item) => item && defOf(item.id) && (defOf(item.id).pages ?? [page]).includes(page)) : null);
 
+  // Ta disposition ne vaut que sur ton accueil et ton profil. Celui de quelqu'un d'autre a la sienne, ou celle par défaut, et ne se personnalise pas.
+  const ME = "intra-refresh-me"; // ton login, connu avant que la barre du haut soit là
+  const owner = page === "profile" ? location.pathname.split("/")[2].toLowerCase() : "";
+  const mine = I42.mine = () => {
+    if (!owner) return true;
+    let last = "";
+    try { last = JSON.parse(localStorage.getItem(ME)) ?? ""; } catch {}
+    const me = I42.myLogin().toLowerCase();
+    if (me && last !== me) try { localStorage.setItem(ME, JSON.stringify(me)); } catch {}
+    return (me || last) === owner;
+  };
+  const shownItems = () => edit?.items ?? (guest ? guest.items : mine() ? saved : null);
+
   function container() { return $(".container-item.profile-item")?.parentElement ?? null; }
   // Une carte masquée depuis le popup reste masquée.
   const switchedOff = (id) => (typeOf(id) === "logtime" && !I42.state.calendar) || (typeOf(id) === "skills" && page === "profile" && !I42.state.skills);
@@ -182,7 +195,7 @@
   function render() {
     const root = container();
     if (!root) return;
-    const list = edit?.items ?? (guest ? guest.items : saved);
+    const list = shownItems();
     if (!list || !I42.state.on) return clear(root);
     root.classList.add("i42-board");
 
@@ -311,6 +324,7 @@
   // Bouton « Customize » dans la barre du haut.
   function addButton() {
     const nav = $(".main-navbar-user-nav");
+    if (!mine()) return $(".i42-customize")?.remove();
     if (!nav || !container() || $(".i42-customize", nav)) return;
     nav.prepend(button("i42-customize", [icon("grid")], () => (edit ? leave(true) : enter()), "Customize this page"));
   }
@@ -359,7 +373,7 @@
 
   function enter() {
     const root = container();
-    if (edit || !root || !I42.state.on) return;
+    if (edit || !root || !I42.state.on || !mine()) return;
     if (guest) { I42.setGuest(null); I42.guestLeft?.(); } // on personnalise toujours sa propre vue
     const items = saved ? copy(saved) : measure();
     edit = { items, worn: JSON.stringify(skin()), start: JSON.stringify(items), pristine: saved ? null : JSON.stringify(items), undo: [], redo: [], selected: "", mode: "", settings: {} };
@@ -423,7 +437,7 @@
 
   // ---------- Historique ----------
   // Style du site porté en ce moment. Il fait partie de l'historique, comme les cartes.
-  const skin = () => ({ look: I42.state.look, shade: I42.state.shade });
+  const skin = () => Object.fromEntries(Object.keys(I42.SKIN).map((key) => [key, I42.state[key]]));
   const snapshot = () => JSON.stringify([edit.items, skin()]);
   function commit(items, tag = "") {
     if (JSON.stringify(items) === JSON.stringify(edit.items)) return;
@@ -1040,35 +1054,113 @@
     }))];
   }
   // ---------- Style du site ----------
-  function wear(change) {
-    if (Object.entries(change).every(([key, value]) => I42.state[key] === value)) return;
-    edit.undo.push(snapshot());
-    Object.assign(edit, { tag: "", redo: [] });
+  // tag : les pas d'un même curseur ne comptent que pour une annulation, et ne redessinent pas le panneau sous la souris.
+  function wear(change, tag = "") {
+    if (Object.entries(change).every(([key, value]) => JSON.stringify(I42.state[key]) === JSON.stringify(value))) return;
+    if (!tag || tag !== edit.tag || Date.now() - edit.at > 1500) edit.undo.push(snapshot());
+    Object.assign(edit, { tag, at: Date.now(), redo: [] });
     I42.wear(change);
     drawBar();
-    drawPanel();
+    if (!tag) drawPanel();
+  }
+  const COLORS = [["#d4d4d8", "Neutral"], ["#3b82e0", "Blue"], ["#e0574f", "Red"], ["#e08a2e", "Orange"], ["#3fa65a", "Green"], ["#d1579b", "Pink"]];
+  function pick(key, label, options, value, set) {
+    const group = h("div", `i42-choice${options.length > 4 ? " many" : ""}`, options.map(([v, text]) => {
+      const node = button("", text, () => set(v));
+      node.setAttribute("aria-pressed", String(v === value));
+      node.dataset.key = `${key}-${v}`;
+      return node;
+    }));
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", label);
+    return h("div", "i42-field", [h("span", "", label), group]);
+  }
+  function slide(key, label, { min, max, value, text }, set) {
+    const range = Object.assign(h("input", ""), { type: "range", min, max, value, id: `i42-tune-${key}` });
+    range.dataset.key = key;
+    const shown = h("span", "", text(null));
+    range.addEventListener("input", () => { shown.textContent = text(Number(range.value)); set(Number(range.value)); });
+    range.addEventListener("change", () => drawPanel());
+    const name = h("label", "", label);
+    name.htmlFor = range.id;
+    return h("div", "i42-field", [h("div", "i42-field row", [name, shown]), range]);
+  }
+  function colours(key, label, first, value, set) {
+    const dots = [first, ...COLORS].map(([v, text]) => {
+      const dot = button("", "", () => set(v), text);
+      dot.setAttribute("aria-pressed", String(v === value));
+      dot.dataset.key = `${key}-${v}`;
+      dot.style.setProperty("--c", v.startsWith("#") ? v : "var(--i-seed)");
+      return dot;
+    });
+    const custom = Object.assign(h("input", ""), { type: "color", value: value.startsWith("#") ? value : "#7c9cf0" });
+    custom.setAttribute("aria-label", `${label}: another colour`);
+    custom.dataset.key = `${key}-custom`;
+    custom.addEventListener("input", () => set(custom.value, key));
+    return h("div", "i42-field", [h("span", "", label), h("div", "i42-dots", [...dots, custom])]);
   }
   function looks() {
     const { LOOKS, MINI } = { LOOKS: globalThis.I42_LOOKS, MINI: globalThis.I42_MINI };
     const { look, shade } = I42.state;
     const now = LOOKS[look] ? look : "";
     const light = html.classList.contains("i42-light");
+    const tabs = h("div", "i42-choice i42-tabs", [["", "Styles"], ["adjust", "Adjust"]].map(([tab, name]) => {
+      const node = button("", name, () => { edit.tab = tab; panel.scrollTop = 0; drawPanel(); });
+      node.setAttribute("aria-pressed", String((edit.tab ?? "") === tab));
+      node.dataset.key = `tab-${tab}`;
+      return node;
+    }));
+    if (edit.tab === "adjust") return [tabs, ...adjust(now)];
     const grid = h("div", "i42-styles i42-looks", Object.entries(LOOKS).map(([key, { en, shade: own }]) => {
-      const node = button("", [MINI(key, key === now ? light : own === "light"), h("span", "", en)], () => { wear({ look: key, shade: "" }); say(`${en} style.`); });
+      const node = button("", [MINI(key, key === now ? light : own === "light"), h("span", "", en)], () => { wear({ look: key, shade: shade === "system" ? shade : "" }); say(`${en} style.`); });
       node.setAttribute("aria-pressed", String(key === now));
       node.dataset.key = `look-${key}`;
       return node;
     }));
-    const choice = h("div", "i42-choice", [["dark", "Dark"], ["light", "Light"]].map(([value, name]) => {
-      const node = button("", name, () => wear({ shade: value === LOOKS[now].shade ? "" : value }));
-      node.setAttribute("aria-pressed", String((shade || LOOKS[now].shade) === value));
-      node.dataset.key = `shade-${value}`;
-      return node;
-    }));
     return [
+      tabs,
       h("p", "i42-note", now ? `${LOOKS[now].hint}. Your cards stay where they are.` : "Changes the look of the whole site. Your cards stay where they are."),
-      ...(now ? [section("Brightness", [choice])] : []),
-      section("Style", [grid]),
+      grid,
+    ];
+  }
+  // Réglages du style porté. Chaque style garde les siens.
+  function adjust(now) {
+    const { LOOKS, TUNES } = { LOOKS: globalThis.I42_LOOKS, TUNES: globalThis.I42_TUNES };
+    const { state } = I42;
+    const slot = now || "base";
+    const tune = state.tunes?.[slot] ?? {};
+    const set = (change, tag) => {
+      const next = { ...(I42.state.tunes?.[slot] ?? {}), ...change };
+      for (const key in next) if (next[key] === "" || next[key] === undefined || (key === "tint" && !next[key])) delete next[key];
+      const tunes = { ...I42.state.tunes, [slot]: next };
+      if (!Object.keys(next).length) delete tunes[slot];
+      wear({ tunes }, tag);
+    };
+    const list = (keys) => TUNES.filter(({ key }) => keys.includes(key)).map(({ key, en, options }) => pick(key, en, options.map(([v, , text]) => [v, text]), tune[key] ?? "", (v) => set({ [key]: v })));
+    const bright = now
+      ? pick("shade", "Brightness", [["dark", "Dark"], ["light", "Light"], ["system", "System"]], state.shade || LOOKS[now].shade, (v) => wear({ shade: v === LOOKS[now].shade ? "" : v }))
+      : pick("theme", "Brightness", [["dark", "Black"], ["gray", "Grey"], ["light", "Light"], ["system", "System"]], state.theme, (v) => wear({ theme: v }));
+    const corners = now
+      ? slide("r", "Corners", { min: 0, max: 32, value: tune.r ?? 14, text: (v) => (v ?? tune.r) === undefined ? "Style's own" : `${v ?? tune.r} px` }, (v) => set({ r: v }, "r"))
+      : slide("r", "Corners", { min: 0, max: 32, value: state.radius, text: (v) => `${v ?? state.radius} px` }, (v) => wear({ radius: v }, "r"));
+    const back = button("i42-wide", "Reset this style", () => { set(Object.fromEntries(Object.keys(tune).map((key) => [key, ""]))); say("This style is back to its own look."); });
+    back.dataset.key = "tune-reset";
+    back.disabled = !Object.keys(tune).length;
+    return [
+      h("p", "i42-note", `For the ${LOOKS[now].en} style. Each style keeps its own adjustments.`),
+      section("Colours", [
+        bright,
+        colours("accent", "Main colour", ["auto", "My coalition"], state.accent, (v, tag) => wear({ accent: v }, tag)),
+        ...(LOOKS[now].seeded ? [] : [
+          slide("tint", "Background tint", { min: 0, max: 100, value: tune.tint ?? 0, text: (v) => `${v ?? tune.tint ?? 0} %` }, (v) => set({ tint: v }, "tint")),
+          ...(tune.tint ? [colours("hue", "Tint colour", ["", "Same as the main colour"], tune.hue ?? "", (v, tag) => set({ hue: v }, tag))] : []),
+        ]),
+        ...list(["page"]),
+      ]),
+      section("Shapes", [...list(["cards"]), corners, pick("density", "Spacing", [["0.75", "Compact"], ["1", "Normal"], ["1.25", "Airy"]], state.density, (v) => wear({ density: v }))]),
+      section("Text", list(["text", "titles", "head", "weight"])),
+      section("Charts", list(["bars", "fill", "paint", "days"])),
+      h("div", "i42-end", [back]),
     ];
   }
 
@@ -1105,7 +1197,7 @@
   setTimeout(I42.refresh, 6100); // fin de l'attente des données
   setInterval(() => {
     if (document.hidden) return;
-    for (const item of edit?.items ?? saved ?? []) {
+    for (const item of shownItems() ?? []) {
       const def = defOf(item.id);
       const node = def.tick && widgets.get(item.id);
       const view = node && $(".i42-view", node);
@@ -1117,7 +1209,8 @@
 
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     if (message !== "customize") return;
-    reply(Boolean(container()));
+    const me = I42.myLogin();
+    reply(mine() ? Boolean(container()) : me && `/users/${encodeURIComponent(me)}`); // chez quelqu'un d'autre : le popup ouvre ton profil
     enter();
   });
   const fromLink = () => {

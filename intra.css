@@ -75,6 +75,11 @@ html.i42.i42.i42 {
   & hr { border-color: var(--i-line) !important; }
   & ::selection { background: color-mix(in srgb, var(--i-seed) 40%, transparent) !important; }
   & :focus-visible { outline: 2px solid var(--i-accent) !important; outline-offset: 2px; }
+  /* À la souris, aucun contour : il ne sert qu'à se repérer au clavier (content.js pose i42-keys). */
+  &.i42.i42.i42.i42:not(.i42-keys) :is(:focus, :focus-visible, .main-navbar .main-navbar-search .search-input:focus) { outline: none !important; }
+  &.i42.i42.i42.i42:not(.i42-keys) :is(input, textarea, select):focus { border-color: var(--i-line) !important; box-shadow: none !important; }
+  /* Deux lignes imbriquées dépassent la page de 15 px : on pouvait la faire glisser vers la droite. */
+  & .page-content > .row > .row { margin-right: 0 !important; margin-left: 0 !important; }
   & * { scrollbar-width: thin; scrollbar-color: var(--i-line) transparent; }
   & .text-muted, & .help-block, & small { color: var(--i-soft) !important; }
   & .text-success { color: var(--i-good) !important; }

@@ -1,10 +1,11 @@
-/* Styles du site : quatorze apparences au choix. Rien ici ne touche à la place des cartes.
+/* Styles du site : dix-sept apparences au choix. Rien ici ne touche à la place des cartes.
    Sans attribut data-i42-look sur <html>, aucune de ces règles ne s'applique : le style de base reste celui d'intra.css.
 
    1. Chaque style donne ses valeurs (--i-* : couleurs de base ; --l-* : formes), en sombre puis en clair.
       Les mêmes valeurs servent aux vignettes (.i42-mini) du popup et de « Customize ».
    2. Les règles communes appliquent ces valeurs aux cartes, barres, anneaux, boutons…
-   3. Les détails propres à un seul style. */
+   3. Les détails propres à un seul style.
+   4. Les réglages de la personne, par-dessus le style. */
 
 /* ====================================================================== 1. Valeurs ====================================================================== */
 
@@ -201,6 +202,39 @@
   --i-bg: #f1f1ef; --i-card: #fff; --i-raise: #e6e6e4; --i-line: #dcdcd9; --i-soft: #5c5c5a; --i-ink: #0c0c0c; --l-dot: #cfcfcb; --l-shadow: inset 0 0 0 1px #dfdfdc; --l-edge: inset 0 0 0 1px #dfdfdc; --l-track: #d3d3cf; --l-ring-track: #d3d3cf; --l-day: #efefed; --l-item: #c2c2be;
 }
 
+/* Graphite : des gris calmes, des filets fins, de petits titres. */
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="graphite"] {
+  --i-bg: #08090a; --i-card: #101113; --i-raise: #1f2124; --i-line: #26282c; --i-soft: #9da0a8; --i-ink: #f3f4f6; --i-radius: 10px;
+  --l-shadow: inset 0 0 0 1px var(--i-line), inset 0 1px 0 rgb(255 255 255 / .05); --l-head: 15px; --l-head-w: 600; --l-num-w: 600; --l-space: -.012em; --l-title: 19px; --l-ring: 36px;
+  --l-bar-h: 4px; --l-bar-r: 4px; --l-ring-w: 3; --l-ring-on-w: 4; --l-top: transparent; --l-top-on: var(--i-raise); --l-top-r: 8px; --l-nav: var(--i-raise); --l-nav-r: 8px;
+  --l-day: #17191b; --l-day-r: 4px; --l-item: #1c1e21; --l-photo-r: 10px; --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink); --l-chip-r: 6px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="graphite"].i42-light { --i-bg: #f8f8f9; --i-card: #fff; --i-raise: #eeeff1; --i-line: #e2e3e7; --i-soft: #5d606a; --i-ink: #16171a; --l-shadow: inset 0 0 0 1px var(--i-line), 0 1px 2px rgb(20 22 28 / .05); --l-day: #f0f1f3; --l-item: #ececef; }
+
+/* Papier : une page chaude, des titres de livre, des couleurs adoucies. */
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="papier"] {
+  --i-bg: #17140f; --i-card: #201c16; --i-raise: #322c23; --i-line: #3c352a; --i-soft: #b8ad98; --i-ink: #f2ecdf; --i-radius: 12px; --i-accent: oklch(from var(--i-seed) .78 min(c, .085) h);
+  --l-font: ui-serif, "New York", "Iowan Old Style", Georgia, serif; --l-head: 20px; --l-head-w: 600; --l-num-w: 500; --l-space: -.012em; --l-title: 25px; --l-ring: 44px; --l-shadow: inset 0 0 0 1px var(--i-line);
+  --l-bar-h: 6px; --l-bar-r: 6px; --l-ring-w: 4; --l-ring-on-w: 6; --l-top: var(--i-card); --l-top-r: 10px; --l-nav: var(--i-raise); --l-day: #2a251d; --l-photo-r: 10px; --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink); --l-chip-r: 8px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="papier"].i42-light {
+  --i-bg: #f1ece1; --i-card: #fbf8f1; --i-raise: #e9e2d3; --i-line: #ddd4c1; --i-soft: #665d4c; --i-ink: #28231a; --i-good: #2d6a3f; --i-bad: #a3312c; --i-accent: oklch(from var(--i-seed) min(l, .46) min(c, .09) h); --l-day: #f0eadd;
+  --l-shadow: inset 0 0 0 1px var(--i-line), 0 2px 5px -2px rgb(80 62 28 / .14);
+}
+
+/* Encre : une seule encre, des contours nets, aucune couleur. */
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="encre"] {
+  --i-bg: #131312; --i-card: #131312; --i-raise: #30302d; --i-line: #55554f; --i-soft: #b5b5ad; --i-ink: #eeeee6; --i-radius: 8px; --i-accent: var(--i-ink); --i-on-accent: var(--i-bg);
+  --l-shadow: inset 0 0 0 1.5px var(--i-ink); --l-edge: inset 0 0 0 1.5px var(--i-ink); --l-head: 17px; --l-head-w: 700; --l-num-w: 700; --l-title: 23px; --l-ring: 42px;
+  --l-bar-h: 11px; --l-bar-r: 11px; --l-bar-pad: 3px; --l-track: transparent; --l-bar-shadow: inset 0 0 0 1.5px var(--i-ink); --l-ring-w: 1.5; --l-ring-on-w: 7; --l-ring-track: var(--i-ink); --l-ring-cap: butt;
+  --l-top: transparent; --l-top-border: 1.5px solid var(--i-ink); --l-top-r: 8px; --l-nav: var(--i-ink); --l-nav-ink: var(--i-bg); --l-nav-r: 8px;
+  --l-day: transparent; --l-day-shadow: inset 0 0 0 1px var(--i-line); --l-day-r: 3px; --l-photo-r: 8px; --l-chip: transparent; --l-chip-ink: var(--i-ink); --l-chip-shadow: inset 0 0 0 1.5px var(--i-ink); --l-chip-r: 8px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini)[data-i42-look="encre"].i42-light { --i-bg: #edede7; --i-card: #edede7; --i-raise: #d6d6cd; --i-line: #a2a298; --i-soft: #4d4d47; --i-ink: #161614; }
+
+/* Style d'origine réglé : les règles communes lui rendent sa bordure. */
+html.i42.i42.i42.i42[data-i42-look="base"] { --l-shadow: inset 0 0 0 1px var(--i-line); --l-head: 16px; --l-head-w: 650; --l-space: -.012em; }
+
 /* ====================================================================== 2. Règles communes ====================================================================== */
 html.i42.i42.i42.i42.i42[data-i42-look] {
   background: var(--l-page, var(--i-bg)) !important;
@@ -249,7 +283,7 @@ html.i42.i42.i42.i42.i42[data-i42-look] {
   & :is(.i42-customize:hover, .i42-guest:hover, .main-navbar-user-nav .user-action:hover, .main-navbar-user-nav > .dropdown:is(:hover, .open) > a, .help-btn-wrapper .btn:hover) { background: var(--l-top-on, var(--i-raise)) !important; }
   &.i42-editing .i42-customize.i42-customize.i42-customize.i42-customize { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
   & .main-navbar .main-navbar-search .search-input { background: var(--l-search, var(--l-top, var(--i-card))) !important; box-shadow: var(--l-search-shadow, var(--l-top-shadow, none)) !important; }
-  & .main-navbar .main-navbar-search .search-input:focus { outline: 2px solid var(--i-accent) !important; outline-offset: 1px; }
+  & .main-navbar .main-navbar-search .search-input:focus-visible { outline: 2px solid var(--i-accent) !important; outline-offset: 1px; }
   & .main-left-navbar li a:not(.active, :hover) { color: var(--l-side, var(--i-soft)) !important; }
   & .main-left-navbar li a.active { color: var(--l-nav-ink, var(--i-accent)) !important; }
   & .main-left-navbar li a.active::after { inset: var(--l-nav-inset, 9px); border: var(--l-nav-border, 0); border-radius: var(--l-nav-r, var(--i-r)) !important; background: var(--l-nav, var(--i-raise)) !important; box-shadow: var(--l-nav-shadow, none); }
@@ -454,6 +488,113 @@ html.i42.i42.i42.i42.i42[data-i42-look="matrice"] {
   &.i42-light [data-i42-block="agenda"] .event-left { color: color-mix(in oklab, currentcolor 78%, #000); }
   & .v-tiles > * { border-radius: 20px; background: color-mix(in oklab, var(--i-raise) 50%, var(--i-card)); }
   & .v-tiles i { border-radius: 50%; background: var(--i-ink); color: var(--i-bg); }
+}
+
+html.i42.i42.i42.i42.i42[data-i42-look="base"] {
+  & .v-photo:not(.w-banner *) { border-radius: 50% !important; }
+  & [data-i42-block="expertises"] .note-title .btn { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & .i42-skills div { height: var(--l-bar-h, 6px) !important; }
+}
+
+html.i42.i42.i42.i42.i42[data-i42-look="encre"] {
+  & .profile-banner .i42-line { --l-fill: #fff; --l-bar-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75); }
+  & [data-i42-block="agenda"] .event-left { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left > * { color: var(--i-ink) !important; }
+  & .v-tiles > * { background: transparent; box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & .i42-days span.today.today { box-shadow: inset 0 0 0 2px var(--i-ink); }
+}
+
+/* ====================================================================== 4. Réglages ======================================================================
+   Posés par la personne sur le style qu'elle porte (looks.js, I42_TUNES) : des mots dans data-i42-tune sur <html>.
+   La classe est répétée pour passer devant les détails de chaque style. Une carte qui a son propre fond ou sa propre couleur les garde. */
+html.i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
+  --t-card: var(--i-card); --t-ground: var(--i-bg);
+  /* Styles dont les cartes ont la couleur de la page : un fond plein doit s'en détacher. */
+  &:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"], [data-i42-look="encre"]) { --t-card: color-mix(in oklab, var(--i-ink) 6%, var(--i-card)); }
+
+  /* Teinte du fond : la clarté change peu, le texte reste lisible. */
+  &[data-i42-tune~="tint"] {
+    --t-mix: oklch(from var(--t-hue, var(--i-seed)) .27 min(c, .085) h);
+    --t-ground: color-mix(in oklab, var(--t-mix) calc(var(--t-tint) * .62), var(--i-bg)); --t-card: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .05) c h) calc(var(--t-tint) * .8), var(--i-card));
+    --t-raise: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .13) c h) calc(var(--t-tint) * .8), var(--i-raise)); --t-line: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .17) c h) calc(var(--t-tint) * .8), var(--i-line));
+    background: var(--t-ground) !important;
+    & body { --i-bg: var(--t-ground); --i-card: var(--t-card); --i-raise: var(--t-raise); --i-line: var(--t-line); --l-day: color-mix(in oklab, var(--t-raise) 55%, var(--t-card)); --l-month: var(--t-card); }
+    &:is([data-i42-look="relief"], [data-i42-look="appareil"]) body { --l-card: linear-gradient(180deg, color-mix(in oklab, var(--t-card) 95%, #fff), color-mix(in oklab, var(--t-card) 96%, #000)); --l-item: var(--t-line);
+      --l-key: linear-gradient(180deg, color-mix(in oklab, var(--t-raise) 94%, #fff), var(--t-raise)); --l-key-on: linear-gradient(180deg, color-mix(in oklab, var(--t-raise) 88%, #fff), color-mix(in oklab, var(--t-raise) 95%, #fff));
+      --l-groove: color-mix(in oklab, var(--t-ground) 72%, #000); --l-top: var(--l-key); --l-top-on: var(--l-key-on); --l-chip: var(--l-key); --l-search: var(--l-groove); --l-nav: var(--l-groove); --l-track: var(--l-groove); --l-ring-track: var(--l-groove);
+    }
+    &.i42-light:is([data-i42-look="relief"], [data-i42-look="appareil"]) body { --l-groove: color-mix(in oklab, var(--t-raise) 92%, #000); }
+    &.i42-light[data-i42-look="appareil"] body { --l-track: #1a1e20; --l-ring-track: #1a1e20; }
+    &[data-i42-look="matrice"] { background: radial-gradient(circle, var(--t-line) 1px, transparent 1.4px) 0 0 / 14px 14px, var(--t-ground) !important; }
+  }
+  &.i42-light[data-i42-tune~="tint"] {
+    --t-mix: oklch(from var(--t-hue, var(--i-seed)) .9 min(c, .055) h);
+    --t-card: color-mix(in oklab, oklch(from var(--t-mix) .965 calc(c * .45) h) calc(var(--t-tint) * .8), var(--i-card)); --t-raise: color-mix(in oklab, oklch(from var(--t-mix) .86 c h) calc(var(--t-tint) * .8), var(--i-raise)); --t-line: color-mix(in oklab, oklch(from var(--t-mix) .81 c h) calc(var(--t-tint) * .8), var(--i-line));
+  }
+
+  /* Fond de page */
+  --t-trace: color-mix(in oklab, var(--i-ink) 8%, var(--t-ground));
+  &[data-i42-tune~="page-plain"] { background: var(--t-ground) !important; }
+  &[data-i42-tune~="page-gradient"] { background: linear-gradient(165deg in oklab, color-mix(in oklab, var(--t-hue, var(--i-seed)) 24%, var(--t-ground)), var(--t-ground) 72%) fixed, var(--t-ground) !important; }
+  &[data-i42-tune~="page-dots"] { background: radial-gradient(circle, color-mix(in oklab, var(--i-ink) 17%, var(--t-ground)) 1px, transparent 1.4px) 0 0 / 16px 16px, var(--t-ground) !important; }
+  &[data-i42-tune~="page-grid"] { background: linear-gradient(var(--t-trace) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, var(--t-trace) 1px, transparent 1px) 0 0 / 24px 24px, var(--t-ground) !important; }
+  &[data-i42-tune~="page-lines"] { background: linear-gradient(var(--t-trace) 1px, transparent 1px) 0 0 / 100% 28px, var(--t-ground) !important; }
+
+  /* Cartes */
+  &:is([data-i42-tune~="cards-flat"], [data-i42-tune~="cards-line"], [data-i42-tune~="cards-bold"], [data-i42-tune~="cards-float"], [data-i42-tune~="cards-clear"]) {
+    & :is(.container-inner-item.boxed, .scale-div, .i42-track.i42-track.i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { border-top: 0 !important; outline: 0; background: var(--t-face) !important; box-shadow: var(--t-edge) !important; }
+    &:is([data-i42-look="ligne"], [data-i42-look="suisse"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { padding-inline: 24px !important; }
+    & .container-item:not(.profile-item, .scale-team-container) { box-shadow: var(--t-edge) !important; }
+  }
+  &[data-i42-tune~="cards-flat"] { --t-edge: none; }
+  &[data-i42-tune~="cards-line"] { --t-edge: inset 0 0 0 1px color-mix(in oklab, var(--i-ink) 20%, var(--t-card)); }
+  &[data-i42-tune~="cards-bold"] { --t-edge: inset 0 0 0 3px color-mix(in oklab, var(--i-ink) 28%, var(--t-card)); }
+  &[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -10px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .05); }
+  &.i42-light[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(20 24 34 / .08), 0 12px 28px -10px rgb(20 24 34 / .24); }
+  &[data-i42-tune~="cards-clear"] { --t-edge: none; }
+  & :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: var(--i-card); }
+  &:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"], [data-i42-look="encre"]) :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: var(--t-card); }
+  &[data-i42-tune~="cards-clear"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: transparent; --l-month: var(--i-bg); }
+
+  /* Arrondis : valeur libre, posée dans --i-radius par content.js */
+  &[data-i42-tune~="r"] {
+    --l-r: var(--i-radius); --l-top-r: min(var(--i-radius), 20px); --l-nav-r: min(var(--i-radius), 20px); --l-chip-r: calc(var(--i-radius) * .7); --l-photo-r: calc(var(--i-radius) * 1.1);
+    & :is(.v-tiles > *, [data-i42-block="agenda"] .event-left) { border-radius: var(--i-r) !important; }
+    &:is([data-i42-look="ligne"], [data-i42-look="suisse"]) { --l-top-r: 0px; --l-nav-r: 0px; --l-chip-r: 0px; } /* ces boutons sont de simples traits */
+  }
+
+  /* Texte */
+  &[data-i42-tune~="text-grotesk"] { --i-font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  &[data-i42-tune~="text-system"] { --i-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  &[data-i42-tune~="text-serif"] { --i-font: ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif", serif; }
+  &[data-i42-tune~="text-mono"] { --i-font: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  &[data-i42-tune~="titles-grotesk"] { --l-font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  &[data-i42-tune~="titles-system"] { --l-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  &[data-i42-tune~="titles-serif"] { --l-font: ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif", serif; }
+  &[data-i42-tune~="titles-mono"] { --l-font: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  &[data-i42-tune~="head-small"] { --l-head: 14px; --l-title: 17px; --l-ring: 32px; }
+  &[data-i42-tune~="head-big"] { --l-head: 20px; --l-title: 26px; --l-ring: 44px; }
+  &[data-i42-tune~="head-huge"] { --l-head: 24px; --l-title: 31px; --l-ring: 52px; }
+  &[data-i42-tune~="weight-light"] { --l-head-w: 400; --l-num-w: 400; }
+  &[data-i42-tune~="weight-medium"] { --l-head-w: 550; --l-num-w: 550; }
+  &[data-i42-tune~="weight-bold"] { --l-head-w: 800; --l-num-w: 800; }
+
+  /* Barres, anneaux, calendrier */
+  &[data-i42-tune~="bars-thin"] { --l-bar-h: 3px; --l-bar-pad: 0; --l-ring-w: 2; --l-ring-on-w: 3; }
+  &[data-i42-tune~="bars-medium"] { --l-bar-h: 8px; --l-bar-pad: 0; --l-ring-w: 6; --l-ring-on-w: 6; }
+  &[data-i42-tune~="bars-thick"] { --l-bar-h: 16px; --l-bar-pad: 0; --l-ring-w: 11; --l-ring-on-w: 11; }
+  &:is([data-i42-tune~="bars-thin"], [data-i42-tune~="bars-medium"], [data-i42-tune~="bars-thick"]) .i42-track .i42-step > i { height: var(--l-bar-h) !important; }
+  &[data-i42-tune~="fill-solid"] { --l-bar-mask: none; --l-fill-mask: none; --l-ring-mask: none; }
+  &[data-i42-tune~="fill-segments"] { --l-bar-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px); --l-fill-mask: none; --l-ring-mask: repeating-conic-gradient(#000 0 6deg, transparent 6deg 10deg); --l-ring-cap: butt; }
+  &[data-i42-tune~="fill-stripes"] { --l-bar-mask: none; --l-fill-mask: repeating-linear-gradient(135deg, #000 0 3px, transparent 3px 6px); --l-ring-mask: none; }
+  &[data-i42-tune~="fill-dots"] { --l-ring-mask: repeating-conic-gradient(#000 0 3.5deg, transparent 3.5deg 9deg); --l-ring-cap: butt; --l-fill-mask: none; }
+  &[data-i42-tune~="fill-dots"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) { padding: 0; -webkit-mask: radial-gradient(circle closest-side, #000 82%, transparent) 0 0 / var(--l-bar-h, 8px) var(--l-bar-h, 8px) repeat-x; mask: radial-gradient(circle closest-side, #000 82%, transparent) 0 0 / var(--l-bar-h, 8px) var(--l-bar-h, 8px) repeat-x; }
+  &[data-i42-tune~="paint-accent"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *) { --l-fill: var(--i-accent); --l-ring-on: var(--i-accent); }
+  &[data-i42-tune~="paint-ink"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *) { --l-fill: var(--i-ink); --l-ring-on: var(--i-ink); }
+  &[data-i42-tune~="paint-gradient"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *) { --l-fill: linear-gradient(90deg, var(--i-accent), oklch(from var(--i-accent) l max(c, .09) calc(h + 75))); --l-ring-on: var(--i-accent); }
+  &[data-i42-tune~="days-square"] { --l-day-r: 0px; }
+  &[data-i42-tune~="days-soft"] { --l-day-r: 6px; }
+  &[data-i42-tune~="days-round"] { --l-day-r: 50%; }
 }
 
 /* Le fond choisi pour une carte dans « Customize » passe devant le style. */

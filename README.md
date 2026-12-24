@@ -40,10 +40,13 @@
 
 ## Fonctionnalités
 
-- **15 styles complets** : *D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice* — en mode sombre ou clair.
+- **18 styles complets** : *D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre* — en mode sombre ou clair.
+- **Chaque style se règle** : cartes, fond de page, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages.
 - **Page entièrement personnalisable** : réorganise, redimensionne et ajoute des cartes (bannière, milestones, projets, logtime calendar, compétences, notes, tâches, compte à rebours, liens rapides, amis…).
 - **Couleur de coalition ou sur mesure** : adapte automatiquement l'accent à ta coalition ou choisis ta propre couleur, les arrondis et la densité.
-- **Clusters & projets améliorés** : vue clusters modernisée et infos projets enrichies directement sur l'intra.
+- **Clusters & projets améliorés** : vue clusters modernisée, avec le choix du campus, et infos projets enrichies directement sur l'intra.
+- **Holy Graph redessiné** : le tronc commun suit ta version du cursus (nouvelle ou ancienne), liens identiques au site, projets autour espacés pour ne jamais se toucher, le nom des projets reste affiché à tous les zooms, avec recherche, filtres par état et détails de chaque projet. « Customize graph » règle son apparence : noms dedans ou dehors, icônes ou notes, couleurs par branche, anneaux, tailles, fond et couleur des projets faits.
+- **E-learning, boutique, FAQ et articles** : vignettes et cartes nettes, textes lisibles, étiquettes qui ne cachent plus les images.
 - **Synchronisation & profils publics (42beauty)** : connecte-toi avec 42 pour retrouver ta mise en page sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres étudiants *(tes notes, tâches et amis restent toujours privés)*.
 - **Mises à jour automatiques** : notification directe dans la popup avec badge `MAJ` dès qu'une nouvelle release sort, et mise à jour auto native via `.crx` sur Linux / Chromium.
 

@@ -1,4 +1,4 @@
-// Sur l'accueil et les profils : réveille la synchronisation, et affiche le style des personnes qui partagent le leur.
+// Sur l'accueil et les profils : réveille la synchronisation, et affiche le style des personnes qui partagent le leur, ou celui par défaut.
 (() => {
   const I42 = globalThis.I42;
   if (!I42) return;
@@ -10,10 +10,15 @@
   const login = location.pathname.match(/^\/users\/([\w-]+)\/?$/)?.[1]?.toLowerCase();
   if (!login || !I42.setGuest) return;
   const CACHE = "intra-refresh-guests"; // copie lue avant le premier affichage, pour ne pas voir la page changer de style
-  const ME = "intra-refresh-me";
+  const SEEING = "intra-refresh-seeing"; // dernière réponse : le style des autres est-il affiché ?
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
-  const clean = (profile) => profile && { ...globalThis.I42_CLEAN.cleanProfile(profile), login };
+  const PLAIN = { login, items: null, skin: I42.SKIN, plain: true }; // personne sans style partagé : la vue par défaut, pas la tienne
+  function clean(found) {
+    if (!found) return PLAIN;
+    const { items, skin: { tune, ...skin } } = globalThis.I42_CLEAN.cleanProfile(found);
+    return { login, items, skin: { ...skin, tunes: tune ? { [skin.look || "base"]: tune } : {} } };
+  }
   let profile = null;
   let shown = false;
   let ended = false;
@@ -27,7 +32,7 @@
   function chip() {
     const nav = document.querySelector(".main-navbar-user-nav");
     let node = document.querySelector(".i42-guest");
-    if (!profile) return node?.remove();
+    if (!profile || (profile.plain && I42.plainSkin())) return node?.remove(); // rien à comparer
     if (!nav) return;
     if (!node) {
       node = I42.el("button", "i42-guest", "");
@@ -35,9 +40,9 @@
       node.addEventListener("click", () => show(!shown));
       nav.prepend(node);
     }
-    const name = shown ? `${login}'s style` : "Your style";
+    const name = !shown ? "Your style" : profile.plain ? "Default style" : `${login}'s style`;
     if (node.textContent !== name) node.textContent = name;
-    node.title = shown ? "Show this profile with your own style" : `Show the style chosen by ${login}`;
+    node.title = shown ? "Show this profile with your own style" : profile.plain ? "Show this profile with the default style" : `Show the style chosen by ${login}`;
     node.setAttribute("aria-label", `${name}. ${node.title}`);
   }
   function learn(next) {
@@ -45,21 +50,21 @@
     profile = next;
     if (!same) show(Boolean(profile)); else chip();
   }
-  function isMe() {
-    const me = I42.myLogin().toLowerCase();
-    if (me && read(ME) !== me) write(ME, me);
-    return (me || read(ME)) === login;
-  }
-  function start() {
-    if (ended || I42.state.seeOthers === false || I42.state.on === false || isMe()) return;
-    const kept = read(CACHE)?.[login];
-    if (kept) learn(clean(kept));
-    send({ i42: "profile", login }).then((found) => {
-      if (ended || isMe()) return;
-      const rest = Object.entries(read(CACHE) ?? {}).filter(([name]) => name !== login).slice(-19);
-      write(CACHE, Object.fromEntries(found ? [...rest, [login, found]] : rest));
-      learn(clean(found));
-    });
+  const isMe = I42.mine;
+  async function start() {
+    if (ended || isMe()) return;
+    // Avant la réponse : la dernière version connue, pour ne pas voir la page changer de style.
+    if (I42.state.seeOthers !== false && I42.state.on !== false && read(SEEING)) learn(clean(read(CACHE)?.[login]));
+    // Le réglage est relu par background.js : la copie locale peut être en retard.
+    const answer = await chrome.runtime.sendMessage({ i42: "profile", login }).catch(() => null);
+    if (!answer || answer.error || ended || isMe()) return; // pas de réponse : on garde ce qui est affiché
+    const seeing = Boolean(answer.value);
+    write(SEEING, seeing);
+    if (!seeing) return learn(null);
+    const found = answer.value.profile;
+    const rest = Object.entries(read(CACHE) ?? {}).filter(([name]) => name !== login).slice(-19);
+    write(CACHE, Object.fromEntries(found ? [...rest, [login, found]] : rest));
+    learn(clean(found));
   }
   start();
   document.addEventListener("DOMContentLoaded", () => { if (isMe() && profile) { ended = true; learn(null); } else chip(); });

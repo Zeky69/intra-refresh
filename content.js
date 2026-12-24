@@ -1,8 +1,9 @@
 // Pose les réglages (thème, accent) sur <html>. Tout le design est dans intra.css.
 (() => {
   // Mêmes valeurs par défaut que dans popup.js.
-  const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density: "1", track: true, calendar: true, skills: true, look: "", shade: "", seeOthers: true };
+  const DEFAULTS = { on: true, theme: "dark", accent: "auto", radius: 14, density: "1", track: true, calendar: true, skills: true, look: "", shade: "", tunes: {}, seeOthers: true };
   const LOOKS = globalThis.I42_LOOKS;
+  const TUNES = globalThis.I42_TUNES;
   const CACHE = "intra-refresh";
   const root = document.documentElement;
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
@@ -28,19 +29,43 @@
     dispatchEvent(new Event("resize"));
   }
 
+  // L'apparence par défaut, pour les personnes qui n'ont pas partagé de style.
+  const SKIN = Object.fromEntries(["look", "shade", "theme", "accent", "radius", "density", "tunes"].map((key) => [key, DEFAULTS[key]]));
+  const plainSkin = () => { const own = aside ?? state; return Object.keys(SKIN).every((key) => (key === "tunes" ? !Object.keys(own.tunes?.base ?? {}).length : own[key] === SKIN[key])); };
+  let theirs = null; // couleur de coalition de la personne affichée, lue dans sa bannière
+
+  // Réglages posés sur le style porté : des mots dans data-i42-tune, et trois valeurs libres.
+  function tuneOf(look) {
+    const tune = (state.on && state.tunes?.[look || "base"]) || {};
+    const words = TUNES.flatMap(({ key }) => (typeof tune[key] === "string" && tune[key] ? [`${key}-${tune[key]}`] : []));
+    const round = Boolean(look) && Number.isFinite(tune.r);
+    if (round) words.push("r");
+    const tint = tune.tint > 0 && !LOOKS[look]?.seeded;
+    if (tint) words.push("tint");
+    return { words, radius: round ? tune.r : null, tint: tint ? tune.tint : 0, hue: tint ? tune.hue ?? "" : "" };
+  }
+  const setVar = (name, value) => { if (value) root.style.setProperty(name, value); else root.style.removeProperty(name); };
+
   function apply() {
     // Un style du site (styles.css) a sa version sombre ou claire à lui ; le thème habituel revient avec le style d'origine.
     const look = state.on && LOOKS[state.look]?.shade ? state.look : "";
-    const theme = look ? state.shade || LOOKS[look].shade : state.theme === "system" ? (systemDark.matches ? "dark" : "light") : state.theme;
-    if (look) root.dataset.i42Look = look; else delete root.dataset.i42Look;
+    const wanted = look ? state.shade || LOOKS[look].shade : state.theme;
+    const theme = wanted === "system" ? (systemDark.matches ? "dark" : "light") : wanted;
+    const tune = tuneOf(look);
+    // « base » : le style d'origine, quand il est réglé. Les règles communes de styles.css lui donnent alors la même apparence.
+    const worn = look || (tune.words.length ? "base" : "");
+    if (worn) root.dataset.i42Look = worn; else delete root.dataset.i42Look;
+    if (tune.words.length) root.dataset.i42Tune = tune.words.join(" "); else delete root.dataset.i42Tune;
+    setVar("--t-tint", tune.tint ? `${tune.tint}%` : "");
+    setVar("--t-hue", tune.hue);
     root.classList.toggle("i42", state.on);
     root.classList.toggle("i42-light", state.on && theme === "light");
     root.classList.toggle("i42-gray", state.on && theme === "gray");
     root.classList.toggle("i42-no-logtime", !state.calendar);
     root.classList.toggle("i42-no-skills", !state.skills);
-    if (look) root.style.removeProperty("--i-radius"); else root.style.setProperty("--i-radius", `${state.radius}px`);
+    setVar("--i-radius", look ? tune.radius !== null && `${tune.radius}px` : `${state.radius}px`);
     root.style.setProperty("--i-d", state.density);
-    const accent = state.accent === "auto" ? state.coalition : state.accent;
+    const accent = state.accent === "auto" ? (guest ? theirs ?? state.coalition : state.coalition) : state.accent;
     if (accent) root.style.setProperty("--i-seed", accent);
     else root.style.removeProperty("--i-seed");
     try { localStorage.setItem(CACHE, JSON.stringify({ ...state, ...aside, timeline: null, timelines: {}, failed: false })); } catch {}
@@ -73,6 +98,9 @@
   });
 
   systemDark.addEventListener("change", apply);
+  // Contour du clavier : visible avec Tab ou les flèches, retiré dès qu'on clique.
+  addEventListener("keydown", (e) => { if (/^(Tab|Arrow|Home|End|F6)/.test(e.key) && !e.target.closest?.("input, textarea") || e.key === "Tab") root.classList.add("i42-keys"); }, true);
+  addEventListener("pointerdown", () => root.classList.remove("i42-keys"), true);
   document.addEventListener("visibilitychange", () => refreshTrack()); // profil ouvert dans un onglet en arrière-plan
 
   const myLogin = () => document.querySelector(".main-navbar-user-nav .dropdown > a > span")?.textContent.trim() ?? "";
@@ -95,12 +123,17 @@
   // La frise à montrer : la tienne, ou celle de la personne affichée.
   const shownTimeline = () => (onMyProfile() ? state.timeline : state.timelines[otherLogin()] ?? null);
 
+  const bannerColor = () => [...document.querySelectorAll(".profile-banner .coalition-span")].map((e) => e.style.color).find(Boolean);
   function readCoalition() {
+    if (guest && !onMyProfile()) {
+      const color = bannerColor() ?? (document.readyState === "loading" ? null : ""); // sans coalition : la couleur de départ
+      if (color !== null && color !== theirs) { theirs = color; apply(); }
+    }
     if (!onMyProfile()) return;
     // Ton campus : choisi d'avance dans le graphique des notes des projets (project.js).
     const campus = document.querySelector(".profile-infos-item .icon-location")?.parentElement.textContent.trim() ?? "";
     if (campus && campus.length < 40) chrome.storage.local.get({ campus: "" }, (local) => { if (local.campus !== campus) chrome.storage.local.set({ campus }); });
-    const color = [...document.querySelectorAll(".profile-banner .coalition-span")].map((e) => e.style.color).find(Boolean);
+    const color = bannerColor();
     if (!color || color === state.coalition) return;
     state.coalition = color;
     chrome.storage.local.set({ coalition: color });
@@ -170,7 +203,7 @@
     state, skills: null, logtime: null, readStats,
     // Essaie un style sans l'enregistrer (« Customize »).
     wear: (change) => { Object.assign(state, change); apply(); scan(); dispatchEvent(new Event("resize")); },
-    myLogin, onMyProfile, dressAs,
+    myLogin, onMyProfile, dressAs, SKIN, plainSkin,
     el: (...args) => el(...args),
     hours: (minutes) => hours(minutes),
     dayKey: (date) => dayKey(date),

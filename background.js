@@ -4,7 +4,7 @@ if (typeof importScripts === "function") importScripts("config.js", "clean.js");
 const FIREFOX = Boolean(chrome.runtime.getManifest().browser_specific_settings);
 const SERVER = globalThis.I42_SERVER;
 const REPO = globalThis.I42_REPO ?? "";
-const SETTINGS = ["on", "theme", "accent", "radius", "density", "track", "calendar", "skills", "look", "shade", "friendsCard", "seeOthers", "friends"];
+const SETTINGS = ["on", "theme", "accent", "radius", "density", "track", "calendar", "skills", "look", "shade", "tunes", "holy", "friendsCard", "seeOthers", "friends"];
 const BOARDS = ["board-home", "board-profile"];
 const KEYS = [...SETTINGS, ...BOARDS, "boardNotes"];
 const { sync, local } = chrome.storage;
@@ -13,7 +13,7 @@ const text = (value) => (value === undefined || value === null ? "null" : JSON.s
 // ---------- Outils ----------
 async function ask(method, path, { token, body } = {}) {
   const response = await fetch(SERVER + path, {
-    method, credentials: "omit", signal: AbortSignal.timeout(15000),
+    method, credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(15000),
     headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), ...(body ? { "content-type": "application/json" } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
@@ -61,7 +61,9 @@ async function syncNow() {
     const values = await current();
     const seen = account.seen ?? {};
     const changes = Object.fromEntries(KEYS.filter((key) => text(values[key]) !== (seen[key] ?? "null")).map((key) => [key, values[key] ?? null]));
-    const answer = await ask("POST", "/api/sync", { token: account.token, body: { since: account.rev ?? 0, changes } });
+    const push = () => ask("POST", "/api/sync", { token: account.token, body: { since: account.rev ?? 0, changes } });
+    // Un serveur plus ancien refuse un réglage qu'il ne connaît pas : le reste part quand même, celui-ci plus tard.
+    const answer = await push().catch((error) => { if (error.status !== 400 || !("tunes" in changes || "holy" in changes)) throw error; delete changes.holy; return push(); }).catch((error) => { if (error.status !== 400 || !("tunes" in changes)) throw error; delete changes.tunes; return push(); });
     const next = { ...seen };
     for (const [key, value] of [...Object.entries(changes), ...Object.entries(answer.values)]) next[key] = text(value);
     // Noté avant d'écrire : ce qui vient du serveur n'y repart pas.
@@ -78,8 +80,8 @@ async function syncNow() {
 // ---------- Profil public ----------
 async function publish(account) {
   const [values, { coalition }] = await Promise.all([current(), local.get({ coalition: "" })]);
-  const { look, shade, theme, accent = "auto", radius, density } = values;
-  const profile = globalThis.I42_CLEAN.cleanProfile({ items: values["board-profile"], skin: { look, shade, theme, radius, density, accent: accent === "auto" ? hex(coalition) : accent } });
+  const { look, shade, theme, accent = "auto", radius, density, tunes } = values;
+  const profile = globalThis.I42_CLEAN.cleanProfile({ items: values["board-profile"], skin: { look, shade, theme, radius, density, tune: tunes?.[look || "base"], accent: accent === "auto" ? hex(coalition) : accent } });
   const body = JSON.stringify(profile);
   if (body === account.published) return;
   await ask("PUT", "/api/profile", { token: account.token, body: profile });
@@ -98,26 +100,27 @@ async function share(on) {
 }
 
 // La liste des profils partagés est demandée en entier : le serveur ne sait pas quel profil est regardé, sauf s'il est partagé.
-const FRESH = 10 * 6e4;
+// Elle est redemandée à chaque profil ouvert : un style changé se voit dès le rechargement de la page.
+// Réponse : null si la personne ne veut pas voir le style des autres, sinon { profile }, où profile vaut null pour quelqu'un qui ne partage rien.
 async function profileOf(login) {
-  const { seeOthers } = await sync.get({ seeOthers: true });
-  if (!seeOthers || !await allowed(["browsingActivity"])) return null; // le profil demandé dit quelle page est ouverte
-  let { publicProfiles: kept } = await local.get({ publicProfiles: { at: 0, list: {}, bodies: {} } });
-  if (Date.now() - kept.at > FRESH) {
-    // Serveur absent : on garde l'ancienne liste et on réessaie dans dix minutes.
-    const list = await ask("GET", "/api/profiles").catch(() => kept.list);
-    kept = { at: Date.now(), list, bodies: Object.fromEntries(Object.entries(kept.bodies).filter(([name]) => name in list)) };
-    await local.set({ publicProfiles: kept });
-  }
-  const rev = Object.hasOwn(kept.list, login) ? kept.list[login] : 0;
-  if (!rev) return null;
-  if (kept.bodies[login]?.rev !== rev) {
+  const { seeOthers, on } = await sync.get({ seeOthers: true, on: true });
+  if (!seeOthers || !on || !await allowed(["browsingActivity"])) return null; // le profil demandé dit quelle page est ouverte
+  const { publicProfiles: kept } = await local.get({ publicProfiles: { list: {}, bodies: {} } });
+  // Serveur absent : on garde ce qu'on connaît déjà.
+  const list = await ask("GET", "/api/profiles").catch(() => kept.list);
+  const bodies = Object.fromEntries(Object.entries(kept.bodies).filter(([name]) => Object.hasOwn(list, name)));
+  const rev = Object.hasOwn(list, login) ? list[login] : 0;
+  if (rev && bodies[login]?.rev !== rev) {
     const body = await ask("GET", `/api/profiles/${encodeURIComponent(login)}`).catch(() => null);
-    if (!body) return null;
-    kept.bodies = Object.fromEntries([...Object.entries(kept.bodies).filter(([name]) => name !== login).slice(-39), [login, { ...globalThis.I42_CLEAN.cleanProfile(body), rev }]]);
-    await local.set({ publicProfiles: kept });
+    if (body) {
+      delete bodies[login];
+      for (const name of Object.keys(bodies).slice(0, -39)) delete bodies[name];
+      bodies[login] = { ...globalThis.I42_CLEAN.cleanProfile(body), rev };
+    }
   }
-  return kept.bodies[login];
+  const next = { list, bodies };
+  if (text(next) !== text(kept)) await local.set({ publicProfiles: next });
+  return { profile: bodies[login] ?? null };
 }
 
 // ---------- Connexion ----------

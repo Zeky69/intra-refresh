@@ -139,7 +139,7 @@ async function claim(request) {
 }
 
 // ---------- Synchronisation ----------
-const KEYS = new Set(["on", "theme", "accent", "radius", "density", "track", "calendar", "skills", "look", "shade", "friendsCard", "seeOthers", "friends", "board-home", "board-profile", "boardNotes"]);
+const KEYS = new Set(["on", "theme", "accent", "radius", "density", "track", "calendar", "skills", "look", "shade", "tunes", "holy", "friendsCard", "seeOthers", "friends", "board-home", "board-profile", "boardNotes"]);
 // Reçoit les changements d'un navigateur et rend ceux des autres depuis sa dernière visite.
 function sync(user, { since, changes }) {
   if (!Number.isInteger(since) || since < 0 || !changes || typeof changes !== "object" || Array.isArray(changes)) throw new Refusal(400, "Invalid changes.");

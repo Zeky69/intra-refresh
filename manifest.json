@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Intra Refresh",
-  "version": "2.7.1",
+  "version": "2.8.0",
   "description": "Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.",
   "minimum_chrome_version": "120",
   "permissions": [
@@ -61,6 +61,28 @@
       "js": [
         "clusters.js"
       ],
+      "css": [
+        "clusters.css",
+        "articles.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://shop.intra.42.fr/*"
+      ],
+      "css": [
+        "shop.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://elearning.intra.42.fr/*"
+      ],
+      "css": [
+        "elearning.css"
+      ],
       "run_at": "document_start"
     },
     {
@@ -69,7 +91,11 @@
       ],
       "js": [
         "projects.js",
-        "project.js"
+        "project.js",
+        "graph.js"
+      ],
+      "css": [
+        "graph.css"
       ],
       "run_at": "document_start"
     },

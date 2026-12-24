@@ -38,15 +38,29 @@
     if (Object.keys(o).length) out.o = o;
     return out;
   }
+  // Réglages du style (looks.js, I42_TUNES).
+  const FONT = ["grotesk", "system", "serif", "mono"];
+  const TUNES = {
+    cards: one("flat", "line", "bold", "float", "clear"), page: one("plain", "gradient", "dots", "grid", "lines"), text: one(...FONT), titles: one(...FONT),
+    head: one("small", "big", "huge"), weight: one("light", "medium", "bold"), bars: one("thin", "medium", "thick"), fill: one("solid", "segments", "dots", "stripes"),
+    paint: one("accent", "ink", "gradient"), days: one("square", "soft", "round"),
+    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: (v) => (HEX.test(v) ? v : undefined),
+  };
+  function cleanTune(tune) {
+    const out = {};
+    if (tune && typeof tune === "object") for (const key of Object.keys(TUNES)) { const value = Object.hasOwn(tune, key) ? TUNES[key](tune[key]) : undefined; if (value !== undefined) out[key] = value; }
+    return Object.keys(out).length ? { tune: out } : {};
+  }
   function cleanSkin(skin) {
     const s = skin && typeof skin === "object" ? skin : {};
     return {
       look: typeof s.look === "string" && /^[a-z]{1,16}$/.test(s.look) ? s.look : "",
-      shade: one("dark", "light")(s.shade) ?? "",
+      shade: one("dark", "light", "system")(s.shade) ?? "",
       theme: one("dark", "gray", "light", "system")(s.theme) ?? "dark",
       accent: HEX.test(s.accent) ? s.accent : "",
-      radius: whole(s.radius, 6, 26) ?? 14,
-      density: one("1", "0.75")(s.density) ?? "1",
+      radius: whole(s.radius, 0, 32) ?? 14,
+      density: one("1", "0.75", "1.25")(s.density) ?? "1",
+      ...cleanTune(s.tune),
     };
   }
   // items vaut null quand la personne garde la disposition par défaut.
