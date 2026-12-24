@@ -9,7 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "dist", "node_modules", "README.md", "LICENSE"]);
+const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "docs", "dist", "node_modules", "README.md", "LICENSE"]);
 const EXCLUDE_FILE = /\.(pem|crx|zip|md)$/i;
 
 function parseArgs(argv) {
