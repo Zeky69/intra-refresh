@@ -19,7 +19,7 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do curl -fsS "http://127.0.0.1:$PORT/health" > /d
 if [ -z "${pret:-}" ]; then echo "Le serveur ne démarre pas :"; pm2 logs "$NOM" --lines 15 --nostream; exit 1; fi
 pm2 save > /dev/null
 echo "Serveur démarré."
-grep -q "^FT_INTRA_PASSWORD=." .env || echo "Le secret 42 expire chaque mois. Pour qu'il se renouvelle tout seul, lance ici : npm run set-intra-credentials"
+grep -q "^SECRETS_42_KEY=." .env || echo "Le secret 42 expire chaque mois. Pour qu'il se renouvelle tout seul, ajoute ce projet à 42-secrets."
 
 if grep -q "^$SITE {" "$CADDY"; then echo "Caddy connaît déjà $SITE."; else
   echo "Ajout de $SITE dans Caddy (mot de passe du Pi demandé)."
