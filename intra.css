@@ -627,6 +627,89 @@ html.i42.i42.i42 {
   & .shop-item { background: var(--i-raise) !important; border: 0 !important; border-radius: var(--i-r) !important; overflow: hidden; color: var(--i-ink) !important; }
   & .shop-item :is(.shop-item--top-description, .shop-item--bottom-description) { color: var(--i-ink) !important; }
 
+  /* ---------- Évaluation (/scale_teams/…/edit) ----------
+     Le site écrit sur des blocs blancs : chaque partie devient une carte, posée directement sur la page. */
+  & .container-item.scale-team-container { max-width: 840px; padding: var(--i-gap) 0 28px; background: transparent !important; box-shadow: none !important; }
+  & .scale-team-container > .row { margin: 0; }
+  & .scale-div {
+    float: none; width: auto; margin: 0 0 var(--i-gap); padding: calc(26px * var(--i-d)) calc(32px * var(--i-d)) !important;
+    border-radius: var(--i-r-card); background: var(--i-card) !important; box-shadow: inset 0 0 0 1px var(--i-line); color: var(--i-ink) !important; font-size: 15px; line-height: 1.6;
+  }
+  & .scale-flags-sticky { background: var(--i-bg) !important; }
+  & .scale-div :is(p, li) { color: var(--i-ink) !important; font-size: 15px; line-height: 1.6; }
+  & .scale-div p { margin: 0 0 12px; }
+  & .scale-div p:empty { display: none; }
+  & .scale-div :is(ul, ol) { margin: 0 0 14px; padding-left: 22px; }
+  & .scale-div li { margin: 5px 0; }
+  & .scale-div li::marker { color: var(--i-soft); }
+  & .scale-div li > p { margin: 0; }
+  & .scale-div hr { margin: 26px 0; border-top: 1px solid var(--i-line) !important; }
+  & .scale-div h3 { margin: 0 0 10px !important; padding: 0 !important; font-size: 21px; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; }
+  & .scale-div :is(code, pre) { border: 0; border-radius: var(--i-r-s); background: var(--i-raise) !important; color: var(--i-ink) !important; font-size: 13.5px; }
+  & .scale-div code { padding: 2px 6px; }
+  & .scale-div pre { padding: 12px 14px; }
+  & .scale-div pre code { padding: 0; background: transparent !important; }
+  & .scale-div .marked-title { margin: 0 0 14px; color: var(--i-soft) !important; font-size: 14px; font-weight: 400; }
+
+  /* En-tête : projet, équipe, dépôt */
+  & .scale-section-infos > h3:first-child { margin: 4px 0 6px !important; font-size: 26px; text-transform: none !important; }
+  & .scale-section-infos > h5 { margin: 0 0 14px; font-size: 15px; font-weight: 400; line-height: 1.5; }
+  & .scale-section-infos .square-s { border-radius: 50% !important; background-color: var(--i-raise); }
+  & .scale-section-infos > small { display: block; margin: 14px 0 6px; font-size: 13.5px; }
+  & .scale-section-infos .project-repo .input-group { display: flex; width: 100%; }
+  & .scale-section-infos .project-repo input { flex: 1; width: auto; min-width: 0; height: 42px; padding: 0 14px; border-right: 0 !important; border-radius: var(--i-r) 0 0 var(--i-r) !important; font-size: 14px; text-align: left; }
+  & .scale-section-infos .project-repo .input-group-addon { display: grid; place-items: center; width: 46px; height: 42px; padding: 0; border: 1px solid var(--i-line) !important; border-radius: 0 var(--i-r) var(--i-r) 0; background: var(--i-raise) !important; transition: color .15s, background-color .15s; }
+  & .scale-section-infos .project-repo .input-group-addon:hover { background: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .scale-section-infos > .dancer + .dancer { margin-top: 26px; }
+  & .project-attachments-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .project-attachments-list:not(:has(> *)) { display: none; }
+  & .project-attachments-list .project-attachment-item { padding: 0; }
+  & .scale-div .attachment-name { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px; border-radius: var(--i-r); background: var(--i-raise); font-size: 14px; font-weight: 600; line-height: 20px; }
+  & .scale-div .attachment-name span[class^="icon-"] { color: var(--i-soft) !important; }
+
+  /* Questions */
+  & .scale-section-item + .scale-section-item { margin-top: 32px; }
+  & .scale-section-item .section-header p { color: var(--i-soft) !important; font-style: normal; }
+  & .scale-section-item .section-header hr { margin: 0 0 28px; }
+  & .scale-section-item .scale-question-name { margin: 22px 0 10px; padding: 22px 0 0; border-top: 1px solid var(--i-line); font-size: 16px; font-weight: 650; line-height: 1.4; }
+  & .scale-question-answers { padding: 4px 0 0; background: transparent; }
+  & .scale-question-answers .btn-group.block { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  & .scale-question-answers .btn-group.block::before, & .scale-question-answers .btn-group.block::after { content: none; }
+
+  /* Réponses et drapeaux : neutres au repos, teintés une fois choisis. --i-tone = vert ou rouge. */
+  & :is(.scale-question-answers, .flags-buttons) label.btn {
+    --i-tone: var(--i-good);
+    float: none; display: flex; align-items: center; justify-content: center; gap: 8px; width: auto; min-height: 42px; margin: 0; padding: 8px 14px; border: 0 !important; border-radius: var(--i-r) !important;
+    background: var(--i-raise) !important; color: var(--i-soft) !important; font-size: 14.5px; font-weight: 600; line-height: 20px; white-space: normal;
+  }
+  & :is(.scale-question-answers, .flags-buttons) label.btn-danger { --i-tone: var(--i-bad); }
+  & :is(.scale-question-answers, .flags-buttons) label.btn > span { width: auto; color: inherit !important; line-height: 1; }
+  & .flags-buttons label.btn > .iconf-iconf-folder-1 { display: none; } /* icône absente de la police du site */
+  & :is(.scale-question-answers, .flags-buttons) label.btn:hover { background: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .flags-buttons { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+  & .flags-buttons + .flags-buttons { margin-top: 8px; }
+  & .flags-buttons::before, & .flags-buttons::after { content: none; }
+  /* Le drapeau montré est celui qui sera envoyé : on lit le vrai bouton radio, caché plus bas dans le formulaire. */
+  & .checkbox-input:checked + label.checkbox-label.btn.btn, & .flags-buttons label.btn.btn.active,
+  & .scale-team-container:has(#scale_team_flag_id_1:checked) [for="scale_team_flag_id_1"], & .scale-team-container:has(#scale_team_flag_id_2:checked) [for="scale_team_flag_id_2"], & .scale-team-container:has(#scale_team_flag_id_3:checked) [for="scale_team_flag_id_3"], & .scale-team-container:has(#scale_team_flag_id_4:checked) [for="scale_team_flag_id_4"], & .scale-team-container:has(#scale_team_flag_id_5:checked) [for="scale_team_flag_id_5"], & .scale-team-container:has(#scale_team_flag_id_6:checked) [for="scale_team_flag_id_6"], & .scale-team-container:has(#scale_team_flag_id_7:checked) [for="scale_team_flag_id_7"], & .scale-team-container:has(#scale_team_flag_id_8:checked) [for="scale_team_flag_id_8"], & .scale-team-container:has(#scale_team_flag_id_9:checked) [for="scale_team_flag_id_9"], & .scale-team-container:has(#scale_team_flag_id_10:checked) [for="scale_team_flag_id_10"], & .scale-team-container:has(#scale_team_flag_id_11:checked) [for="scale_team_flag_id_11"], & .scale-team-container:has(#scale_team_flag_id_12:checked) [for="scale_team_flag_id_12"], & .scale-team-container:has(#scale_team_flag_id_13:checked) [for="scale_team_flag_id_13"], & .scale-team-container:has(#scale_team_flag_id_14:checked) [for="scale_team_flag_id_14"], & .scale-team-container:has(#scale_team_flag_id_15:checked) [for="scale_team_flag_id_15"], & .scale-team-container:has(#scale_team_flag_id_16:checked) [for="scale_team_flag_id_16"], & .scale-team-container:has(#scale_team_flag_id_17:checked) [for="scale_team_flag_id_17"], & .scale-team-container:has(#scale_team_flag_id_18:checked) [for="scale_team_flag_id_18"], & .scale-team-container:has(#scale_team_flag_id_19:checked) [for="scale_team_flag_id_19"], & .scale-team-container:has(#scale_team_flag_id_20:checked) [for="scale_team_flag_id_20"], & .scale-team-container:has(#scale_team_flag_id_21:checked) [for="scale_team_flag_id_21"], & .scale-team-container:has(#scale_team_flag_id_22:checked) [for="scale_team_flag_id_22"], & .scale-team-container:has(#scale_team_flag_id_23:checked) [for="scale_team_flag_id_23"], & .scale-team-container:has(#scale_team_flag_id_24:checked) [for="scale_team_flag_id_24"], & .scale-team-container:has(#scale_team_flag_id_25:checked) [for="scale_team_flag_id_25"], & .scale-team-container:has(#scale_team_flag_id_26:checked) [for="scale_team_flag_id_26"], & .scale-team-container:has(#scale_team_flag_id_27:checked) [for="scale_team_flag_id_27"], & .scale-team-container:has(#scale_team_flag_id_28:checked) [for="scale_team_flag_id_28"], & .scale-team-container:has(#scale_team_flag_id_29:checked) [for="scale_team_flag_id_29"], & .scale-team-container:has(#scale_team_flag_id_30:checked) [for="scale_team_flag_id_30"] {
+    background: color-mix(in oklab, var(--i-tone) 18%, var(--i-card)) !important; box-shadow: inset 0 0 0 1.5px var(--i-tone) !important; color: color-mix(in oklab, var(--i-tone) 80%, var(--i-ink)) !important;
+  }
+  /* Notes de 0 à 5 des bonus */
+  & .scale-question-answers .rangeslider { height: 8px; margin: 20px 0 18px; border-radius: 8px !important; background: var(--i-raise) !important; box-shadow: none; }
+  & .scale-question-answers .rangeslider__fill { height: 8px; border-radius: 8px !important; background: var(--i-accent) !important; box-shadow: none; }
+  & .scale-question-answers .rangeslider__handle { top: -16px; border: 1px solid var(--i-line) !important; background: var(--i-ink) !important; box-shadow: none; }
+  & .scale-question-answers .rangeslider__handle::after { color: var(--i-bg); }
+
+  /* Commentaire et envoi */
+  & #scale_team_comment { float: none; display: block; width: 100%; min-height: 150px; margin: 0 !important; padding: 12px 14px; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important; background: var(--i-raise) !important; color: var(--i-ink) !important; font-size: 15px; line-height: 1.55; resize: vertical; }
+  & #scale_team_comment:focus { border-color: var(--i-accent) !important; outline: none !important; }
+  & .scale-final-submit { padding: 0; }
+  & .scale-final-submit .btn { height: 46px; font-size: 15px; }
+  @media (max-width: 767px) {
+    & .scale-div { padding: 20px 18px !important; }
+    & .flags-buttons { grid-template-columns: 1fr 1fr; }
+  }
+
   /* ---------- Formulaire de feedback ---------- */
   & .container-item:has(#feedback_form) { padding: 32px; }
   & .container-item:has(#feedback_form) .main-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; text-align: left !important; margin: 0 0 24px; color: var(--i-ink) !important; }

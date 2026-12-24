@@ -208,10 +208,11 @@ html.i42.i42.i42.i42.i42[data-i42-look] {
   @media (min-width: 768px) { & :is(.main-navbar, .main-navbar-logo, .main-left-navbar, .app-sidebar-left) { background: transparent !important; } }
 
   /* Cartes */
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)) {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)) {
     background: var(--l-card, var(--i-card)) !important; border-radius: var(--l-r, var(--i-r-card)) !important; box-shadow: var(--l-shadow, none) !important;
   }
   & :is(.container-item:not(.profile-item), .panel, .well) { box-shadow: var(--l-edge, inset 0 0 0 1px var(--i-line)) !important; }
+  & .container-item.scale-team-container { box-shadow: none !important; }
   & .profile-banner { border-radius: var(--l-r, var(--i-r-card)) !important; --l-track: rgb(255 255 255 / .26); }
   &.i42-light .profile-banner { --l-fill: #fff; }
   & :is(.v-photo, .user-image) { border-radius: var(--l-photo-r, calc(var(--i-radius) * 1.3)) !important; }
@@ -285,7 +286,7 @@ html.i42.i42.i42.i42.i42:is([data-i42-look="verre"], [data-i42-look="crepuscule"
 
 /* Dans l'agenda, currentcolor est la couleur que le site donne au type d'événement. */
 html.i42.i42.i42.i42.i42[data-i42-look="ligne"] {
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { border-top: 1px solid var(--i-soft) !important; padding-inline: 2px !important; }
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { border-top: 1px solid var(--i-soft) !important; padding-inline: 2px !important; }
   & [data-i42-block="agenda"] .event-left { padding: 2px 0 2px 12px; border-left: 2px solid currentcolor !important; border-radius: 0 !important; background: transparent !important; text-align: left !important; }
   & [data-i42-block="agenda"] .event-left > * { color: var(--i-ink) !important; }
   & [data-i42-block="agenda"] .event-left .date-day { font: 400 28px/30px var(--l-font) !important; }
@@ -329,8 +330,8 @@ html.i42.i42.i42.i42.i42[data-i42-look="contour"] {
 
 html.i42.i42.i42.i42.i42[data-i42-look="nuances"] {
   /* Clarté, saturation et décalage de teinte : un trio par carte. */
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget, .i42-fake) { --i-card: oklch(from var(--i-seed) var(--l, .245) var(--c, .03) calc(h + var(--turn, 0))); }
-  &.i42-light :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget, .i42-fake) { --i-card: oklch(from var(--i-seed) calc(1.165 - var(--l, .245)) var(--c, .03) calc(h + var(--turn, 0))); }
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget, .i42-fake) { --i-card: oklch(from var(--i-seed) var(--l, .245) var(--c, .03) calc(h + var(--turn, 0))); }
+  &.i42-light :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget, .i42-fake) { --i-card: oklch(from var(--i-seed) calc(1.165 - var(--l, .245)) var(--c, .03) calc(h + var(--turn, 0))); }
   & .i42-track { --l: .3; --c: .045; }
   & .i42-friends { --turn: -8; --l: .27; --c: .034; }
   & .i42-widget { --turn: 60; --l: .275; --c: .042; }
@@ -350,7 +351,7 @@ html.i42.i42.i42.i42.i42[data-i42-look="nuances"] {
 }
 
 html.i42.i42.i42.i42.i42[data-i42-look="console"] {
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg="none"], [data-i42-bg="none"] > *) { outline: 1px dashed var(--l-dash); outline-offset: -1px; }
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg="none"], [data-i42-bg="none"] > *) { outline: 1px dashed var(--l-dash); outline-offset: -1px; }
   & :is(.i42-days span, .event-item *, .i42-view *) { letter-spacing: -.02em; }
   & .i42-friends * { letter-spacing: -.05em; }
   & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong) { color: var(--i-accent) !important; }
@@ -365,7 +366,7 @@ html.i42.i42.i42.i42.i42[data-i42-look="console"] {
 }
 
 html.i42.i42.i42.i42.i42[data-i42-look="suisse"] {
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { border-top: 4px solid var(--i-ink) !important; padding-inline: 1px !important; }
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) { border-top: 4px solid var(--i-ink) !important; padding-inline: 1px !important; }
   & .i42-step.done { --l-fill: var(--i-ink); }
   & .i42-skills, & .v-bar { --l-fill: var(--i-ink); }
   & .i42-step > b { font-weight: 700; }
@@ -410,7 +411,7 @@ html.i42.i42.i42.i42.i42[data-i42-look="blocs"] {
 }
 
 html.i42.i42.i42.i42.i42[data-i42-look="billet"] {
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare), .v-tiles > *):not([data-i42-bg], [data-i42-bg] > *) {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare), .v-tiles > *):not([data-i42-bg], [data-i42-bg] > *) {
     --n: 15px; background:
       radial-gradient(circle at 0 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 0 / 51% 51% no-repeat, radial-gradient(circle at 100% 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 0 / 51% 51% no-repeat,
       radial-gradient(circle at 0 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 100% / 51% 51% no-repeat, radial-gradient(circle at 100% 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 100% / 51% 51% no-repeat !important;
@@ -423,7 +424,7 @@ html.i42.i42.i42.i42.i42[data-i42-look="billet"] {
 }
 
 html.i42.i42.i42.i42.i42[data-i42-look="plan"] {
-  & :is(.container-inner-item.boxed, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *) {
     outline: 1px solid var(--i-line); outline-offset: -1px; background:
       linear-gradient(var(--i-ink) 0 0) 0 0 / 16px 2px, linear-gradient(var(--i-ink) 0 0) 0 0 / 2px 16px, linear-gradient(var(--i-ink) 0 0) 100% 0 / 16px 2px, linear-gradient(var(--i-ink) 0 0) 100% 0 / 2px 16px,
       linear-gradient(var(--i-ink) 0 0) 0 100% / 16px 2px, linear-gradient(var(--i-ink) 0 0) 0 100% / 2px 16px, linear-gradient(var(--i-ink) 0 0) 100% 100% / 16px 2px, linear-gradient(var(--i-ink) 0 0) 100% 100% / 2px 16px, var(--i-card) !important; background-repeat: no-repeat !important;

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Intra Refresh",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "description": "Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.",
   "minimum_chrome_version": "120",
   "permissions": [
