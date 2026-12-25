@@ -1,0 +1,35 @@
+/* Improved Intra 42, souvent installée à côté : ses couleurs suivent les nôtres.
+   Sur body et pas sur html : son script relit --theme-color sur html et n'accepte qu'un code hexadécimal. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & body {
+    --pure-white: var(--i-bg); --pure-black: var(--i-ink);
+    --theme-color: var(--i-accent); --theme-color-dark: var(--i-accent); --theme-color-light: var(--i-accent);
+    --success-color: var(--i-good); --fail-color: var(--i-bad); --danger-color: var(--i-bad); --default-color: var(--i-raise);
+    --body-background-color: var(--i-bg); --container-background-color: var(--i-card);
+    --list-odd-background-color: var(--i-card); --list-hover-background-color: var(--i-raise); --choice-background-color: var(--i-raise);
+    --search-user-no-image-background-color: var(--i-raise); --achievement-progress-color: var(--i-raise); --mark-background-color: var(--i-raise);
+    --input-background-color: var(--i-raise); --input-background-color-disabled: var(--i-card); --input-text-color: var(--i-ink);
+    --nav-active-color: var(--i-raise); --nav-hover-color: var(--i-line);
+    --general-border-color: var(--i-line); --choice-border-color: var(--i-line); --input-border-color: var(--i-line);
+    --input-border-color-light: var(--i-soft); --light-border-color: var(--i-line);
+    --text-color: var(--i-ink); --secondary-text-color: var(--i-soft); --tertiary-text-color: var(--i-soft); --quaternary-text-color: var(--i-soft);
+    --top-navbar-background-color: var(--i-bg); --left-navbar-background-color: var(--i-bg);
+    --left-navbar-icon-color: var(--i-soft); --left-navbar-icon-color-hover: var(--i-ink); --left-navbar-icon-color-active: var(--i-accent);
+    --highcharts-axis-label-color: var(--i-soft); --highcharts-axis-path-color: var(--i-line); --highcharts-grid-path-color: var(--i-line);
+    --highcharts-data-label-color: var(--i-ink);
+    --logtime-chart-00h-color: var(--i-raise); --logtime-chart-24h-color: var(--i-ink);
+    --event-unthemed-border-color: var(--i-line); --scaleteam-rating-text-color-normal: var(--i-line);
+    --scrollbar-background-color: transparent; --scrollbar-thumb-color: var(--i-line); --scrollbar-thumb-color-hover: var(--i-soft);
+    --scrollbar-thumb-color-active: var(--i-soft);
+  }
+  /* Bannière : la photo personnalisée reçoit le même voile, les boîtes grises floutées disparaissent. */
+  & .improved-intra-banner.customized::after { content: ""; position: absolute; inset: 0; background: rgb(12 12 13 / .68); }
+  & .profile-banner :is(.progress, .user-header-box, .user-infos-sub, .button-actions) { backdrop-filter: none !important; }
+  & .profile-banner :is(.coalition-name, .name, .login) { text-shadow: none !important; }
+  & .profile-banner .btn-group.margin-top-15 { margin-top: 15px !important; }
+  & .profile-banner .user-progress .progress-container { margin-top: 0 !important; }
+  & .profile-banner .user-correction-point-value { height: auto !important; }
+  & .project-item .pull-right { width: auto !important; text-align: right !important; }
+}
+}

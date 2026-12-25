@@ -1,0 +1,59 @@
+/* Fenêtre des notifications et bouton des annonces. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .notifications-container {
+    width: 380px; margin: 8px 0 0 -80px; overflow: hidden; background: var(--i-card) !important; border: 1px solid var(--i-line) !important;
+    border-radius: var(--i-r) !important; box-shadow: 0 16px 40px rgb(0 0 0 / .28) !important; font-family: var(--i-font);
+  }
+  & .notifications-container .notifications--header {
+    display: flex; align-items: center !important; justify-content: space-between; padding: 14px 18px 10px; border: 0; font-size: 13px;
+    line-height: 20px; text-transform: none;
+  }
+  & .notifications-container .notifications--header > span {
+    color: var(--i-ink) !important; font-size: 16px; font-weight: 650; letter-spacing: -.01em; text-transform: capitalize;
+  }
+  & .notifications-container .notifications--header > a { color: var(--i-soft) !important; font-weight: 500; }
+  & .notifications-container .notifications--header > a:hover { color: var(--i-ink) !important; }
+  & .notifications-container .menu-drop-list {
+    max-height: min(440px, 70vh); padding: 0 6px 6px; overflow-y: auto; scrollbar-width: thin; background: transparent !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  }
+  & .notifications-container .menu-drop-list .menu-drop-item { border: 0 !important; border-radius: var(--i-r-s); background: transparent !important; }
+  & .notifications-container .menu-drop-list .menu-drop-item > a {
+    padding: 9px 12px; border: 0; border-radius: var(--i-r-s); color: var(--i-ink) !important; text-decoration: none;
+  }
+  & .notifications-container .menu-drop-list .menu-drop-item > a:is(:hover, :focus-visible) { background: var(--i-raise) !important; }
+  & .notifications-container .menu-drop-item :is(.menu-drop-title, .menu-drop-text) { color: var(--i-ink) !important; font-size: 14px; line-height: 20px; }
+  & .notifications-container .menu-drop-item .menu-drop-created { color: var(--i-soft) !important; font-size: 12px; }
+  & .notifications-container .menu-drop-list:empty::before { padding: 26px 0 30px; color: var(--i-soft); font-size: 14px; }
+  & .i42-notif-item .menu-drop-content { display: none !important; }
+  & .i42-notif { display: flex; align-items: center; gap: 13px; width: 100%; min-width: 0; }
+  & .i42-notif-tile {
+    flex: none; display: grid; place-content: center; justify-items: center; width: 42px; height: 42px; border-radius: min(9px, var(--i-r));
+    background: var(--i-raise); color: var(--i-soft); font-size: 17px;
+  }
+  & .menu-drop-item > a:hover .i42-notif-tile { background: var(--i-line); }
+  & .i42-notif-tile strong { color: var(--i-ink); font-size: 16px; font-weight: 650; line-height: 17px; font-variant-numeric: tabular-nums; }
+  & .i42-notif-tile strong + span { font-size: 11px; line-height: 13px; }
+  & .i42-notif-text { flex: 1; min-width: 0; }
+  & .i42-notif-text strong {
+    display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 20px;
+  }
+  & .i42-notif-text span {
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--i-soft); font-size: 13px;
+    line-height: 18px;
+  }
+  & .i42-notif time { flex: none; align-self: flex-start; color: var(--i-soft); font-size: 12px; line-height: 20px; font-variant-numeric: tabular-nums; }
+  & .i42-notif.ended :is(.i42-notif-tile strong, .i42-notif-text strong) { color: var(--i-soft); font-weight: 500; }
+  & .menu-drop-item.unread .i42-notif time::before {
+    content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--i-accent);
+  }
+  & .i42-notif.i42-asking :is(.i42-notif-tile > span, .i42-notif-text span) { color: transparent; }
+  & .i42-notif.i42-asking .i42-notif-tile { animation: i42-wait 1s ease-in-out infinite alternate; }
+
+  /* Annonces : le rond turquoise prend le style des autres boutons. */
+  & .broadcast-nav #sidebarCollapse { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+  & .broadcast-nav #iconbroad { background: var(--i-card) !important; box-shadow: 0 0 0 1px var(--i-line); }
+  & .broadcast-nav #iconbroad:hover { background: var(--i-raise) !important; }
+}
+}

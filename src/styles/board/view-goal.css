@@ -1,0 +1,114 @@
+/* Objectif de logtime : la carte « Logtime goal », et le résumé posé à côté du calendrier (éteint par défaut).
+   Les briques communes (anneau, barre, colonnes) sont dans board.css. */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope):not(.i42) .i42-goal-side { display: none; }
+
+html:where(:scope).i42.i42.i42 {
+  /* ---------- Textes ---------- */
+  & .g-label { display: block; color: var(--i-soft); font-size: 13px; line-height: 18px; }
+  & .g-big { margin: 0; line-height: 1.2; }
+  & .g-big strong { font-size: 24px; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
+  & .g-big span { color: var(--i-soft); font-size: 15px; white-space: nowrap; }
+  & :is(.g-rest, .g-now) { margin: 0; }
+  & .g-rest { color: var(--i-soft); }
+  & .g-now { font-weight: 600; }
+  & .g-now.good { color: color-mix(in oklab, var(--i-good) 72%, var(--i-ink)); }
+
+  /* En attendant le logtime : la même place, sans texte lisible. */
+  & .i42-view > .g-wait { display: contents; }
+  & .g-wait :is(.g-label, .g-big *, .g-rest, .g-now, .g-line > span, .v-ring strong, .v-ring span, .v-numbers *, .v-columns b) { color: transparent !important; user-select: none; }
+  & .g-wait :is(.g-big, .g-rest, .g-now) { width: fit-content; background: linear-gradient(var(--i-raise) 0 0) center / 100% 76% no-repeat; border-radius: 6px; }
+  & .g-wait u { visibility: hidden; }
+
+  /* ---------- La carte ---------- */
+  & .g-parts { flex: 1 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 28px; }
+  & .g-part { display: flex; flex-direction: column; justify-content: safe center; min-width: 0; }
+  & .g-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding-top: 10px; }
+  @container (min-width: 460px) { & .g-parts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Anneau : le texte à côté quand la carte est large, dessous quand elle est haute. */
+  & .w-goal.s-ring .g-part { align-items: center; gap: 10px; text-align: center; }
+  & .w-goal.s-ring .v-ring { --ring: clamp(92px, min(62cqw, 100cqh - 84px), 210px); width: var(--ring); }
+  & .w-goal.s-ring .v-ring strong { font-size: calc(var(--ring) * .225); white-space: nowrap; }
+  @container (min-width: 250px) and (min-aspect-ratio: 5/4) {
+    & .w-goal.s-ring .g-parts:not(.two) .g-part { flex-direction: row; justify-content: center; gap: 22px; text-align: left; }
+    & .w-goal.s-ring .g-parts:not(.two) .v-ring { --ring: clamp(92px, min(42cqw, 96cqh), 210px); }
+  }
+  /* Deux périodes dans une carte étroite : deux lignes, pour voir les deux sans défiler. */
+  @container (max-width: 459px) {
+    & .w-goal.s-ring .two .g-part { flex-direction: row; justify-content: center; gap: 12px; text-align: left; }
+    & .w-goal.s-ring .two .v-ring { --ring: clamp(76px, min(36cqw, 45cqh), 150px); }
+  }
+  @container (min-width: 460px) { & .w-goal.s-ring .two .v-ring { --ring: clamp(92px, min(30cqw, 100cqh - 84px), 210px); } }
+  @container (min-width: 560px) and (min-aspect-ratio: 5/2) {
+    & .w-goal.s-ring .two .g-part { flex-direction: row; justify-content: center; gap: 18px; text-align: left; }
+    & .w-goal.s-ring .two .v-ring { --ring: clamp(92px, min(20cqw, 96cqh), 210px); }
+  }
+
+  & .w-goal.s-bar .v-bar { margin-top: 10px; }
+  & .g-line { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 16px; }
+  & .g-line > span { color: var(--i-soft); white-space: nowrap; }
+
+  /* Jour par jour : le prévu en clair, derrière le fait. */
+  & .w-goal.s-days .v-columns { min-height: 76px; }
+  & .w-goal.s-days .g-foot { padding-top: 8px; }
+  & .w-goal.s-days .g-line + .v-columns { margin-top: 6px; }
+  & .v-head.g-head { display: flex !important; }
+  & .v-head.g-head .g-big strong { font-size: 20px; }
+  & [data-i42-title="off"] .g-head > strong { display: none; }
+  & .w-goal.s-days .v-columns > div > div { position: relative; }
+  & .w-goal .v-columns u { position: absolute; inset: auto 0 0; border-radius: inherit; background: color-mix(in oklab, var(--i-accent) 26%, var(--i-card)); }
+  & .w-goal .month > div:nth-last-child(-n+2) span { display: flex; justify-content: flex-end; } /* « 31 » reste dans la carte */
+  & .w-goal .v-columns i { position: relative; }
+  & .w-goal .v-columns b.plan { color: var(--i-soft); font-weight: 500; }
+  & .w-goal .v-columns b { overflow: visible; white-space: nowrap; letter-spacing: -.02em; }
+
+  /* Par jour : un seul grand chiffre. */
+  & .w-goal.s-number .g-big { margin: 2px 0 8px; line-height: 1.05; }
+  & .w-goal.s-number .g-big strong { font-size: clamp(34px, min(21cqw, 36cqh), 84px); letter-spacing: -.045em; }
+  & .w-goal.s-number .g-big span { font-size: clamp(15px, 5cqw, 22px); }
+  & .w-goal.s-number .two .g-big strong { font-size: clamp(30px, min(13cqw, 24cqh), 60px); }
+
+  & .w-goal.s-figures .g-part { justify-content: start; }
+  & .w-goal.s-figures .v-numbers { flex: none; grid-template-columns: repeat(auto-fit, minmax(98px, 1fr)); align-items: start; gap: 7px 14px; }
+  & .w-goal.s-figures .v-numbers strong { white-space: nowrap; }
+  & .w-goal.s-figures .two .v-numbers { grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); }
+  & .w-goal.s-figures .two .v-numbers strong { font-size: 17px; }
+  & .w-goal.s-figures .g-label + .v-numbers { margin-top: 6px; }
+  & .w-goal.s-figures .g-now { margin-top: 12px; }
+
+  /* Carte très basse : tout se resserre. */
+  @container (max-height: 119px) {
+    & .w-goal.s-bar .v-bar { margin-top: 5px; }
+    & .w-goal.s-bar .g-foot { padding-top: 3px; }
+    & .w-goal.s-number .g-big { margin: 0 0 3px; }
+  }
+
+  /* ---------- À côté du calendrier ---------- */
+  & .i42-goal-side, & .i42-view.i42-goal-side {
+    box-sizing: border-box; flex: none; align-self: stretch; display: flex; flex-direction: column; justify-content: safe center; gap: 20px;
+    width: 206px; margin: 0; padding: 0 0 0 24px; overflow: visible; border-left: 1px solid var(--i-line); container-type: normal;
+    color: var(--i-ink); font: 400 14px/20px var(--i-font); font-variant-numeric: tabular-nums;
+  }
+  & .g-sum .v-bar { margin-top: 10px; }
+  & .g-split { flex: 1; display: flex; gap: 24px; min-height: 0; }
+  & .g-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  & [data-i42-card]:has(> .boxed > .i42-goal-side) { container: goal-card / inline-size; }
+  & .i42-board [data-i42-card] > .boxed:has(> .i42-goal-side) { flex-direction: row; gap: 24px; }
+  & .i42-board [data-i42-card] > .boxed:has(> .i42-goal-side) > .i42-logtime { flex: 1 1 0; min-width: 0; }
+
+  /* Carte étroite : le résumé passe dessous, sur une ligne. */
+  @container goal-card (max-width: 640px) {
+    & .i42-board [data-i42-card] > .boxed:has(> .i42-goal-side) { flex-direction: column; gap: 14px; }
+    & .i42-board [data-i42-card] > .boxed:has(> .i42-goal-side) > .i42-logtime { flex: 1 1 0; min-height: 0; }
+    & .i42-view.i42-goal-side { flex-direction: row; gap: 28px; width: auto; padding: 14px 0 0; border-top: 1px solid var(--i-line); border-left: 0; }
+    & .i42-goal-side .g-sum { flex: 1; min-width: 0; }
+  }
+  @container (max-width: 592px) {
+    & .g-split { flex-direction: column; gap: 14px; }
+    & .g-split .i42-goal-side { flex-direction: row; gap: 28px; width: auto; padding: 14px 0 0; border-top: 1px solid var(--i-line); border-left: 0; }
+    & .g-split .g-sum { flex: 1; min-width: 0; }
+  }
+}
+}

@@ -40,11 +40,15 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>18 full styles, dark or light</b><br>Each one can be adjusted: cards, background, tint, fonts, titles, corners, bars and calendar. Every style keeps its own settings. The colour follows your coalition, or the one you pick.</td>
+    <td><b>42 full styles, dark or light</b><br>Each one can be adjusted: cards, background, tint, fonts, titles, corners, bars and calendar. Every style keeps its own settings. The colour follows your coalition, or the one you pick.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
+    <td><b>A profile of your own, piece by piece</b><br>Click your picture, your name, your level or a card: animated frames, living banners, name effects, one style per card. Five 3D designs (black hole, liquid metal, blaze, crystal, reactor) dress your picture and the opening of your profile. Add a moving background, a pointer, stickers or a drawing. Your profile can look nothing like the rest of your intra.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>
-    <td><b>A page you put together</b><br>Move, resize and add cards: banner, milestones, projects, logtime, skills, notes, tasks, countdown, quick links, friends…</td>
+    <td><b>A page you put together</b><br>Move, resize and add cards: banner, milestones, projects, logtime, skills, notes, tasks, countdown, quick links, friends… A logtime goal, weekly or monthly, tells you how many hours a day are left.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/clusters.svg" alt="" width="72"></td>
@@ -62,6 +66,10 @@
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
     <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and, if you like, show your style to others. Your notes, tasks and friends always stay private. A <code>NEW</code> badge tells you as soon as a version is out.</td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
+    <td><b>Quick search</b><br><kbd>⌘K</kbd> or <kbd>Ctrl+K</kbd>: a page, a project, a person or a style, without leaving the keyboard.</td>
+  </tr>
 </table>
 
 The website and the extension are available in English, French, Spanish, Portuguese, German, Italian and Turkish.
@@ -70,7 +78,7 @@ The website and the extension are available in English, French, Spanish, Portugu
 
 ## Styles
 
-*Original*, *Line*, *Relief*, *Glass*, *Outline*, *Tones*, *Console*, *Swiss*, *Device*, *Porcelain*, *Blocks*, *Ticket*, *Blueprint*, *Dusk*, *Dot matrix*, *Graphite*, *Paper* and *Ink*. You can try fifteen of them live on [42intra.codeky.fr](https://42intra.codeky.fr/en#styles).
+*Original*, *Line*, *Relief*, *Glass*, *Outline*, *Tones*, *Console*, *Swiss*, *Device*, *Porcelain*, *Blocks*, *Ticket*, *Blueprint*, *Dusk*, *Dot matrix*, *Graphite*, *Paper*, *Ink*, *Topo*, *Departures*, *Vinyl*, *Stitch*, *Film*, *Holo*, *Notebook*, *Riso*, *Windows 1984*, *Brutal*, *Phosphor*, *Pixel*, *Neon*, *Sketch*, *Watercolour*, *Newspaper*, *Comic*, *Origami*, *Candy*, *Velvet*, *Stained glass*, *Cosmos*, *Brass* and *Coalition*. You can try fifteen of them live on [42intra.codeky.fr](https://42intra.codeky.fr/en#styles).
 
 <table>
   <tr>
@@ -109,7 +117,7 @@ Pick your browser: [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) · [Fi
 
 ### Firefox
 
-You need Firefox 140 or newer, on a computer.
+You need Firefox 146 or newer, on a computer.
 
 1. Click **Download for Firefox** at the top of this page and keep the file as it is, without unzipping it.
 2. Paste `about:debugging#/runtime/this-firefox` into the Firefox address bar.
@@ -142,14 +150,19 @@ gh release create v2.6.0 --title "v2.6.0" --generate-notes
 
 The 42 application secret expires every month. In production, the 42-secrets application, on the same Pi, renews it and hands it to the server (`SECRETS_42_URL` and `SECRETS_42_KEY` in `server/.env`). If it does not answer, the last secret received is used. Locally, `CLIENT_SECRET` is used.
 
+### Keeping the original intra
+
+- **A page** (clusters, Holy Graph, home…): “Keep this page original” in the extension's popup, or the “Original pages” list in its settings.
+- **A card**: “Customize the page”, click the card, then pick the “42's own” style.
+
 ### Languages
 
 Text added to the intra's own pages stays in English, like the intra.
 
-- The extension follows the browser's language; “Language”, at the bottom of its popup, lets you pick another one.
+- The extension follows the browser's language; “Language”, in the “Settings” tab of its popup, lets you pick another one.
 - So does the website, and each language has its own address (`/fr`, `/en`, `/es`…).
 
-To add one: its text in [langs.js](langs.js) (extension) and [server/langues.js](server/langues.js) (website), its description in `_locales/`, then `node scripts/visuels.mjs` and an export of `docs/assets/partage-xx.svg` to `server/public/partage-xx.png`. In production, `langs.js` sits next to `clean.js` and `config.js`.
+To add one: its text in [src/shared/langs/](src/shared/langs/) (extension) and [server/src/langues/](server/src/langues/) (website), its description in `_locales/`, then `node scripts/visuels.mjs` and an export of `docs/assets/partage-xx.svg` to `server/public/partage-xx.png`.
 
 ### Visuals
 

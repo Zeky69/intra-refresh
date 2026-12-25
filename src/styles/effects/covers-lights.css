@@ -1,0 +1,107 @@
+/* Bannières animées : lumières (effects/cover/lights.js) et machines (machines.js).
+   Chaque élément qui bouge porte « cv-m » et sa durée --t, son avance --late ; --cv-pace est la vitesse choisie. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
+  /* Ce qu'on voit sans mouvement : les fusées et les éclairs n'existent qu'en passant. */
+  & .i42-cover :is(.cl-rocket, .cl-flash) { opacity: 0; }
+  & .i42-cover .cl-rise { translate: 0 calc((var(--from) + var(--to)) / 2); }
+  & .i42-cover .cm-pulse { stroke-dashoffset: calc(var(--far) * .4); }
+  & .i42-cover .cm-b:not(.cm-on) { transform: scaleX(0); }
+  & .i42-cover :is(.cm-boom, .cm-bolt) { opacity: 0; }
+  & .i42-cover .cm-coin { translate: calc(var(--dx) * .5) 0; }
+  & .i42-cover .cm-wave { transform: translateY(var(--y)) skewY(var(--s)); }
+  @media (prefers-reduced-motion: no-preference) {
+    & .i42-cover .cv-m { animation: i42-cl-breath calc(var(--t) / var(--cv-pace, 1)) calc(var(--late) / var(--cv-pace, 1)) infinite linear; }
+    & .i42-cover :is(.cl-breath, .cl-blink, .cl-spark, .cl-wobble, .cl-gas, .cl-sway, .cl-swell) { animation-timing-function: ease-in-out; animation-direction: alternate; }
+    & .i42-cover .cl-blink { animation-name: i42-cl-blink; }
+    & .i42-cover .cl-spark { animation-name: i42-cl-spark; }
+    /* Firefox recalcule le nuage à chaque image : il reste immobile là-bas, les étoiles et le cœur vivent quand même. */
+    & .i42-cover .cl-gas { animation-name: none; @supports not (-moz-appearance: none) { animation-name: i42-cl-gas; } }
+    & .i42-cover .cl-burst { animation-name: i42-cl-burst; }
+    & .i42-cover .cl-sparks { animation-name: i42-cl-sparks; }
+    & .i42-cover .cl-rocket { animation-name: i42-cl-rocket; }
+    & .i42-cover .cl-flash { animation-name: i42-cl-flash; }
+    & .i42-cover .cl-rise { animation-name: i42-cl-rise; }
+    & .i42-cover .cl-wobble { animation-name: i42-cl-wobble; }
+    & .i42-cover .cl-slide { animation-name: i42-cl-slide; }
+    & .i42-cover .cl-sway { animation-name: i42-cl-sway; }
+    & .i42-cover .cl-bloom { animation-name: i42-cl-bloom; }
+    & .i42-cover .cl-swell { animation-name: i42-cl-swell; }
+    & .i42-cover .cm-pulse { animation-name: i42-cm-pulse; }
+    & .i42-cover .cm-back { animation-direction: reverse; }
+    & .i42-cover .cm-fall { animation-name: i42-cm-fall; }
+    & .i42-cover .cm-beat { animation-name: i42-cm-beat; animation-timing-function: ease-in-out; }
+    & .i42-cover .cm-beat1 { animation-name: i42-cm-beat1; }
+    & .i42-cover .cm-beat2 { animation-name: i42-cm-beat2; }
+    & .i42-cover .cm-beat3 { animation-direction: reverse; }
+    & .i42-cover .cm-a { animation-name: i42-cm-a; }
+    & .i42-cover .cm-b { animation-name: i42-cm-b; }
+    & .i42-cover .cm-ship { animation-name: i42-cm-ship; }
+    & .i42-cover .cm-foe { animation-name: i42-cm-foe; }
+    & .i42-cover .cm-bolt { animation-name: i42-cm-bolt; }
+    & .i42-cover .cm-boom { animation-name: i42-cm-boom; }
+    & .i42-cover .cm-coin { animation-name: i42-cm-coin; }
+    & .i42-cover .cm-flame { animation-name: i42-cm-flame; animation-timing-function: steps(2, jump-none); }
+    & .i42-cover .cm-tumble { animation-name: i42-cm-tumble; animation-timing-function: steps(8); }
+    & .i42-cover .cm-march { animation-name: i42-cm-march; animation-timing-function: steps(1); }
+    & .i42-cover .cm-wave { animation-name: i42-cm-wave; }
+  }
+}
+}
+@keyframes i42-cl-breath { from { opacity: .5; } to { opacity: 1; } }
+@keyframes i42-cl-blink { from { opacity: 1; } to { opacity: .15; } }
+@keyframes i42-cl-spark { from { opacity: 1; scale: 1; } to { opacity: .8; scale: .6; } }
+@keyframes i42-cl-gas { from { translate: calc(var(--dx) * -1) calc(var(--dy) * -1); } to { translate: var(--dx) var(--dy); } }
+@keyframes i42-cl-burst {
+  0% { opacity: 1; scale: .02; animation-timing-function: cubic-bezier(.08, .8, .25, 1); }
+  20% { opacity: 1; scale: 1; translate: 0 0; animation-timing-function: ease-in; }
+  38%, 100% { opacity: 0; scale: 1.05; translate: 0 16px; }
+}
+@keyframes i42-cl-sparks {
+  0%, 9% { opacity: 0; scale: .8; animation-timing-function: ease-out; }
+  16% { opacity: 1; scale: 1; translate: 0 0; } 20% { opacity: .35; } 23% { opacity: 1; } 27% { opacity: .3; } 31% { opacity: .9; }
+  46%, 100% { opacity: 0; scale: 1.04; translate: 0 30px; }
+}
+@keyframes i42-cl-rocket {
+  0%, 86% { opacity: 0; translate: 0 var(--dy); animation-timing-function: cubic-bezier(.2, .6, .5, 1); }
+  88% { opacity: .9; } 100% { opacity: .5; translate: 0 0; }
+}
+@keyframes i42-cl-flash { 0% { opacity: .2; } 2% { opacity: 1; } 18% { opacity: .35; } 34%, 100% { opacity: 0; } }
+@keyframes i42-cl-rise { from { translate: 0 var(--from); } 30% { translate: var(--dx) calc(var(--from) * .7 + var(--to) * .3); } 70% { translate: calc(var(--dx) * -1) calc(var(--from) * .3 + var(--to) * .7); } to { translate: 0 var(--to); } }
+@keyframes i42-cl-wobble { from { transform: rotate(-9deg) scale(1.1, .9); } 50% { transform: rotate(4deg) scale(.95, 1.08); } to { transform: rotate(12deg) scale(1.06, .97); } }
+@keyframes i42-cl-slide { from { translate: var(--from, 0px) 0; } to { translate: var(--dx) 0; } }
+@keyframes i42-cl-sway { from { transform: skewX(-7deg) scale(.88, .9); } to { transform: skewX(8deg) scale(1.18, 1.06); } }
+@keyframes i42-cl-bloom { 0% { opacity: 0; transform: scale(.25, .1); } 14% { opacity: 1; } 70% { opacity: .85; } 100% { opacity: 0; transform: skewX(9deg) scale(1.5, 1.2); } }
+@keyframes i42-cl-swell { from { scale: 1 .55; } to { scale: 1 1.2; } }
+/* Machines. */
+@keyframes i42-cm-pulse { from { stroke-dashoffset: var(--long); } to { stroke-dashoffset: var(--far); } }
+@keyframes i42-cm-fall { to { translate: 0 var(--dy); } }
+@keyframes i42-cm-beat { 0%, 100% { scale: 1 .3; } 12% { scale: 1 .95; } 30% { scale: 1 .5; } 44% { scale: 1 .8; } 62% { scale: 1 .24; } 78% { scale: 1 .62; } }
+@keyframes i42-cm-beat1 { 0%, 100% { scale: 1 .55; } 18% { scale: 1 .28; } 34% { scale: 1 1; } 55% { scale: 1 .42; } 70% { scale: 1 .74; } 86% { scale: 1 .2; } }
+@keyframes i42-cm-beat2 { 0%, 100% { scale: 1 .8; } 22% { scale: 1 .36; } 40% { scale: 1 .6; } 52% { scale: 1 .22; } 74% { scale: 1 .9; } 88% { scale: 1 .5; } }
+/* Un carreau pivote : une face se ferme, l'autre s'ouvre ; le biais donne l'épaisseur. */
+@keyframes i42-cm-a { 0%, 26%, 82%, 100% { transform: none; } 30%, 78% { transform: scaleX(0) skewY(24deg); } }
+@keyframes i42-cm-b { 0%, 30%, 78%, 100% { transform: scaleX(0) skewY(-24deg); } 34%, 74% { transform: none; } }
+@keyframes i42-cm-ship { 0%, 100% { translate: 0 0; } 10%, 28% { translate: 0 3px; } 20%, 38% { translate: 0 0; } 48%, 68%, 88% { translate: 0 var(--dy); } 58%, 78% { translate: 0 calc(var(--dy) + 3px); } }
+@keyframes i42-cm-foe { 0% { opacity: 0; translate: calc(var(--dx) * .9) 0; } 4% { opacity: 1; } 24% { opacity: 1; translate: 0 0; } 24.1%, 80% { opacity: 0; translate: 0 0; } 80.1%, 100% { opacity: 0; translate: var(--dx) 0; } }
+@keyframes i42-cm-bolt { 0%, 14% { opacity: 0; translate: 0 0; } 14.1% { opacity: 1; translate: 0 0; } 24% { opacity: 1; translate: var(--dx) 0; } 24.1%, 100% { opacity: 0; translate: var(--dx) 0; } }
+@keyframes i42-cm-boom { 0%, 23.9% { opacity: 0; scale: .3; } 24% { opacity: 1; scale: .45; } 28% { opacity: 1; scale: 1; } 32% { opacity: 1; scale: 1.35; } 32.1%, 100% { opacity: 0; scale: 1.35; } }
+@keyframes i42-cm-coin { 0%, 25.9% { opacity: 0; translate: 0 0; scale: 1; } 26% { opacity: 1; translate: 0 0; scale: 1; } 28.5% { scale: .2 1; } 31% { scale: 1; } 33.5% { scale: .2 1; } 37% { opacity: 1; translate: var(--dx) 0; scale: 1; } 37.1%, 100% { opacity: 0; translate: var(--dx) 0; } }
+@keyframes i42-cm-flame { from { scale: 1; } to { scale: .5 1; } }
+@keyframes i42-cm-tumble { to { rotate: 360deg; } }
+@keyframes i42-cm-march { 0% { translate: -8px 0; } 25% { translate: 0 0; } 50% { translate: 8px 0; } 75% { translate: 0 6px; } }
+@keyframes i42-cm-wave {
+  0.0% { transform: translateY(calc(var(--a) * 0.000)) skewY(calc(var(--k) * -1.000)); }
+  8.33% { transform: translateY(calc(var(--a) * 0.500)) skewY(calc(var(--k) * -0.866)); }
+  16.67% { transform: translateY(calc(var(--a) * 0.866)) skewY(calc(var(--k) * -0.500)); }
+  25.0% { transform: translateY(calc(var(--a) * 1.000)) skewY(calc(var(--k) * 0)); }
+  33.33% { transform: translateY(calc(var(--a) * 0.866)) skewY(calc(var(--k) * 0.500)); }
+  41.67% { transform: translateY(calc(var(--a) * 0.500)) skewY(calc(var(--k) * 0.866)); }
+  50.0% { transform: translateY(calc(var(--a) * 0.000)) skewY(calc(var(--k) * 1.000)); }
+  58.33% { transform: translateY(calc(var(--a) * -0.500)) skewY(calc(var(--k) * 0.866)); }
+  66.67% { transform: translateY(calc(var(--a) * -0.866)) skewY(calc(var(--k) * 0.500)); }
+  75.0% { transform: translateY(calc(var(--a) * -1.000)) skewY(calc(var(--k) * 0.000)); }
+  83.33% { transform: translateY(calc(var(--a) * -0.866)) skewY(calc(var(--k) * -0.500)); }
+  91.67% { transform: translateY(calc(var(--a) * -0.500)) skewY(calc(var(--k) * -0.866)); }
+  100.0% { transform: translateY(calc(var(--a) * 0)) skewY(calc(var(--k) * -1.000)); }
+}

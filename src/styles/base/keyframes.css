@@ -1,0 +1,5 @@
+/* Animations, utilisées par plusieurs feuilles. */
+
+@keyframes i42-wait { from { opacity: 1; } to { opacity: .45; } }
+@keyframes i42-in { from { opacity: 0; } }
+@keyframes i42-ring { from { stroke-dasharray: 0 100; } }

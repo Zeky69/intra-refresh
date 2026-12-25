@@ -1,0 +1,63 @@
+/* Mode « Customize » : vignettes des effets, zones de la bannière et champs des autocollants. */
+@scope (:root) {
+html:where(:scope).i42.i42.i42 {
+  /* ---------- Vignettes des effets (board/art-scenes.js et art-marks.js) ---------- */
+  & .i42-art {
+    --art: color-mix(in oklab, var(--i-ink) 45%, var(--i-bg)); display: block; width: 100%; height: auto; aspect-ratio: 96 / 60; border-radius: calc(var(--i-r) - 2px);
+    background: var(--i-bg); overflow: hidden; pointer-events: none;
+  }
+  & svg.i42-art * { fill: none; stroke: none; }
+  & .i42-art .a { fill: var(--i-accent); }
+  & .i42-art .i { fill: var(--i-ink); }
+  & .i42-art .s { fill: var(--art); }
+  & .i42-art .c { fill: var(--i-card); }
+  & .i42-art :is(.r, .f) { fill: color-mix(in oklab, var(--i-ink) 16%, var(--i-card)); }
+  & .i42-art .t { fill: color-mix(in oklab, var(--i-ink) 20%, var(--i-bg)); }
+  & .i42-art .p { fill: color-mix(in oklab, var(--i-ink) 62%, var(--i-card)); }
+  & .i42-art .b { fill: var(--i-bg); }
+  & .i42-art :is(.A, .I, .S, .B, .L, .E) { stroke-linecap: round; }
+  & .i42-art .A { stroke: var(--i-accent); }
+  & .i42-art .I { stroke: var(--i-ink); }
+  & .i42-art .S { stroke: var(--art); }
+  & .i42-art :is(.B, .E) { stroke: var(--i-bg); stroke-linejoin: round; }
+  & .i42-art .L { stroke: color-mix(in oklab, var(--i-ink) 22%, var(--i-card)); }
+  & .i42-art text { font-family: var(--i-font); font-weight: 650; }
+  & .i42-art text.bold { font-weight: 800; }
+  & .i42-art text.mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 600; }
+  & .i42-art text[fill^="url"] { fill: url("#i42-art-chrome"); }
+
+  /* ---------- Choix dessinés ---------- */
+  & .i42-fx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
+  & .i42-panel .i42-fx-grid button { min-width: 0; padding: 0; background: none; color: var(--i-soft); font-size: 13px; font-weight: 500; line-height: 17px; }
+  & .i42-fx-grid .i42-art { margin-bottom: 5px; box-shadow: 0 0 0 1px var(--i-line); }
+  & .i42-fx-grid button:hover { color: var(--i-ink); }
+  & .i42-fx-grid button:hover .i42-art { box-shadow: 0 0 0 1.5px var(--i-soft); }
+  & .i42-panel .i42-fx-grid button[aria-pressed="true"] { color: var(--i-ink); font-weight: 650; }
+  & .i42-fx-grid button[aria-pressed="true"] .i42-art { box-shadow: 0 0 0 2.5px var(--i-accent); }
+  & .i42-fx-groups > h4 { margin: 18px 0 8px; color: var(--i-soft); font: 600 13px/18px var(--i-font); letter-spacing: 0; text-transform: none; }
+  & .i42-fx-groups + .i42-field { margin-top: 18px; }
+  /* Vignettes des bords et des motifs : le vrai calque sur une petite carte. */
+  & .i42-decor-art { display: grid; place-items: center; }
+  & .i42-decor-art .i42-sample {
+    --e-k: .6; position: relative; isolation: isolate; display: block; width: 74%; height: 66%; border-radius: 9px; background: var(--i-card); box-shadow: inset 0 0 0 1px var(--i-line); font-style: normal;
+  }
+  & .i42-panel button:not(:hover, :focus-visible, [aria-pressed="true"]) .i42-decor-art :is(i, i::before, i::after) { animation-play-state: paused !important; }
+  & .i42-fx-grid + .i42-note { margin: 12px 0 0; }
+  & .i42-fx-grid + .i42-field { margin-top: 18px; }
+  & .i42-panel section > .i42-note { margin: 0 0 10px; }
+
+  /* ---------- Zones à cliquer dans la bannière ---------- */
+  & .i42-tools .i42-zone {
+    position: absolute; z-index: 2; min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .38); transition: box-shadow .12s, background-color .12s;
+  }
+  & .i42-tools .i42-zone > span {
+    position: absolute; left: 0; bottom: calc(100% + 4px); padding: 3px 9px; border-radius: 7px; background: var(--i-accent); color: var(--i-on-accent);
+    font: 600 12.500px/17px var(--i-font); white-space: nowrap; opacity: 0; pointer-events: none;
+  }
+  & .i42-tools:has(.i42-zone:is(:hover, :focus-visible, .on)) .i42-grip > span { opacity: 0; }
+  & .i42-tools .i42-zone[data-part="photo"] > span { left: 8px; bottom: 8px; }
+  & .i42-tools .i42-zone:is(:hover, :focus-visible, .on) { background: color-mix(in oklab, var(--i-accent) 20%, transparent); box-shadow: inset 0 0 0 2.5px var(--i-accent); }
+  & .i42-tools .i42-zone:is(:hover, :focus-visible, .on) > span { opacity: 1; }
+}
+}

@@ -40,11 +40,15 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>18 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
+    <td><b>42 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
+    <td><b>Un profil à toi, morceau par morceau</b><br>Clique ta photo, ton nom, ton niveau ou une carte : cadres animés, bannières vivantes, effets de nom, un style par carte. Cinq designs en 3D (trou noir, métal liquide, brasier, cristal, réacteur) habillent ta photo et l'ouverture de ton profil. Ajoute un fond animé, un pointeur, des autocollants ou un dessin. Ton profil peut avoir un tout autre style que le reste de l'intra.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>
-    <td><b>Une page que tu composes</b><br>Déplace, redimensionne et ajoute des cartes : bannière, milestones, projets, logtime, compétences, notes, tâches, compte à rebours, liens rapides, amis…</td>
+    <td><b>Une page que tu composes</b><br>Déplace, redimensionne et ajoute des cartes : bannière, milestones, projets, logtime, compétences, notes, tâches, compte à rebours, liens rapides, amis… Un objectif de logtime, par semaine ou par mois, te dit combien d'heures il reste à faire par jour.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/clusters.svg" alt="" width="72"></td>
@@ -60,7 +64,11 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Un badge <code>MAJ</code> te prévient dès qu'une version sort.</td>
+    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Un badge <code>MAJ</code> te prévient dès qu'une version sort.</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
+    <td><b>Une recherche rapide</b><br><kbd>⌘K</kbd> ou <kbd>Ctrl+K</kbd> : une page, un projet, une personne ou un style, sans quitter le clavier.</td>
   </tr>
 </table>
 
@@ -68,7 +76,7 @@
 
 ## Les styles
 
-*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier* et *Encre*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
+*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre*, *Topo*, *Départs*, *Vinyle*, *Couture*, *Pellicule*, *Holo*, *Cahier*, *Riso*, *Fenêtres 1984*, *Brut*, *Phosphore*, *Pixel*, *Néon*, *Dessin*, *Aquarelle*, *Journal*, *BD*, *Origami*, *Bonbon*, *Velours*, *Vitrail*, *Cosmos*, *Cuivre* et *Coalition*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
 
 <table>
   <tr>
@@ -107,7 +115,7 @@ Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) 
 
 ### Firefox
 
-Il faut Firefox 140 ou plus récent, sur ordinateur.
+Il faut Firefox 146 ou plus récent, sur ordinateur.
 
 1. Clique sur **Télécharger pour Firefox** en haut de cette page et garde le fichier tel quel, sans le dézipper.
 2. Copie `about:debugging#/runtime/this-firefox` dans la barre d'adresse de Firefox.
@@ -140,14 +148,19 @@ gh release create v2.6.0 --title "v2.6.0" --generate-notes
 
 Le secret de l'application 42 expire chaque mois. En ligne, l'application 42-secrets, sur le même Pi, le renouvelle et le donne au serveur (`SECRETS_42_URL` et `SECRETS_42_KEY` dans `server/.env`). Si elle ne répond pas, le dernier secret reçu sert encore. En local, c'est `CLIENT_SECRET` qui est utilisé.
 
+### Garder l'intra d'origine
+
+- **Une page** (clusters, Holy Graph, accueil…) : « Garder cette page d'origine » dans la fenêtre de l'extension, ou la liste « Pages d'origine » de ses réglages.
+- **Une carte** : « Personnaliser la page », un clic sur la carte, puis le style « 42's own ».
+
 ### Langues
 
 Le site et l'extension existent en français, anglais, espagnol, portugais, allemand, italien et turc. Les textes ajoutés aux pages de l'intra restent en anglais, comme l'intra.
 
-- L'extension suit la langue du navigateur ; « Langue », en bas de sa fenêtre, permet d'en choisir une autre.
+- L'extension suit la langue du navigateur ; « Langue », dans l'onglet « Réglages » de sa fenêtre, permet d'en choisir une autre.
 - Le site aussi, et chaque langue a son adresse (`/fr`, `/en`, `/es`…).
 
-Pour en ajouter une : ses textes dans [langs.js](langs.js) (extension) et [server/langues.js](server/langues.js) (site), sa description dans `_locales/`, puis `node scripts/visuels.mjs` et l'export de `docs/assets/partage-xx.svg` en `server/public/partage-xx.png`. En ligne, `langs.js` se place à côté de `clean.js` et `config.js`.
+Pour en ajouter une : ses textes dans [src/shared/langs/](src/shared/langs/) (extension) et [server/src/langues/](server/src/langues/) (site), sa description dans `_locales/`, puis `node scripts/visuels.mjs` et l'export de `docs/assets/partage-xx.svg` en `server/public/partage-xx.png`.
 
 ### Visuels
 

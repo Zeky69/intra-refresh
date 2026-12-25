@@ -1,0 +1,69 @@
+// Cartes : les projets terminés de la personne.
+// Lus dans la page sur un profil, demandés au site sur l'accueil (gardés pour la visite suivante).
+// Les étoiles sont ajoutées sur le profil par Improved Intra 42 : on les retient en passant sur son propre profil.
+(() => {
+  const I42 = globalThis.I42;
+  const { $, $$ } = I42.kit;
+  const { pickDone } = I42.cardMath;
+  const D = I42.cardData;
+
+  const own = (D.own = { stars: {}, list: null, login: "", asked: 0 });
+  chrome.storage.local.get({ stars: {}, doneProjects: null }, ({ stars, doneProjects }) => {
+    own.stars = { ...stars, ...own.stars };
+    if (doneProjects && !own.list) Object.assign(own, { list: doneProjects.list, login: doneProjects.login });
+    I42.refresh?.();
+  });
+
+  function readDone(root) {
+    return $$("#marks .main-project-item", root).map((item) => {
+      const cursus = (item.dataset.cursus ?? "").split(/\s+/).filter(Boolean);
+      return { ...D.readMark(item), pool: cursus.length > 0 && cursus.every((name) => /piscine/i.test(name)) };
+    }).filter((p) => p.name && p.mark !== null && (p.good || p.bad));
+  }
+  function keep(list, login) {
+    Object.assign(own, { list, login });
+    chrome.storage.local.set({ doneProjects: { login, list } });
+  }
+
+  function askDone() {
+    const login = I42.myLogin();
+    if (!login || document.hidden || Date.now() - own.asked < 6e5) return;
+    own.asked = Date.now();
+    if (own.login && own.login !== login) own.list = null;
+    fetch(`/users/${encodeURIComponent(login)}`, {
+      credentials: "same-origin", headers: { Accept: "text/html" }, signal: AbortSignal.timeout(20000),
+    })
+      .then((answer) => (answer.ok ? answer.text() : Promise.reject(answer.status)))
+      .then((page) => {
+        const list = readDone(new DOMParser().parseFromString(page, "text/html"));
+        if (!list.length && own.list?.length) return;
+        keep(list, login);
+        I42.refresh?.();
+      })
+      .catch(() => { own.list ??= []; I42.refresh?.(); });
+  }
+
+  function doneProjects(o) {
+    const home = location.pathname === "/";
+    let list;
+    if (home) { askDone(); list = own.list; } else if ($("#marks") || document.readyState !== "loading") list = readDone(document);
+    if (!list) return { wait: true };
+    if (home || I42.onMyProfile()) list = list.map((p) => ({ ...p, stars: Math.max(p.stars, own.stars[p.id] ?? 0) }));
+    return pickDone(list, o);
+  }
+
+  // Sur son propre profil, les étoiles arrivent après la page.
+  function keepStars() {
+    if (!I42.onMyProfile()) return;
+    const list = readDone(document);
+    const login = I42.myLogin();
+    if (list.length && login) keep(list, login);
+    const found = Object.fromEntries(list.filter((p) => p.id && p.stars).map((p) => [p.id, p.stars]));
+    if (!Object.entries(found).some(([id, count]) => own.stars[id] !== count)) return;
+    own.stars = { ...own.stars, ...found };
+    chrome.storage.local.set({ stars: own.stars });
+  }
+  for (const wait of [2500, 6000, 12000]) setTimeout(keepStars, wait);
+
+  Object.assign(D, { doneProjects });
+})();

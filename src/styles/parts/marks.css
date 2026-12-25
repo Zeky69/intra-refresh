@@ -1,0 +1,36 @@
+/* Onglets du profil et liste des notes. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .profile-menu { float: none; width: 100%; padding: 0; border: 0 !important; }
+  & .profile-menu .nav { display: inline-flex; gap: 2px; padding: 4px; background: var(--i-raise) !important; border-radius: var(--i-r) !important; }
+  & .profile-menu .nav::before, & .profile-menu .nav::after { content: none; }
+  & .profile-menu .nav > li { float: none; margin: 0; width: auto; }
+  & .profile-menu .nav > li > a {
+    display: block; margin: 0; padding: 6px 14px; border: 0 !important; border-radius: calc(var(--i-r) - 2px) !important;
+    background: transparent !important; color: var(--i-soft) !important;
+    font-size: 14px; font-weight: 650; line-height: 1.3; cursor: pointer;
+  }
+  & .profile-menu .nav > li > a:hover { color: var(--i-ink) !important; }
+  & .profile-menu .nav > li.active > a { background: var(--i-card) !important; color: var(--i-ink) !important; }
+  & .boxed:has(> .profile-menu) { display: flex; flex-direction: column; gap: 12px; }
+  & .boxed:has(> .profile-menu) > .tab-content { flex: 1; min-height: 0; width: 100%; }
+  & .boxed:has(> .profile-menu) .tab-pane.active { height: 100%; }
+  & .boxed:has(> .profile-menu) .overflowable-item { width: 100%; height: 100%; margin: 0; padding: 0 6px 0 0; }
+
+  & .boxed .project-item {
+    margin: 0; padding: calc(10px * var(--i-d)) 2px; min-height: 0; border: 0 !important; border-bottom: 1px solid var(--i-line) !important;
+    color: var(--i-soft) !important; font-size: 13px; line-height: 21px; background: transparent !important; transition: background-color .15s;
+  }
+  & .boxed .project-item:hover { background: transparent !important; color: var(--i-soft) !important; }
+  & .boxed .project-item .marked-title, & .boxed .project-item .marked-title a, & .boxed a.project-item {
+    font-size: 14.5px; font-weight: 600; color: var(--i-ink) !important;
+  }
+  & .boxed .project-item .marked-title a:hover { color: var(--i-accent) !important; }
+  & .boxed .project-item .project-item-lighteable { font-size: 13px; font-weight: 400; color: var(--i-soft) !important; margin-left: 6px; }
+  & .boxed .project-item > .pull-right, & .boxed .project-item .marked-title .pull-right {
+    font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 21px;
+  }
+  & .boxed .project-item > [class*="icon-"].pull-right::before { margin-right: 6px; }
+  & .boxed .collapsable .project-item { padding-left: 24px; }
+}
+}

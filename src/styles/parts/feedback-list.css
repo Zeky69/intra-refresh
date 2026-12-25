@@ -1,0 +1,38 @@
+/* Liste des feedbacks et des évaluations. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-item.i42-of-list { padding: 32px 36px; }
+  & .table-list, & .table-list * { border-color: var(--i-line) !important; }
+  & .table-list--header:empty { display: none; }
+  & .table-list--list { border: 0 !important; padding: 0; margin: 0; }
+  & .table-list--list > br { display: none; }
+  & .table-list--list > h2 { font-size: 20px; font-weight: 700; letter-spacing: -.015em; margin: 40px 0 6px; }
+  & .table-list--list > h2:first-of-type { margin-top: 0; }
+  & .scaleteam-list-item {
+    margin: 0; padding: calc(20px * var(--i-d)) 0; border: 0 !important; border-bottom: 1px solid var(--i-line) !important;
+    color: var(--i-soft) !important; font-size: 14px;
+  }
+  & .scaleteam-list-item .header { padding: 0; margin-bottom: 14px; line-height: 28px; color: var(--i-soft) !important; }
+  & .scaleteam-list-item .header :is(b, b a) { color: var(--i-ink) !important; font-weight: 650; }
+  & .scaleteam-list-item .header b a:hover { color: var(--i-accent) !important; }
+  & .scaleteam-list-item :is(.final-mark, .feedback) {
+    display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; padding: 0; margin: 0;
+  }
+  & .scaleteam-list-item .feedback { margin-top: 10px; }
+  & .scaleteam-list-item .rating {
+    justify-self: start; width: auto; padding: 0 10px; border-radius: var(--i-r-s) !important;
+    background: color-mix(in oklab, var(--i-ink) 12%, transparent) !important;
+    font: 700 14px/26px var(--i-font); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; color: var(--i-ink) !important;
+  }
+  & .scaleteam-list-item .rating[data-positive] { background: color-mix(in oklab, var(--i-good) 18%, transparent) !important; color: var(--i-good) !important; }
+  & .scaleteam-list-item .rating[data-negative] { background: color-mix(in oklab, var(--i-bad) 18%, transparent) !important; color: var(--i-bad) !important; }
+  & .scaleteam-list-item code.rating { display: inline-block; font-size: 13px; line-height: 24px; margin: 0 12px 0 8px; }
+  & .scaleteam-list-item .comment {
+    padding: 0; margin: 0; max-width: 75ch; font-size: 15.5px; line-height: 26px; color: var(--i-ink) !important; overflow-wrap: anywhere;
+  }
+  & .scaleteam-list-item .btn-xs {
+    padding: 0 14px; line-height: 28px; font-size: 13px; background: var(--i-raise) !important; color: var(--i-ink) !important; border: 0 !important;
+  }
+  & .scaleteam-list-item .btn-xs:hover { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
+}
+}

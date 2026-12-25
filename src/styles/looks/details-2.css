@@ -1,0 +1,116 @@
+/* Détails propres à un seul style, suite : Appareil, Porcelaine, Blocs, Billet, Plan, Crépuscule, Matrice, style d'origine, Encre. */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="appareil"] {
+  & .i42-track.i42-track.i42-track:not([data-i42-bg]):not(.i42-skin, .i42-skin *) {
+    --i-card: #14181a; --i-ink: #eef1f1; --i-soft: #a1aaaa; --i-line: #333a3b; --i-raise: #2b3132;
+    --i-accent: oklch(from var(--i-seed) max(l, .78) c h); --i-good: #6fcf97; --i-bad: #f2807b; --l-track: #2b3132; --l-ring-track: #2b3132;
+    --l-ring-on: initial;
+    background: var(--l-screen) !important; box-shadow: var(--l-screen-shadow) !important; color: var(--i-ink);
+  }
+  & .i42-track .i42-step > i:not(.i42-skin, .i42-skin *) { height: 12px !important; padding: 0; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 9px; background: var(--l-key); box-shadow: var(--l-key-shadow); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 7px; }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 8px !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), 0 1px 2px rgb(0 0 0 / .3); }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="porcelaine"] {
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: 0 16px 36px -12px rgb(30 38 55 / .35); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 18px !important; background: color-mix(in oklab, currentcolor 22%, var(--l-tone)) !important; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 45%, var(--l-tone-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 18px; }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 12px; }
+  & [data-i42-block="expertises"] .note-title .btn:not(.i42-skin, .i42-skin *) { background: var(--i-ink) !important; color: var(--i-card) !important; }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="blocs"] {
+  & .i42-track:not([data-i42-bg]):not(.i42-skin, .i42-skin *) {
+    --i-card: var(--l-main); --i-ink: #0b0d0d; --i-soft: rgb(6 9 9 / .8); --i-line: rgb(0 0 0 / .2); --i-raise: rgb(0 0 0 / .17); --i-accent: #0b0d0d;
+    --i-on-accent: #fff; --i-good: #0b0d0d; --i-bad: #7c1116; color: #0b0d0d;
+  }
+  & .i42-friends:not([data-i42-bg]):not(.i42-skin, .i42-skin *) {
+    --i-card: var(--l-flip); --i-ink: var(--l-flip-ink); --i-soft: var(--l-flip-soft); --i-line: var(--l-flip-line); --i-raise: var(--l-flip-raise);
+    --i-good: var(--l-flip-good); --i-accent: var(--l-flip-ink); --i-on-accent: var(--l-flip); color: var(--l-flip-ink);
+  }
+  & :is(.i42-track, .i42-friends) :is(strong, b):not(.i42-skin, .i42-skin *) { color: var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 14px !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 16px; }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="billet"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare),
+  .v-tiles > *):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    --n: 15px; background:
+      radial-gradient(circle at 0 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 0 / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 0, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 0 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 0 100% / 51% 51% no-repeat,
+        radial-gradient(circle at 100% 100%, transparent var(--n), var(--i-card) calc(var(--n) + .7px)) 100% 100% / 51% 51% no-repeat !important;
+  }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { --n: 9px !important; --i-card: var(--i-raise); border-radius: 0; }
+  & .profile-banner:not(.i42-skin, .i42-skin *) {
+    -webkit-mask: radial-gradient(circle at 0 0, transparent 15px, #000 15.7px) 0 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 100% 0, transparent 15px, #000 15.7px) 100% 0 / 51% 51% no-repeat,
+      radial-gradient(circle at 0 100%, transparent 15px, #000 15.7px) 0 100% / 51% 51% no-repeat,
+      radial-gradient(circle at 100% 100%, transparent 15px, #000 15.7px) 100% 100% / 51% 51% no-repeat;
+  }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 0 !important;
+    -webkit-mask: radial-gradient(circle at 0 50%, transparent 6px, #000 6.6px) 0 0 / 51% 100% no-repeat,
+      radial-gradient(circle at 100% 50%, transparent 6px, #000 6.6px) 100% 0 / 51% 100% no-repeat;
+  }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="plan"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    outline: 1px solid var(--i-line); outline-offset: -1px; background:
+      linear-gradient(var(--i-ink) 0 0) 0 0 / 16px 2px, linear-gradient(var(--i-ink) 0 0) 0 0 / 2px 16px,
+        linear-gradient(var(--i-ink) 0 0) 100% 0 / 16px 2px, linear-gradient(var(--i-ink) 0 0) 100% 0 / 2px 16px,
+      linear-gradient(var(--i-ink) 0 0) 0 100% / 16px 2px, linear-gradient(var(--i-ink) 0 0) 0 100% / 2px 16px,
+        linear-gradient(var(--i-ink) 0 0) 100% 100% / 16px 2px, linear-gradient(var(--i-ink) 0 0) 100% 100% / 2px 16px, var(--i-card) !important;
+      background-repeat: no-repeat !important;
+  }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border: 1px solid currentcolor; border-radius: 0 !important; background: transparent !important; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 55%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--i-soft); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 0; background: transparent; box-shadow: inset 0 0 0 1px var(--i-accent); color: var(--i-accent); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--i-ink); }
+  & :is(.i42-friend-photo, .i42-friend-photo img):not(.i42-skin, .i42-skin *) { border-radius: 0 !important; }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="crepuscule"] {
+  & .i42-step.done:not(.i42-skin, .i42-skin *) { --l-fill: oklch(from var(--i-seed) .84 min(c, .1) h); }
+  &.i42-light .i42-step.done:not(.i42-skin, .i42-skin *) { --l-fill: oklch(from var(--i-seed) .58 .11 h); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 14px !important; background: rgb(255 255 255 / .92) !important; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 45%, #15131c) !important; }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: rgb(255 255 255 / calc(.16 + .3 * var(--i-hours, .5))); }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: oklch(from var(--i-accent) l c h / calc(.12 + .3 * var(--i-hours, .5))); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { background: var(--l-solid); color: var(--l-solid-ink); }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="matrice"] {
+  & :is(.i42-line, .i42-step.current):not(.i42-skin, .i42-skin *) { --l-fill: var(--i-accent); }
+  &.i42-light .profile-banner .i42-line:not(.i42-skin, .i42-skin *) { --l-fill: #fff; }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { background: transparent !important; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; }
+  & [data-i42-block="agenda"] .event-left .date-day:not(.i42-skin, .i42-skin *) {
+    color: inherit !important; font-size: 30px !important; font-weight: 400 !important; line-height: 30px !important;
+  }
+  &.i42-light [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 78%, #000); }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 20px; background: color-mix(in oklab, var(--i-raise) 50%, var(--i-card)); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: var(--i-ink); color: var(--i-bg); }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="base"] {
+  & .v-photo:not(.w-banner *):not(.i42-skin, .i42-skin *) { border-radius: 50% !important; }
+  & [data-i42-block="expertises"] .note-title .btn:not(.i42-skin, .i42-skin *) { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & .i42-skills div:not(.i42-skin, .i42-skin *) { height: var(--l-bar-h, 6px) !important; }
+}
+
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="encre"] {
+  & .profile-banner .i42-line:not(.i42-skin, .i42-skin *) { --l-fill: #fff; --l-bar-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .75); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { background: transparent; box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--i-ink); }
+}
+}

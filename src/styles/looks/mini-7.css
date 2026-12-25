@@ -1,0 +1,38 @@
+/* Vignettes, suite : Velours, Vitrail, Cosmos, Cuivre, Coalition. Les fonds de page « fixed » y seraient calés sur l'écran : ils sont remis dans la vignette. */
+.i42-mini:is([data-i42-look="velours"], [data-i42-look="vitrail"], [data-i42-look="cosmos"], [data-i42-look="cuivre"], [data-i42-look="coalition"]) { background-attachment: scroll !important; & > div { position: relative; } }
+.i42-mini:is([data-i42-look="velours"], [data-i42-look="vitrail"], [data-i42-look="cosmos"], [data-i42-look="cuivre"], [data-i42-look="coalition"]) > div::after { content: ""; position: absolute; }
+
+.i42-mini[data-i42-look="velours"] { background: var(--l-folds) 0 0 / 130px 100%, var(--i-bg); }
+.i42-mini[data-i42-look="velours"] > div { background: radial-gradient(90% 40px at 24% 0, rgb(255 130 150 / .2), transparent), var(--i-card); }
+.i42-mini[data-i42-look="velours"] > div::after { inset: 3px; border: 9px solid transparent; border-image: var(--l-frame) 18; }
+
+.i42-mini[data-i42-look="vitrail"] { background: var(--l-panes) 0 0 / 110px, linear-gradient(110deg, var(--l-g1), var(--l-g2) 60%, var(--l-g4)); }
+.i42-mini[data-i42-look="vitrail"] > div { background: radial-gradient(70% 60px at 0 0, oklch(from var(--l-g1) l c h / .3), transparent), var(--i-card); }
+.i42-mini[data-i42-look="vitrail"] > div::after {
+  inset: 0; padding: 4px; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--l-lead);
+  background: repeating-conic-gradient(from 20deg, transparent 0 34deg, var(--l-lead) 34deg 36deg), conic-gradient(from 20deg, var(--l-g1) 72deg, var(--l-g2) 0 108deg, var(--l-g3) 0 144deg, var(--l-g1) 0 216deg, var(--l-g4) 0 288deg, var(--l-g2) 0);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.i42-mini[data-i42-look="vitrail"] circle.on { stroke: var(--l-g2); }
+
+.i42-mini[data-i42-look="cosmos"] { background: radial-gradient(circle at -6px 112px, #070912 0 58px, oklch(from var(--i-seed) .9 min(c, .1) h) 59px, transparent 72px), var(--l-stars) -20px -40px / 260px, radial-gradient(60% 90% at 90% 0, var(--l-neb), transparent), var(--i-bg); }
+.i42-mini[data-i42-look="cosmos"].i42-light { background: radial-gradient(circle at -6px 112px, #f7f9ff 0 58px, #33447c 59px 60px, transparent 61px), var(--l-stars) -20px -40px / 260px, radial-gradient(60% 90% at 90% 0, var(--l-neb), transparent), var(--i-bg); }
+.i42-mini[data-i42-look="cosmos"] > div::after {
+  inset: 0; padding: 1.2px; border-radius: inherit; background: radial-gradient(60% 34px at 30% 0, var(--l-flare), var(--l-sun) 40%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.i42-mini[data-i42-look="cosmos"] strong { text-transform: uppercase; }
+.i42-mini[data-i42-look="cosmos"] circle:not(.on) { stroke-dasharray: 1 3; }
+
+.i42-mini[data-i42-look="cuivre"] > div { background: var(--l-rivet) 4px 4px / 5px 5px no-repeat, var(--l-rivet) calc(100% - 4px) 4px / 5px 5px no-repeat, var(--l-rivet) 4px calc(100% - 4px) / 5px 5px no-repeat, var(--l-rivet) calc(100% - 4px) calc(100% - 4px) / 5px 5px no-repeat, var(--l-sheen), var(--i-card); }
+.i42-mini[data-i42-look="cuivre"] > div::after {
+  inset: 0; padding: 1.5px; border-radius: inherit; background: var(--l-metal);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.i42-mini[data-i42-look="cuivre"] svg { border-radius: 50%; background: var(--l-face); box-shadow: 0 0 0 1.5px #d2a253, 0 0 0 2.5px #5d3f16; scale: .88; }
+.i42-mini[data-i42-look="cuivre"] circle.on { stroke: var(--l-face-on); }
+
+.i42-mini[data-i42-look="coalition"] { background-size: 56px 56px, 56px 56px, 56px 56px, 56px 56px, auto; background-position: -28px 0, -28px 0, 0 0, 0 0, 0 0; }
+.i42-mini[data-i42-look="coalition"] > div { background: linear-gradient(118deg, transparent 66%, var(--l-zig) 66.5%), var(--i-card); overflow: hidden; }
+.i42-mini[data-i42-look="coalition"] > div::after { inset: 0 0 auto; height: 3px; background: linear-gradient(118deg, var(--l-team) 50%, transparent 0 53%, var(--l-team) 0 60%, transparent 0 63%, var(--l-team) 0 66%, transparent 0); }
+.i42-mini[data-i42-look="coalition"] strong { font-style: italic; text-transform: uppercase; }

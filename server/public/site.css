@@ -256,6 +256,15 @@ footer a { text-decoration: none; }
 .choices button.main { border-color: #fff; background: #fff; color: var(--n0); }
 .choices button:disabled { opacity: .5; cursor: default; }
 
+/* ---------- Un style partagé ---------- */
+.gate > header { width: calc(100% - 48px); }
+.gate h1:has(+ .lead) { font-size: clamp(34px, 5vw, 52px); }
+.gate .turns { display: grid; gap: 14px; margin-top: 30px; counter-reset: turn; }
+.gate .turns li { display: flex; align-items: baseline; gap: 16px; font-size: 18px; counter-increment: turn; }
+.gate .turns li::before { content: counter(turn); flex: none; width: 34px; border-radius: 34px; background: var(--n1); font-weight: 700; line-height: 34px; text-align: center; }
+.gate .get { margin-top: 30px; }
+.gate p.fine { font-size: 16px; }
+
 ::view-transition { pointer-events: none; }
 ::view-transition-group(stage), ::view-transition-old(stage), ::view-transition-new(stage) { animation-duration: .35s; }
 

@@ -1,0 +1,22 @@
+/* Frise en attente ou vide : silhouette de la carte, à la même taille que la vraie. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-wait :is(.i42-title, .i42-sub, .i42-facts span, .i42-facts strong, .i42-ring strong, .i42-ring span) {
+    width: fit-content; border-radius: 6px !important; color: transparent !important; background: var(--i-raise) !important; user-select: none;
+  }
+  & .i42-wait .i42-facts strong { display: block; margin-top: 2px; margin-bottom: -2px; }
+  & .i42-wait :is(.i42-step > b, .i42-months span) { color: transparent !important; user-select: none; }
+  & .i42-wait .i42-ring .on { display: none; }
+  & .i42-wait > * { animation: i42-wait 1.4s ease-in-out infinite alternate; }
+  & .i42-in > * { animation: i42-in .25s ease-out; }
+  & .i42-track-empty {
+    min-height: calc(128px + 2 * var(--i-pad)); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  & .i42-track-empty p { margin: 0; color: var(--i-soft) !important; font-size: 14px; }
+  & .i42-sync {
+    padding: 9px 16px; border-radius: var(--i-r) !important; background: var(--i-accent) !important; color: var(--i-on-accent) !important;
+    font-size: 14px; font-weight: 650;
+  }
+  & .i42-sync:hover { color: var(--i-on-accent) !important; background: color-mix(in oklab, var(--i-accent) 85%, var(--i-ink)) !important; }
+}
+}

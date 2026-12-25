@@ -1,0 +1,19 @@
+/* Écrans étroits (cartes, frise, skills) et animations coupées pour qui le demande. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  @media (max-width: 1099px) {
+    & .container-fullsize > .col-lg-6 > .boxed, & .i42-track, & .container-fullsize > .row > [class*="col-"] > .boxed { padding-inline: 20px; }
+  }
+
+  @media (max-width: 700px) {
+    & .i42-track.i42-dialed { column-gap: 18px; }
+    & .i42-skills li { grid-template-columns: minmax(0, 1fr) 72px 36px; gap: 12px; }
+    & .i42-dialed > .i42-ring { grid-row: auto; width: 112px; height: 112px; align-self: start; }
+    & .i42-dialed > .i42-scroll { grid-column: 1 / -1; }
+    & .i42-ring strong { font-size: 29px; }
+    & .i42-ring span { font-size: 11.5px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) { & *, & *::before, & *::after { transition: none !important; animation: none !important; } }
+}
+}

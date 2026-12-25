@@ -1,0 +1,23 @@
+/* Images choisies (bannière, photo de profil) et leurs réglages dans « Customize ». */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-pictured { background-size: cover; background-position: center; }
+  /* La bannière d'Improved Intra 42 est posée par-dessus : celle choisie ici passe devant. */
+  & .profile-banner.i42-pictured > .improved-intra-banner { display: none !important; }
+
+  & .i42-pics { display: grid; gap: 10px; }
+  & .i42-pics > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 14px; }
+  & .i42-pics .i42-pic {
+    display: grid; place-items: center; width: 96px; height: 60px; overflow: hidden; border-radius: var(--i-r); background: var(--i-raise) center / cover;
+    color: var(--i-soft);
+  }
+  & .i42-pics .i42-pic.photo { width: 60px; margin-inline: auto; }
+  & .i42-pics strong { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; line-height: 20px; }
+  & .i42-pics strong + div { display: flex; flex-wrap: wrap; gap: 6px; }
+  & .i42-panel .i42-pics button { height: 34px; padding: 0 14px; background: var(--i-raise); }
+  & .i42-panel .i42-pics button:hover { background: var(--i-line); }
+  & .i42-panel .i42-pics button:disabled { opacity: .5; cursor: default; }
+  & .i42-panel .i42-pics-note { margin: 12px 0 20px; color: var(--i-soft); font-size: 13px; line-height: 18px; }
+  & .i42-panel .i42-pics-note[role="alert"] { color: var(--i-bad); }
+}
+}

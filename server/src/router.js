@@ -1,0 +1,91 @@
+// Quelle adresse fait quoi.
+import { callback, claim, eraseAccount, signOut, start, userOf } from "./auth.js";
+import { lastBackup } from "./backup.js";
+import { isOld, PUBLIC_URL, VERSION } from "./config.js";
+import { sql } from "./database.js";
+import { bodyOf, json, limit, page, Refusal } from "./http.js";
+import { LANGS, preferred } from "./langues/index.js";
+import { home } from "./pages/accueil.js";
+import { stylePage } from "./pages/style.js";
+import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
+import { profileList, profileOf, publish, unpublish } from "./profiles.js";
+import { downloadRedirect, firefoxDownload, knownVersion, latestRelease } from "./releases.js";
+import { staticAsset } from "./static.js";
+import { sync } from "./sync.js";
+
+const homePage = (lang, headers = {}) =>
+  page(200, home(lang, knownVersion() || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60", ...headers });
+
+// Un style partagé. Il est après « # » dans l'adresse : le navigateur ne l'envoie pas, le serveur ne sait donc pas quel style est ouvert.
+const sharedStyle = (lang, headers = {}) =>
+  page(200, stylePage(lang), { "cache-control": "public, max-age=60", "x-robots-tag": "noindex", ...headers });
+
+function health() {
+  sql("SELECT 1").get();
+  let last = null;
+  try { last = lastBackup(); } catch (error) { console.error(`Dossier des sauvegardes illisible : ${error.message}`); }
+  return { ok: true, backup: last && new Date(last).toISOString() };
+}
+
+const ROUTES = {
+  "GET /download": () => downloadRedirect("intra-refresh.zip"),
+  "GET /download/crx": () => downloadRedirect("intra-refresh.crx"),
+  "GET /download/firefox": () => firefoxDownload(),
+  "GET /health": () => json(health()),
+  "GET /api/update": async () => json(await latestRelease(), { "cache-control": "public, max-age=300" }),
+  "GET /auth/start": (request, { url }) => start(request, url),
+  "GET /auth/callback": (request, { url }) => callback(request, url),
+  "POST /api/claim": async (request) => json(await claim(request)),
+  "GET /api/profiles": () => json(profileList(), { "cache-control": "public, max-age=60" }),
+};
+const SIGN_IN = new Set(["GET /auth/start", "GET /auth/callback", "POST /api/claim"]);
+// Celles-ci demandent d'être connecté.
+const MINE = {
+  "POST /api/sync": async (user, request) => sync(user, await bodyOf(request, 1e6)),
+  "PUT /api/profile": async (user, request) => publish(user, await bodyOf(request, 1e5)),
+  "DELETE /api/profile": unpublish,
+  "POST /api/logout": signOut,
+  "DELETE /api/account": eraseAccount,
+  ...Object.fromEntries(PICTURES.flatMap((kind) => [
+    [`GET /api/pictures/${kind}`, (user) => myPicture(user, kind)],
+    [`PUT /api/pictures/${kind}`, async (user, request) => keepPicture(user, kind, await bodyOf(request, 1.5e6))],
+    [`DELETE /api/pictures/${kind}`, (user) => dropPicture(user, kind)],
+  ])),
+};
+
+export async function answer(request) {
+  const url = new URL(request.url, "http://local");
+  const route = `${request.method} ${url.pathname}`;
+  const get = request.method === "GET";
+  const spoken = get && LANGS.find((lang) => url.pathname === `/${lang}`);
+  // Le serveur n'écoute que la machine elle-même : cet en-tête vient forcément de Caddy.
+  const ip = request.headers["x-real-ip"] ?? request.socket.remoteAddress;
+  limit(ip, 1500); // tout un campus peut partager la même adresse
+  if (isOld(request) && (route === "GET /" || spoken)) {
+    return { status: 301, body: "", headers: { location: PUBLIC_URL + url.pathname, "cache-control": "public, max-age=3600" } };
+  }
+  // « / » suit la langue du navigateur ; chaque langue a aussi son adresse.
+  if (route === "GET /") {
+    const lang = preferred(request.headers["accept-language"]);
+    if (lang === "fr") return homePage("fr", { vary: "Accept-Language" });
+    return { status: 302, body: "", headers: { location: `/${lang}`, vary: "Accept-Language", "cache-control": "no-store" } };
+  }
+  if (spoken) return homePage(spoken);
+  if (route === "GET /style") return sharedStyle(preferred(request.headers["accept-language"]), { vary: "Accept-Language" });
+  const styled = get && LANGS.find((lang) => url.pathname === `/style/${lang}`);
+  if (styled) return sharedStyle(styled);
+
+  if (SIGN_IN.has(route)) limit(`auth ${ip}`, 60);
+  if (Object.hasOwn(ROUTES, route)) return ROUTES[route](request, { url });
+  if (Object.hasOwn(MINE, route)) return json(await MINE[route](userOf(request), request));
+
+  const asset = get && staticAsset(url.pathname);
+  if (asset) return asset;
+  const login = get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})$/)?.[1];
+  const profile = login && profileOf(login);
+  if (profile) return json(profile);
+  const [, owner, id] = (get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})\/pictures\/([\da-f]{32})$/)) || [];
+  const picture = owner && publicPicture(owner, id);
+  if (picture) return json(picture, { "cache-control": "public, max-age=3600" });
+  throw new Refusal(404, "Not found.");
+}

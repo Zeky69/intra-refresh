@@ -1,0 +1,44 @@
+/* Couleurs, arrondis et espacements de base : tout le reste s'en sert (--i-*). Sombre, gris puis clair.
+   Tout le design est sous html.i42, donc désactivable d'un clic ; ailleurs, la classe est répétée pour passer devant les règles du site.
+   Les couleurs, bordures et arrondis sont en !important parce que l'extension Improved Intra 42, souvent installée à côté,
+   met tout son thème en !important. */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42 {
+  --i-seed: #00babc;
+  --i-radius: 14px; /* réglages du popup : arrondis et espacement */
+  --i-d: 1;
+  --i-bg: #0c0c0d;
+  --i-card: #141415;
+  --i-raise: #1f1f21;
+  --i-line: #2a2a2d;
+  --i-ink: #f0f0f1;
+  --i-soft: #a2a2a8;
+  --i-accent: oklch(from var(--i-seed) max(l, .72) c h);
+  --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+  --i-good: #6fcf97;
+  --i-bad: #f2807b;
+  --i-gap: calc(14px * var(--i-d));
+  --i-pad: calc(22px * var(--i-d));
+  --i-r-card: var(--i-radius);
+  --i-r: calc(var(--i-radius) * .7);
+  --i-r-s: calc(var(--i-radius) * .45);
+  --i-font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  color-scheme: dark;
+  background: var(--i-bg) !important;
+}
+html:where(:scope).i42.i42-gray { --i-bg: #1a1a1c; --i-card: #232325; --i-raise: #2e2e31; --i-line: #39393d; --i-soft: #afafb5; }
+html:where(:scope).i42.i42-light {
+  --i-bg: #f4f4f5;
+  --i-card: #ffffff;
+  --i-raise: #eeeef0;
+  --i-line: #dededf;
+  --i-ink: #18181a;
+  --i-soft: #5f5f66;
+  --i-accent: oklch(from var(--i-seed) min(l, .52) c h);
+  --i-on-accent: #ffffff;
+  --i-good: #1b7f47;
+  --i-bad: #c23539;
+  color-scheme: light;
+}
+}

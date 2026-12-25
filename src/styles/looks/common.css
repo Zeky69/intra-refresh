@@ -1,0 +1,117 @@
+/* Règles communes à tous les styles : elles appliquent les valeurs (--l-*) aux cartes, barres, anneaux, boutons… */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look] {
+  background: var(--l-page, var(--i-bg)) !important;
+  & body { background: transparent !important; }
+  @media (min-width: 768px) { & :is(.main-navbar, .main-navbar-logo, .main-left-navbar, .app-sidebar-left) { background: transparent !important; } }
+
+  /* Cartes */
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)) {
+    background: var(--l-card, var(--i-card)) !important; border-radius: var(--l-r, var(--i-r-card)) !important; box-shadow: var(--l-shadow, none) !important;
+  }
+  & :is(.container-item:not(.profile-item), .panel, .well) { box-shadow: var(--l-edge, inset 0 0 0 1px var(--i-line)) !important; }
+  & .container-item.scale-team-container { box-shadow: none !important; }
+  & .profile-banner { border-radius: var(--l-r, var(--i-r-card)) !important; --l-track: rgb(255 255 255 / .26); }
+  &.i42-light .profile-banner:not(.i42-skin *) { --l-fill: #fff; }
+  & :is(.v-photo, .user-image) { border-radius: var(--l-photo-r, calc(var(--i-radius) * 1.3)) !important; }
+  & .v-faces .v-photo, & .v-dock .v-photo { border-radius: 50% !important; }
+  & .i42-board .i42-month > div:first-child { background: var(--l-month, var(--i-card)) !important; }
+  & .event-metadata { background: transparent !important; }
+
+  /* Titres et chiffres */
+  & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong) {
+    font-family: var(--l-font, var(--i-font)) !important; font-size: var(--l-head, 17px) !important; font-weight: var(--l-head-w, 700) !important;
+    letter-spacing: var(--l-space, -.015em);
+  }
+  & :is(.i42-ring strong, .v-ring strong, .i42-level strong, .v-level strong, .i42-title, .profile-name .name, .v-name) {
+    font-family: var(--l-font, var(--i-font)) !important; font-weight: var(--l-num-w, 600) !important; letter-spacing: var(--l-space, -.025em);
+  }
+  & .i42-title { font-size: var(--l-title, 20px); }
+  & .i42-ring strong { font-size: var(--l-ring, 38px); }
+
+  /* Barres */
+  & :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    box-sizing: border-box; height: var(--l-bar-h, 8px) !important; padding: var(--l-bar-pad, 0); border-radius: var(--l-bar-r, 8px) !important;
+    background: var(--l-track, var(--i-raise)) !important; box-shadow: var(--l-bar-shadow, none) !important; -webkit-mask: var(--l-bar-mask, none);
+    mask: var(--l-bar-mask, none);
+  }
+  & .i42-step.done > i::before { content: ""; display: block; width: 100%; height: 100%; }
+  & :is(.i42-line i, .i42-skills i, .v-bar i), & :is(.i42-step.done, .i42-step.current) > i::before {
+    border-radius: var(--l-fill-r, var(--l-bar-r, 8px)) !important; background: var(--l-fill-over, none), var(--l-fill, var(--i-accent)) !important;
+    background-color: transparent; box-shadow: var(--l-fill-shadow, none); -webkit-mask: var(--l-fill-mask, none); mask: var(--l-fill-mask, none);
+  }
+  & .i42-wait .i42-step > i::before { display: none; }
+
+  /* Anneaux */
+  & :is(.i42-ring, .v-ring) svg { -webkit-mask: var(--l-ring-mask, none); mask: var(--l-ring-mask, none); }
+  & :is(.i42-ring, .v-ring) circle { stroke: var(--l-ring-track, var(--i-raise)) !important; stroke-width: var(--l-ring-w, 6); }
+  & :is(.i42-ring, .v-ring) circle.on {
+    stroke: var(--l-ring-on, var(--i-accent)) !important; stroke-width: var(--l-ring-on-w, 6); stroke-linecap: var(--l-ring-cap, round);
+  }
+  & :is(.i42-ring, .v-ring).late circle.on { stroke: var(--i-bad) !important; }
+
+  /* Barre du haut et menu */
+  & :is(.i42-customize, .i42-guest, .main-navbar-search .search-input, .main-navbar-user-nav .user-action, .main-navbar-user-nav > .dropdown > a,
+  .help-btn-wrapper .btn) {
+    border: var(--l-top-border, 1px solid var(--i-line)) !important; border-radius: var(--l-top-r, var(--i-r)) !important;
+    background: var(--l-top, var(--i-card)) !important; box-shadow: var(--l-top-shadow, none) !important;
+  }
+  & :is(.i42-customize:hover, .i42-guest:hover, .main-navbar-user-nav .user-action:hover, .main-navbar-user-nav > .dropdown:is(:hover, .open) > a,
+  .help-btn-wrapper .btn:hover) {
+    background: var(--l-top-on, var(--i-raise)) !important;
+  }
+  &.i42-editing .i42-customize.i42-customize.i42-customize.i42-customize { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
+  & .main-navbar .main-navbar-search .search-input {
+    background: var(--l-search, var(--l-top, var(--i-card))) !important; box-shadow: var(--l-search-shadow, var(--l-top-shadow, none)) !important;
+  }
+  & .main-navbar .main-navbar-search .search-input:focus-visible { outline: 2px solid var(--i-accent) !important; outline-offset: 1px; }
+  & .main-left-navbar li a:not(.active, :hover) { color: var(--l-side, var(--i-soft)) !important; }
+  & .main-left-navbar li a.active { color: var(--l-nav-ink, var(--i-accent)) !important; }
+  & .main-left-navbar li a.active::after {
+    inset: var(--l-nav-inset, 9px); border: var(--l-nav-border, 0); border-radius: var(--l-nav-r, var(--i-r)) !important;
+    background: var(--l-nav, var(--i-raise)) !important; box-shadow: var(--l-nav-shadow, none);
+  }
+  & .main-left-navbar:has(.i42-nav .active) li:not(.i42-nav) a.active { color: var(--l-side, var(--i-soft)) !important; }
+  & .main-left-navbar:has(.i42-nav .active) li:not(.i42-nav) a.active::after {
+    border-color: transparent; background: transparent !important; box-shadow: none;
+  }
+
+  /* Calendrier, listes, étiquettes */
+  & .i42-days span { border-radius: var(--l-day-r, min(5px, var(--i-r-s))); }
+  & .i42-days span:not(.on, .today) { background: var(--l-day, color-mix(in oklab, var(--i-raise) 60%, var(--i-card))); box-shadow: var(--l-day-shadow, none); }
+  & :is(.event-item, .project-item, .achievement-item) { border-bottom: var(--l-item-w, 1px) var(--l-item-s, solid) var(--l-item, var(--i-line)) !important; }
+  & :is(.event-item, .project-item, .achievement-item):not(:has(~ :is(.event-item, .project-item, .achievement-item))) {
+    border-bottom-color: transparent !important;
+  }
+  & :is(.v-chips > *, [data-i42-block="expertises"] .note-title .btn) {
+    border: var(--l-chip-border, 0) !important; border-radius: var(--l-chip-r, var(--i-r)) !important;
+    background: var(--l-chip, color-mix(in oklab, var(--i-accent) 16%, var(--i-card))) !important; box-shadow: var(--l-chip-shadow, none) !important;
+    color: var(--l-chip-ink, var(--i-accent)) !important;
+  }
+  & #iconbroad svg { filter: none; }
+  &.i42-light #iconbroad svg { filter: invert(1); }
+
+  /* Une carte à laquelle la personne a donné sa propre couleur la garde partout. */
+  & [data-i42-tone] { --l-fill: initial; --l-ring-on: initial; }
+}
+
+/* Cartes translucides : ce qui flotte au-dessus de la page reprend un fond plein. */
+html:where(:scope).i42.i42.i42.i42.i42:is([data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-look="nuances"]) :is(.dropdown-menu,
+.notifications-container, .tt-menu, .modal-content, .popover, .i42-toolbar, .i42-panel, .i42-card, .v-dock, .v-dock-list) {
+  --i-card: var(--l-pop); --i-bg: color-mix(in oklab, var(--l-pop) 88%, #000);
+}
+html:where(:scope).i42.i42.i42.i42.i42.i42-light:is([data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-look="nuances"]) :is(.i42-toolbar, .i42-panel, .i42-card) {
+  --i-bg: color-mix(in oklab, var(--l-pop) 96%, #000);
+}
+
+/* le nom du mois reste collé en haut : il lui faut un fond plein */
+html:where(:scope).i42.i42.i42.i42.i42:is([data-i42-look="verre"], [data-i42-look="crepuscule"]) .i42-board .container-inner-item:has(.i42-logtime):not(.i42-skin *) {
+  --i-card: var(--l-pop);
+}
+
+html:where(:scope).i42.i42.i42.i42.i42:is([data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-look="nuances"]) {
+  & .dropdown-menu > li:not(.active) > a:not(:hover, :focus) { background: transparent !important; }
+  & .i42-map { --i-raise: color-mix(in oklab, var(--i-ink) 16%, var(--l-pop)); } /* places pleines : elles cachent les numéros du plan */
+}
+}

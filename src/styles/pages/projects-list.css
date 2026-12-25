@@ -1,0 +1,58 @@
+/* Liste des projets. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  &.i42-listing #project-show > :not(.i42-projects), &.i42-listing .page-content > h2:has(> a.btn-xl) { display: none !important; }
+  &:not(.i42-listing) .i42-projects { display: none; }
+  &.i42-listing #project-show { min-height: calc(100vh - 160px); padding: 22px 26px !important; }
+  & .i42-projects { color: var(--i-ink); font: 14px/20px var(--i-font); text-align: left; font-variant-ligatures: no-contextual; }
+  & .i42-projects [hidden] { display: none !important; }
+  & .i42-projects > header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-bottom: 14px; }
+  & .i42-projects h2 { margin: 0; font-size: 20px; line-height: 28px; text-align: left; }
+  & .i42-projects .form-control { width: auto; height: 36px; margin: 0; padding: 0 12px; font: 14px/20px var(--i-font); }
+  & .i42-projects > header .form-control { flex: 0 1 280px; margin-left: auto; }
+  & .i42-p-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin-bottom: 8px; }
+  & .i42-p-tools label {
+    display: flex; align-items: center; gap: 10px; margin: 0; color: var(--i-soft); font: 400 14px/20px var(--i-font); white-space: nowrap;
+  }
+  & .i42-projects option { background: var(--i-card); color: var(--i-ink); }
+  & .i42-floors button[aria-pressed="true"] { background: var(--i-card); color: var(--i-ink); }
+  & .i42-floors button[aria-pressed="true"] span { color: var(--i-accent); }
+  & .i42-projects :is(.i42-floors button, .form-control, a):focus-visible { outline: 2px solid var(--i-accent); outline-offset: 1px; }
+  & .i42-p-note { margin: 10px 0; color: var(--i-soft); }
+  & .i42-p-note:empty { display: none; }
+  & .i42-p-list { margin: 0; padding: 0; list-style: none; }
+  & .i42-p-group { padding: 18px 0 6px; font-weight: 600; }
+  & .i42-p-group span { margin-left: 8px; font-weight: 400; color: var(--i-soft); }
+  & .i42-p {
+    display: grid; grid-template-columns: minmax(0, 1fr) 150px 48px 96px 88px; align-items: center; gap: 16px; min-height: 34px; padding: 6px 0;
+    border-top: 1px solid var(--i-line); font-variant-numeric: tabular-nums;
+  }
+  & .i42-p-group + .i42-p { border-top: 0; }
+  & .i42-p-name { overflow-wrap: anywhere; }
+  & .i42-p-name a { color: var(--i-ink) !important; font-weight: 600; text-decoration: none !important; }
+  & .i42-p-name a:hover { color: var(--i-accent) !important; }
+  & .i42-p-name small { margin-left: 10px; font-size: 13px; color: var(--i-soft); }
+  & .i42-p-state, & .i42-p-xp, & .i42-p-time { color: var(--i-soft); }
+  & .i42-p-mark, & .i42-p-xp, & .i42-p-time { text-align: right; white-space: nowrap; }
+  & .i42-p-mark { font-weight: 600; }
+  & .i42-p-mark i { display: block; margin-bottom: -2px; font: 400 9px/10px var(--i-font); letter-spacing: 1px; }
+  & .i42-p.unavailable .i42-p-name a { font-weight: 500; color: var(--i-soft) !important; }
+  & .i42-p.unavailable .i42-p-name a:hover { color: var(--i-ink) !important; }
+  & .i42-p.in_progress .i42-p-state, & .i42-p.available .i42-p-state { color: var(--i-accent); }
+  & .i42-p.done :is(.i42-p-state, .i42-p-mark) { color: var(--i-good); }
+  & .i42-p.fail :is(.i42-p-state, .i42-p-mark) { color: var(--i-bad); }
+  & .i42-p-wait span {
+    width: min(46%, 260px); height: 12px; border-radius: 6px; background: var(--i-raise); animation: i42-wait .8s ease-in-out infinite alternate;
+  }
+  & .i42-p-foot { margin: 22px 0 0; color: var(--i-soft); font-size: 13px; }
+  & .i42-p-foot a { color: var(--i-accent) !important; text-decoration: underline; }
+  @media (max-width: 900px) {
+    &.i42-listing #project-show { padding: 18px 16px !important; }
+    & .i42-projects > header .form-control { flex: 1 1 100%; margin-left: 0; }
+    & .i42-p { grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px 14px; padding: 8px 0; }
+    & .i42-p-name { grid-column: 1 / 3; }
+    & .i42-p-mark { grid-column: 3; grid-row: 1; }
+    & .i42-p-state { grid-column: 1; }
+  }
+}
+}

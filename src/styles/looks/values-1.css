@@ -1,0 +1,141 @@
+/* Styles au choix : dix-sept apparences. Rien dans looks/ ne touche à la place des cartes.
+   Sans attribut data-i42-look sur <html>, aucune de ces règles ne s'applique : l'apparence reste celle de base/ et parts/.
+
+   Ici, les valeurs de chaque style (--i-* : couleurs de base ; --l-* : formes), en sombre puis en clair.
+   Les mêmes valeurs servent aux vignettes (.i42-mini) du popup et de « Customize ».
+   Ensuite viennent common.css (règles communes), details-*.css (détails d'un seul style), puis tunes.css (réglages de la personne).
+   L'ordre de ces feuilles compte.
+
+   Dans ce fichier : Ligne, Relief, Verre, Contour, Nuances, Console, Suisse. */
+
+/* Ligne : pas de boîtes, des filets fins, des titres de magazine. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="ligne"] {
+  --i-bg: #0f0f10; --i-card: #0f0f10; --i-raise: #26262a; --i-line: #34343a; --i-soft: #a2a2a8; --i-ink: #f0f0f1; --i-radius: 6px;
+  --l-card: transparent; --l-r: 0px; --l-head: 21px; --l-font: ui-serif, "New York", Georgia, serif; --l-head-w: 500; --l-num-w: 500;
+  --l-space: -.015em; --l-title: 27px; --l-ring: 48px;
+  --l-bar-h: 2px; --l-bar-r: 0px; --l-ring-w: 1.6; --l-ring-on-w: 6;
+  --l-top: transparent; --l-top-border: 0; --l-top-r: 0px; --l-top-shadow: inset 0 -1px 0 var(--i-line); --l-nav: transparent; --l-nav-r: 0px;
+  --l-nav-shadow: inset 2px 0 0 var(--i-accent); --l-nav-inset: 14px 0;
+  --l-day: transparent; --l-day-r: 50%; --l-photo-r: 0px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="ligne"].i42-light {
+  --i-bg: #faf8f4; --i-card: #faf8f4; --i-raise: #e6e2d9; --i-line: #d6d1c6; --i-soft: #625e55; --i-ink: #1b1a17;
+}
+
+/* Relief : surfaces mates en volume, barres creusées, boutons qui ressortent. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="relief"] {
+  --i-bg: #1b1c1f; --i-card: #26282c; --i-raise: #17181b; --i-line: #383a41; --i-soft: #adafb7; --i-ink: #f0f0f1; --i-radius: 18px;
+  --l-groove: #141518; --l-dip: inset 0 1px 3px rgb(0 0 0 / .75), 0 1px 0 rgb(255 255 255 / .08); --l-key: linear-gradient(180deg, #34363c, #292b30);
+  --l-key-on: linear-gradient(180deg, #3d4046, #303238);
+  --l-key-shadow: inset 0 1px 0 rgb(255 255 255 / .13), 0 0 0 1px rgb(0 0 0 / .5), 0 2px 4px rgb(0 0 0 / .4);
+  --l-card: linear-gradient(180deg, #2c2e33, #232529);
+  --l-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 0 0 1px rgb(0 0 0 / .45), 0 2px 3px rgb(0 0 0 / .3), 0 14px 26px -10px rgb(0 0 0 / .55);
+  --l-edge: inset 0 1px 0 rgb(255 255 255 / .1), inset 0 0 0 1px rgb(0 0 0 / .4);
+  --l-head-w: 700; --l-bar-h: 14px; --l-bar-r: 14px; --l-bar-pad: 3px; --l-track: var(--l-groove); --l-bar-shadow: var(--l-dip);
+  --l-fill-over: linear-gradient(180deg, rgb(255 255 255 / .2), rgb(0 0 0 / .12)); --l-fill-shadow: inset 0 1px 0 rgb(255 255 255 / .35);
+  --l-ring-track: var(--l-groove); --l-ring-w: 10; --l-ring-on-w: 5.5;
+  --l-top: var(--l-key); --l-top-on: var(--l-key-on); --l-top-border: 0; --l-top-r: 12px; --l-top-shadow: var(--l-key-shadow);
+  --l-search: var(--l-groove); --l-search-shadow: var(--l-dip);
+  --l-nav: var(--l-groove); --l-nav-shadow: var(--l-dip); --l-chip: var(--l-key); --l-chip-shadow: var(--l-key-shadow); --l-chip-ink: var(--i-ink);
+  --l-day: #1b1d20; --l-day-shadow: inset 0 1px 2px rgb(0 0 0 / .5); --l-month: #292b2f; --l-item: #17181b;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="relief"].i42-light {
+  --i-bg: #dadce1; --i-card: #eceef1; --i-raise: #dcdfe4; --i-line: #c6c9d0; --i-soft: #555a63; --i-ink: #1c1e22;
+  --i-accent: oklch(from var(--i-seed) min(l, .48) c h); --i-good: #14703d; --i-bad: #ab2328;
+  --l-groove: #cdd0d6; --l-dip: inset 0 1px 3px rgb(0 0 0 / .28), 0 1px 0 rgb(255 255 255 / .8); --l-key: linear-gradient(180deg, #fbfbfc, #e4e6ea);
+  --l-key-on: linear-gradient(180deg, #fff, #eceef1);
+  --l-key-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(0 0 0 / .13), 0 2px 4px rgb(0 0 0 / .16);
+  --l-card: linear-gradient(180deg, #f5f6f8, #e7e9ed);
+  --l-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(0 0 0 / .08), 0 2px 3px rgb(0 0 0 / .08), 0 14px 26px -10px rgb(30 36 50 / .28);
+  --l-edge: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(0 0 0 / .1);
+  --l-day: #dcdfe4; --l-day-shadow: inset 0 1px 2px rgb(0 0 0 / .16); --l-month: #edeff2; --l-item: #cfd2d8;
+}
+
+/* Verre : des cartes en verre dépoli sur un dégradé calme, à peine teinté par l'accent. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="verre"] {
+  --i-bg: oklch(from var(--i-seed) .22 .014 h); --i-card: rgb(255 255 255 / .065); --i-raise: rgb(255 255 255 / .11);
+  --i-line: rgb(255 255 255 / .15); --i-soft: #cdcfd5; --i-ink: #fafafa; --i-radius: 20px;
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .3 .022 h), oklch(from var(--i-seed) .2 .012 h) 70%) fixed, var(--i-bg);
+  --l-pop: oklch(from var(--i-seed) .27 .016 h);
+  --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .13), inset 0 1px 0 rgb(255 255 255 / .16); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .13);
+  --l-bar-h: 10px; --l-bar-r: 10px; --l-track: rgb(255 255 255 / .17); --l-fill: #fff; --l-ring-track: rgb(255 255 255 / .17); --l-ring-on: #fff;
+  --l-ring-w: 9; --l-ring-on-w: 7;
+  --l-top: rgb(255 255 255 / .07); --l-top-on: rgb(255 255 255 / .14); --l-top-border: 1px solid rgb(255 255 255 / .15); --l-top-r: 20px;
+  --l-nav: rgb(255 255 255 / .17); --l-nav-ink: #fff; --l-side: #e2e3e7;
+  --l-day: rgb(255 255 255 / .08); --l-chip: rgb(255 255 255 / .14); --l-chip-ink: #fff;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="verre"].i42-light {
+  --i-bg: #dfe2e6; --i-card: rgb(255 255 255 / .66); --i-raise: rgb(20 24 32 / .09); --i-line: rgb(20 24 32 / .13); --i-soft: #474c55;
+  --i-ink: #15171b; --i-accent: oklch(from var(--i-seed) .42 c h);
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .9 .018 h), oklch(from var(--i-seed) .95 .007 h) 70%) fixed, var(--i-bg);
+  --l-pop: #f4f5f7;
+  --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 10px 30px -12px rgb(20 24 32 / .2); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .6);
+  --l-track: rgb(20 24 32 / .13); --l-fill: #1b1e24; --l-ring-track: rgb(20 24 32 / .13); --l-ring-on: #1b1e24;
+  --l-top: rgb(255 255 255 / .66); --l-top-on: rgb(255 255 255 / .9); --l-top-border: 1px solid rgb(255 255 255 / .7);
+  --l-nav: rgb(255 255 255 / .75); --l-nav-ink: #15171b; --l-side: #33373f;
+  --l-day: rgb(20 24 32 / .06); --l-chip: rgb(20 24 32 / .09); --l-chip-ink: #15171b;
+}
+
+/* Contour : des traits épais, des titres gras, aucun remplissage. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="contour"] {
+  --i-bg: #111113; --i-card: #111113; --i-raise: #242428; --i-line: #46464d; --i-soft: #b5b5bc; --i-ink: #f0f0f1; --i-radius: 20px;
+  --l-shadow: inset 0 0 0 3px var(--i-line); --l-edge: inset 0 0 0 3px var(--i-line); --l-head: 20px; --l-head-w: 800; --l-num-w: 800;
+  --l-space: -.035em; --l-title: 25px; --l-ring: 46px;
+  --l-bar-h: 16px; --l-bar-r: 16px; --l-bar-pad: 2px; --l-track: transparent; --l-bar-shadow: inset 0 0 0 2px var(--i-line); --l-bar-pad: 4px;
+  --l-ring-track: var(--i-line); --l-ring-w: 3; --l-ring-on-w: 11; --l-ring-cap: butt;
+  --l-top: transparent; --l-top-border: 2px solid var(--i-line); --l-top-r: 20px; --l-nav: transparent; --l-nav-r: 18px;
+  --l-nav-shadow: inset 0 0 0 3px var(--i-accent);
+  --l-day: transparent; --l-day-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--i-line) 60%, var(--i-card)); --l-item-w: 2px;
+  --l-chip: transparent; --l-chip-shadow: inset 0 0 0 2px var(--i-accent);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="contour"].i42-light {
+  --i-bg: #fff; --i-card: #fff; --i-raise: #ececef; --i-line: #b9b9c1; --i-soft: #56565e; --i-ink: #131315;
+}
+
+/* Nuances : pas de bordure, chaque carte a sa teinte sourde tirée de ta couleur. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="nuances"] {
+  --i-bg: oklch(from var(--i-seed) .155 .012 h); --i-card: oklch(from var(--i-seed) .245 .03 h); --i-raise: rgb(255 255 255 / .1);
+  --i-line: rgb(255 255 255 / .12); --i-soft: #c2c5cb; --i-ink: #f2f3f4; --i-radius: 26px;
+  --l-edge: none; --l-pop: oklch(from var(--i-seed) .25 .025 h); --l-head: 19px; --l-head-w: 600; --l-title: 24px; --l-bar-h: 16px; --l-bar-r: 16px;
+  --l-ring-w: 12; --l-ring-on-w: 12;
+  --l-top: oklch(from var(--i-seed) .25 .025 h); --l-top-on: oklch(from var(--i-seed) .31 .03 h); --l-top-border: 0; --l-top-r: 22px;
+  --l-nav: var(--i-accent); --l-nav-ink: var(--i-on-accent); --l-nav-r: 22px; --l-nav-inset: 14px 7px;
+  --l-day: rgb(255 255 255 / .05); --l-day-r: 50%; --l-item: transparent; --l-photo-r: 34px; --l-chip: rgb(255 255 255 / .08);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="nuances"].i42-light {
+  --i-bg: oklch(from var(--i-seed) .98 .006 h); --i-card: oklch(from var(--i-seed) .925 .03 h); --i-raise: rgb(0 0 0 / .08);
+  --i-line: rgb(0 0 0 / .1); --i-soft: #4e525a; --i-ink: #17191c; --i-good: #14703d; --i-bad: #ab2328;
+  --i-accent: oklch(from var(--i-seed) min(l, .47) c h);
+  --l-pop: oklch(from var(--i-seed) .955 .015 h); --l-top: oklch(from var(--i-seed) .94 .02 h); --l-top-on: oklch(from var(--i-seed) .9 .03 h);
+  --l-day: rgb(0 0 0 / .045); --l-chip: rgb(255 255 255 / .55);
+}
+
+/* Console : police de code, pointillés, barres en segments. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="console"] {
+  --i-bg: #0a0b0b; --i-card: #0a0b0b; --i-raise: #1f2222; --i-line: #2e3232; --i-soft: #98a09f; --i-ink: #e3e8e7; --i-radius: 6px;
+  --i-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --l-dash: #4b5252; --l-r: 5px; --l-head: 14px; --l-head-w: 600; --l-space: 0; --l-title: 17px; --l-ring: 36px; --l-num-w: 500;
+  --l-bar-h: 12px; --l-bar-r: 0px; --l-bar-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 9px); --l-ring-w: 9; --l-ring-on-w: 9;
+  --l-ring-cap: butt; --l-ring-mask: repeating-conic-gradient(#000 0 6deg, transparent 6deg 10deg);
+  --l-top: transparent; --l-top-border: 1px dashed var(--l-dash); --l-top-r: 5px; --l-nav: transparent; --l-nav-border: 1px dashed var(--i-accent);
+  --l-day: #141616; --l-day-r: 2px; --l-item-s: dashed; --l-chip: transparent; --l-chip-shadow: inset 0 0 0 1px var(--i-accent); --l-photo-r: 3px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="console"].i42-light {
+  --i-bg: #f7f7f3; --i-card: #f7f7f3; --i-raise: #e3e5e0; --i-line: #d0d4ce; --i-soft: #586260; --i-ink: #1a201f; --l-dash: #a3aca9; --l-day: #ebede8;
+}
+
+/* Suisse : blanc, gros titres, filets noirs épais. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="suisse"] {
+  --i-bg: #0b0b0b; --i-card: #0b0b0b; --i-raise: #262626; --i-line: #3c3c3c; --i-ink: #fff; --i-soft: #a9a9a9; --i-radius: 2px;
+  --l-card: transparent; --l-r: 0px; --l-edge: inset 0 4px 0 var(--i-ink); --l-head: 23px; --l-head-w: 800; --l-num-w: 800; --l-space: -.05em;
+  --l-title: 30px; --l-ring: 54px;
+  --l-bar-h: 9px; --l-bar-r: 0px; --l-track: #303030; --l-ring-track: #303030; --l-ring-on: var(--i-ink); --l-ring-w: 3; --l-ring-on-w: 6; --l-ring-cap: butt;
+  --l-top: transparent; --l-top-border: 0; --l-top-r: 0px; --l-top-shadow: inset 0 -2px 0 var(--i-ink); --l-nav: transparent;
+  --l-nav-ink: var(--i-ink); --l-nav-r: 0px; --l-nav-shadow: inset 5px 0 0 var(--i-ink); --l-nav-inset: 14px 0;
+  --l-day: transparent; --l-day-r: 0px; --l-item: var(--i-ink); --l-photo-r: 0px; --l-chip: transparent; --l-chip-ink: var(--i-ink);
+  --l-chip-shadow: inset 0 -2px 0 var(--i-ink);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="suisse"].i42-light {
+  --i-bg: #fff; --i-card: #fff; --i-raise: #ececec; --i-line: #d4d4d4; --i-ink: #0b0b0b; --i-soft: #5c5c5c; --l-track: #e2e2e2;
+  --l-ring-track: #dcdcdc;
+}

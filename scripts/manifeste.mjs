@@ -1,0 +1,200 @@
+// Les scripts et les styles posés sur chaque page, dans l'ordre. C'est ici qu'on ajoute un fichier, jamais dans manifest.json.
+//   node scripts/manifeste.mjs    réécrit la partie « content_scripts » de manifest.json
+//
+// Un seul bloc par site, qui contient tout ce dont il a besoin : Chrome ne garantit pas l'ordre entre deux blocs.
+// Après une mise à jour de l'extension, un bloc « profil » séparé passait parfois avant le bloc commun dont il dépend.
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+
+const MANIFEST = fileURLToPath(new URL("../manifest.json", import.meta.url));
+
+// Partout sur l'intra. js : chemins dans src/ ; css : chemins dans src/styles/.
+const COMMON = {
+  js: [
+    "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
+    "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/settings",
+    "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "intra/agenda", "intra/navigation", "intra/coalition",
+    "intra/place", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback",
+    "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
+    "palette/match", "palette/sources", "palette/looks", "palette/window",
+    "effects/bg-math", "effects/bg-lines", "effects/bg-points", "effects/bg-scenes", "effects/bg-nature-1", "effects/bg-nature-2", "effects/bg-nature-3",
+    "effects/bg-shapes-math", "effects/bg-shapes-1", "effects/bg-shapes-2", "effects/bg-shapes-3", "effects/bars", "effects/hover", "effects/hover-more",
+    "effects/mouse", "effects/mouse-more", "effects/mouse-ribbons", "effects/clicks", "effects/clicks-more", "effects/cursor", "effects/looks-live", "deco/pictures",
+  ],
+  css: [
+    "base/fonts", "base/colors", "base/base", "base/improved-intra", "base/topbar", "base/notifications",
+    "base/sidebar", "parts/cards", "parts/banner", "parts/level", "parts/milestones", "parts/friends",
+    "parts/skills", "parts/loading", "parts/profile-grid", "parts/logtime", "parts/marks", "parts/achievements",
+    "parts/agenda", "parts/projects", "parts/forms", "parts/lists", "parts/evaluation", "parts/feedback",
+    "parts/feedback-list", "parts/calendars", "parts/slots", "parts/tables", "parts/home", "parts/home-blocks",
+    "pages/cluster-map", "pages/seat-card", "pages/projects-list", "base/responsive", "pages/project",
+    "pages/project-charts", "pages/project-team", "pages/project-small", "base/keyframes", "looks/values-1",
+    "looks/values-2", "looks/values-3", "looks/values-4", "looks/values-5", "looks/values-6", "looks/values-7", "looks/common", "looks/details-1", "looks/details-2",
+    "looks/details-3", "looks/details-4", "looks/details-5", "looks/details-6", "looks/details-7", "looks/tunes", "looks/mini", "looks/mini-3", "looks/mini-4", "looks/mini-5", "looks/mini-6", "looks/mini-7", "parts/menus", "parts/palette",
+    "effects/backgrounds", "effects/bars", "effects/bars-more", "effects/hover", "effects/hover-more", "effects/mouse", "deco/pictures",
+  ],
+};
+
+// En plus, sur un site précis (le nom est le début de l'adresse : profile.intra.42.fr).
+const SITES = {
+  profile: {
+    js: [
+      "shared/clean", "profile/friends/texts", "profile/friends/data", "profile/friends/card",
+      "profile/friends/button", "profile/friends/start", "cards/calc", "cards/goal-math", "cards/kit", "cards/marks",
+      "cards/goal-view", "cards/kept", "cards/read/agenda", "cards/read/projects", "cards/read/done",
+      "cards/read/banner", "cards/read/live", "cards/photo", "cards/site/banner", "cards/site/milestone",
+      "cards/site/agenda", "cards/site/evals", "cards/site/projects", "cards/site/friends", "cards/site/logtime",
+      "cards/site/wins", "cards/site/skills", "cards/site/expertises", "cards/site/marks", "cards/widgets/clock",
+      "cards/widgets/countdown", "cards/widgets/notes", "cards/widgets/todo", "cards/widgets/about",
+      "cards/widgets/links", "cards/widgets/floors", "cards/widgets/goal", "cards/widgets/level",
+      "cards/widgets/stats", "cards/widgets/next", "cards/widgets/timer", "cards/widgets/done",
+      "cards/widgets/space", "board/grid", "board/state", "board/card-decor", "board/card", "board/render", "board/storage", "board/ui",
+      "board/history", "board/editor", "board/default-view", "board/handles", "board/drag", "board/resize",
+      "board/keyboard", "board/panel", "board/preview", "board/fields", "board/panel-card", "board/panel-add",
+      "board/presets", "board/panel-looks", "board/art-scenes", "board/art-marks", "board/art-bg-1", "board/art-bg-2", "board/art-covers-1", "board/art-covers-2",
+      "board/art-signatures", "board/art-names", "board/art-bars", "board/art-pointer",
+      "board/panel-effects", "board/panel-pictures", "board/panel-banner",
+      "effects/cover/data", "effects/cover/landscapes", "effects/cover/prints", "effects/cover/moving",
+      "effects/cover/lands-tools", "effects/cover/lands-1", "effects/cover/lands-2", "effects/cover/lands-3", "effects/cover/lights", "effects/cover/machines", "effects/cover/start",
+      "effects/signature/engine", "effects/signature/common", "effects/signature/studio", "effects/signature/singularite", "effects/signature/mercure",
+      "effects/signature/brasier", "effects/signature/cristal-glace", "effects/signature/cristal", "effects/signature/reacteur",
+      "effects/arrive/stage", "effects/signature/start", "effects/arrive/start",
+      "effects/frame/shapes", "effects/frame/moving", "effects/frame/start",
+      "effects/names", "effects/names-matter", "effects/names-more", "effects/name-look",
+      "deco/strokes", "deco/banner", "deco/stickers-art", "deco/stickers-art-2", "deco/stickers-art-3", "deco/stickers", "deco/drawing", "deco/panel",
+      "board/start", "profile/account",
+    ],
+    css: [
+      "board/grid", "board/cards", "board/view-base", "board/view-parts", "board/view-milestones",
+      "board/view-agenda", "board/view-friends", "board/view-logtime", "board/view-skills", "board/view-widgets",
+      "board/view-banner", "board/editor", "board/editor-panel", "board/editor-gallery", "board/photo",
+      "board/editor-effects", "effects/covers", "effects/covers-lands", "effects/covers-lights", "effects/frames",
+      "effects/names", "effects/names-more", "effects/arrive",
+      "deco/deco", "looks/skins", "board/card-look",
+      "effects/edges-1", "effects/edges-2", "effects/motifs-1", "effects/motifs-2", "effects/rings",
+      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api",
+    ],
+  },
+  meta: {
+    js: [
+      "clusters/state", "clusters/campuses", "clusters/data", "clusters/map", "clusters/zoom", "clusters/zones",
+      "clusters/card", "clusters/input", "clusters/campus-switch", "clusters/start",
+    ],
+    css: [
+      "pages/clusters", "pages/articles",
+    ],
+  },
+  shop: {
+    css: [
+      "pages/shop",
+    ],
+  },
+  elearning: {
+    css: [
+      "pages/elearning",
+    ],
+  },
+  companies: {
+    css: [
+      "pages/companies",
+    ],
+  },
+  projects: {
+    js: [
+      "projects/list-sort", "projects/list-data", "projects/list-view", "projects/page/text", "projects/page/marks",
+      "projects/page/campus", "projects/page/tip", "projects/page/charts", "projects/page/marks-chart",
+      "projects/page/facts", "projects/page/layout", "projects/page/start", "graph/state", "graph/data",
+      "graph/trunks", "graph/geometry", "graph/arrange", "graph/layout", "graph/choices", "graph/text",
+      "graph/labels", "graph/plan", "graph/draw", "graph/card", "graph/zoom", "graph/input", "graph/search",
+      "graph/page", "graph/panel", "graph/build", "graph/start",
+    ],
+    css: [
+      "pages/graph",
+    ],
+  },
+};
+
+// Pages à part : elles n'ont besoin de rien d'autre.
+const ALONE = [
+  {
+    "matches": [
+      "https://profile-v3.intra.42.fr/*"
+    ],
+    "js": [
+      "src/core/errors.js",
+      "src/profile/v3.js"
+    ],
+    "run_at": "document_idle",
+    "all_frames": true
+  },
+  {
+    "matches": [
+      "https://42intra.codeky.fr/auth/callback*",
+      "http://localhost:4242/auth/callback*"
+    ],
+    "js": [
+      "src/core/errors.js",
+      "src/site/connect.js"
+    ],
+    "run_at": "document_idle"
+  },
+  {
+    "matches": [
+      "https://42intra.codeky.fr/style*",
+      "http://localhost:4242/style*"
+    ],
+    "js": [
+      "src/core/errors.js",
+      "src/shared/looks.js",
+      "src/shared/effects.js",
+      "src/shared/langs/fr.js",
+      "src/shared/langs/en.js",
+      "src/shared/langs/es.js",
+      "src/shared/langs/pt.js",
+      "src/shared/langs/de.js",
+      "src/shared/langs/it.js",
+      "src/shared/langs/tr.js",
+      "src/shared/langs.js",
+      "src/shared/styleview.js",
+      "src/site/style.js"
+    ],
+    "css": [
+      "src/styles/looks/values-1.css",
+      "src/styles/looks/values-2.css",
+      "src/styles/looks/values-3.css",
+      "src/styles/looks/values-4.css",
+      "src/styles/looks/values-5.css",
+      "src/styles/looks/values-6.css",
+      "src/styles/looks/values-7.css",
+      "src/styles/looks/mini.css",
+      "src/styles/looks/mini-3.css",
+      "src/styles/looks/mini-4.css",
+      "src/styles/looks/mini-5.css",
+      "src/styles/looks/mini-6.css",
+      "src/styles/looks/mini-7.css",
+      "src/site/style.css"
+    ],
+    "run_at": "document_idle"
+  }
+];
+
+const UNTOUCHED = ["signin", "admin", "profile-v3"]; // pages de l'intra sans le bloc commun
+const host = (name) => `https://${name}.intra.42.fr/*`;
+const block = ({ js = [], css = [] } = {}) => ({
+  css: [...COMMON.css, ...css].map((name) => `src/styles/${name}.css`),
+  js: [...COMMON.js, ...js].map((name) => `src/${name}.js`),
+  run_at: "document_start",
+});
+
+export const contentScripts = () => [
+  { matches: [host("*")], exclude_matches: [...UNTOUCHED, ...Object.keys(SITES)].map(host), ...block() },
+  ...Object.entries(SITES).map(([name, files]) => ({ matches: [host(name)], ...block(files) })),
+  ...ALONE,
+];
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
+  manifest.content_scripts = contentScripts();
+  writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+  console.log(`manifest.json à jour : ${manifest.content_scripts.length} blocs.`);
+}

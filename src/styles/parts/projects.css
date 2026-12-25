@@ -1,0 +1,15 @@
+/* Statut et description des projets. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .project-home h2, & .project-header h3 { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+  & .project-status-box {
+    border-radius: var(--i-r) !important; font-family: var(--i-font);
+    background-image: linear-gradient(rgb(0 0 0 / .22), rgb(0 0 0 / .22)); /* contraste du texte blanc */
+  }
+  & .project-home .project-status-box { background-image: linear-gradient(rgb(0 0 0 / .42), rgb(0 0 0 / .42)); }
+  & .project-status-box small { color: #fff !important; }
+  & .project-summary-item, & .project-desc-item, & .project-desc-item * { border-color: var(--i-line) !important; }
+  & .project-summary-item .btn { width: auto; max-width: 100%; white-space: normal; }
+  & .project-desc-item h4 { font-size: 15px; font-weight: 650; }
+}
+}

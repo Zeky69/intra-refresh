@@ -1,0 +1,32 @@
+/* Carte des clusters : choix du campus (clusters.js). Le reste de la carte est dans cluster-map.css. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-map-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; min-width: 0; }
+  & .i42-campus { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--i-soft); font: 500 14px/20px var(--i-font); }
+  & .i42-campus select {
+    appearance: none; box-sizing: border-box; width: auto; max-width: 100%; height: 40px; margin: 0; padding: 0 36px 0 14px; border: 0; border-radius: var(--i-r); box-shadow: none; outline: none;
+    background: var(--i-raise) linear-gradient(45deg, transparent 50%, var(--i-soft) 50%) calc(100% - 19px) 18px / 5px 5px no-repeat;
+    background-image: linear-gradient(45deg, transparent 50%, var(--i-soft) 50%), linear-gradient(-45deg, transparent 50%, var(--i-soft) 50%);
+    background-position: calc(100% - 19px) 18px, calc(100% - 14px) 18px;
+    color: var(--i-ink); font: 600 14px/20px var(--i-font); cursor: pointer;
+  }
+  & .i42-campus select:focus-visible { outline: 2px solid var(--i-accent); }
+  & .i42-campus option { background: var(--i-card); color: var(--i-ink); }
+  /* Pendant la lecture d'un campus, la barre des étages garde sa hauteur. */
+  & .i42-floors:empty { box-sizing: border-box; width: 190px; height: 40px; animation: i42-wait 1s ease-in-out infinite alternate; }
+  & .i42-floors.i42-none { visibility: hidden; animation: none; }
+  & .i42-map-head { min-height: 40px; }
+  @media (max-width: 768px) {
+    & .i42-map-choice { flex: 1 1 100%; }
+    & .i42-map-status { min-height: 20px; line-height: 20px; }
+    & .i42-campus { flex: 1 1 100%; }
+    & .i42-campus select { flex: 1; min-width: 0; }
+  }
+  & div.i42-map-note { align-content: center; gap: 14px; padding: 0 20px; text-align: center; cursor: default; }
+  & .i42-stage:has(> div.i42-map-note) + .i42-zoom { display: none; }
+  & .i42-map-note p { margin: 0; color: inherit; font: 500 15px/22px var(--i-font); }
+  & .i42-map-note button { height: 36px; padding: 0 16px; border: 0; border-radius: var(--i-r); background: var(--i-raise); color: var(--i-ink); font: 600 14px/1 var(--i-font); cursor: pointer; }
+  & .i42-map-note button:hover { background: var(--i-line); }
+  & .i42-map-note button:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+}
+}

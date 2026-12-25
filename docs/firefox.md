@@ -9,7 +9,7 @@ Firefox n'installe durablement que les extensions signées par Mozilla. La signa
 3. Envoie `intra-refresh-firefox.zip`, généré à chaque release ou avec `node scripts/release.mjs`.
 4. Renseigne la fiche avec les textes de [chrome-web-store.md](chrome-web-store.md), puis envoie.
 
-Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` et le bouton par le lien de la fiche.
+Une fois acceptée, remplace dans `server/src/pages/` les étapes `stepsFirefox` et le bouton par le lien de la fiche.
 
 ## Fiche à copier
 
@@ -19,17 +19,19 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 **Summary** (anglais)
 
-> A cleaner, customizable 42 intranet: 18 styles, movable cards, a faster cluster map and project list. Unofficial, made by a student.
+> A cleaner, customizable 42 intranet: 42 styles, movable cards, a faster cluster map and project list. Unofficial, made by a student.
 
 **Summary** (français)
 
-> Un intra 42 plus clair et à ton goût : 18 styles, des cartes à déplacer, une carte des clusters et une liste des projets plus rapides. Non officiel, fait par un étudiant.
+> Un intra 42 plus clair et à ton goût : 42 styles, des cartes à déplacer, une carte des clusters et une liste des projets plus rapides. Non officiel, fait par un étudiant.
 
 **Description** (anglais)
 
 > Intra Refresh restyles the intranet of the 42 school (intra.42.fr). You need a 42 student account to use it.
 >
-> - 18 site styles, dark or light
+> - 42 site styles, dark or light
+> - Change your profile piece by piece: picture frame, name, level bar, banner, background, pointer, and a style for each card
+> - Keep any page or card exactly as 42 made it
 > - Move, resize, hide and restyle every card on your home page and on profiles
 > - Extra cards: friends online, finished projects, notes, tasks, countdown and more
 > - A cluster map you can zoom, with a short profile when you point at someone
@@ -53,9 +55,15 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 >
 > If you turn on "Voir le style des autres" (see other people's style), the add-on downloads the list of shared profiles from https://42intra.codeky.fr. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
-> If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, your friends list, your notes and your tasks, so you can get them back in another browser. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
+> If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
-> If you turn on sharing, your style and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
+> If you turn on sharing, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
+>
+> "Partager mon style" (share my style) makes a link. The style is written after the "#" of that link, a part browsers do not send to servers, so our server does not receive it. It never contains your login or anything you wrote in your cards. Opening such a link loads one page of 42intra.codeky.fr, like any web page.
+>
+> "Tout sauvegarder" (back up everything) saves a file on your computer. It is not sent anywhere.
+>
+> The add-on keeps its own last 5 errors in your browser, without addresses or logins. They are never sent automatically. "Signaler un problème" (report a problem) first shows you a text (add-on version, browser, system, language, style, kind of page, last errors). If you choose to continue, it opens a pre-filled GitHub form with that text. GitHub receives the text when the form opens, and nothing is published until you confirm on GitHub.
 >
 > The server keeps a technical log of requests (IP address, date and address requested, which can include the login of a shared profile). It is used only for security and troubleshooting. Data is not sold or given to anyone, and there are no ads or trackers.
 >
@@ -65,9 +73,9 @@ Une fois acceptée, remplace dans `server/pages.js` les étapes `stepsFirefox` e
 
 > The add-on only works on intra.42.fr, which needs a 42 student account, so most pages cannot be opened without one. Screenshots of every main page are in the listing. The code is not minified or bundled; the full project is at https://github.com/Zeky69/intra-refresh.
 >
-> Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42intra.codeky.fr is for the optional account and shared styles.
+> Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42intra.codeky.fr is for the optional account and shared styles. A content script on 42intra.codeky.fr/style reads a style from the address fragment and shows it; it is applied only after a real click by the user.
 >
-> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in background.js. Removing the permission signs the add-on out.
+> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in src/background/consent.js. Removing one of the account permissions signs the add-on out.
 
 ## Ce qui change par rapport à Chrome
 

@@ -1,0 +1,25 @@
+/* Aperçu d'un style reçu (src/shared/styleview.js), sur la page de partage du site et dans le popup.
+   Il prend la couleur du texte qui l'entoure. La vignette (.i42-mini) vient de ../styles/looks/. */
+.i42-gift {
+  --g-line: color-mix(in oklab, currentColor 18%, transparent); --g-soft: color-mix(in oklab, currentColor 72%, transparent);
+  display: grid; gap: 16px; margin-top: 24px; padding: 18px; border-radius: 18px; background: color-mix(in oklab, currentColor 7%, transparent);
+}
+.i42-gift-head { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 18px; }
+.i42-gift-head > .i42-mini { height: 116px; padding: 12px; border-radius: 12px; }
+.i42-gift-words { display: grid; justify-items: start; gap: 3px; min-width: 0; }
+.i42-gift-words strong { font-size: 1.35em; font-weight: 700; line-height: 1.15; letter-spacing: -.02em; }
+.i42-gift-words > span { color: var(--g-soft); font-size: .9em; }
+.i42-gift-words > .i42-gift-dots {
+  display: flex; gap: 0; height: auto; margin-top: 8px; padding: 0; overflow: visible; border-radius: 20px; background: none; box-shadow: none;
+}
+.i42-gift-dots i { width: 24px; height: 24px; margin-right: -6px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--i-soft); }
+.i42-gift ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.i42-gift li { padding: 4px 11px; border-radius: 20px; background: var(--g-line); font-size: .82em; }
+.i42-gift-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; gap: 16px; align-items: start; }
+.i42-gift figure { min-width: 0; margin: 0; }
+.i42-gift .i42-gift-plan { display: block; height: auto; padding: 8px; border-radius: 12px; }
+.i42-gift .i42-gift-plan svg { width: 100%; max-height: 220px; aspect-ratio: auto; margin: 0; rotate: none; -webkit-mask: none; mask: none; }
+.i42-gift-plan rect { fill: color-mix(in oklab, var(--i-ink) 20%, var(--i-bg)); }
+.i42-gift-plan rect.banner { fill: var(--i-accent); }
+.i42-gift-plan rect.space { fill: none; }
+.i42-gift figcaption { margin-top: 8px; color: var(--g-soft); font-size: .85em; }

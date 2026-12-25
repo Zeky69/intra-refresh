@@ -1,0 +1,197 @@
+/* Valeurs des styles, suite : Appareil, Porcelaine, Blocs, Billet, Plan, Crépuscule, Matrice, Graphite, Papier, Encre, et le style d'origine réglé. */
+
+/* Appareil : une coque, des touches, la frise sur un écran sombre. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="appareil"] {
+  --i-bg: #1a1c1e; --i-card: #292c2f; --i-raise: #383c40; --i-line: #43484c; --i-ink: #eceeef; --i-soft: #aab0b4; --i-radius: 14px;
+  --l-key: linear-gradient(180deg, #43474b, #33373a); --l-key-on: linear-gradient(180deg, #4c5155, #3a3e42);
+  --l-key-shadow: inset 0 1px 0 rgb(255 255 255 / .16), 0 0 0 1px rgb(0 0 0 / .55), 0 2.5px 0 #0f1011;
+  --l-card: linear-gradient(180deg, #2e3134, #25282b);
+  --l-shadow: inset 0 0 0 1px rgb(0 0 0 / .4), inset 0 1.5px 0 rgb(255 255 255 / .1), 0 1px 2px rgb(0 0 0 / .4);
+  --l-edge: inset 0 0 0 1px rgb(0 0 0 / .4), inset 0 1.5px 0 rgb(255 255 255 / .1);
+  --l-screen: linear-gradient(180deg, #0b0d0e, #121516);
+  --l-screen-shadow: inset 0 0 0 1px #000, inset 0 2px 6px rgb(0 0 0 / .8), 0 1px 0 rgb(255 255 255 / .1);
+  --l-head: 15px; --l-head-w: 700; --l-space: 0; --l-bar-h: 14px; --l-bar-r: 4px; --l-bar-pad: 3px; --l-track: #0f1213;
+  --l-fill: oklch(from var(--i-seed) max(l, .78) c h); --l-fill-r: 2px;
+  --l-fill-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px);
+  --l-ring-w: 8; --l-ring-on-w: 6; --l-ring-track: #0f1213;
+  --l-top: var(--l-key); --l-top-on: var(--l-key-on); --l-top-border: 0; --l-top-r: 9px; --l-top-shadow: var(--l-key-shadow); --l-search: #121415;
+  --l-search-shadow: inset 0 1px 3px rgb(0 0 0 / .7), 0 1px 0 rgb(255 255 255 / .1);
+  --l-nav: #111314; --l-nav-ink: var(--i-ink); --l-nav-r: 12px; --l-nav-shadow: inset 0 2px 4px rgb(0 0 0 / .6), 0 1px 0 rgb(255 255 255 / .1);
+  --l-chip: var(--l-key); --l-chip-shadow: var(--l-key-shadow); --l-chip-ink: var(--i-ink); --l-chip-r: 9px;
+  --l-day: #1f2224; --l-day-r: 4px; --l-month: #2b2e31; --l-item: #3b3f43;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="appareil"].i42-light {
+  --i-bg: #cfd1d3; --i-card: #e6e7e9; --i-raise: #d3d5d8; --i-line: #bfc2c6; --i-ink: #1a1c1e; --i-soft: #4b5055; --i-good: #14703d; --i-bad: #ab2328;
+  --i-accent: oklch(from var(--i-seed) min(l, .45) c h);
+  --l-key: linear-gradient(180deg, #f8f9fa, #e3e5e7); --l-key-on: linear-gradient(180deg, #fff, #eceef0);
+  --l-key-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(0 0 0 / .2), 0 2.5px 0 #a4a8ad;
+  --l-card: linear-gradient(180deg, #ebecee, #e0e1e4); --l-shadow: inset 0 0 0 1px rgb(0 0 0 / .12), inset 0 1.5px 0 #fff, 0 1px 2px rgb(0 0 0 / .18);
+  --l-edge: inset 0 0 0 1px rgb(0 0 0 / .12), inset 0 1.5px 0 #fff;
+  --l-screen: linear-gradient(180deg, #14181a, #1b2022); --l-screen-shadow: inset 0 0 0 1px #000, inset 0 2px 6px rgb(0 0 0 / .8), 0 1px 0 #fff;
+  --l-track: #1a1e20; --l-ring-track: #1a1e20; --l-ring-on: oklch(from var(--i-seed) max(l, .72) c h); --l-search: #f4f5f6;
+  --l-search-shadow: inset 0 1px 3px rgb(0 0 0 / .3), 0 1px 0 #fff;
+  --l-nav: #b9bcc0; --l-nav-shadow: inset 0 2px 4px rgb(0 0 0 / .3), 0 1px 0 rgb(255 255 255 / .7); --l-day: #d3d5d8; --l-month: #e6e7e9; --l-item: #c4c7cb;
+}
+
+/* Porcelaine : cartes très arrondies et ombres douces. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="porcelaine"] {
+  --i-bg: #15171b; --i-card: #22252b; --i-raise: #2e323a; --i-line: #343841; --i-ink: #f1f2f5; --i-soft: #a9afba; --i-radius: 24px; --l-r: 26px;
+  --l-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 14px 32px -10px rgb(0 0 0 / .5); --l-edge: none; --l-head: 17px; --l-head-w: 650; --l-bar-h: 12px;
+  --l-bar-r: 12px; --l-track: #343943; --l-ring-track: #343943; --l-ring-w: 9; --l-ring-on-w: 8;
+  --l-top: #22252b; --l-top-on: #2c3037; --l-top-border: 0; --l-top-r: 22px; --l-top-shadow: 0 5px 14px -4px rgb(0 0 0 / .4); --l-nav: #2c3037;
+  --l-nav-r: 20px; --l-day-r: 9px; --l-photo-r: 24px; --l-tone: #22252b; --l-tone-ink: #fff;
+  --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink); --l-chip-r: 20px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="porcelaine"].i42-light {
+  --i-bg: #eceef1; --i-card: #fff; --i-raise: #f0f2f5; --i-line: #e3e6ea; --i-ink: #1d2026; --i-soft: #5d636e;
+  --l-shadow: 0 1px 2px rgb(30 38 55 / .05), 0 12px 32px -8px rgb(30 38 55 / .13); --l-track: #e4e8ed; --l-ring-track: #e4e8ed;
+  --l-top: #fff; --l-top-on: #f6f7f9; --l-top-shadow: 0 1px 2px rgb(30 38 55 / .06), 0 5px 14px -4px rgb(30 38 55 / .14); --l-nav: #fff;
+  --l-nav-shadow: 0 5px 14px -4px rgb(30 38 55 / .18); --l-tone: #fff; --l-tone-ink: #14161a;
+}
+
+/* Blocs : une carte en couleur pleine, une carte inversée, le reste uni. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="blocs"] {
+  --i-bg: #09090a; --i-card: #19191b; --i-raise: #2b2b2f; --i-line: #313135; --i-soft: #aeaeb5; --i-ink: #f0f0f1; --i-radius: 18px; --l-r: 24px;
+  --l-main: oklch(from var(--i-seed) .74 min(c, .12) h); --l-flip: #ededee; --l-flip-ink: #111113; --l-flip-soft: #55555c; --l-flip-line: #d2d2d6;
+  --l-flip-raise: #d9d9dd; --l-flip-good: #14703d;
+  --l-edge: none; --l-head: 21px; --l-head-w: 700; --l-num-w: 700; --l-space: -.035em; --l-title: 28px; --l-ring: 48px; --l-bar-h: 14px;
+  --l-bar-r: 5px; --l-ring-w: 11; --l-ring-on-w: 9; --l-ring-cap: butt;
+  --l-top: #19191b; --l-top-on: #27272a; --l-top-border: 0; --l-top-r: 12px; --l-nav: var(--l-main); --l-nav-ink: #0b0d0d; --l-nav-r: 18px;
+  --l-day-r: 7px; --l-chip: var(--l-flip); --l-chip-ink: var(--l-flip-ink); --l-chip-r: 10px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="blocs"].i42-light {
+  --i-bg: #ebebed; --i-card: #fff; --i-raise: #ededf0; --i-line: #dedee2; --i-soft: #5b5b63; --i-ink: #111113;
+  --l-main: oklch(from var(--i-seed) .8 min(c, .12) h); --l-flip: #161618; --l-flip-ink: #f3f3f4; --l-flip-soft: #aeaeb5; --l-flip-line: #36363b;
+  --l-flip-raise: #2f2f34; --l-flip-good: #6fcf97; --l-top: #fff; --l-top-on: #f6f6f7;
+}
+
+/* Billet : coins entaillés, lignes perforées. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="billet"] {
+  --i-bg: #0b0b0c; --i-card: #1c1c1f; --i-raise: #2b2b30; --i-line: #4a4a52; --i-soft: #adadb5; --i-ink: #f0f0f1; --i-radius: 12px;
+  --l-r: 0px; --l-edge: none; --l-head: 17px; --l-head-w: 700; --l-num-w: 700; --l-bar-h: 6px; --l-bar-r: 0px;
+  --l-track: repeating-linear-gradient(90deg, var(--i-line) 0 2px, transparent 2px 6px); --l-fill-r: 3px; --l-ring-w: 6; --l-ring-on-w: 6;
+  --l-top: var(--i-card); --l-top-border: 1.5px dotted color-mix(in oklab, var(--i-line) 80%, var(--i-soft)); --l-top-r: 10px; --l-nav: var(--i-card);
+  --l-nav-r: 12px; --l-nav-border: 1.5px dotted var(--i-accent);
+  --l-day-r: 4px; --l-item-w: 2px; --l-item-s: dotted; --l-chip: transparent; --l-chip-border: 1.5px dotted var(--i-accent); --l-chip-r: 8px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="billet"].i42-light {
+  --i-bg: #e6e3dc; --i-card: #fffefb; --i-raise: #efece5; --i-line: #c3beb2; --i-soft: #605c53; --i-ink: #1c1a16;
+}
+
+/* Plan : papier quadrillé, repères d'angle, hachures. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="plan"] {
+  --i-bg: oklch(from var(--i-seed) .215 .028 h); --i-card: oklch(from var(--i-seed) .215 .028 h); --i-raise: oklch(from var(--i-seed) .3 .035 h);
+  --i-line: oklch(from var(--i-seed) .42 .045 h); --i-soft: oklch(from var(--i-seed) .8 .03 h); --i-ink: #f3f8f8; --i-radius: 4px;
+  --l-grid: oklch(from var(--i-seed) .265 .034 h);
+  --l-page: linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px,
+    linear-gradient(90deg, var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px, var(--i-bg);
+  --l-r: 0px; --l-head: 16px; --l-head-w: 600; --l-num-w: 500; --l-bar-h: 13px; --l-bar-r: 0px; --l-track: transparent;
+  --l-bar-shadow: inset 0 0 0 1px var(--i-soft); --l-fill-mask: repeating-linear-gradient(135deg, #000 0 2.2px, transparent 2.2px 5px);
+  --l-ring-w: 1.2; --l-ring-on-w: 6; --l-ring-track: var(--i-soft); --l-ring-cap: butt;
+  --l-top: var(--i-bg); --l-top-border: 1px solid var(--i-line); --l-top-r: 0px; --l-nav: transparent; --l-nav-r: 0px;
+  --l-nav-shadow: inset 0 0 0 1px var(--i-ink);
+  --l-day: transparent; --l-day-r: 0px; --l-day-shadow: inset 0 0 0 .5px var(--i-line); --l-photo-r: 0px; --l-chip: transparent; --l-chip-r: 0px;
+  --l-chip-shadow: inset 0 0 0 1px var(--i-soft); --l-chip-ink: var(--i-ink);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="plan"].i42-light {
+  --i-bg: oklch(from var(--i-seed) .97 .01 h); --i-card: oklch(from var(--i-seed) .97 .01 h); --i-raise: oklch(from var(--i-seed) .91 .02 h);
+  --i-line: oklch(from var(--i-seed) .8 .035 h); --i-soft: oklch(from var(--i-seed) .45 .04 h); --i-ink: oklch(from var(--i-seed) .22 .03 h);
+  --l-grid: oklch(from var(--i-seed) .925 .02 h);
+}
+
+/* Crépuscule : un grand dégradé derrière des cartes translucides. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="crepuscule"] {
+  --i-bg: oklch(from var(--i-seed) .3 .08 calc(h + 60)); --i-card: rgb(255 255 255 / .08); --i-raise: rgb(255 255 255 / .14);
+  --i-line: rgb(255 255 255 / .15); --i-soft: rgb(255 255 255 / .78); --i-ink: #fff; --i-bad: #ffa09b; --i-radius: 20px;
+  --i-accent: oklch(from var(--i-seed) .84 min(c, .1) calc(h + 70)); --i-on-accent: #1a1722;
+  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .36 .07 h), oklch(from var(--i-seed) .29 .085 calc(h + 75)) 48%,
+    oklch(from var(--i-seed) .2 .05 calc(h + 105))) fixed, var(--i-bg);
+  --l-pop: oklch(from var(--i-seed) .3 .055 calc(h + 60));
+  --l-edge: none; --l-head: 18px; --l-head-w: 600; --l-bar-h: 8px; --l-bar-r: 8px; --l-track: rgb(255 255 255 / .15);
+  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .84 min(c, .1) h), oklch(from var(--i-seed) .8 .12 calc(h + 90)));
+  --l-ring-track: rgb(255 255 255 / .15);
+  --l-top: rgb(255 255 255 / .1); --l-top-on: rgb(255 255 255 / .18); --l-top-border: 0; --l-top-r: 20px; --l-nav: rgb(255 255 255 / .17);
+  --l-nav-ink: #fff; --l-nav-r: 18px; --l-side: rgb(255 255 255 / .82);
+  --l-day: rgb(255 255 255 / .07); --l-solid: rgb(255 255 255 / .92); --l-solid-ink: #1a1722; --l-chip: var(--l-solid);
+  --l-chip-ink: var(--l-solid-ink); --l-chip-r: 20px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="crepuscule"].i42-light {
+  --i-bg: oklch(from var(--i-seed) .92 .04 calc(h + 60)); --i-card: rgb(255 255 255 / .62); --i-raise: rgb(30 20 50 / .08);
+  --i-line: rgb(30 20 50 / .13); --i-soft: #4d4858; --i-ink: #1c1826; --i-bad: #b3262b; --i-accent: oklch(from var(--i-seed) .44 .13 calc(h + 70));
+  --i-on-accent: #fff;
+  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .93 .05 h), oklch(from var(--i-seed) .9 .06 calc(h + 75)) 48%,
+    oklch(from var(--i-seed) .87 .06 calc(h + 115))) fixed, var(--i-bg);
+  --l-pop: #faf9fc;
+  --l-track: rgb(30 20 50 / .11); --l-ring-track: rgb(30 20 50 / .11);
+  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .58 .11 h), oklch(from var(--i-seed) .52 .14 calc(h + 90)));
+  --l-top: rgb(255 255 255 / .6); --l-top-on: rgb(255 255 255 / .85); --l-nav: rgb(255 255 255 / .7); --l-nav-ink: #1c1826; --l-side: #3b3647;
+  --l-day: rgb(30 20 50 / .05); --l-solid: #241f31; --l-solid-ink: #fff;
+}
+
+/* Matrice : tout est fait de points. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="matrice"] {
+  --i-bg: #000; --i-card: #0d0d0e; --i-raise: #2a2a2d; --i-line: #2f2f33; --i-soft: #a9a9af; --i-ink: #fff; --i-radius: 22px; --l-r: 28px;
+  --l-dot: #242427; --l-page: radial-gradient(circle, var(--l-dot) 1px, transparent 1.4px) 0 0 / 14px 14px, var(--i-bg);
+  --l-shadow: inset 0 0 0 1px #232326; --l-edge: inset 0 0 0 1px #232326;
+  --l-head: 16px; --l-head-w: 500; --l-num-w: 400; --l-space: -.03em; --l-title: 25px; --l-ring: 46px;
+  --l-bar-h: 9px; --l-bar-r: 0px; --l-track: #38383d; --l-bar-mask: radial-gradient(circle, #000 3.1px, transparent 3.6px) 0 0 / 9px 9px repeat-x;
+  --l-fill: var(--i-ink);
+  --l-ring-w: 5; --l-ring-on-w: 5; --l-ring-cap: butt; --l-ring-track: #38383d; --l-ring-on: var(--i-ink);
+  --l-ring-mask: repeating-conic-gradient(#000 0 4.5deg, transparent 4.5deg 9deg);
+  --l-top: var(--i-card); --l-top-border: 1px solid var(--i-line); --l-top-r: 22px; --l-nav: var(--i-ink); --l-nav-ink: var(--i-bg); --l-nav-r: 50%;
+  --l-nav-inset: 12px 11px;
+  --l-day: #1a1a1c; --l-day-r: 50%; --l-item-w: 2px; --l-item-s: dotted; --l-item: #3a3a40; --l-chip: var(--i-ink); --l-chip-ink: var(--i-bg); --l-chip-r: 20px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="matrice"].i42-light {
+  --i-bg: #f1f1ef; --i-card: #fff; --i-raise: #e6e6e4; --i-line: #dcdcd9; --i-soft: #5c5c5a; --i-ink: #0c0c0c; --l-dot: #cfcfcb;
+  --l-shadow: inset 0 0 0 1px #dfdfdc; --l-edge: inset 0 0 0 1px #dfdfdc; --l-track: #d3d3cf; --l-ring-track: #d3d3cf; --l-day: #efefed;
+  --l-item: #c2c2be;
+}
+
+/* Graphite : des gris calmes, des filets fins, de petits titres. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="graphite"] {
+  --i-bg: #08090a; --i-card: #101113; --i-raise: #1f2124; --i-line: #26282c; --i-soft: #9da0a8; --i-ink: #f3f4f6; --i-radius: 10px;
+  --l-shadow: inset 0 0 0 1px var(--i-line), inset 0 1px 0 rgb(255 255 255 / .05); --l-head: 15px; --l-head-w: 600; --l-num-w: 600;
+  --l-space: -.012em; --l-title: 19px; --l-ring: 36px;
+  --l-bar-h: 4px; --l-bar-r: 4px; --l-ring-w: 3; --l-ring-on-w: 4; --l-top: transparent; --l-top-on: var(--i-raise); --l-top-r: 8px;
+  --l-nav: var(--i-raise); --l-nav-r: 8px;
+  --l-day: #17191b; --l-day-r: 4px; --l-item: #1c1e21; --l-photo-r: 10px; --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink); --l-chip-r: 6px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="graphite"].i42-light {
+  --i-bg: #f8f8f9; --i-card: #fff; --i-raise: #eeeff1; --i-line: #e2e3e7; --i-soft: #5d606a; --i-ink: #16171a;
+  --l-shadow: inset 0 0 0 1px var(--i-line), 0 1px 2px rgb(20 22 28 / .05); --l-day: #f0f1f3; --l-item: #ececef;
+}
+
+/* Papier : une page chaude, des titres de livre, des couleurs adoucies. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="papier"] {
+  --i-bg: #17140f; --i-card: #201c16; --i-raise: #322c23; --i-line: #3c352a; --i-soft: #b8ad98; --i-ink: #f2ecdf; --i-radius: 12px;
+  --i-accent: oklch(from var(--i-seed) .78 min(c, .085) h);
+  --l-font: ui-serif, "New York", "Iowan Old Style", Georgia, serif; --l-head: 20px; --l-head-w: 600; --l-num-w: 500; --l-space: -.012em;
+  --l-title: 25px; --l-ring: 44px; --l-shadow: inset 0 0 0 1px var(--i-line);
+  --l-bar-h: 6px; --l-bar-r: 6px; --l-ring-w: 4; --l-ring-on-w: 6; --l-top: var(--i-card); --l-top-r: 10px; --l-nav: var(--i-raise); --l-day: #2a251d;
+  --l-photo-r: 10px; --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink); --l-chip-r: 8px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="papier"].i42-light {
+  --i-bg: #f1ece1; --i-card: #fbf8f1; --i-raise: #e9e2d3; --i-line: #ddd4c1; --i-soft: #665d4c; --i-ink: #28231a; --i-good: #2d6a3f; --i-bad: #a3312c;
+  --i-accent: oklch(from var(--i-seed) min(l, .46) min(c, .09) h); --l-day: #f0eadd;
+  --l-shadow: inset 0 0 0 1px var(--i-line), 0 2px 5px -2px rgb(80 62 28 / .14);
+}
+
+/* Encre : une seule encre, des contours nets, aucune couleur. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="encre"] {
+  --i-bg: #131312; --i-card: #131312; --i-raise: #30302d; --i-line: #55554f; --i-soft: #b5b5ad; --i-ink: #eeeee6; --i-radius: 8px;
+  --i-accent: var(--i-ink); --i-on-accent: var(--i-bg);
+  --l-shadow: inset 0 0 0 1.5px var(--i-ink); --l-edge: inset 0 0 0 1.5px var(--i-ink); --l-head: 17px; --l-head-w: 700; --l-num-w: 700;
+  --l-title: 23px; --l-ring: 42px;
+  --l-bar-h: 11px; --l-bar-r: 11px; --l-bar-pad: 3px; --l-track: transparent; --l-bar-shadow: inset 0 0 0 1.5px var(--i-ink); --l-ring-w: 1.5;
+  --l-ring-on-w: 7; --l-ring-track: var(--i-ink); --l-ring-cap: butt;
+  --l-top: transparent; --l-top-border: 1.5px solid var(--i-ink); --l-top-r: 8px; --l-nav: var(--i-ink); --l-nav-ink: var(--i-bg); --l-nav-r: 8px;
+  --l-day: transparent; --l-day-shadow: inset 0 0 0 1px var(--i-line); --l-day-r: 3px; --l-photo-r: 8px; --l-chip: transparent;
+  --l-chip-ink: var(--i-ink); --l-chip-shadow: inset 0 0 0 1.5px var(--i-ink); --l-chip-r: 8px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="encre"].i42-light {
+  --i-bg: #edede7; --i-card: #edede7; --i-raise: #d6d6cd; --i-line: #a2a298; --i-soft: #4d4d47; --i-ink: #161614;
+}
+
+/* Style d'origine réglé : les règles communes lui rendent sa bordure. */
+:is(html.i42.i42.i42.i42, .i42-skin)[data-i42-look="base"] { --l-shadow: inset 0 0 0 1px var(--i-line); --l-head: 16px; --l-head-w: 650; --l-space: -.012em; }

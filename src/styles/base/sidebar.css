@@ -1,0 +1,18 @@
+/* Barre d'icônes de gauche. Les menus de côté sont dans parts/menus.css. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .main-left-navbar { background: var(--i-bg) !important; box-shadow: none !important; }
+  & .main-left-navbar li a { color: var(--i-soft) !important; opacity: 1; position: relative; isolation: isolate; }
+  & .main-left-navbar li a::after {
+    content: ""; position: absolute; inset: 9px; border-radius: var(--i-r) !important; z-index: -1; transition: background-color .15s;
+  }
+  & .main-left-navbar li a > span[class*="icon"] { font-size: 21px; color: inherit !important; opacity: 1; }
+  & .main-left-navbar li a:hover { color: var(--i-ink) !important; background: transparent !important; }
+  & .main-left-navbar li a:hover::after { background: var(--i-raise) !important; }
+  & .main-left-navbar li a.active { color: var(--i-accent) !important; }
+  & .main-left-navbar li a.active::after { background: var(--i-raise) !important; }
+  /* Sur la page des clusters, c'est cette entrée qui est active, pas « Meta ». */
+  & .main-left-navbar:has(.i42-nav .active) li:not(.i42-nav) a.active { color: var(--i-soft) !important; }
+  & .main-left-navbar:has(.i42-nav .active) li:not(.i42-nav) a.active:not(:hover)::after { background: transparent !important; }
+}
+}

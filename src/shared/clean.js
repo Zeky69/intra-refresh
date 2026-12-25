@@ -1,0 +1,157 @@
+// Ce qu'un profil public a le droit de contenir. Même filtre des deux côtés : le serveur avant d'enregistrer, l'extension avant d'afficher.
+// Tout ce qui n'est pas listé ici est retiré : notes, tâches, amis, minuteur et objectif restent privés.
+(() => {
+  const CARDS = ["banner", "milestone", "projects", "logtime", "skills", "marks", "about", "countdown", "links", "level", "stats", "done", "clock", "space"];
+  const SINGLE = ["banner", "milestone", "projects", "logtime", "skills", "marks"];
+  const HEX = /^#[\da-f]{6}$/i;
+  const whole = (value, min, max) => (typeof value === "number" && Number.isFinite(value) ? Math.max(min, Math.min(max, Math.round(value))) : undefined);
+  const one = (...list) => (value) => (list.includes(value) ? value : undefined);
+  const flag = (value) => (typeof value === "boolean" ? value : undefined);
+  // Un vrai texte seulement : une liste d'un seul mot passerait aussi le test.
+  const like = (shape) => (value) => (typeof value === "string" && shape.test(value) ? value : undefined);
+  const color = like(HEX);
+  // Ni caractères de contrôle, ni caractères qui retournent le sens de lecture.
+  const words = (max, lines = false) => (value) => {
+    if (typeof value !== "string") return undefined;
+    const text = value.replace(lines ? /[\u0000-\u0009\u000b-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g : /[\u0000-\u001f\u007f-\u009f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, "").slice(0, max);
+    return text.trim() ? text : undefined;
+  };
+  function address(value) {
+    if (typeof value !== "string" || value.length > 300) return undefined;
+    try { const url = new URL(value); return (url.protocol === "https:" || url.protocol === "http:") && !url.username && !url.password ? url.href : undefined; } catch { return undefined; }
+  }
+  const name = like(/^[a-z]{1,16}$/);
+  const FONT = ["grotesk", "system", "serif", "mono", "hand", "round", "narrow"];
+  // edge et motif : listes de shared/effects.js. Un nom inconnu, venu d'une version plus récente, est ignoré à l'affichage.
+  // skin : le style de la carte ; light : sa clarté ; puis ses détails (bord, arrondis, police, barres, anneaux, jours).
+  const OPTIONS = {
+    skin: name, light: one("dark", "light"), edge: name, edgeColor: color, edgeSize: (v) => whole(v, 40, 250), motif: name, motifColor: color, motifForce: (v) => whole(v, 20, 200), round: (v) => whole(v, 0, 48), font: one(...FONT),
+    bar: name, barh: (v) => whole(v, 2, 28), ring: name,
+    cell: name,
+    bg: one("tint", "line", "none"), size: one("s", "l"), color, title: one(false), grow: flag,
+    photo: one("color", "plain"), dim: (v) => whole(v, 0, 90), blur: (v) => whole(v, 0, 20), position: one("top", "bottom"),
+    hide: (v) => (Array.isArray(v) ? [...new Set(v.filter(like(/^[a-z]{1,12}$/)))].slice(0, 16) : undefined),
+    label: words(60), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
+    links: (v) => (Array.isArray(v) ? v.slice(0, 12).map((pair) => (Array.isArray(pair) ? [words(30)(pair[0]), address(pair[1])] : [])).filter(([name, url]) => name && url) : undefined),
+    order: one("mark", "name"), tries: one(false), pool: flag, failed: flag,
+  };
+  // Une carte : sa place, son style et ses options. accepts dit quelles cartes sont permises, options ce qu'elles gardent.
+  const listed = (cards, single) => (id, type) => cards.includes(type) && (single.includes(type) ? id === type : /^[a-z]+-[a-z\d]{1,16}$/.test(id));
+  const picked = (table) => (o) => {
+    const out = {};
+    for (const key of Object.keys(table)) {
+      const value = Object.hasOwn(o, key) ? table[key](o[key]) : undefined;
+      if (value !== undefined) out[key] = value;
+    }
+    return out;
+  };
+  function cleanItem(item, { accepts, options }) {
+    if (!item || typeof item !== "object" || typeof item.id !== "string") return null;
+    if (!accepts(item.id, item.id.split("-")[0])) return null;
+    const [x, y, w, h] = [whole(item.x, 0, 23), whole(item.y, 0, 2000), whole(item.w, 1, 24), whole(item.h, 1, 200)];
+    if ([x, y, w, h].includes(undefined)) return null;
+    const out = { id: item.id, x: Math.min(x, 24 - w), y, w, h };
+    if (typeof item.s === "string" && /^[a-z]{1,16}$/.test(item.s)) out.s = item.s;
+    const o = item.o && typeof item.o === "object" ? options(item.o) : {};
+    if (Object.keys(o).length) out.o = o;
+    return out;
+  }
+  // Rend null quand il ne reste aucune carte.
+  function cleanItems(list, rules) {
+    if (!Array.isArray(list)) return null;
+    const ids = new Set();
+    const items = list.slice(0, rules.max ?? 40).map((item) => cleanItem(item, rules)).filter((item) => item && !ids.has(item.id) && ids.add(item.id));
+    return items.length ? items : null;
+  }
+  const PUBLIC = { accepts: listed(CARDS, SINGLE), options: picked(OPTIONS) };
+  // Réglages du style (looks.js, I42_TUNES).
+  const TUNES = {
+    cards: one("flat", "line", "bold", "float", "clear"), page: one("plain", "gradient", "dots", "grid", "lines"), text: one(...FONT), titles: one(...FONT),
+    head: one("small", "big", "huge"), weight: one("light", "medium", "bold"), bars: one("thin", "medium", "thick"), fill: one("solid", "segments", "dots", "stripes"),
+    paint: one("accent", "ink", "gradient"), days: one("square", "soft", "round"),
+    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: color,
+  };
+  const readTune = picked(TUNES);
+  function cleanTune(tune) {
+    const out = tune && typeof tune === "object" ? readTune(tune) : {};
+    return Object.keys(out).length ? { tune: out } : {};
+  }
+  // Les effets (effects.js) et leurs détails. Un nom inconnu, venu d'une version plus récente, est ignoré à l'affichage.
+  const percent = (min, max) => (v) => whole(v, min, max);
+  const FX = {
+    ...Object.fromEntries(["bg", "cover", "frame", "name", "arrive", "hover", "mouse", "cursor"].map((key) => [key, name])),
+    ...Object.fromEntries(["bgColor", "coverColor", "frameColor", "nameColor", "arriveColor", "mouseColor", "cursorColor"].map((key) => [key, color])),
+    bgSpeed: percent(20, 300), bgForce: percent(20, 200), seeCards: percent(5, 50), coverSpeed: percent(20, 300), arriveSpeed: percent(40, 200), frameSize: percent(40, 220), nameSize: percent(70, 170), nameFont: one(...FONT),
+    cursorSize: one("s", "l"),
+  };
+  const readFx = picked(FX);
+  function cleanFx(fx) {
+    const out = fx && typeof fx === "object" ? readFx(fx) : {};
+    return Object.keys(out).length ? { fx: out } : {};
+  }
+
+  // ---------- Ce qu'on montre en plus sur son profil ----------
+  const listOf = (max, read) => (value) => {
+    const list = Array.isArray(value) ? value.slice(0, max).map(read).filter(Boolean) : [];
+    return list.length ? list : undefined;
+  };
+  const group = (table, needed) => {
+    const read = picked(table);
+    return (value) => {
+      const out = value && typeof value === "object" && !Array.isArray(value) ? read(value) : {};
+      return needed.every((key) => key in out) ? out : undefined;
+    };
+  };
+  // Une image choisie : les réglages n'ont que son empreinte, son contenu est à part, en texte. Jamais de SVG, qui peut contenir du code.
+  const PICTURES = ["banner", "photo"];
+  const GIF_MAX = 1e6; // en octets
+  const PICTURE_MAX = 1.4e6; // une fois en texte
+  const isPicture = (data) => typeof data === "string" && data.length <= PICTURE_MAX && /^data:image\/(?:webp|jpeg|png|gif);base64,[A-Za-z\d+/]+={0,2}$/.test(data);
+  async function pictureId(data) {
+    const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data)));
+    return [...bytes.slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  }
+  const isPictureId = (id) => typeof id === "string" && /^[\da-f]{32}$/.test(id);
+  const readPictures = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (id) => (isPictureId(id) ? id : undefined)])));
+  // Places en millièmes de la largeur du profil (x) et en pixels depuis le haut (y) ; un trait du dessin : des couples x, y en millièmes de la bannière.
+  const DECO = {
+    stickers: listOf(40, group({ k: like(/^[a-z\d]{1,16}$/), x: (v) => whole(v, 0, 1000), y: (v) => whole(v, 0, 6000), s: (v) => whole(v, 24, 240), r: (v) => whole(v, -180, 180), m: name }, ["k", "x", "y"])),
+    drawing: listOf(80, group({ c: color, w: (v) => whole(v, 1, 24), p: (v) => { const list = Array.isArray(v) ? v.slice(0, 400).map((n) => whole(n, 0, 1000)) : []; return list.length > 3 && list.length % 2 === 0 && !list.includes(undefined) ? list : undefined; } }, ["p"])),
+    pictures: (v) => { const out = v && typeof v === "object" ? readPictures(v) : {}; return Object.keys(out).length ? out : undefined; },
+  };
+  const cleanDeco = (deco) => (deco && typeof deco === "object" ? picked(DECO)(deco) : {});
+
+  function cleanSkin(skin) {
+    const s = skin && typeof skin === "object" ? skin : {};
+    return {
+      look: name(s.look) ?? "",
+      shade: one("dark", "light", "system")(s.shade) ?? "",
+      theme: one("dark", "gray", "light", "system")(s.theme) ?? "dark",
+      accent: color(s.accent) ?? "",
+      radius: whole(s.radius, 0, 32) ?? 14,
+      density: one("1", "0.75", "1.25")(s.density) ?? "1",
+      ...cleanTune(s.tune),
+      ...cleanFx(s.fx),
+    };
+  }
+  // La couleur de coalition est lue sur la page, écrite « rgb(32, 163, 158) ».
+  function hexOf(color) {
+    const parts = String(color).match(/^rgb\((\d+), (\d+), (\d+)\)$/)?.slice(1).map(Number);
+    return parts ? `#${parts.map((part) => Math.min(255, part).toString(16).padStart(2, "0")).join("")}` : color;
+  }
+  // Le style porté, tiré des réglages enregistrés. « Ma coalition » devient sa couleur : les autres n'ont pas forcément la même.
+  // Pour l'intra ; profileOf donne celle du profil, qui la remplace dès qu'elle existe.
+  const profileOf = ({ profileStyle, ...values }) => ({ ...values, ...(profileStyle && "look" in profileStyle ? profileStyle : {}) });
+  function skinOf({ look, shade, theme, accent = "auto", radius, density, tunes, fx }, coalition) {
+    return cleanSkin({ look, shade, theme, radius, density, fx, tune: tunes?.[look || "base"], accent: accent === "auto" ? hexOf(coalition) : accent });
+  }
+
+  // items vaut null quand la personne garde la disposition par défaut.
+  function cleanProfile(profile) {
+    if (!profile || typeof profile !== "object") return null;
+    const more = profile.more && typeof profile.more === "object" ? cleanDeco(profile.more) : {};
+    return { items: cleanItems(profile.items, PUBLIC), skin: cleanSkin(profile.skin), ...(Object.keys(more).length ? { more } : {}) };
+  }
+  // Ce qui suit « cleanProfile » sert aussi aux styles partagés par lien (stylecode.js) et aux sauvegardes (backup.js).
+  globalThis.I42_CLEAN = { cleanProfile, cleanSkin, cleanTune, cleanFx, cleanDeco, cleanItems, skinOf, profileOf, listed, picked, OPTIONS, CARDS, SINGLE, whole, one, flag, color, PICTURES, GIF_MAX, isPicture, isPictureId, pictureId };
+})();

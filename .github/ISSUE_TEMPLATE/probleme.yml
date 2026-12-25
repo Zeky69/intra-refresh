@@ -1,0 +1,29 @@
+name: Problème / Problem
+description: Quelque chose ne marche pas dans Intra Refresh. / Something is wrong in Intra Refresh.
+# « Signaler un problème », dans l'extension, remplit title, infos et erreurs : garde ces noms (src/popup/report-text.js).
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cette page est publique : n'écris ni ton login, ni celui de quelqu'un d'autre.
+        This page is public: do not write your login, or anyone else's.
+  - type: textarea
+    id: quoi
+    attributes:
+      label: Ce qui s'est passé / What happened
+      description: Ce que tu faisais, ce que tu attendais et ce que tu as vu. Une capture aide beaucoup. / What you were doing, what you expected and what you saw. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: infos
+    attributes:
+      label: Ton installation / Your setup
+      description: Rempli par l'extension. Sinon, écris la version de l'extension et ton navigateur. / Filled in by the extension. Otherwise, write the extension version and your browser.
+    validations:
+      required: true
+  - type: textarea
+    id: erreurs
+    attributes:
+      label: Dernières erreurs / Last errors
+      description: Rempli par l'extension, si elle en a noté. / Filled in by the extension, if it noted any.

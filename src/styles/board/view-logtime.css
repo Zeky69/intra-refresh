@@ -1,0 +1,23 @@
+/* Vues : logtime. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .v-columns { flex: 1; display: flex; gap: clamp(2px, .8cqw, 10px); min-height: 90px; }
+  & .v-columns > div { flex: 1; display: flex; flex-direction: column; min-width: 0; text-align: center; }
+  & .v-columns > div > div {
+    flex: 1; display: flex; align-items: flex-end; border-radius: min(6px, var(--i-r-s)); overflow: hidden;
+    background: color-mix(in oklab, var(--i-raise) 55%, var(--i-card));
+  }
+  & .v-columns i { width: 100%; border-radius: inherit; background: var(--i-accent); }
+  & .v-columns span { height: 22px; margin-top: 5px; color: var(--i-soft); font-size: 12px; line-height: 18px; white-space: nowrap; }
+  & .v-columns .today span { color: var(--i-ink); font-weight: 700; }
+  & .v-columns b { height: 20px; overflow: hidden; font-size: 12px; font-weight: 600; }
+  & .v-columns > div:hover i { filter: brightness(1.2); }
+  & .v-mosaic {
+    flex: 1; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, minmax(9px, 1fr)); grid-auto-columns: minmax(9px, 1fr); gap: 3px;
+    min-height: 90px;
+  }
+  & .v-mosaic span { border-radius: min(4px, var(--i-r-s)); background: color-mix(in oklab, var(--i-raise) 70%, var(--i-card)); }
+  & .v-mosaic .on { background: color-mix(in oklab, var(--i-accent) calc(var(--p) * 100%), var(--i-raise)); }
+  & .v-mosaic span:hover { outline: 1.5px solid var(--i-ink); }
+}
+}

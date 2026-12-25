@@ -1,0 +1,43 @@
+/* Page à la carte : la grille. Sans personnalisation, rien de board/ ne s'applique,
+   à part le bouton « Customize » de la barre du haut. Mêmes jetons de couleur que base/colors.css. */
+
+@scope (:root) {
+html:where(:scope):not(.i42) :is(.i42-widget, .i42-view, .i42-customize, .i42-guest, .i42-toolbar, .i42-panel, .i42-tools, .i42-slot, .i42-live) { display: none; }
+
+html:where(:scope).i42.i42.i42 {
+  /* ---------- Grille ---------- */
+  & .i42-board {
+    display: grid !important; grid-template-columns: repeat(24, minmax(0, 1fr)); column-gap: var(--i-gap); grid-auto-rows: 10px;
+    padding: var(--i-gap) var(--i-gap) 0 !important;
+  }
+  & .i42-board::before, & .i42-board::after { content: none !important; }
+  & .i42-board > .container-fullsize, & .i42-board > .container-fullsize > .row { display: contents !important; }
+  & .i42-board [data-i42-off] { display: none !important; }
+  & .i42-board [data-i42-card] {
+    position: relative; float: none; box-sizing: border-box; width: auto; max-width: none; min-width: 0; height: auto !important;
+    min-height: 0 !important; margin: 0 0 var(--i-gap) !important;
+  }
+  & .i42-board .container-item.profile-item[data-i42-card] { padding: 0 !important; }
+  & .i42-board .profile-item[data-i42-card] > .profile-banner { height: 100%; min-height: 0; margin: 0; }
+  /* Téléphone : l'intra met la photo au-dessus de la bannière. Les deux gardent leur hauteur, et la carte les contient. */
+  @media (max-width: 767px) {
+    & .i42-board .profile-item[data-i42-card] { display: flex; flex-direction: column; }
+    & .i42-board .profile-item[data-i42-card] > .profile-mobile-image { flex: none; height: auto; }
+    & .i42-board .profile-item[data-i42-card] > .profile-banner { flex: 1 0 auto; height: auto; }
+  }
+  & .i42-board [data-i42-card]:not(:where(.i42-plain)) > .boxed { display: flex; flex-direction: column; height: 100% !important; max-height: none; margin: 0; overflow: hidden; }
+  & .i42-board [data-i42-card]:not(:where(.i42-plain)) > .boxed > :is(.overflowable-item, .i42-skills, .tab-content) {
+    flex: 1 1 0 !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: hidden auto;
+  }
+  & .i42-board [data-i42-card]:not(:where(.i42-plain)) > .boxed > .tab-content { overflow: hidden; }
+  & .i42-board [data-i42-card]:not(:where(.i42-plain)) > .boxed > .i42-logtime { overflow: hidden auto; }
+  & .i42-board .i42-month > div:first-child { position: sticky; top: 0; z-index: 2; background: var(--i-card); }
+  & .i42-board [data-i42-bg="tint"] .i42-month > div:first-child { background: color-mix(in oklab, var(--i-accent) 13%, var(--i-card)); }
+  & .i42-board :is([data-i42-bg="line"], [data-i42-bg="none"]) .i42-month > div:first-child { background: var(--i-bg); }
+  & .i42-board .i42-friends > ul { flex: 1 1 0; min-height: 0; max-height: none; }
+  & .i42-board .i42-track { width: auto; overflow: hidden auto; align-content: safe center; grid-auto-rows: max-content; }
+  & .i42-track[data-i42-view] { display: flex; flex-direction: column; padding: var(--i-pad) 24px; overflow: hidden; }
+  & .i42-board [data-i42-wait] > * { visibility: hidden; }
+  & .i42-board :is(.overflowable-item, .i42-skills, .i42-track, .i42-view, .i42-logtime) { scrollbar-width: thin; scrollbar-color: var(--i-line) transparent; }
+}
+}

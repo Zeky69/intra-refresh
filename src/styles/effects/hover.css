@@ -1,0 +1,75 @@
+/* Effet « Pointing at a card » : posé par src/effects/hover.js sur la carte sous la souris, retiré dès que la souris est partie. */
+
+/* ---------- La carte bouge ---------- */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42:not(.i42-editing) {
+  & [data-i42-hover] { transition: translate .3s cubic-bezier(.2, .8, .2, 1), transform .3s cubic-bezier(.2, .8, .2, 1), box-shadow .3s !important; }
+
+  /* Un menu ouvert dans la carte : elle reste à sa place, le menu passe devant ses voisines. */
+  &[data-i42-fx~="hover-lever"] [data-i42-hover]:not(:has(.open, .modal.in)) {
+    box-shadow: var(--h-shadow), 0 16px 26px -16px transparent !important;
+    &[data-i42-hover="on"] { translate: 0 -4px; box-shadow: var(--h-shadow), 0 16px 26px -16px rgb(0 0 0 / .6) !important; }
+  }
+  &[data-i42-fx~="hover-attire"] [data-i42-hover="on"]:not(:has(.open, .modal.in)) {
+    translate: var(--h-x, 0) var(--h-y, 0); transition-duration: .16s !important;
+  }
+  &[data-i42-fx~="hover-inclinaison"] [data-i42-hover]:not(:has(.open, .modal.in)) {
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg); box-shadow: var(--h-shadow), 0 20px 30px -20px transparent !important;
+    &[data-i42-hover="on"] {
+      transform: perspective(1400px) rotateX(var(--h-x, 0deg)) rotateY(var(--h-y, 0deg)); transition-duration: .16s !important;
+      box-shadow: var(--h-shadow), 0 20px 30px -20px rgb(0 0 0 / .6) !important;
+    }
+  }
+
+  /* ---------- Les autres s'effacent ---------- */
+  &[data-i42-dim] :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget, .container-item:not(.profile-item, .scale-team-container), .panel, .well) {
+    transition: opacity .3s;
+  }
+  &[data-i42-dim="on"] :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget,
+  .container-item:not(.profile-item, .scale-team-container), .panel, .well):not([data-i42-hover], [data-i42-hover] *, :has([data-i42-hover]), [data-i42-float]) {
+    opacity: .45;
+    & :is(.container-inner-item.boxed, .scale-div, .i42-friends, .panel, .well) { opacity: 1; }
+  }
+}
+
+/* ---------- Un calque sur la carte ---------- */
+/* Le contenu de la page du site est au niveau 20, sa barre du haut à 200. */
+.i42-hover-layer {
+  position: absolute; z-index: 21; box-sizing: border-box; overflow: hidden; pointer-events: none;
+  html:is(:not(.i42), .i42-editing) & { display: none; }
+
+  /* Trait : un contour se dessine autour de la carte. */
+  & svg { position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px); overflow: visible; }
+  & rect {
+    fill: none; stroke: var(--i-accent); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; rx: var(--h-r, 0);
+    opacity: 0; transition: stroke-dashoffset .45s cubic-bezier(.5, 0, .2, 1), opacity .2s .25s;
+  }
+  &.on rect { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset .7s cubic-bezier(.5, 0, .2, 1), opacity .05s; }
+
+  /* Reflet : une bande claire traverse la carte, une fois. */
+  & > i {
+    position: absolute; inset: -10% auto -10% 0; width: max(90px, 26%); opacity: 0; transform: translateX(-140%) skewX(-18deg);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / .13) 45% 55%, transparent);
+  }
+  html:where(:scope).i42-light & > i { background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--i-accent) 20%, transparent) 45% 55%, transparent); }
+  &.on > i { opacity: 1; transform: translateX(calc(var(--h-far) + 40%)) skewX(-18deg); transition: transform .95s cubic-bezier(.3, .5, .3, 1); }
+
+  /* Bord vivant : le bord s'allume du côté de la souris. */
+  html[data-i42-fx~="hover-bord"] & {
+    padding: 2px; opacity: 0; background: radial-gradient(260px at var(--h-x) var(--h-y), var(--i-accent), transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); transition: opacity .3s;
+    &.on { opacity: 1; }
+  }
+
+  /* Encre : seuls les fonds prennent la couleur (éclaircir en sombre, foncer en clair), le texte garde la sienne. */
+  html[data-i42-fx~="hover-encre"] & {
+    background: color-mix(in oklab, var(--i-accent) 18%, var(--i-card)); mix-blend-mode: lighten; clip-path: circle(0 at var(--h-x0) var(--h-y0));
+    transition: clip-path .5s ease-out;
+    &.on { clip-path: circle(var(--h-far) at var(--h-x0) var(--h-y0)); }
+  }
+  html:where(:scope).i42-light[data-i42-fx~="hover-encre"] & { background: color-mix(in oklab, var(--i-accent) 14%, var(--i-card)); mix-blend-mode: darken; }
+
+  @media (prefers-reduced-motion: reduce) { &, & * { transition: none !important; } }
+}
+}

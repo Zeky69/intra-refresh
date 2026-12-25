@@ -1,0 +1,39 @@
+/* Habillage minimal du faux intra, écrit pour les tests : juste de quoi donner une place à chaque bloc. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #eee; color: #2c2c34; font: 14px/1.428571429 "futura-pt", "Helvetica", "Sans serif"; } /* texte : les valeurs du vrai site, reprises par src/styles/board/plain.css */
+ul { margin: 0; padding: 0; list-style: none; }
+.hidden { display: none !important; }
+.pull-right { float: right; }
+.main-navbar { position: fixed; z-index: 9; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; height: 60px; background: #333; color: #fff; }
+.main-navbar a { color: inherit; }
+.main-navbar-user-nav { display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.main-navbar-search input { width: 260px; height: 60px; }
+.dropdown-menu { display: none; }
+.page-sidebar { position: fixed; top: 60px; bottom: 0; left: 0; width: 60px; background: #333; }
+.page-sidebar .visible-overlay { display: none; }
+.page-content { margin: 60px 0 0 60px; }
+.page-content::after, .row::after, .container-fullsize::after { content: ""; display: block; clear: both; }
+.container-item { padding: 10px; background: #fff; }
+.profile-banner { display: flex; background: #456; color: #fff; }
+.profile-left-box { flex: 1; }
+.user-image { width: 120px; height: 120px; }
+.progress { position: relative; min-width: 200px; height: 24px; overflow: hidden; background: #222; }
+.progress-bar { height: 100%; }
+.on-progress { position: absolute; inset: 0; text-align: center; }
+[class*="col-lg-"] { float: left; width: 100%; padding: 8px; }
+.boxed { height: 300px; padding: 12px; overflow: auto; background: #fff; }
+.tab-content > .tab-pane { display: none; }
+.tab-content > .tab-pane.active { display: block; }
+.collapse { display: none; }
+.collapse.in { display: block; }
+.project-item, .menu-drop-item a { display: block; padding: 6px; }
+.notifications-container { position: fixed; z-index: 8; top: 60px; right: 10px; display: none; width: 300px; background: #fff; }
+.notifications-container.open { display: block; }
+.shop-item--overlay { display: none; }
+.shop-item--image { height: 120px; background: #ccc; }
+.video-grid { display: flex; flex-wrap: wrap; }
+.fc table { width: 100%; border-spacing: 0; table-layout: fixed; }
+.graph-wrap { position: relative; height: 500px; }
+@media (min-width: 1200px) { .col-lg-4 { width: 33.33%; } .col-lg-6 { width: 50%; } }
+@media (max-width: 767px) { .hidden-xs, .page-sidebar { display: none !important; } .page-content { margin-left: 0; } .profile-banner { display: block; } }
+.main-left-navbar a { display: block; height: 50px; }

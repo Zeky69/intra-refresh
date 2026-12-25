@@ -1,0 +1,204 @@
+/* Détails propres à un seul style, suite : Velours, Vitrail, Cosmos, Cuivre, Coalition.
+   Le cadre de chaque carte est son ::after ; il s'efface quand la personne choisit ses cartes dans l'onglet « Adjust ». */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42:is([data-i42-look="velours"], [data-i42-look="vitrail"], [data-i42-look="cosmos"], [data-i42-look="cuivre"], [data-i42-look="coalition"]) {
+  /* Titres et barres plus grands, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & .profile-title > *:not(.i42-skin, .i42-skin *) { font-style: normal; letter-spacing: 0; text-shadow: none; text-transform: none; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; letter-spacing: 0; text-transform: none; text-shadow: none; }
+  &.i42-light .i42-plan-svg .i42-seat { fill: color-mix(in oklab, var(--i-ink) 14%, var(--i-bg)); } /* places libres du plan : la page claire est déjà teintée */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *), & .profile-banner:not(.i42-skin, .i42-skin *) { position: relative; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after { content: ""; position: absolute; pointer-events: none; }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after { z-index: -1; } /* sous le texte de la bannière, qui va parfois jusqu'au bord */
+}
+
+/* Velours : des coussins, un cadre d'or aux angles rentrants avec une perle dans chaque coin. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="velours"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-nap), var(--l-pile), var(--i-card) !important; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after { inset: 6px; border: 18px solid transparent; border-image: var(--l-frame) 18; }
+  @media (max-width: 767px) { & .profile-banner:not(.i42-skin, .i42-skin *)::after { inset: 2px; border-width: 14px; } } /* son texte va presque jusqu'au bord */
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & :is(.profile-title, .i42-title, .i42-log-head, .profile-name .name):not(.i42-skin, .i42-skin *) { font-synthesis-weight: none; }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::before {
+    content: ""; position: absolute; inset: 11%; border-radius: 50%; background: radial-gradient(circle at 50% 20%, rgb(255 150 165 / .2), transparent 65%);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-gold) 38%, transparent);
+  }
+  & .i42-days span:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 1px 0 rgb(255 170 180 / .16), inset 0 -3px 5px rgb(0 0 0 / .3); }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: radial-gradient(circle at 50% 20%, rgb(255 255 255 / .12), transparent 70%), color-mix(in oklab, #a97f35 calc(10% + 66% * var(--i-hours, .5)), #521529); }
+  &.i42-light .i42-days span:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 1px 0 #fff, inset 0 -2px 4px rgb(150 90 50 / .16); }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: radial-gradient(circle at 50% 20%, rgb(255 255 255 / .5), transparent 70%), color-mix(in oklab, #d9ac52 calc(20% + 66% * var(--i-hours, .5)), #fbf3e8); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 10px !important; background: color-mix(in oklab, currentcolor 22%, var(--i-card)) !important;
+    box-shadow: inset 0 0 0 1px var(--l-gold), inset 0 0 0 3px var(--i-card), inset 0 0 0 3.6px color-mix(in oklab, var(--l-gold) 55%, transparent);
+  }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 30%, var(--i-ink)) !important; }
+  & [data-i42-block="agenda"] .event-left .date-day:not(.i42-skin, .i42-skin *) { font-family: var(--l-font) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 10px; background: color-mix(in oklab, var(--i-raise) 45%, var(--i-card)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-gold) 40%, transparent); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1px var(--l-gold); color: var(--i-accent); }
+}
+
+/* Vitrail : la bordure est faite de morceaux de verre longs et courts, entre deux fils de plomb. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="vitrail"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-glow), var(--i-card) !important; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    --cut: transparent 0 88px, var(--l-lead) 88px 90.5px, transparent 90.5px 101.5px, var(--l-lead) 101.5px 104px, transparent 104px 173px, var(--l-lead) 173px 175.5px, transparent 175.5px 186.5px, var(--l-lead) 186.5px 189px;
+    --glass: var(--l-g1) 0 89px, var(--l-g3) 0 102px, var(--l-g2) 0 174px, var(--l-g4) 0 189px;
+    inset: 0; padding: 10px; border-radius: inherit; background:
+      linear-gradient(var(--l-lead) 0 0) 0 0 / 100% 2px no-repeat, linear-gradient(var(--l-lead) 0 0) 0 100% / 100% 2px no-repeat,
+      linear-gradient(var(--l-lead) 0 0) 0 0 / 2px 100% no-repeat, linear-gradient(var(--l-lead) 0 0) 100% 0 / 2px 100% no-repeat,
+      linear-gradient(var(--l-lead) 0 0) 50% 8px / calc(100% - 16px) 2px no-repeat, linear-gradient(var(--l-lead) 0 0) 50% calc(100% - 8px) / calc(100% - 16px) 2px no-repeat,
+      linear-gradient(var(--l-lead) 0 0) 8px 50% / 2px calc(100% - 16px) no-repeat, linear-gradient(var(--l-lead) 0 0) calc(100% - 8px) 50% / 2px calc(100% - 16px) no-repeat,
+      linear-gradient(100deg, rgb(255 255 255 / .34), transparent 22%, rgb(0 0 0 / .22) 45%, rgb(255 255 255 / .28) 63%, rgb(0 0 0 / .2)),
+      repeating-linear-gradient(var(--cut)) 0 0 / 10px 100% no-repeat, repeating-linear-gradient(var(--glass)) 0 0 / 10px 100% no-repeat,
+      repeating-linear-gradient(var(--cut)) 100% 0 / 10px 100% no-repeat, repeating-linear-gradient(var(--glass)) 100% 0 / 10px 100% no-repeat,
+      repeating-linear-gradient(90deg, var(--cut)), repeating-linear-gradient(90deg, var(--glass));
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after { /* plus fine : le texte de la bannière passe tout près */
+    padding: 8px; background-size: 100% 1.5px, 100% 1.5px, 1.5px 100%, 1.5px 100%, calc(100% - 13px) 1.5px, calc(100% - 13px) 1.5px, 1.5px calc(100% - 13px), 1.5px calc(100% - 13px), auto, 8px 100%, 8px 100%, 8px 100%, 8px 100%, auto, auto; background-position: 0 0, 0 100%, 0 0, 100% 0, 50% 6.5px, 50% calc(100% - 6.5px), 6.5px 50%, calc(100% - 6.5px) 50%, 0 0, 0 0, 0 0, 100% 0, 100% 0, 0 0, 0 0; }
+  & .legal-mentions a { padding: 3px 8px; border-radius: 3px; background: var(--i-card); } /* seul texte posé à même les vitres */
+  /* L'anneau : une rosace. Les couleurs sont multipliées avec le blanc de la partie remplie. */
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *) { isolation: isolate; border-radius: 50%; }
+  & :is(.i42-ring, .v-ring):not(.late):not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: multiply;
+    background: conic-gradient(var(--l-g1) 60deg, var(--l-g2) 0 90deg, var(--l-g3) 0 120deg, var(--l-g4) 0 180deg, var(--l-g1) 0 240deg, var(--l-g3) 0 270deg, var(--l-g2) 0 330deg, var(--l-g4) 0);
+    -webkit-mask: radial-gradient(closest-side, transparent 74%, #000 75%); mask: radial-gradient(closest-side, transparent 74%, #000 75%);
+  }
+  /* Un jour, un morceau de verre. --pane : sa couleur ; --most : au plus, pour que le chiffre reste lisible. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: linear-gradient(135deg, rgb(255 255 255 / .2), transparent 48%), color-mix(in oklab, var(--pane, var(--l-g1)) calc(16% + var(--most, 50%) * var(--i-hours, .5)), var(--i-card)); }
+  & .i42-days .on:nth-child(3n):not(.i42-skin, .i42-skin *) { --pane: var(--l-g2); --most: 62%; }
+  & .i42-days .on:nth-child(5n):not(.i42-skin, .i42-skin *) { --pane: var(--l-g4); --most: 62%; }
+  & .i42-days .on:nth-child(8n + 1):not(.i42-skin, .i42-skin *) { --pane: var(--l-g3); --most: 34%; }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { --most: 66%; }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: 0 0 0 1px var(--l-lead), inset 0 0 0 2px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 3px !important; background: linear-gradient(135deg, rgb(255 255 255 / .3), transparent 46%), color-mix(in oklab, currentcolor 34%, var(--i-card)) !important;
+    box-shadow: inset 0 0 0 2px var(--l-lead), inset 0 0 0 4px currentcolor, inset 0 0 0 5px var(--l-lead);
+  }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 3px; background: linear-gradient(135deg, rgb(255 255 255 / .1), transparent 45%), color-mix(in oklab, var(--l-g1) 18%, var(--i-card)); box-shadow: 0 0 0 1.5px var(--l-lead); }
+  & .v-tiles > :nth-child(even):not(.i42-skin, .i42-skin *) { background: linear-gradient(135deg, rgb(255 255 255 / .1), transparent 45%), color-mix(in oklab, var(--l-g2) 20%, var(--i-card)); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: var(--l-g1); box-shadow: inset 0 0 0 2px var(--l-lead); color: #10121a; }
+  /* Un rai de lumière traverse la page, derrière les cartes. */
+  & body::before { content: ""; position: fixed; inset: -10% -30%; z-index: -1; pointer-events: none; background: linear-gradient(108deg, transparent 40%, rgb(255 255 255 / .2) 46%, rgb(255 255 255 / .05) 50%, rgb(255 255 255 / .15) 54%, transparent 61%); }
+  @media (prefers-reduced-motion: no-preference) { & body::before { animation: i42-look-beam 26s ease-in-out infinite alternate; } }
+}
+
+/* Cosmos : la lumière se lève sur le bord haut de la carte ; un satellite tourne autour de l'anneau, les jours sont des planètes. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="cosmos"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-rise), var(--i-card) !important; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    inset: 0; padding: 1.6px; border-radius: inherit; background: radial-gradient(46% 70px at 30% 0, var(--l-flare), var(--l-sun) 35%, transparent);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong, .i42-title):not(.i42-skin, .i42-skin *) { text-transform: uppercase; }
+  & .profile-banner .profile-name .name:not(.i42-skin, .i42-skin *) { font-size: 24px; letter-spacing: .01em; } /* ces lettres sont larges */
+  & :is(.i42-ring, .v-ring) circle:not(.on):not(.i42-skin, .i42-skin *) { stroke-dasharray: .6 2.2; }
+  & :is(.i42-ring, .v-ring) svg:not(.i42-skin, .i42-skin *) { scale: .9; }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::before { content: ""; position: absolute; inset: 12%; border-radius: 50%; background: radial-gradient(circle at 34% 26%, oklch(from var(--i-seed) .6 min(c, .13) h / .5), transparent 68%); }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; rotate: 38deg;
+    background: radial-gradient(circle at 50% 4.5px, var(--l-flare) 0 2px, var(--l-sun) 3px 3.5px, transparent 4.5px); box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 1px color-mix(in oklab, var(--l-ring-track) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) { & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::after { animation: i42-look-orbit 30s linear infinite; } }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    --lit: calc(.3 + .23 * var(--i-hours, .5)); --col: calc(.03 + .1 * var(--i-hours, .5));
+    background: radial-gradient(circle at 32% 26%, oklch(from var(--i-seed) calc(var(--lit) + .13) min(var(--col), c) calc(h + var(--far, 0))), oklch(from var(--i-seed) var(--lit) min(var(--col), c) calc(h + var(--far, 0))) 48%, oklch(from var(--i-seed) calc(var(--lit) - .13) min(var(--col), c) calc(h + var(--far, 0) + 20)));
+    box-shadow: none; color: var(--i-ink);
+  }
+  & .i42-days .on:nth-child(3n):not(.i42-skin, .i42-skin *) { --far: 55; }
+  & .i42-days .on:nth-child(4n + 1):not(.i42-skin, .i42-skin *) { --far: 110; }
+  & .i42-days .on:nth-child(7n + 2):not(.i42-skin, .i42-skin *) { --far: -70; }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) {
+    --lit: calc(.92 - .13 * var(--i-hours, .5));
+    background: radial-gradient(circle at 32% 26%, #fff, oklch(from var(--i-seed) var(--lit) min(var(--col), c) calc(h + var(--far, 0))) 55%, oklch(from var(--i-seed) calc(var(--lit) - .08) min(var(--col), c) calc(h + var(--far, 0) + 20)));
+    box-shadow: inset 0 0 0 1px rgb(51 68 124 / .4);
+  }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 1.5px var(--i-ink), 0 0 10px -1px var(--l-sun); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 14px !important; background: radial-gradient(90% 80% at 30% 0, color-mix(in oklab, currentcolor 48%, var(--i-card)), color-mix(in oklab, currentcolor 14%, var(--i-card))) !important; box-shadow: inset 0 1px 0 currentcolor; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 18%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 16px; background: rgb(150 175 240 / .09); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--l-sun) 45%, transparent); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: radial-gradient(circle at 32% 26%, #fff, oklch(from var(--i-seed) .82 min(c, .12) h) 40%, oklch(from var(--i-seed) .62 min(c, .13) calc(h + 30))); color: #0b1020; }
+  & body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--l-glints) 0 0 / 480px 480px; }
+  &.i42-light body::before { opacity: .8; }
+  @media (prefers-reduced-motion: no-preference) { & body::before { animation: i42-look-twinkle 4.5s ease-in-out infinite alternate; } }
+}
+
+/* Cuivre : des plaques vissées au bord biseauté, un anneau en cadran émaillé, des jours en boutons polis. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="cuivre"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    background: var(--l-rivet) 8px 8px / 10px 10px no-repeat, var(--l-rivet) calc(100% - 8px) 8px / 10px 10px no-repeat, var(--l-rivet) 8px calc(100% - 8px) / 10px 10px no-repeat,
+      var(--l-rivet) calc(100% - 8px) calc(100% - 8px) / 10px 10px no-repeat, var(--l-sheen), var(--l-brush), var(--i-card) !important;
+  }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    inset: 1px; padding: 2.5px; border-radius: inherit; background: var(--l-metal);
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong, .i42-title):not(.i42-skin, .i42-skin *) { text-shadow: var(--l-engrave); }
+  & .i42-wait .i42-title:not(.i42-skin, .i42-skin *) { text-shadow: none; }
+  & .profile-banner .profile-name .name:not(.i42-skin, .i42-skin *) { font-size: 22px; } /* ces lettres sont larges */
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *) {
+    --i-ink: var(--l-face-ink); --i-soft: var(--l-face-soft); --l-ring-on: var(--l-face-on); border-radius: 50%; background: var(--l-face); color: var(--l-face-ink); box-shadow: 0 5px 12px -2px rgb(0 0 0 / .55), 0 0 0 1px rgb(30 18 4 / .8);
+  }
+  & :is(.i42-ring, .v-ring) svg:not(.i42-skin, .i42-skin *) { scale: .84; }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::before {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--l-metal); -webkit-mask: radial-gradient(closest-side, transparent 90.5%, #000 91.5%); mask: radial-gradient(closest-side, transparent 90.5%, #000 91.5%);
+  }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: repeating-conic-gradient(from -.7deg, var(--l-face-ink) 0 1.4deg, transparent 1.4deg 6deg); -webkit-mask: radial-gradient(closest-side, transparent 82.5%, #000 83% 88%, transparent 88.5%);
+    mask: radial-gradient(closest-side, transparent 82.5%, #000 83% 88%, transparent 88.5%);
+  }
+  & .i42-ring strong:not(.i42-skin, .i42-skin *) { font-size: min(var(--l-ring), 38px); }
+  & .i42-ring span:not(.i42-skin, .i42-skin *) { margin-top: 2px; font-size: 11.5px; }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    background: radial-gradient(circle at 36% 28%, rgb(255 235 190 / .17), transparent 60%), color-mix(in oklab, #a05a24 calc(14% + 72% * var(--i-hours, .5)), #392a17);
+    color: var(--i-ink);
+    box-shadow: inset 0 0 0 1px rgb(255 215 150 / .3), 0 1px 2px #000;
+  }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) {
+    background: radial-gradient(circle at 36% 28%, rgb(255 255 255 / .7), transparent 62%), color-mix(in oklab, #fff1c9 calc(20% + 80% * var(--i-hours, .5)), #d6b36c); box-shadow: inset 0 0 0 1px rgb(110 75 20 / .55), 0 1px 2px rgb(80 52 10 / .5);
+  }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 6px !important; background: linear-gradient(currentcolor 0 0) 50% 5px / calc(100% - 14px) 3px no-repeat, var(--l-face) !important;
+    box-shadow: inset 0 0 0 1px #5d3f16, inset 0 0 0 2.5px #d2a253, inset 0 0 0 3.5px #5d3f16, 0 2px 4px rgb(0 0 0 / .4);
+  }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: var(--l-face-ink) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 6px; background: color-mix(in oklab, var(--i-raise) 50%, var(--i-card)); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .55), inset 0 1.5px 0 rgb(255 225 165 / .3); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: var(--l-face); box-shadow: inset 0 0 0 1.5px #7a561b; color: var(--l-face-ink); }
+}
+
+/* Coalition : une bande aux couleurs de l'équipe en haut des cartes, des jours et des dates en fanions. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="coalition"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-pan), var(--i-card) !important; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    inset: 0 0 auto; height: 6px; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+    background: linear-gradient(118deg, var(--l-team) calc(46% - 1px), transparent 46% calc(46% + 7px), var(--l-team) calc(46% + 8px) calc(46% + 26px), transparent calc(46% + 27px) calc(46% + 34px), var(--l-team) calc(46% + 35px) calc(46% + 45px), transparent calc(46% + 46px) calc(46% + 53px), var(--l-team) calc(46% + 54px) calc(46% + 58px), transparent calc(46% + 59px));
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after { inset: auto 0 0; border-radius: 0; rotate: 180deg; }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong, .i42-title, .profile-name .name, .i42-ring strong, .v-ring strong, .i42-level strong, .v-level strong):not(.i42-skin, .i42-skin *) { font-style: italic; text-transform: uppercase; }
+  & .main-left-navbar li a.active::after { clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: oklch(from var(--i-seed) calc(.33 + .2 * var(--i-hours, .5)) calc(c * (.45 + .5 * var(--i-hours, .5))) h); }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: oklch(from var(--i-seed) calc(.9 - .16 * var(--i-hours, .5)) calc(c * (.35 + .5 * var(--i-hours, .5))) h); }
+  &:not([data-i42-tune*="days-"]) .i42-days .on:not([data-i42-days] *):not(.i42-skin, .i42-skin *) { clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%); }
+  &:not([data-i42-tune*="days-"]) .i42-days .on[data-tip]:hover:not([data-i42-days] *):not(.i42-skin, .i42-skin *) { clip-path: none; } /* l'étiquette sort de la case */
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { background: var(--i-ink); box-shadow: none; color: var(--i-card); font-weight: 700; }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 0 !important; background: color-mix(in oklab, currentcolor 72%, #000) !important; clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%); }
+  & [data-i42-block="agenda"] .event-left .date-day:not(.i42-skin, .i42-skin *) { font: italic 800 25px/24px var(--l-font) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 2px; background: color-mix(in oklab, var(--i-raise) 55%, var(--i-card)); box-shadow: inset 4px 0 0 var(--l-team); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 0; background: var(--l-team); clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); color: #fff; }
+}
+}
+@keyframes i42-look-beam { from { translate: -22% 0; } to { translate: 22% 0; } }
+@keyframes i42-look-orbit { from { rotate: 38deg; } to { rotate: 398deg; } }
+@keyframes i42-look-twinkle { from { opacity: .15; } to { opacity: 1; } }

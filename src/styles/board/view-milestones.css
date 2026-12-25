@@ -1,0 +1,38 @@
+/* Vues : milestones. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .v-path { display: flex; align-items: flex-start; margin: auto 0; padding: 4px 0; }
+  & .v-path > div { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 40px; }
+  & .v-path > div + div::before {
+    content: ""; position: absolute; top: 16px; right: calc(50% + 22px); left: calc(-50% + 22px); height: 3px; border-radius: 3px;
+    background: var(--i-raise);
+  }
+  & .v-path > .done + div::before { background: var(--i-accent); }
+  & .v-path i, & .v-steps i {
+    flex: none; display: grid; place-items: center; width: 35px; height: 35px; border-radius: 50%; background: var(--i-raise); color: var(--i-soft);
+    font-style: normal; font-weight: 650;
+  }
+  & :is(.v-path, .v-steps) .done i { background: var(--i-accent); color: var(--i-on-accent); }
+  & :is(.v-path, .v-steps) .current i { background: transparent; box-shadow: inset 0 0 0 2.5px var(--i-accent); color: var(--i-ink); }
+  @container (max-width: 420px) {
+    & .v-path i { width: 28px; height: 28px; font-size: 13px; }
+    & .v-path > div { min-width: 0; }
+    & .v-path > div + div::before { top: 13px; right: calc(50% + 16px); left: calc(-50% + 16px); }
+  }
+  & .v-path span { color: var(--i-soft); font-size: 13px; }
+  & .v-path .current span { color: var(--i-ink); font-weight: 650; }
+  & .v-steps li { display: flex; align-items: center; gap: 12px; padding: 5px 0; }
+  & .v-steps i { width: 28px; height: 28px; font-size: 13px; }
+  & .v-steps li:not(.current) strong { font-weight: 500; }
+  & .v-steps li:not(.current, .done) strong { color: var(--i-soft); }
+  & .v-steps span { margin-left: auto; color: var(--i-soft); text-align: right; }
+  & .v-steps .current span { color: var(--i-accent); font-weight: 600; }
+  & .v-dots { display: flex; gap: 7px; margin-top: 8px; }
+  & .v-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--i-raise); }
+  & .v-dots .done { background: var(--i-accent); }
+  & .v-dots .current { box-shadow: inset 0 0 0 2px var(--i-accent); }
+  & .v-count { flex: 1; display: flex; align-items: center; gap: 20px; }
+  & .v-count .v-big { flex: none; font-size: clamp(38px, min(20cqw, 60cqh), 72px); }
+  & .s-count .v-bar { margin-top: 12px; }
+}
+}

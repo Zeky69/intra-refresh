@@ -1,0 +1,18 @@
+/* Vignettes, suite : Cahier, Riso, Fenêtres, Brut, Phosphore, Pixel. */
+.i42-mini[data-i42-look="cahier"] { --l-margin-x: 4px; }
+.i42-mini[data-i42-look="cahier"] > div { border-radius: 120px 8px 100px 7px / 7px 100px 8px 120px; }
+.i42-mini[data-i42-look="riso"] > div { box-shadow: 2.5px 2.5px 0 color-mix(in oklab, var(--l-ink2) 72%, var(--i-bg)); }
+.i42-mini[data-i42-look="riso"] strong { text-shadow: 1px .8px 0 color-mix(in oklab, var(--l-ink2) 62%, transparent); }
+.i42-mini[data-i42-look="fenetres"] > div {
+  background: linear-gradient(var(--l-frame) 0 0) 0 8px / 100% 1px no-repeat,
+    repeating-linear-gradient(transparent 0 1px, var(--l-frame) 1px 2px) 0 2px / 100% 5px no-repeat, var(--i-card);
+}
+.i42-mini[data-i42-look="fenetres"] > div { gap: 4px; padding: 11px 9px 4px; }
+.i42-mini[data-i42-look="brut"] > div { box-shadow: inset 0 0 0 2px var(--l-stroke), 2.5px 2.5px 0 var(--l-stroke); }
+.i42-mini[data-i42-look="phosphore"] strong { color: var(--i-accent); text-shadow: var(--l-glow); }
+.i42-mini[data-i42-look="pixel"] > div {
+  --s: 2px; background: linear-gradient(var(--i-card) 0 0) 50% / calc(100% - 4 * var(--s)) 100% no-repeat,
+    linear-gradient(var(--i-card) 0 0) 50% / calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)) no-repeat,
+    linear-gradient(var(--i-card) 0 0) 50% / 100% calc(100% - 4 * var(--s)) no-repeat;
+}
+.i42-mini[data-i42-look="pixel"] circle { shape-rendering: crispedges; }

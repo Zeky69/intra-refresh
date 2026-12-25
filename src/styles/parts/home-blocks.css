@@ -1,0 +1,99 @@
+/* Accueil : contenu des blocs, à plat. Des lignes séparées par un trait, pas de boîtes dans les cartes. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & [data-i42-block] .profile-title { flex: none; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 8px; font-size: 16px; font-weight: 650; line-height: 28px; }
+  & [data-i42-block] .profile-title > .pull-right { flex-wrap: wrap; margin: 0 -8px 0 auto; }
+  & [data-i42-block] .profile-title .title-container > * { margin: 0 !important; }
+  & [data-i42-block] .profile-title :is(.simple-link, .school-record-button):not(:has(.simple-link)) {
+    padding: 5px 8px; background: transparent !important; color: var(--i-soft) !important; font-weight: 500;
+  }
+  & [data-i42-block] .profile-title :is(.simple-link, .school-record-button):not(:has(.simple-link)):hover {
+    background: var(--i-raise) !important; color: var(--i-ink) !important;
+  }
+  & [data-i42-block] .overflowable-item {
+    flex: 1 1 auto; height: auto !important; max-height: 246px !important; min-height: 0; margin: 0 -10px 0 0; padding: 0 10px 0 0; overflow-y: auto;
+    scrollbar-width: thin; scrollbar-color: var(--i-line) transparent;
+  }
+  & [data-i42-block="projects"] :is(a.project-item, .marked-title a) { color: color-mix(in oklab, var(--i-accent) 75%, var(--i-ink)) !important; }
+  & [data-i42-block="projects"] :is(a.project-item, .marked-title a):hover { color: var(--i-accent) !important; }
+  & [data-i42-block="projects"] .project-item:last-child { border-bottom: 0 !important; }
+  & :is([data-i42-block="projects"], [data-i42-block="evals"]) .overflowable-item { max-height: none !important; overflow: visible; }
+  & [data-i42-block="evals"] [data-toggle="collapse"] { display: none; }
+  & [data-i42-block="evals"] .profile-title { margin-bottom: 0; }
+  /* Évaluations et projets se partagent la hauteur de l'agenda à parts égales ; avec beaucoup d'évaluations, leur carte grandit. */
+  @media (min-width: 860px) { & .row > [data-i42-block="evals"] { min-height: calc((400px + 2 * var(--i-pad) - var(--i-gap)) / 2); } }
+  & #collapseEvaluations:not(:has(*))::before { content: "No evaluation scheduled"; color: var(--i-soft); font-size: 14px; line-height: 24px; }
+
+  /* Au-delà de quatre événements, la liste défile ; elle profite de toute la hauteur disponible. */
+  & [data-i42-block="agenda"] .overflowable-item { max-height: none !important; }
+  & [data-i42-block="agenda"] .overflowable-item:has(.event-item:nth-child(5)) { flex: 1 1 364px; min-height: 364px; }
+  @media (max-width: 1239px) { & [data-i42-block="agenda"] .overflowable-item:has(.event-item:nth-child(5)) { flex: none; height: 364px !important; } }
+  & [data-i42-block="agenda"] .event-item {
+    align-items: center; gap: 14px; min-height: 0; margin: 0; padding: 7px 0; overflow: visible; border-radius: 0 !important;
+    border-bottom: 1px solid var(--i-line) !important; background: transparent !important; text-align: left;
+  }
+  & [data-i42-block="agenda"] .event-item:last-child { border-bottom: 0 !important; }
+  /* Date sur la couleur du site : corail pour les examens, turquoise pour les événements... */
+  & [data-i42-block="agenda"] .event-left { flex: none; width: 74px; padding: 7px 0; border-radius: min(12px, var(--i-r)); line-height: 1; text-align: center; }
+  & [data-i42-block="agenda"] .event-left > * { color: #fff !important; font-family: var(--i-font); font-weight: 500; letter-spacing: 0; text-transform: none; }
+  & [data-i42-block="agenda"] .event-left :is(.date-day-name, .date-month) { font-size: 12px; line-height: 15px; }
+  & [data-i42-block="agenda"] .event-left .date-day { font-size: 21px; font-weight: 650; line-height: 24px; font-variant-numeric: tabular-nums; }
+  & [data-i42-block="agenda"] .event-main { display: block; min-width: 0; min-height: 0; padding: 0; }
+  & [data-i42-block="agenda"] .event-top { display: block; padding: 0; line-height: 21px; }
+  & [data-i42-block="agenda"] .event-name { display: inline; margin-right: 4px; color: var(--i-soft) !important; font-size: 14.5px; font-weight: 500; }
+  & [data-i42-block="agenda"] [data-event-kind="exam"] .event-name { color: var(--i-ink) !important; font-weight: 600; }
+  & [data-i42-block="agenda"] .event-subname {
+    display: inline; max-width: none; white-space: normal; word-break: normal; overflow-wrap: break-word; color: var(--i-ink) !important;
+    font-size: 14.5px; font-weight: 600;
+  }
+  & [data-i42-block="agenda"] [data-event-kind="exam"] .event-subname { color: var(--i-soft) !important; font-weight: 400; }
+  & [data-i42-block="agenda"] .event-bottom {
+    flex-wrap: wrap; gap: 0 14px; padding: 0; margin: 2px 0 0; color: var(--i-soft) !important; font-size: 13.5px; line-height: 20px;
+  }
+  & [data-i42-block="agenda"] .event-bottom > * { padding: 0; font-size: 13.5px; line-height: 20px; }
+  & [data-i42-block="agenda"] .event-bottom > .event-location, & [data-i42-block="agenda"] .event-location * {
+    min-width: 0; white-space: normal; word-break: normal; overflow-wrap: break-word;
+  }
+  & [data-i42-block="agenda"] .event-bottom > :not(:empty) > span { font-size: 13.5px; line-height: 20px; }
+  & [data-i42-block="agenda"] .event-theme:empty { display: none; }
+  & [data-i42-block="agenda"] .event-metadata { background: var(--i-card) !important; }
+  & [data-i42-block="agenda"] .event-metadata .event-button {
+    color: var(--i-ink) !important; background: transparent !important; font: 600 14px/1 var(--i-font);
+  }
+  & [data-i42-block="agenda"] .event-metadata .event-button:hover { color: var(--i-accent) !important; }
+
+  & [data-i42-block="wins"] .profile-title > a { font-size: 0 !important; }
+  & [data-i42-block="wins"] .profile-title > a::after { content: "See all"; font-size: 12.5px; }
+  & [data-i42-block="wins"] .achievement-item {
+    flex: none; float: none; width: auto; height: auto; min-height: 0; margin: 0; padding: 9px 0; border-bottom: 1px solid var(--i-line);
+  }
+  & [data-i42-block="wins"] .achievement-item:not(:has(~ .achievement-item)) { border-bottom: 0; padding-bottom: 0; }
+  & [data-i42-block="wins"] .achievement-item--container {
+    align-items: center; gap: 12px; height: auto; min-height: 0; margin: 0; border-radius: 0 !important; background: transparent !important;
+  }
+  & [data-i42-block="wins"] .achievement-item--content { flex: 1; min-width: 0; height: auto; padding: 0; }
+  & [data-i42-block="wins"] .achievement-item--content h1 {
+    margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; line-height: 21px;
+  }
+  & [data-i42-block="wins"] .achievement-item--content p { margin: 0; font-size: 13px; line-height: 18px; }
+  & [data-i42-block="wins"] .achievement-item--image {
+    flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; background: transparent !important;
+  }
+  & [data-i42-block="wins"] .achievement-item--image img { width: 32px; height: 32px; margin: 0; }
+
+  & [data-i42-block="skills"] .i42-skills { padding: 0; }
+  & .container-fullsize > .row .i42-skills li { min-height: 26px; line-height: 20px; font-size: 13.5px; }
+  & [data-i42-block="expertises"] .profile-title { gap: 4px; }
+  & [data-i42-block="expertises"] .profile-title .simple-link:not(:has(.simple-link)) { padding-inline: 5px !important; font-size: 12px; }
+  & [data-i42-block="expertises"] .profile-title > .pull-right { margin-right: -5px; word-spacing: -1px; }
+  & [data-i42-block="expertises"] .note-title {
+    margin: 0; padding: 0; text-align: left; font-size: 14px !important; font-weight: 400 !important; line-height: 22px;
+  }
+  & [data-i42-block="expertises"] .note-title .btn {
+    margin-top: 8px; padding: 6px 13px; background: var(--i-raise) !important; color: var(--i-ink) !important; font-size: 13px; line-height: 20px;
+  }
+  & [data-i42-block="expertises"] .note-title .btn:hover { background: var(--i-line) !important; }
+  & .note-title { color: var(--i-soft) !important; }
+  & [data-i42-block="logtime"] .i42-log-head { line-height: 28px; margin-bottom: 6px; }
+}
+}

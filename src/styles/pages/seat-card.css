@@ -1,0 +1,41 @@
+/* Plan des clusters : la carte d'une personne, au survol de sa place. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-card {
+    position: fixed; top: 0; left: 0; z-index: 1000; box-sizing: border-box; width: 320px; max-width: calc(100vw - 20px); padding: 16px;
+    pointer-events: none; visibility: hidden; opacity: 0;
+    border-radius: max(10px, var(--i-r-card)); background: var(--i-card); box-shadow: 0 0 0 1px var(--i-line), 0 12px 32px rgb(0 0 0 / .35);
+    color: var(--i-ink); font-family: var(--i-font); font-size: 14px; line-height: 20px; text-align: left; transition: opacity .12s;
+  }
+  & :is(.i42-map, .i42-card) { font-variant-ligatures: no-contextual; } /* sinon « k0 » passe en chasse fixe */
+  & .i42-card.on { visibility: visible; opacity: 1; }
+  & .i42-card strong { font-weight: 600; }
+  & .i42-card-top { display: flex; gap: 14px; align-items: center; }
+  & .i42-card-top > div:last-child { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+  & .i42-photo {
+    position: relative; flex: none; display: grid; place-items: center; width: 76px; height: 76px; overflow: hidden;
+    border-radius: max(8px, var(--i-r)); background: var(--i-raise); color: var(--i-soft); font-size: 20px; font-weight: 600;
+  }
+  & .i42-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  & .i42-card-name {
+    max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 24px; letter-spacing: -.01em;
+  }
+  & .i42-card-login { color: var(--i-soft); }
+  & .i42-card-seat {
+    margin-top: 6px; padding: 1px 9px; border-radius: 6px; background: color-mix(in oklab, var(--i-good) 18%, transparent); color: var(--i-good);
+    font-size: 13px; font-weight: 600;
+  }
+  & .i42-card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
+  & .i42-card-coa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .i42-card-coa i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--i-soft); }
+  & .i42-card-level { flex: none; color: var(--i-soft); }
+  & .i42-card-level strong { font-size: 17px; color: var(--i-ink); font-variant-numeric: tabular-nums; }
+  & .i42-card-line { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 5px; background: var(--i-raise); }
+  & .i42-card-line i { display: block; height: 100%; border-radius: inherit; background: var(--i-accent); }
+  & .i42-card-facts { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; }
+  & .i42-card-facts span { display: block; font-size: 13px; line-height: 18px; color: var(--i-soft); }
+  & .i42-card-facts strong { font-variant-numeric: tabular-nums; }
+  & .i42-card-facts .late strong { color: var(--i-bad); }
+  & .i42-card .i42-blank { border-radius: 5px; background: var(--i-raise); color: transparent; animation: i42-wait .8s ease-in-out infinite alternate; }
+}
+}

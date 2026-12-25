@@ -1,0 +1,117 @@
+/* Extras du profil : autocollants, et dessin sur la bannière. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope):not(.i42) :is(.i42-stickers, .i42-ink) { display: none; }
+
+html:where(:scope).i42.i42.i42 {
+  /* ---------- Autocollants ---------- */
+  & .i42-stickers { position: absolute; z-index: 6; overflow-x: clip; pointer-events: none; }
+  & .i42-sticker {
+    position: absolute; top: 0; left: 0; display: block; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .38)); outline: none;
+    & svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  }
+  & .i42-code.i42-code { font-family: ui-monospace, Menlo, Consolas, monospace !important; font-style: normal; letter-spacing: 0; }
+  /* Coin soulevé. Fenêtre penchée (trois fois le côté) dont le bord droit est le pli ; le dessin et son dos font le chemin inverse. */
+  & .i42-peel {
+    --fold: var(--open); position: absolute; inset: -100%; display: block; overflow: hidden; transform: rotate(45deg) translateX(var(--fold)); pointer-events: none;
+    & > span { position: absolute; inset: 0; box-sizing: border-box; padding: 33.3333%; display: block; transform: translateX(calc(-1 * var(--fold))) rotate(-45deg); }
+    & > span + span { transform: translateX(calc(100% + var(--fold))) scaleX(-1) rotate(-45deg); filter: drop-shadow(0 0 3px rgb(0 0 0 / .45)); }
+  }
+  & .i42-sticker[hidden], & .i42-none { display: none; }
+  &.i42-editing .i42-stickers:not(.fixed) .i42-sticker { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+  &.i42-editing .i42-stickers.held, &.i42-editing .i42-stickers.held * { cursor: grabbing !important; }
+  &.i42-editing.i42-dragging .i42-stickers { opacity: .35; & * { pointer-events: none !important; } }
+  & .i42-sticker::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 10px; box-shadow: 0 0 0 2px var(--i-accent), 0 0 0 3.5px rgb(0 0 0 / .35);
+    opacity: 0; pointer-events: none;
+  }
+  & .i42-sticker.on::after { opacity: 1; }
+  & .i42-sticker:hover::after { opacity: .5; }
+  & .i42-sticker.on:hover::after { opacity: 1; }
+  & :is(.i42-sticker-turn, .i42-sticker-off) {
+    position: absolute; z-index: 1; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--i-ink); color: var(--i-bg); opacity: 0; pointer-events: none; touch-action: none;
+    & .i42-icon { width: 14px; height: 14px; stroke-width: 2.4; }
+  }
+  & .i42-sticker-turn { right: -17px; bottom: -17px; background: var(--i-accent); color: var(--i-on-accent); cursor: nwse-resize; }
+  & .i42-sticker-off { top: -17px; right: -17px; cursor: pointer; }
+  & .i42-stickers:not(.fixed) .i42-sticker.on > :is(.i42-sticker-turn, .i42-sticker-off) { opacity: 1; pointer-events: auto; }
+  /* La planche du panneau : tous les dessins par thème, dans une boîte qui défile. Le titre du thème reste en haut. */
+  & .i42-panel .i42-sheet {
+    height: clamp(220px, 44vh, 420px); padding: 0 8px 8px; overflow: hidden auto; overscroll-behavior: contain; border-radius: var(--i-r); background: var(--i-bg);
+    scrollbar-width: thin; scrollbar-color: var(--i-line) transparent;
+    & > section > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+    & h4 {
+      position: sticky; top: 0; z-index: 1; margin: 0 -8px; padding: 10px 12px 6px; background: var(--i-bg); color: var(--i-ink);
+      font: 600 13px/18px var(--i-font); letter-spacing: 0; text-transform: none;
+    }
+    & button { display: block; padding: 6px; aspect-ratio: 1; transition: scale .15s; }
+    & button:hover { scale: 1.1; }
+    & button:focus-visible { outline-offset: -2px; }
+    & button:disabled { opacity: .35; cursor: default; scale: 1; }
+    & svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 1px 2px rgb(0 0 0 / .3)); }
+  }
+  & .i42-panel .i42-sheet + :is(.i42-note, .i42-moves) { margin-top: 12px; }
+  & .i42-moves .i42-choice.many { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  & .i42-panel .i42-moves + .i42-note { margin-top: 12px; }
+
+  /* Mouvements : sur le dessin seul, jamais sur le nœud qui porte la place et la rotation. */
+  @media (prefers-reduced-motion: no-preference) {
+    & .i42-sticker > svg { animation: 0s ease-in-out calc(var(--i, 0) * -1.37s) infinite; }
+    & .i42-sticker[data-m="float"] > svg { animation-name: i42-stk-float; animation-duration: 5.2s; }
+    & .i42-sticker[data-m="swing"] > svg { animation-name: i42-stk-swing; animation-duration: 3.2s; transform-origin: 50% 4%; }
+    & .i42-sticker[data-m="spin"] > svg { animation-name: i42-stk-spin; animation-duration: 11s; animation-timing-function: linear; }
+    & .i42-sticker[data-m="pulse"] > svg { animation-name: i42-stk-pulse; animation-duration: 2.4s; }
+    & .i42-sticker[data-m="jump"] > svg { animation-name: i42-stk-jump; animation-duration: 2.8s; transform-origin: 50% 96%; }
+    & .i42-sticker[data-m="shake"] > svg { animation-name: i42-stk-shake; animation-duration: 3.6s; }
+    & .i42-peel, & .i42-peel > span { animation: i42-stk-peel 5.6s ease-in-out calc(var(--i, 0) * -1.37s) infinite; }
+    & .i42-peel > span { animation-name: i42-stk-peel-face; }
+    & .i42-peel > span + span { animation-name: i42-stk-peel-back; }
+    /* Celui qu'on déplace attend, là où il en était. */
+    & .i42-stickers.held .i42-sticker.on :is(svg, .i42-peel, .i42-peel > span) { animation-play-state: paused; }
+  }
+
+  /* ---------- Dessin ---------- */
+  & .profile-banner > .i42-ink.i42-ink.i42-ink {
+    position: absolute; inset: 0; z-index: -1 !important; display: block !important; width: 100%; height: 100%; margin: 0; zoom: 1; overflow: visible; pointer-events: none;
+  }
+  /* Photo d'Improved Intra : elle est sur la couche 0 et le texte sur la couche 1. Le dessin se met entre les deux. */
+  & .profile-banner:has(> .improved-intra-banner) > .i42-ink.i42-ink.i42-ink { z-index: 0 !important; }
+  & .i42-ink path {
+    fill: none; stroke: oklch(from var(--i-seed) max(l, .72) c h); stroke-width: calc(var(--w, 5) * 1px); stroke-linecap: round; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  & .i42-ink .gone { opacity: .15; }
+  /* Le texte reste lisible sur un trait clair. */
+  & .profile-banner.i42-inked, & .profile-banner.i42-inked :is(.name, .login, .coalition-name, .v-name) {
+    text-shadow: 0 0 2px rgb(12 12 13 / .95), 0 0 5px rgb(12 12 13 / .9), 0 0 12px rgb(12 12 13 / .75) !important;
+  }
+  & .i42-inked :is(.i42-cover, .i42-frame, .user-image, .v-photo) { text-shadow: none !important; }
+  & .i42-pad-ink { position: absolute; inset: 0; z-index: 3; border-radius: var(--i-r-card); cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 2.5px var(--i-accent); }
+  &.i42-drawing .i42-stickers { opacity: .3; & * { pointer-events: none !important; } }
+  & .i42-panel .i42-ink-edits { margin-top: 10px; }
+  & .i42-pad-ink.rub { cursor: cell; }
+  /* Bannière haute et étroite : le dessin garde à peu près ses proportions, en haut. */
+  @media (max-width: 1000px) {
+    & .profile-banner > .i42-ink.i42-ink.i42-ink { height: min(100%, 38vw); }
+    & .i42-ink path { stroke-width: calc(var(--w, 5) * .6px); }
+  }
+  @media (prefers-reduced-motion: reduce) { & .i42-panel .i42-sheet button { transition: none; scale: 1; } }
+}
+}
+
+@keyframes i42-stk-float { 0%, 100% { transform: translateY(3.5%) rotate(-2deg); } 50% { transform: translateY(-5.5%) rotate(2deg); } }
+@keyframes i42-stk-swing { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+@keyframes i42-stk-spin { to { transform: rotate(360deg); } }
+@keyframes i42-stk-pulse { 0%, 55%, 100% { transform: scale(1); } 14% { transform: scale(1.1); } 26% { transform: scale(1.02); } 38% { transform: scale(1.08); } }
+@keyframes i42-stk-jump {
+  0%, 34%, 100% { transform: none; } 42% { transform: scale(1.1, .86); animation-timing-function: cubic-bezier(.2, .7, .4, 1); }
+  58% { transform: translateY(-26%) scale(.95, 1.06); animation-timing-function: cubic-bezier(.6, 0, .8, .4); } 72% { transform: scale(1.09, .88); }
+  80% { transform: translateY(-5%) scale(.99, 1.01); } 88% { transform: scale(1.03, .97); }
+}
+@keyframes i42-stk-shake {
+  0%, 62%, 100% { transform: none; } 66%, 74%, 82% { transform: translateX(-3.5%) rotate(-6deg); } 70%, 78%, 86% { transform: translateX(3.5%) rotate(6deg); } 92% { transform: rotate(-2deg); }
+}
+/* Les trois doivent garder les mêmes étapes et la même courbe : c'est ce qui laisse le dessin immobile pendant que le pli avance. */
+@keyframes i42-stk-peel { 0%, 24%, 100% { transform: rotate(45deg) translateX(var(--flat)); } 52%, 70% { transform: rotate(45deg) translateX(var(--open)); } }
+@keyframes i42-stk-peel-face { 0%, 24%, 100% { transform: translateX(calc(-1 * var(--flat))) rotate(-45deg); } 52%, 70% { transform: translateX(calc(-1 * var(--open))) rotate(-45deg); } }
+@keyframes i42-stk-peel-back { 0%, 24%, 100% { transform: translateX(calc(100% + var(--flat))) scaleX(-1) rotate(-45deg); } 52%, 70% { transform: translateX(calc(100% + var(--open))) scaleX(-1) rotate(-45deg); } }

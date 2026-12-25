@@ -1,0 +1,64 @@
+/* Bannières animées : paysages (effects/cover/lands-*.js). --t la durée, --late le départ, --s où en est l'objet sur l'image fixe. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
+  /* L'ombre des textes prend une nuance de la couleur choisie : sur un ciel clair, elle ressemble à un voile, pas à une tache. */
+  &:is([data-i42-fx~="cover-heure"], [data-i42-fx~="cover-saisons"], [data-i42-fx~="cover-montagnes"], [data-i42-fx~="cover-ocean"], [data-i42-fx~="cover-foret"], [data-i42-fx~="cover-desert"], [data-i42-fx~="cover-volcan"], [data-i42-fx~="cover-pluie"], [data-i42-fx~="cover-planetes"]) .profile-banner {
+    --cv-shade: oklch(from var(--cv-seed, var(--i-seed)) .2 min(c, .035) h);
+    & .i42-cover-shade { opacity: .72; filter: blur(20px); }
+  }
+  /* La neige est claire : une ombre plus franche. */
+  &:is([data-i42-fx~="cover-saisons"], [data-i42-fx~="cover-montagnes"]) .profile-banner .i42-cover-shade { opacity: .84; }
+
+  & .i42-cover :is(.cl-go, .cl-fade, .cl-flutter, .cl-grow) { translate: calc(var(--dx) * var(--s, 0)) calc(var(--dy) * var(--s, 0)); }
+  & .i42-cover :is(.cl-flutter, .cl-turn, .cl-grow, .cl-ripple) { transform-box: fill-box; transform-origin: center; }
+  /* Image fixe : la gerbe du volcan en l'air, une lune devant et une derrière. */
+  & .i42-cover .cl-arc { translate: calc(var(--dx) * var(--s)) calc(var(--dy) * 4 * var(--s) * (1 - var(--s))); }
+  & .i42-cover .cl-orbit { translate: calc(var(--dx) * .82) calc(var(--dy) * .5); }
+  @media (prefers-reduced-motion: no-preference) {
+    & .i42-cover :is(.cl-go, .cl-fade, .cl-flutter, .cl-sway, .cl-glow, .cl-flap, .cl-grow, .cl-turn, .cl-run, .cl-blink, .cl-wander, .cl-squash, .cl-arc, .cl-flash, .cl-neon, .cl-ripple, .cl-orbit) {
+      animation: i42-cl-go calc(var(--t) / var(--cv-pace, 1)) var(--late, 0s) infinite linear;
+    }
+    & .i42-cover .cl-fade { animation-name: i42-cl-go, i42-cl-fade; }
+    & .i42-cover .cl-flutter { animation-name: i42-cl-go, i42-cl-fade, i42-cl-tumble; }
+    & .i42-cover :is(.cl-sway, .cl-glow, .cl-flap, .cl-wander, .cl-squash) { animation-timing-function: ease-in-out; animation-direction: alternate; }
+    & .i42-cover .cl-sway { animation-name: i42-cl-sway; }
+    & .i42-cover .cl-glow { animation-name: i42-cl-glow; }
+    & .i42-cover .cl-flap { animation-name: i42-cl-flap; }
+    & .i42-cover .cl-grow { animation-name: i42-cl-go, i42-cl-grow; }
+    & .i42-cover .cl-turn { animation-name: i42-cl-turn; }
+    & .i42-cover .cl-run { animation-name: i42-cl-run; }
+    & .i42-cover .cl-blink { animation-name: i42-cl-blink; }
+    & .i42-cover .cl-wander { animation-name: i42-cl-wander; }
+    & .i42-cover .cl-squash { animation-name: i42-cl-squash; }
+    & .i42-cover .cl-arc { animation-name: i42-cl-arc; }
+    & .i42-cover .cl-flash { animation-name: i42-cl-flash; }
+    & .i42-cover .cl-neon { animation-name: i42-cl-neon; }
+    & .i42-cover .cl-ripple { animation-name: i42-cl-ripple; }
+    & .i42-cover .cl-orbit { animation-name: i42-cl-orbit; }
+  }
+}
+}
+@keyframes i42-cl-go { from { translate: 0 0; } to { translate: var(--dx) var(--dy); } }
+@keyframes i42-cl-fade { 0%, 100% { opacity: 0; } 12%, 78% { opacity: 1; } }
+@keyframes i42-cl-tumble { 0% { rotate: 0deg; scale: 1; } 25% { rotate: 130deg; scale: 1 .35; } 50% { rotate: 230deg; scale: 1; } 75% { rotate: 400deg; scale: .4 1; } 100% { rotate: 540deg; scale: 1; } }
+@keyframes i42-cl-sway { from { rotate: calc(var(--a) * -1); } to { rotate: var(--a); } }
+@keyframes i42-cl-glow { from { opacity: 1; } to { opacity: var(--low, .35); } }
+@keyframes i42-cl-flap { from { scale: 1 1; } to { scale: 1 -.35; } }
+@keyframes i42-cl-grow { 0% { opacity: 0; scale: .35; } 18% { opacity: 1; } 100% { opacity: 0; scale: 1.7; } }
+@keyframes i42-cl-turn { to { rotate: 360deg; } }
+@keyframes i42-cl-run { to { stroke-dashoffset: var(--dash); } }
+@keyframes i42-cl-blink { 0%, 93%, 100% { scale: 1 1; } 96% { scale: 1 .05; } }
+@keyframes i42-cl-wander { 0% { translate: 0 0; } 30% { translate: calc(var(--dx) * .7) calc(var(--dy) * -.4); } 65% { translate: calc(var(--dx) * .3) calc(var(--dy) * .8); } 100% { translate: var(--dx) var(--dy); } }
+@keyframes i42-cl-squash { from { scale: 1 1; } to { scale: .86 .8; } }
+@keyframes i42-cl-arc {
+  0% { translate: 0 0; } 12% { translate: calc(var(--dx) * .12) calc(var(--dy) * .42); } 25% { translate: calc(var(--dx) * .25) calc(var(--dy) * .75); }
+  37% { translate: calc(var(--dx) * .37) calc(var(--dy) * .93); } 50% { translate: calc(var(--dx) * .5) var(--dy); } 62% { translate: calc(var(--dx) * .62) calc(var(--dy) * .94); }
+  75% { translate: calc(var(--dx) * .75) calc(var(--dy) * .75); opacity: 1; } 87% { translate: calc(var(--dx) * .87) calc(var(--dy) * .45); } 100% { translate: var(--dx) 0; opacity: 0; }
+}
+@keyframes i42-cl-flash { 0%, 90%, 93%, 100% { opacity: 0; } 91%, 94.5% { opacity: 1; } }
+@keyframes i42-cl-neon { 0%, 90%, 93%, 96%, 100% { opacity: 1; } 91.5%, 94.5% { opacity: .35; } }
+@keyframes i42-cl-ripple { 0% { opacity: .9; scale: .1; } 100% { opacity: 0; scale: 1.25; } }
+@keyframes i42-cl-orbit {
+  0% { translate: calc(var(--dx) * -1) 0; opacity: 1; } 7% { translate: calc(var(--dx) * -.9) calc(var(--dy) * .44); } 16% { translate: calc(var(--dx) * -.54) calc(var(--dy) * .84); } 25% { translate: 0 var(--dy); }
+  34% { translate: calc(var(--dx) * .54) calc(var(--dy) * .84); } 43% { translate: calc(var(--dx) * .9) calc(var(--dy) * .44); } 50% { translate: var(--dx) 0; opacity: 1; } 50.1%, 100% { translate: var(--dx) 0; opacity: 0; }
+}

@@ -1,0 +1,77 @@
+// Pose les réglages (thème, accent, style) sur <html>. Tout le design est dans src/styles/.
+(() => {
+  const I42 = globalThis.I42;
+  const LOOKS = globalThis.I42_LOOKS;
+  const TUNES = globalThis.I42_TUNES;
+  const { state } = I42;
+  const { visit, remember } = I42.settings;
+  const root = document.documentElement;
+  const systemDark = matchMedia("(prefers-color-scheme: dark)");
+
+  // Réglages posés sur le style porté : des mots dans data-i42-tune, et trois valeurs libres.
+  function tuneOf(look) {
+    const tune = (state.on && state.tunes?.[look || "base"]) || {};
+    const words = TUNES.flatMap(({ key }) => (typeof tune[key] === "string" && tune[key] ? [`${key}-${tune[key]}`] : []));
+    const round = Boolean(look) && Number.isFinite(tune.r);
+    if (round) words.push("r");
+    const tint = tune.tint > 0 && !LOOKS[look]?.seeded;
+    if (tint) words.push("tint");
+    return { words, radius: round ? tune.r : null, tint: tint ? tune.tint : 0, hue: tint ? tune.hue ?? "" : "" };
+  }
+  function accent() {
+    if (state.accent !== "auto") return state.accent;
+    return visit.guest ? visit.theirs ?? state.coalition : state.coalition;
+  }
+
+  // La clarté d'un style porté ici : « light », « dark » ou « gray ». Un style du site a la sienne, sauf réglage ; le style d'origine suit le thème.
+  function shadeOf(look, shade = state.shade) {
+    const wanted = LOOKS[look]?.shade ? shade || LOOKS[look].shade : state.theme;
+    return wanted === "system" ? (systemDark.matches ? "dark" : "light") : wanted;
+  }
+
+  // Vrai quand une carte de la page a son propre style : les règles communes des styles doivent alors être là.
+  let apart = false;
+  function setApart(value) {
+    if (value === apart) return;
+    apart = value;
+    apply();
+  }
+
+  const setVar = (name, value) => { if (value) root.style.setProperty(name, value); else root.style.removeProperty(name); };
+  const setData = (name, value) => { if (value) root.dataset[name] = value; else delete root.dataset[name]; };
+
+  function apply() {
+    // Un style du site (styles/looks/) a sa version sombre ou claire à lui ; le thème habituel revient avec le style d'origine.
+    const look = state.on && LOOKS[state.look]?.shade ? state.look : "";
+    const theme = shadeOf(look);
+    const tune = tuneOf(look);
+    // « base » : le style d'origine, quand il est réglé. Les règles de styles/looks/common.css lui donnent alors la même apparence.
+    setData("i42Look", look || (tune.words.length || apart ? "base" : ""));
+    setData("i42Tune", tune.words.join(" "));
+    setVar("--t-tint", tune.tint ? `${tune.tint}%` : "");
+    setVar("--t-hue", tune.hue);
+    root.classList.toggle("i42", state.on);
+    root.classList.toggle("i42-light", state.on && theme === "light");
+    root.classList.toggle("i42-apart", state.on && apart); // active styles/looks/skins.css
+    root.classList.toggle("i42-gray", state.on && theme === "gray");
+    root.classList.toggle("i42-no-logtime", !state.calendar);
+    root.classList.toggle("i42-no-skills", !state.skills);
+    setVar("--i-radius", look ? tune.radius !== null && `${tune.radius}px` : `${state.radius}px`);
+    root.style.setProperty("--i-d", state.density);
+    setVar("--i-seed", accent());
+    remember();
+    I42.fx?.sync(); // core/live.js, chargé après
+  }
+
+  apply(); // tout de suite : avant le premier affichage
+  systemDark.addEventListener("change", apply);
+
+  // Contour du clavier : visible avec Tab ou les flèches, retiré dès qu'on clique.
+  addEventListener("keydown", (e) => {
+    const moving = /^(Tab|Arrow|Home|End|F6)/.test(e.key) && !e.target.closest?.("input, textarea");
+    if (moving || e.key === "Tab") root.classList.add("i42-keys");
+  }, true);
+  addEventListener("pointerdown", () => root.classList.remove("i42-keys"), true);
+
+  I42.theme = { apply, tuneOf, accent, shadeOf, setApart };
+})();

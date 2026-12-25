@@ -1,0 +1,23 @@
+/* Cartes du site : fond, bordure, titre et petits boutons du titre. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-item:not(.profile-item), & .container-inner-item.boxed, & .panel, & .well {
+    background: var(--i-card) !important; border: 0 !important; border-radius: var(--i-r-card) !important;
+    box-shadow: inset 0 0 0 1px var(--i-line) !important; color: var(--i-ink) !important;
+  }
+  /* Marge autour des pages simples : une bordure transparente, pour ne pas toucher aux largeurs du site. */
+  & .page-content > .container-item:not(.profile-item) {
+    border: solid transparent !important; border-width: var(--i-gap) var(--i-gap) 0 !important; background-clip: padding-box !important;
+    border-radius: calc(var(--i-r-card) + var(--i-gap)) / calc(var(--i-r-card) + var(--i-gap)) calc(var(--i-r-card) + var(--i-gap)) var(--i-r-card) var(--i-r-card) !important;
+  }
+  & .profile-title { color: var(--i-ink) !important; font-size: 17px; font-weight: 700; text-transform: none; letter-spacing: -.015em; padding-inline: 0; }
+  & .boxed > .profile-title { margin: 4px 0 14px; }
+  & .simple-link:not(.project-item) { font-family: var(--i-font); }
+  & .profile-title .simple-link, & .school-record-button {
+    background: var(--i-raise) !important; border: 0 !important; border-radius: var(--i-r) !important; color: var(--i-ink) !important;
+    font-size: 12.5px; font-weight: 600; text-transform: none; padding: 6px 12px; line-height: 1.3; letter-spacing: 0;
+  }
+  & .profile-title .simple-link:hover, & .school-record-button:hover { background: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .overflowable-item { color: var(--i-ink) !important; }
+}
+}

@@ -1,0 +1,16 @@
+/* Skills en barres. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .boxed:has(> .i42-skills) { display: flex; flex-direction: column; }
+  & .boxed:has(> .i42-skills) > #skill-chart { display: none; }
+  & .i42-skills { flex: 1; min-height: 0; margin: 0; padding: 0 8px 0 0; list-style: none; overflow-y: auto; }
+  & .i42-skills li {
+    display: grid; grid-template-columns: minmax(0, 220px) minmax(60px, 1fr) 40px; gap: 16px; align-items: center; min-height: 34px; font-size: 14px;
+    color: var(--i-ink) !important;
+  }
+  & .i42-skills span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  & .i42-skills div { height: 6px; border-radius: 6px !important; background: var(--i-raise) !important; }
+  & .i42-skills i { display: block; height: 100%; border-radius: inherit !important; background: var(--i-accent) !important; }
+  & .i42-skills b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+}
+}

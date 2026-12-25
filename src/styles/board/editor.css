@@ -1,0 +1,79 @@
+/* Mode « Customize » : boutons de la barre du haut, poignées et déplacement des cartes. */
+@scope (:root) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  & .i42-customize {
+    display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--i-line); border-radius: var(--i-r);
+    background: var(--i-card); color: var(--i-ink); cursor: pointer; transition: background-color .15s;
+  }
+  & .i42-customize:hover { background: var(--i-raise); }
+  & .i42-customize:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+  & .i42-guest {
+    height: 38px; max-width: 220px; padding: 0 14px; overflow: hidden; border: 1px solid var(--i-line); border-radius: var(--i-r);
+    background: var(--i-card); color: var(--i-ink); font: 600 14px/20px var(--i-font); text-overflow: ellipsis; white-space: nowrap; cursor: pointer;
+  }
+  & .i42-guest:hover { background: var(--i-raise); }
+  & .i42-guest:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+  & .v-about { margin: 0; color: var(--i-ink); font-size: 1em; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  & .v-about.big { font-size: 1.4em; line-height: 1.4; font-weight: 600; text-wrap: pretty; }
+  & .v-center .v-about { text-align: center; }
+  & .i42-panel textarea {
+    box-sizing: border-box; display: block; width: 100%; min-height: 120px; margin: 0; padding: 10px 12px; border: 0 !important;
+    border-radius: var(--i-r) !important; background: var(--i-raise) !important; color: var(--i-ink) !important; font: 400 14px/1.5 var(--i-font);
+    resize: vertical;
+  }
+  & .i42-panel textarea::placeholder { color: var(--i-soft); opacity: 1; }
+  & .i42-panel textarea:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+  &.i42-editing .i42-customize { background: var(--i-accent); color: var(--i-on-accent); }
+  @media (max-width: 767px) { & :is(.i42-customize, .i42-guest) { display: none; } }
+  & .i42-live { position: fixed; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  &.i42-editing .page-content { padding-bottom: 130px; }
+  &.i42-editing .i42-board [data-i42-card] { overflow: visible; }
+  &.i42-dragging, &.i42-dragging *, &.i42-resizing, &.i42-resizing * { user-select: none; }
+  & .i42-tools { position: absolute; inset: 0; z-index: 5; display: block !important; visibility: visible !important; }
+  & .i42-grip {
+    position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--i-r-card); background: transparent;
+    color: var(--i-ink); cursor: grab; touch-action: none; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--i-accent) 45%, transparent);
+    transition: box-shadow .12s, background-color .12s;
+  }
+  & .i42-still .i42-grip, & .still .i42-grip { cursor: pointer; touch-action: auto; }
+  & .i42-grip:hover { background: color-mix(in oklab, var(--i-accent) 7%, transparent); }
+  & .i42-grip:hover, & .i42-grip:focus-visible, & .on > .i42-grip { box-shadow: inset 0 0 0 2.5px var(--i-accent); outline: none; }
+  & .i42-grip > span {
+    position: absolute; top: 9px; left: 50%; translate: -50% 0; padding: 4px 12px; border-radius: 8px; background: var(--i-accent);
+    color: var(--i-on-accent) !important; font: 600 13px/18px var(--i-font); white-space: nowrap; opacity: 0; transition: opacity .12s;
+    pointer-events: none;
+  }
+  & .i42-grip:is(:hover, :focus-visible) > span, & .on > .i42-grip > span { opacity: 1; }
+  & .i42-hide {
+    position: absolute; top: 9px; right: 9px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0;
+    border-radius: 8px; background: var(--i-ink); color: var(--i-bg); cursor: pointer; opacity: 0;
+  }
+  & .i42-hide .i42-icon { width: 15px; height: 15px; stroke-width: 2.4; }
+  & .i42-tools:is(:hover, :focus-within, .on) .i42-hide { opacity: 1; }
+  & .i42-hide:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+  & .i42-handle { position: absolute; z-index: 1; touch-action: none; }
+  & .still .i42-handle { display: none; }
+  & .i42-handle.w, & .i42-handle.e { top: 0; bottom: 0; width: 14px; cursor: ew-resize; }
+  & .i42-handle.w { left: -6px; }
+  & .i42-handle.e { right: -6px; }
+  & .i42-handle.s { left: 0; right: 0; bottom: -6px; height: 14px; cursor: ns-resize; }
+  & .i42-handle.se { right: -7px; bottom: -7px; width: 24px; height: 24px; cursor: nwse-resize; }
+  & .i42-handle::after {
+    content: ""; position: absolute; inset: 0; margin: auto; border-radius: 5px; background: var(--i-accent); opacity: 0; transition: opacity .12s;
+  }
+  & .i42-handle:is(.w, .e)::after { width: 5px; height: 34px; }
+  & .i42-handle.s::after { width: 34px; height: 5px; }
+  & .i42-handle.se::after { width: 13px; height: 13px; border-radius: 50%; box-shadow: 0 0 0 2.5px var(--i-bg); }
+  & .i42-tools:is(:hover, :focus-within, .on) .i42-handle::after { opacity: 1; }
+  &.i42-dragging .i42-tools :is(.i42-handle, .i42-hide) { display: none; }
+  & .i42-board .i42-lifted { z-index: 50 !important; opacity: .92; pointer-events: none; }
+  &.i42-dragging .i42-lifted .i42-grip > span { opacity: 1; }
+  &.i42-dragging .i42-lifted .i42-grip { box-shadow: inset 0 0 0 2.5px var(--i-accent), 0 18px 44px rgb(0 0 0 / .45); }
+  & .i42-slot {
+    margin-bottom: var(--i-gap); border: 2px dashed var(--i-accent); border-radius: var(--i-r-card);
+    background: color-mix(in oklab, var(--i-accent) 12%, transparent);
+  }
+}
+}

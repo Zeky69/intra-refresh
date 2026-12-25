@@ -1,0 +1,58 @@
+/* Vues des cartes (src/cards) : base commune. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & [data-i42-view] > :not(.i42-view, .profile-title, .improved-intra-banner, .i42-tools, .i42-edge, .i42-motif), & [data-i42-view="own"] > .profile-title {
+    display: none !important;
+  }
+  & .i42-view {
+    flex: 1 1 0; display: flex; flex-direction: column; align-self: stretch; min-width: 0; min-height: 0; margin: 0 -8px; padding: 0 8px;
+    overflow: hidden auto; container-type: size;
+    color: var(--i-ink); font: 400 14px/20px var(--i-font); font-variant-numeric: tabular-nums; text-align: left;
+  }
+  & .i42-view :is(p, ul, ol, h2, h3) { margin: 0; padding: 0; list-style: none; }
+  & .i42-view :is(strong, b) { font-weight: 600; }
+  & .i42-view a, & .i42-view button { color: inherit !important; text-decoration: none; }
+  & .i42-view button { border: 0; background: none; font: inherit; text-align: inherit; cursor: pointer; }
+  & .i42-view :is(a, button, input, textarea, select):focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+  & .i42-view .v-head { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; line-height: 24px;
+    & strong { font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+    & span { color: var(--i-soft); white-space: nowrap; }
+  }
+  & .tab-pane.active[data-i42-view] { display: flex !important; flex-direction: column; height: 100%; }
+  & .v-empty { color: var(--i-soft); }
+  & .i42-board .i42-skills span { white-space: normal; overflow-wrap: anywhere; line-height: 18px; }
+  & .i42-board .profile-title { flex-wrap: wrap; row-gap: 6px; }
+  & .i42-board .profile-title :is(a, button) { white-space: nowrap; }
+  & .i42-board .profile-title > .pull-right { flex-wrap: wrap; row-gap: 6px; }
+  & .v-right { margin-left: auto; padding-left: 12px; color: var(--i-soft); white-space: nowrap; }
+  & .v-title { font-size: 17px; line-height: 24px; letter-spacing: -.01em; }
+  & .v-sub, & .v-foot { color: var(--i-soft); }
+  & .v-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding-top: 12px !important; }
+  & .v-big { font-size: clamp(30px, min(19cqw, 34cqh), 76px); font-weight: 650; line-height: 1.05; letter-spacing: -.04em; overflow-wrap: anywhere; }
+  & .v-big.late { color: var(--i-bad); }
+  & .v-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 6px; text-align: center; }
+  & .v-center > .v-bar { width: min(260px, 90%); margin-top: 10px; }
+  & .v-bar { flex: none; height: 8px; overflow: hidden; border-radius: 8px; background: var(--i-raise); }
+  & .v-bar i { display: block; height: 100%; border-radius: inherit; background: var(--i-accent); transition: width .3s; }
+  & .v-ring {
+    position: relative; flex: none; display: grid; place-items: center; width: clamp(96px, min(70cqw, 60cqh), 210px); aspect-ratio: 1;
+    text-align: center;
+  }
+  & .v-ring.small { width: clamp(76px, 26cqw, 104px); }
+  & .v-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+  & .v-ring circle { fill: none; stroke: var(--i-raise); stroke-width: 7; }
+  & .v-ring .on { stroke: var(--i-accent); stroke-linecap: round; }
+  & .v-ring.late .on { stroke: var(--i-bad); }
+  & .v-ring > div { position: relative; }
+  & .v-ring strong { display: block; font-size: clamp(22px, min(17cqw, 15cqh), 46px); line-height: 1.1; letter-spacing: -.03em; }
+  & .v-ring.small strong { font-size: 21px; }
+  & .v-ring span { display: block; color: var(--i-soft); font-size: 13px; line-height: 17px; }
+  & .v-photo {
+    position: relative; flex: none; display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border-radius: 50%;
+    background: var(--i-raise); color: var(--i-soft); font-size: 12px; font-weight: 600; text-transform: uppercase;
+  }
+  & .v-photo.square { border-radius: min(9px, var(--i-r)); }
+  & .v-photo :is(img, svg) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  & .v-photo.square :is(img, svg) { inset: 10%; width: 80%; height: 80%; object-fit: contain; }
+}
+}

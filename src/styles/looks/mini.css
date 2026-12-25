@@ -1,0 +1,68 @@
+/* Vignettes des styles (.i42-mini), dans le popup et dans « Customize ». */
+
+.i42-mini {
+  /* Tout est remis à zéro : une vignette ne reprend rien du style de la page qui l'affiche. */
+  --i-bg: #0c0c0d; --i-card: #141415; --i-raise: #1f1f21; --i-line: #2a2a2d; --i-ink: #f0f0f1; --i-soft: #a2a2a8;
+  --i-accent: oklch(from var(--i-seed) max(l, .72) c h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+  --i-radius: 14px; --i-font: "Host Grotesk", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --l-page: initial; --l-card: initial; --l-r: initial; --l-shadow: initial; --l-head: initial; --l-font: initial; --l-head-w: initial;
+  --l-space: initial; --l-bar-h: initial; --l-bar-r: initial; --l-bar-pad: initial; --l-track: initial; --l-bar-shadow: initial;
+  --l-bar-mask: initial;
+  --l-fill: initial; --l-fill-over: initial; --l-fill-r: initial; --l-fill-mask: initial; --l-fill-shadow: initial; --l-ring-w: initial;
+  --l-ring-on-w: initial; --l-ring-track: initial; --l-ring-on: initial; --l-ring-cap: initial; --l-ring-mask: initial;
+  box-sizing: border-box; display: grid; grid-template-columns: 1.7fr 1fr; gap: 6px; height: 74px; padding: 9px; overflow: hidden; border-radius: 8px;
+  background: var(--l-page, var(--i-bg)); color: var(--i-ink); text-align: left; pointer-events: none;
+}
+.i42-mini.i42-light {
+  --i-bg: #f4f4f5; --i-card: #fff; --i-raise: #e6e6e9; --i-line: #dededf; --i-ink: #18181a; --i-soft: #5f5f66;
+  --i-accent: oklch(from var(--i-seed) min(l, .52) c h); --i-on-accent: #fff;
+}
+.i42-mini[data-i42-look="crepuscule"] { background-attachment: scroll !important; }
+.i42-mini > div {
+  box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 7px; min-width: 0; padding: 7px 9px;
+  border-radius: min(12px, var(--l-r, var(--i-radius)));
+  background: var(--l-card, var(--i-card)); box-shadow: var(--l-shadow, none);
+}
+.i42-mini[data-i42-look=""] > div { box-shadow: inset 0 0 0 1px var(--i-line); }
+.i42-mini strong, html.i42.i42.i42.i42 .i42-mini strong {
+  overflow: hidden; color: var(--i-ink);
+  font: var(--l-head-w, 650) clamp(10px, calc(var(--l-head, 17px) * .62), 13px) / 14px var(--l-font, var(--i-font)) !important;
+  letter-spacing: var(--l-space, -.01em); white-space: nowrap;
+}
+.i42-mini b {
+  box-sizing: border-box; display: block; height: max(2px, calc(var(--l-bar-h, 8px) * .72)); padding: calc(var(--l-bar-pad, 0px) * .6);
+  border-radius: var(--l-bar-r, 8px); background: var(--l-track, var(--i-raise)); box-shadow: var(--l-bar-shadow, none);
+  -webkit-mask: var(--l-bar-mask, none); mask: var(--l-bar-mask, none);
+}
+.i42-mini b i {
+  display: block; width: 62%; height: 100%; border-radius: var(--l-fill-r, var(--l-bar-r, 8px));
+  background: var(--l-fill-over, none), var(--l-fill, var(--i-accent)); -webkit-mask: var(--l-fill-mask, none); mask: var(--l-fill-mask, none);
+}
+.i42-mini svg {
+  display: block; width: min(34px, 100%); aspect-ratio: 1; height: auto; margin: auto; rotate: -90deg; -webkit-mask: var(--l-ring-mask, none);
+  mask: var(--l-ring-mask, none);
+}
+.i42-mini circle { fill: none; stroke: var(--l-ring-track, var(--i-raise)); stroke-width: var(--l-ring-w, 6); }
+.i42-mini circle.on { stroke: var(--l-ring-on, var(--i-accent)); stroke-width: var(--l-ring-on-w, 6); stroke-linecap: var(--l-ring-cap, round); }
+.i42-mini:is([data-i42-look="ligne"], [data-i42-look="suisse"]) > div { padding: 5px 0; border-top: 1px solid var(--i-soft); }
+.i42-mini[data-i42-look="suisse"] > div { border-top: 3px solid var(--i-ink); }
+.i42-mini[data-i42-look="suisse"] b i { background: var(--i-ink); }
+.i42-mini[data-i42-look="console"] > div { outline: 1px dashed var(--l-dash); outline-offset: -1px; }
+.i42-mini[data-i42-look="console"] strong { color: var(--i-accent); }
+.i42-mini[data-i42-look="appareil"] > div:first-child { --i-ink: #eef1f1; --l-track: #2b3132; background: var(--l-screen); box-shadow: var(--l-screen-shadow); }
+.i42-mini[data-i42-look="nuances"] > div:last-child { background: oklch(from var(--i-card) l c calc(h + 48)); }
+.i42-mini[data-i42-look="blocs"] > div:first-child { --i-ink: #0b0d0d; --i-raise: rgb(0 0 0 / .17); --i-accent: #0b0d0d; background: var(--l-main); }
+.i42-mini[data-i42-look="blocs"] > div:last-child { --i-raise: var(--l-flip-raise); --i-accent: var(--l-flip-ink); background: var(--l-flip); }
+.i42-mini[data-i42-look="billet"] > div {
+  -webkit-mask: radial-gradient(circle at 0 0, transparent 7px, #000 7.6px) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, transparent 7px, #000 7.6px) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 7px, #000 7.6px) 0 100% / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 7px, #000 7.6px) 100% 100% / 51% 51% no-repeat;
+}
+.i42-mini[data-i42-look="plan"] > div {
+  background: linear-gradient(var(--i-ink) 0 0) 0 0 / 7px 1.5px no-repeat, linear-gradient(var(--i-ink) 0 0) 0 0 / 1.5px 7px no-repeat,
+    linear-gradient(var(--i-ink) 0 0) 100% 100% / 7px 1.5px no-repeat, linear-gradient(var(--i-ink) 0 0) 100% 100% / 1.5px 7px no-repeat,
+    var(--i-card);
+  box-shadow: inset 0 0 0 1px var(--i-line);
+}
+.i42-mini[data-i42-look="matrice"] b i { background: var(--i-accent); }

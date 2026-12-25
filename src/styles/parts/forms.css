@@ -1,0 +1,35 @@
+/* Boutons, champs, menus déroulants, fenêtres et bulles. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .btn {
+    border-radius: var(--i-r) !important; font-weight: 650; letter-spacing: 0; text-transform: none; box-shadow: none !important;
+    transition: background-color .15s, color .15s;
+  }
+  & :is(.btn-primary, .btn-info) { background: var(--i-accent) !important; border-color: transparent !important; color: var(--i-on-accent) !important; }
+  & :is(.btn-primary, .btn-info):hover { background: color-mix(in oklab, var(--i-accent) 85%, var(--i-ink)) !important; color: var(--i-on-accent) !important; }
+  & .btn-default:hover { background: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .btn-default { background: var(--i-raise) !important; border-color: transparent !important; color: var(--i-ink) !important; }
+  & :is(.form-control, .select2-selection, .select2-choice, .select2-choices) {
+    background: var(--i-raise) !important; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important;
+    color: var(--i-ink) !important; box-shadow: none !important;
+  }
+  & .form-control { border-color: var(--i-line) !important; }
+  & .form-control:focus { border-color: var(--i-accent) !important; }
+  & :is(.dropdown-menu, .tt-menu, .popover, .modal-content, .select2-dropdown, .select2-drop, .menu-drop-list) {
+    background: var(--i-card) !important; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important; color: var(--i-ink) !important;
+    box-shadow: 0 16px 40px rgb(0 0 0 / .28) !important;
+  }
+  & .dropdown-menu { padding: 6px; }
+  & .dropdown-menu > li > a { color: var(--i-ink) !important; border-radius: var(--i-r-s) !important; padding: 8px 12px; font-size: 14px; }
+  & .dropdown-menu > li > a:hover, & .dropdown-menu > li.active > a { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & .tt-suggestion { color: var(--i-ink) !important; }
+  & .tt-suggestion:is(:hover, .tt-cursor) { background: var(--i-raise) !important; }
+  & :is(.modal-header, .modal-footer) { border-color: var(--i-line) !important; }
+  & .tooltip-inner {
+    background: var(--i-ink) !important; color: var(--i-bg) !important; border-radius: var(--i-r-s) !important; font-size: 12.5px; font-weight: 600;
+    padding: 5px 9px;
+  }
+  & .tooltip.top .tooltip-arrow { border-top-color: var(--i-ink) !important; }
+  & .tooltip.bottom .tooltip-arrow { border-bottom-color: var(--i-ink) !important; }
+}
+}

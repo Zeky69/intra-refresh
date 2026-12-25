@@ -1,0 +1,106 @@
+/* Menus de côté : Projects, Meta, Shop, E-learning, Companies et Settings. Le site donne à chacun ses marges et ses couleurs ;
+   ici ils partagent la même ligne : une icône, un nom, un fond pour la page ouverte (.i42-here, posé par src/intra/menus.js).
+   Le fond, l'encre et les arrondis de la page ouverte sont ceux de la barre d'icônes (--l-nav…) : chaque style s'applique donc tout seul. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42 {
+  --m-y: calc(8px * var(--i-d));
+  --m-x: 10px;
+
+  /* ---------- Colonne ---------- */
+  /* 78px : la première ligne est à la hauteur de la première icône de la barre de gauche. */
+  & :is(.app-sidebar-left, .pro-navbar) { box-sizing: border-box; padding: 78px 12px 32px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--i-soft) !important; }
+  & :is(.app-sidebar-left, .pro-navbar) :is(ul, li) { margin: 0; padding: 0; list-style: none; }
+  & .app-sidebar-left hr, & .app-sidebar-left .marked-title:empty { display: none; }
+
+  /* Titres de groupe */
+  & .app-sidebar-left :is(.marked-title, .sidebar-mark, .shop-nav-title:not(:has(a))), & .nav-stacked:has(> hr) h5 {
+    width: auto; margin: 0; padding: var(--m-y) var(--m-x); color: var(--i-soft) !important; font: 600 13px/20px var(--i-font); letter-spacing: 0; text-align: left; text-transform: none;
+  }
+  & .app-sidebar-left :is(.projects-menu-list + .marked-title, .sidebar-item + .sidebar-item .sidebar-mark) { margin-top: calc(18px * var(--i-d)); }
+  & .app-sidebar-left .sidebar-mark::first-letter { text-transform: uppercase; }
+
+  /* ---------- Lignes ---------- */
+  & .app-sidebar-left :is(.project-item, .sidebar-link, .sidebar-tag-item > a, .shop-sidebar-item a), & .pro-navbar.pro-navbar li > a, & .nav-stacked:has(> hr) > li > a {
+    position: relative; isolation: isolate; box-sizing: border-box; width: auto; height: auto; margin: 0 0 2px; padding: var(--m-y) var(--m-x) !important; border: 0 !important; border-radius: min(var(--l-nav-r, var(--i-r)), 12px) !important; background: none !important;
+    color: var(--l-side, var(--i-soft)) !important; font: 500 14px/20px var(--i-font); letter-spacing: 0; text-align: left; text-decoration: none; text-transform: none; overflow-wrap: anywhere;
+    &::after { content: ""; position: absolute; inset: 0; z-index: -1; box-sizing: border-box; border: 0; border-radius: min(var(--l-nav-r, var(--i-r)), 12px) !important; background: transparent !important; box-shadow: none; transition: background-color .15s; }
+    &:hover { color: var(--i-ink) !important; }
+    &:hover::after { background: color-mix(in oklab, var(--i-raise) 65%, transparent) !important; }
+    &:focus-visible { outline-offset: -2px; }
+  }
+  & .app-sidebar-left :is(.sidebar-tag-item > a, .shop-sidebar-item a), & .pro-navbar li > a { display: block; }
+  /* Une icône : le nom garde son alignement, même sur deux lignes. */
+  & .app-sidebar-left :is(.project-item, .sidebar-link), & .nav-stacked:has(> hr) > li > a { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+  & .app-sidebar-left :is(.project-status-icon, .square-xs), & .nav-stacked:has(> hr) > li > a > span { display: block; width: 18px; height: 20px; margin: 0; color: inherit !important; font-size: 16px; line-height: 20px; text-align: center; }
+  & .app-sidebar-left :is(.project-status-icon, [class*="iconf-"]), & .nav-stacked:has(> hr) > li > a > span { position: relative; top: 2px; } /* ces dessins sont calés trop haut */
+  & .app-sidebar-left .square-xs.fa { font-family: "Font Awesome 5 Pro"; } /* icône de la F.A.Q */
+  & .app-sidebar-left [href="/cursus_subscriptions"] > .project-status-icon::before { content: "\e4c0"; } /* le site met la même icône que « List projects » */
+
+  /* Page ouverte */
+  & :is(.app-sidebar-left, .pro-navbar.pro-navbar) li > a.i42-here, & .app-sidebar-left a.i42-here, & .nav-stacked:has(> hr) > li.active > a {
+    color: var(--l-nav-ink, var(--i-ink)) !important; font-weight: 600;
+    &::after { border: var(--l-nav-border, 0); background: var(--l-nav, var(--i-raise)) !important; box-shadow: var(--l-nav-shadow, none); }
+    & > span:is(.project-status-icon, .square-xs, [class*="iconf-"]) { color: var(--l-nav-ink, var(--i-accent)) !important; }
+  }
+
+  /* ---------- Shop ---------- */
+  & .shop-sidebar .shop-wallet { gap: 10px; padding: 0 var(--m-x) calc(14px * var(--i-d)); border-bottom: 1px solid var(--i-line) !important; color: var(--i-ink) !important; }
+  & .shop-sidebar .shop-wallet span.icon-piggy-bank { padding: 0; color: var(--i-accent) !important; font-size: 34px; line-height: 36px; }
+  & .shop-sidebar .shop-wallet span.wallet { margin: 0; color: var(--i-ink) !important; font-size: 16px; font-weight: 650; line-height: 22px; font-variant-numeric: tabular-nums; }
+  & .shop-sidebar .shop-wallet + .shop-nav-title { margin-top: calc(14px * var(--i-d)); }
+  & .shop-sidebar .shop-manage { margin-top: calc(12px * var(--i-d)); padding-top: calc(12px * var(--i-d)); border-top: 1px solid var(--i-line); }
+  & .shop-sidebar .shop-manage .shop-nav-title { margin: 0; padding: 0; }
+
+  /* ---------- E-learning : recherche, puis étiquettes ---------- */
+  & .app-sidebar-left .sidebar-item { padding: 0 !important; }
+  & .app-sidebar-left :is(.videos-search input[type="text"], .input-tags-filter) {
+    box-sizing: border-box; width: 100%; height: 36px; margin: 0; padding: 0 var(--m-x) !important; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important; background: var(--i-card) !important; color: var(--i-ink) !important; font: normal 14px/20px var(--i-font) !important;
+    &::placeholder { color: var(--i-soft) !important; opacity: 1; }
+    &:focus { background: var(--i-raise) !important; }
+  }
+  & .app-sidebar-left .sidebar-tags-search { margin: 0 0 8px; }
+  & .app-sidebar-left .sidebar-tag-item > a { padding-block: calc(5px * var(--i-d)) !important; }
+
+  /* ---------- Companies : plus de bande verte ni de capitales ---------- */
+  & .pro-navbar { flex: 1; width: auto; max-width: none; margin: 0; padding-top: 36px !important; border-image: none !important; overflow-y: auto; }
+  & .pro-navbar li:first-of-type { padding: 0; }
+  & .pro-navbar li > a::first-letter { text-transform: uppercase; }
+
+  /* ---------- Settings : une vraie colonne, assez large pour « Notifications » ---------- */
+  & .nav-stacked:has(> hr) {
+    & > hr { display: none; }
+    & > li { margin: 0; border-radius: 0; }
+    & h5 { text-transform: lowercase; }
+    & h5::first-letter { text-transform: uppercase; }
+    & > li > a[target="_blank"]::before { content: "↗"; order: 1; color: var(--i-soft); font-size: 13px; } /* s'ouvre ailleurs */
+    & > li > a[target="_blank"] { grid-template-columns: 18px minmax(0, 1fr) auto; }
+  }
+  @media (min-width: 768px) {
+    & .page-content div.row.i42-of-settings {
+      display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 36px; margin: 0;
+      &::before, &::after { content: none; }
+      & > [class*="col-"] { float: none; width: auto; min-width: 0; padding: 0; }
+    }
+  }
+  @media (max-width: 767px) {
+    & .nav-stacked:has(> hr) { display: flex; flex-wrap: wrap; gap: 0 4px; margin-bottom: 20px; }
+    & .nav-stacked:has(> hr) > li:first-child { width: 100%; }
+  }
+
+  /* ---------- Petit écran : le menu s'ouvre par-dessus la page, il ne doit rien laisser voir ---------- */
+  @media (max-width: 768px) {
+    & .page-sidebar.opened { background: var(--i-bg) !important; box-shadow: 1px 0 0 var(--i-line); }
+    & .page-sidebar.opened + .page-content { left: 0; z-index: auto; }
+    & .pro-navbar { padding-top: 78px !important; }
+    & .pro-navbar > .close { top: 14px; right: 16px; left: auto; margin: 0; color: var(--i-soft) !important; opacity: 1; text-shadow: none; }
+  }
+
+  /* ---------- Numéros de page, sur tous les sites ---------- */
+  & .page-content .pagination { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 22px; border-radius: 0; }
+  & .page-content .pagination > li { float: none !important; order: 0 !important; margin: 0; }
+  & .page-content .pagination::before, & .page-content .pagination::after { content: none; }
+  & .page-content .pagination > li > :is(a, span) { float: none; display: block; min-width: 34px; box-sizing: border-box; margin: 0; padding: 0 11px; border: 0 !important; border-radius: var(--i-r) !important; background: transparent !important; color: var(--i-soft) !important; font: 600 14px/34px var(--i-font); text-align: center; }
+  & .page-content .pagination > li > a:hover { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & .page-content .pagination > .active > :is(a, span) { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+}
+}

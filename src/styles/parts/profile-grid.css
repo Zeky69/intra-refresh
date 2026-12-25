@@ -1,0 +1,37 @@
+/* Grille du profil : deux colonnes, sans vide, y compris quand une section est masquée depuis le popup. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-fullsize:has(> .col-lg-6) { width: 100%; height: auto; padding: var(--i-gap); margin: 0; float: left; }
+  & .container-fullsize > .col-lg-6 { width: auto; float: none; padding: 0; height: auto; min-width: 0; }
+  & .container-fullsize > .col-lg-6 > .boxed { margin: 0; height: 100%; max-height: none; padding: var(--i-pad) 26px; overflow: hidden; }
+  & .container-fullsize:has(> .col-lg-6) { display: grid; gap: var(--i-gap); grid-template-columns: minmax(0, 1fr); }
+  & .container-fullsize > .col-lg-6:nth-child(2) { height: 440px; }
+  & .container-fullsize > .col-lg-6:nth-child(3) { height: 300px; }
+  & .container-fullsize > .col-lg-6:nth-child(4) { height: 440px; }
+  @media (min-width: 1100px) {
+    & .container-fullsize:has(> .col-lg-6) { grid-template: auto 180px 300px / repeat(2, minmax(0, 1fr)); }
+    & .container-fullsize > .col-lg-6 { height: auto !important; min-height: 0; }
+    & .container-fullsize > .col-lg-6:nth-child(1) { grid-area: 1 / 1 / 2 / 2; }
+    & .container-fullsize > .col-lg-6:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
+    & .container-fullsize > .col-lg-6:nth-child(3) { grid-area: 3 / 2 / 4 / 3; }
+    & .container-fullsize > .col-lg-6:nth-child(4) { grid-area: 2 / 1 / 4 / 2; }
+  }
+
+  /* ---------- Sections masquées depuis le popup ---------- */
+  &.i42-no-logtime .container-fullsize > .col-lg-6:has(#user-locations, #locations), &.i42-no-skills .container-fullsize > .col-lg-6:has(#skill-chart) {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    &.i42-no-logtime .container-fullsize > .col-lg-6:nth-child(4) { grid-row: 1 / 4; }
+    /* Sans les skills, le logtime prend toute la largeur au-dessus des projets et des notes. */
+    &.i42-no-skills:not(.i42-no-logtime) .container-fullsize:has(> .col-lg-6) { grid-template-rows: auto 470px; }
+    &.i42-no-skills .container-fullsize > .col-lg-6:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+    &.i42-no-skills .container-fullsize > .col-lg-6:nth-child(2) { grid-area: 2 / 2; }
+    &.i42-no-skills .container-fullsize > .col-lg-6:nth-child(3) { grid-area: 2 / 1; }
+    /* Sans logtime ni skills, il reste deux cartes : une seule rangée, moins haute. */
+    &.i42-no-skills.i42-no-logtime .container-fullsize:has(> .col-lg-6) { grid-template-rows: 470px; }
+    &.i42-no-skills.i42-no-logtime .container-fullsize > .col-lg-6:nth-child(2) { grid-area: 1 / 2; }
+    &.i42-no-skills.i42-no-logtime .container-fullsize > .col-lg-6:nth-child(3) { grid-area: 1 / 1; }
+  }
+}
+}

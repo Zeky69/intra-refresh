@@ -1,0 +1,74 @@
+// Filtre des profils publics : ce qui n'est pas permis est retiré, avant l'envoi comme avant l'affichage.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import "../../src/shared/clean.js";
+import "../../src/shared/looks.js";
+
+const { cleanProfile } = globalThis.I42_CLEAN;
+const carte = (id, plus = {}) => ({ id, x: 0, y: 0, w: 12, h: 10, ...plus });
+const garder = (...items) => cleanProfile({ items })?.items ?? [];
+const option = (cle, valeur) => garder(carte("about-a1", { o: { [cle]: valeur } }))[0].o?.[cle];
+
+test("les cartes privées ne sortent jamais : notes, tâches, amis, objectif, minuteur", () => {
+  const privees = ["friends", "agenda", "evals", "notes-a1", "todo-a1", "goal-a1", "timer-a1", "floors-a1", "event-a1"];
+  assert.deepEqual(garder(...privees.map((id) => carte(id)), carte("banner")).map(({ id }) => id), ["banner"]);
+});
+
+test("ce qui n'est pas connu est retiré, à chaque étage", () => {
+  const propre = cleanProfile({
+    items: [carte("banner", { secret: 1, o: { hide: ["photo"], secret: 2 } })], skin: { look: "suisse", secret: 3, tune: { cards: "line", secret: 4 } },
+    boardNotes: { a1: "journal" }, friends: ["abruine"], tasks: ["ranger"], goal: 35, email: "x@exemple.invalid",
+  });
+  assert.doesNotMatch(JSON.stringify(propre), /secret|journal|abruine|ranger|35|exemple/);
+  assert.deepEqual(Object.keys(propre).sort(), ["items", "skin"]);
+  assert.deepEqual(propre.items, [{ id: "banner", x: 0, y: 0, w: 12, h: 10, o: { hide: ["photo"] } }]);
+  assert.deepEqual(propre.skin.tune, { cards: "line" });
+});
+
+test("une carte unique n'a pas de double, une carte ajoutée a un numéro", () => {
+  assert.deepEqual(garder(carte("banner"), carte("banner"), carte("banner-2"), carte("about"), carte("about-a1"), carte("about-a1"), carte("about-<b>")).map(({ id }) => id), ["banner", "about-a1"]);
+});
+
+test("places et tailles restent dans la grille", () => {
+  assert.deepEqual(garder(carte("banner", { x: 99, y: -5, w: 80, h: 9999 })), [{ id: "banner", x: 0, y: 0, w: 24, h: 200 }]);
+  for (const faux of [Number.NaN, Infinity, "3", null, undefined]) assert.deepEqual(garder(carte("banner", { x: faux })), []);
+  assert.equal(garder(...Array.from({ length: 90 }, (_, i) => carte(`about-${i}`))).length, 40);
+});
+
+test("liens : seulement http et https, sans identifiants cachés", () => {
+  const liens = [["Phare", "https://phare.invalid/a"], ["Script", "javascript:alert(1)"], ["Donnée", "data:text/html,x"], ["Mot de passe", "https://qui:quoi@phare.invalid"], ["", "https://phare.invalid"], ["Cassé", "pas une adresse"], null];
+  assert.deepEqual(option("links", liens), [["Phare", "https://phare.invalid/a"]]);
+});
+
+test("textes : sans caractères de contrôle ni sens de lecture retourné, et pas trop longs", () => {
+  assert.equal(option("text", "Bon\u202ejour\u0007\nle phare"), "Bonjour\nle phare");
+  assert.equal(option("label", "Deux\nlignes"), "Deuxlignes");
+  assert.equal(option("text", "a".repeat(5000)).length, 600);
+  assert.equal(option("text", "   "), undefined);
+  assert.equal(option("text", { toString: () => "piège" }), undefined);
+});
+
+test("couleurs et mots : rien d'autre que les valeurs prévues", () => {
+  assert.equal(option("color", "#a1b2c3"), "#a1b2c3");
+  for (const faux of ["red", "#fff", "url(https://phare.invalid)", 5]) assert.equal(option("color", faux), undefined);
+  const { skin } = cleanProfile({ skin: { look: "X y", shade: "rose", theme: "nuit", accent: "red;}", radius: 900, density: "7" } });
+  assert.deepEqual(skin, { look: "", shade: "", theme: "dark", accent: "", radius: 32, density: "1" });
+});
+
+test("n'importe quoi en entrée ne fait rien planter", () => {
+  for (const rien of [null, undefined, "", 4, "texte"]) assert.equal(cleanProfile(rien), null);
+  for (const etrange of [{}, [], { items: "x" }, { items: [null, 3, "banner", {}, []] }, { skin: "x" }]) assert.equal(cleanProfile(etrange).items, null);
+  assert.equal(cleanProfile(JSON.parse('{"items":[{"id":"__proto__","x":0,"y":0,"w":1,"h":1}],"skin":{"tune":{"__proto__":{"cards":"line"}}}}')).skin.tune, undefined);
+});
+
+test("nettoyer deux fois ne change plus rien", () => {
+  const une = cleanProfile({ items: [carte("links-a1", { s: "tiles", o: { links: [["Phare", "https://phare.invalid/"]], size: "l", grow: true } })], skin: { look: "papier", tune: { r: 12, tint: 30, hue: "#112233" } } });
+  assert.deepEqual(cleanProfile(une), une);
+});
+
+test("chaque style et chaque réglage proposé passe le filtre", () => {
+  for (const look of Object.keys(globalThis.I42_LOOKS)) assert.equal(cleanProfile({ skin: { look } }).skin.look, look);
+  for (const { key, options } of globalThis.I42_TUNES) {
+    for (const [valeur] of options.slice(1)) assert.deepEqual(cleanProfile({ skin: { tune: { [key]: valeur } } }).skin.tune, { [key]: valeur }, `${key} : ${valeur}`);
+  }
+});

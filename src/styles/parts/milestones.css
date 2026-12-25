@@ -1,0 +1,50 @@
+/* Frise des milestones. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-track {
+    float: left; width: calc(100% - 2 * var(--i-gap)); margin: var(--i-gap) var(--i-gap) 0; padding: var(--i-pad) 26px;
+    background: var(--i-card) !important; border-radius: var(--i-r-card) !important; box-shadow: inset 0 0 0 1px var(--i-line) !important;
+  }
+  & .i42-title {
+    font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--i-ink) !important;
+  }
+  & .i42-sub { margin: 3px 0 0; font-size: 14px; color: var(--i-soft) !important; }
+  & .i42-track.i42-dialed { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 36px; align-items: center; }
+  & .i42-dialed > .i42-ring { grid-row: span 2; }
+  & .i42-ring {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 128px; height: 128px;
+    text-align: center;
+  }
+  & .i42-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+  & .i42-ring circle { fill: none !important; stroke: var(--i-raise) !important; stroke-width: 6; }
+  & .i42-ring .on { stroke: var(--i-accent) !important; stroke-linecap: round; animation: i42-ring .8s cubic-bezier(.2, .8, .2, 1); }
+  & .i42-ring.late .on { stroke: var(--i-bad) !important; }
+  & .i42-ring strong {
+    position: relative; font-size: 38px; font-weight: 600; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums;
+    color: var(--i-ink) !important;
+  }
+  & .i42-ring span { position: relative; margin-top: 4px; font-size: 13px; line-height: 1.2; color: var(--i-soft) !important; }
+  & .i42-track-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 40px; }
+  & .i42-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+  & .i42-facts span { display: block; font-size: 13px; color: var(--i-soft) !important; }
+  & .i42-facts strong { color: var(--i-ink) !important; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  & .i42-scroll { overflow-x: auto; }
+  & .i42-chart { min-width: 560px; padding-top: 20px; }
+  & .i42-steps { display: flex; }
+  & .i42-step { flex: none; padding-right: 4px; container-type: inline-size; }
+  & .i42-step:last-child { padding-right: 0; }
+  & .i42-step > b {
+    display: block; margin-bottom: 7px; font-size: 13px; font-weight: 500; line-height: 16px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    color: var(--i-soft) !important;
+  }
+  & .i42-step.current > b { font-weight: 650; color: var(--i-ink) !important; }
+  & .i42-step > i { display: block; height: 8px; border-radius: 8px !important; overflow: hidden; background: var(--i-raise) !important; }
+  & .i42-step.done > i { background: var(--i-accent) !important; }
+  & .i42-step.current > i::before {
+    content: ""; display: block; width: var(--i-spent); height: 100%; border-radius: inherit !important; background: var(--i-accent) !important;
+  }
+  @container (max-width: 16px) { & .i42-step > b { visibility: hidden; } }
+  & .i42-months { display: flex; margin-top: 8px; }
+  & .i42-months span { flex: 0 1 0; min-width: 0; font-size: 12px; line-height: 16px; color: var(--i-soft) !important; white-space: nowrap; }
+}
+}

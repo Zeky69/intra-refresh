@@ -1,0 +1,63 @@
+/* Logtime : le calendrier des heures, et celui du site s'il n'a pas pu être remplacé. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-inner-item.i42-of-logtime > :not(.i42-logtime, .i42-view) { display: none !important; }
+  &.i42-no-logtime .i42-logtime { display: none; }
+  & .i42-logtime { container-type: inline-size; color: var(--i-ink); font-family: var(--i-font); }
+  & .i42-log-head { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; }
+  /* Un calendrier classique : petites cases carrées, collées par mois, titre centré comme sur le site. */
+  & .i42-log-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  & .i42-month { width: 100%; max-width: 250px; margin: 0 auto; }
+  & .i42-month > div:first-child {
+    display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 13px; line-height: 20px; white-space: nowrap;
+  }
+  & .i42-month > div:first-child strong { font-weight: 600; }
+  & .i42-month > div:first-child span { color: var(--i-soft); font-variant-numeric: tabular-nums; }
+  & .i42-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  & .i42-days span {
+    position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: min(5px, var(--i-r-s));
+    background: color-mix(in oklab, var(--i-raise) 60%, var(--i-card)); color: color-mix(in oklab, var(--i-ink) 85%, transparent); font-size: 11px;
+    font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
+  }
+  /* Dégradé progressif comme sur le site. Il s'arrête avant les teintes trop vives : les chiffres restent tous de la même couleur. */
+  & .i42-days .on { background: oklch(from var(--i-accent) calc(.27 + (min(l, .62) - .27) * var(--i-hours)) calc(c * (.3 + .7 * var(--i-hours))) h); }
+  &.i42-light .i42-days .on {
+    background: oklch(from var(--i-accent) calc(.94 + (max(l, .7) - .94) * var(--i-hours)) calc(c * (.25 + .75 * var(--i-hours))) h);
+  }
+  & .i42-days .next { visibility: hidden; } /* jours à venir : pas dessinés, comme sur le site */
+  & .i42-days .today { box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & .i42-days [data-tip]:hover { z-index: 3; outline: 2px solid var(--i-ink); outline-offset: 0; }
+  & .i42-days [data-tip]:hover::after {
+    content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; translate: -50% 0; padding: 6px 10px; border-radius: 6px;
+    background: var(--i-ink); color: var(--i-bg); font-size: 12px; font-weight: 600; line-height: 16px; white-space: nowrap; pointer-events: none;
+  }
+  & .i42-days .left[data-tip]:hover::after { left: 0; translate: 0 0; }
+  & .i42-days .right[data-tip]:hover::after { left: auto; right: 0; translate: 0 0; }
+  & .i42-logtime.i42-asking .i42-month > div:first-child span { border-radius: 4px; background: var(--i-raise); color: transparent; }
+  & .i42-logtime.i42-asking .i42-log-months { animation: i42-wait 1.4s ease-in-out infinite alternate; }
+  @container (min-width: 900px) {
+    & .i42-log-months { gap: 24px; }
+    & .i42-days { gap: 3px; }
+    & .i42-days span { font-size: 12px; }
+  }
+  /* Demi-largeur (accueil) : 3 mois, avec des cases assez grandes pour remplir la carte. Plus étroit : 2 mois. */
+  @container (max-width: 899px) {
+    & .i42-log-months { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    & .i42-month:nth-child(1) { display: none; }
+  }
+  @container (max-width: 540px) {
+    & .i42-log-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    & .i42-month:nth-child(2) { display: none; }
+  }
+  /* Calendrier d'origine : visible seulement si les données n'ont pas pu être lues. */
+  & .container-fullsize > .col-lg-6 .tab-content:has(> #locations)::before {
+    content: "Logtime"; display: block; font-size: 16px; font-weight: 650; letter-spacing: -.01em; margin: 4px 0 14px;
+  }
+  & #user-locations text { font-family: var(--i-font); fill: var(--i-soft) !important; }
+  & #user-locations > text { font-weight: 600; fill: var(--i-ink) !important; }
+  & #user-locations rect { stroke: var(--i-card) !important; rx: var(--i-r-s); fill: var(--i-raise) !important; }
+  & #user-locations rect[fill^="rgba"] { fill: color-mix(in oklab, var(--i-accent) 55%, var(--i-raise)) !important; }
+  & #user-locations rect[fill^="rgba"] + text { fill: var(--i-ink) !important; font-weight: 700; }
+  & #user-locations g:hover rect { fill: color-mix(in oklab, var(--i-ink) 18%, var(--i-raise)) !important; }
+}
+}

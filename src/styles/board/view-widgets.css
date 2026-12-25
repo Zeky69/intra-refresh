@@ -1,0 +1,77 @@
+/* Vues des cartes ajoutées : horloge, date, notes, tâches, compte à rebours, prochain rendez-vous… */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .w-clock .v-big { font-size: clamp(34px, min(27cqw, 52cqh), 110px); }
+  & svg.v-clock { flex: 1; min-height: 0; width: 100%; }
+  & svg.v-clock circle { fill: var(--i-raise); }
+  & svg.v-clock line { stroke: var(--i-soft); stroke-width: 1.4; stroke-linecap: round; }
+  & svg.v-clock :is(.hour, .minute) { stroke: var(--i-ink); stroke-width: 3.2; }
+  & svg.v-clock .minute { stroke-width: 2.4; }
+  & svg.v-clock .second { stroke: var(--i-accent); stroke-width: 1.2; }
+  & svg.v-clock .dot { fill: var(--i-accent); }
+  & .v-page { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: safe center; text-align: center; }
+  & .v-page strong { font-size: clamp(44px, min(34cqw, 48cqh), 120px); line-height: 1; letter-spacing: -.05em; color: var(--i-accent); }
+  & .v-page span { font-size: 15px; line-height: 24px; }
+  & .v-page b { color: var(--i-soft); font-size: 15px; font-weight: 500; }
+  & .s-bar > .v-bar, & .s-road .v-bar { height: 12px; }
+  & :is(.w-countdown, .w-goal, .w-timer).s-bar { justify-content: safe center; }
+  & .w-level.s-road { justify-content: safe center; }
+  & .i42-view .v-note {
+    flex: 1; width: 100%; min-height: 60px; padding: 0; resize: none; border: 0 !important; border-radius: 0 !important; outline: 0 !important;
+    box-shadow: none !important; background-color: transparent !important; color: inherit !important; font: 400 15px/24px var(--i-font);
+  }
+  & .v-note::placeholder { color: var(--i-soft); opacity: 1; }
+  & .w-notes.s-lined .v-note { background-image: repeating-linear-gradient(transparent 0 23px, var(--i-line) 23px 24px); background-attachment: local; }
+  & [data-i42-card]:has(> .w-notes.s-paper), & .i42-fake:has(> .w-notes.s-paper) { background: oklch(from var(--i-seed) .88 min(c, .07) h); box-shadow: none; }
+  & .w-notes.s-paper { color: #1c1c1e; }
+  & .w-notes.s-paper .v-note::placeholder { color: rgb(0 0 0 / .62); }
+  /* Un autre fond choisi pour le post-it : son texte reprend la couleur du thème. */
+  & [data-i42-bg] > .w-notes.s-paper { color: var(--i-ink); }
+  & [data-i42-bg] > .w-notes.s-paper .v-note::placeholder { color: var(--i-soft); }
+  & .v-tasks { flex: 1; min-height: 40px; overflow-y: auto; }
+  & .v-tasks li { display: flex; align-items: flex-start; }
+  & .v-tasks label { flex: 1; display: flex; align-items: flex-start; gap: 10px; min-width: 0; margin: 0; padding: 7px 0; font-weight: 400; cursor: pointer; }
+  & .v-tasks label span { min-width: 0; overflow-wrap: anywhere; }
+  & .v-tasks .done span { color: var(--i-soft); text-decoration: line-through; }
+  & :is(.v-tasks, .i42-panel) input[type="checkbox"] {
+    appearance: none; flex: none; position: relative; width: 20px; height: 20px; margin: 0; border: 1.5px solid var(--i-soft); border-radius: 6px;
+    background: transparent; cursor: pointer;
+  }
+  & :is(.v-tasks, .i42-panel) input[type="checkbox"]:checked { border-color: var(--i-accent); background: var(--i-accent); }
+  & :is(.v-tasks, .i42-panel) input[type="checkbox"]:checked::after {
+    content: ""; position: absolute; left: 5.5px; top: 1.5px; width: 6px; height: 11px; border: solid var(--i-on-accent); border-width: 0 2px 2px 0;
+    rotate: 42deg;
+  }
+  & .i42-view .v-x { flex: none; width: 32px; height: 34px; color: var(--i-soft) !important; font-size: 18px; text-align: center; opacity: .55; }
+  & .v-x:hover, & .v-x:focus-visible { opacity: 1; }
+  & .v-form { flex: none; display: flex; gap: 8px; margin: 10px 0 0; padding: 3px; }
+  & .i42-view .v-form input {
+    flex: 1; min-width: 0; height: 36px; margin: 0; padding: 0 12px; border: 0 !important; border-radius: var(--i-r) !important;
+    background: var(--i-raise) !important; box-shadow: none; color: var(--i-ink); font: 400 14px var(--i-font);
+  }
+  & .v-form input::placeholder { color: var(--i-soft); opacity: 1; }
+  & .i42-view .v-form button { padding: 0 14px; border-radius: var(--i-r); background: var(--i-raise); font-weight: 600; }
+  & .i42-view .v-form button:hover { background: var(--i-line); }
+  & .v-duo { flex: 1; display: flex; gap: 20px; min-height: 0; overflow: hidden; }
+  & .v-rings { flex: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-evenly; gap: 10px; }
+  & .v-road { display: flex; align-items: center; gap: 12px; }
+  & .v-road .v-bar { flex: 1; }
+  & .v-road b { font-size: 18px; }
+  & .i42-view .v-ticket { flex: 1; display: flex; align-items: stretch; gap: 18px; width: 100%; padding: 0; }
+  & .v-ticket > div:first-child {
+    flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 86px; border-radius: var(--i-r);
+    background: var(--c); color: #161618;
+  }
+  & .v-ticket > div:first-child span { color: #161618 !important; }
+  & .v-ticket > div:first-child strong { font-size: 34px; line-height: 36px; }
+  & .v-ticket > div:last-child { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-width: 0; }
+  & .v-ticket > div:last-child strong { font-size: 17px; line-height: 23px; overflow-wrap: anywhere; }
+  & .v-ticket > div:last-child span { color: var(--i-soft); }
+  & .w-next.s-line, & .w-next.s-countdown, & .w-next.s-ticket { display: flex; justify-content: safe center; }
+  & .i42-view .v-plain { max-width: 100%; font-size: 16px; font-weight: 600; text-align: center; }
+  & .v-plain:hover { color: var(--i-accent) !important; }
+  & .w-next.s-countdown .v-center > .v-big { color: var(--i-accent); }
+  & .v-rule { width: 100%; margin: auto 0; border: 0; border-top: 1px solid var(--i-line); }
+  & .i42-view .v-section { margin: auto 0 0; padding: 0 2px 4px; color: var(--i-ink) !important; font-size: 21px; font-weight: 650; line-height: 28px; }
+}
+}

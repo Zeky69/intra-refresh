@@ -1,0 +1,103 @@
+/* Dessin des barres : niveau, milestones, skills et barres des cartes. Tout en CSS.
+   La barre garde sa hauteur dans la page : le dessin, plus haut, déborde de quelques pixels sans rien pousser.
+   Le fond est ::after ; la partie remplie est <i>, ou ::before pour un milestone. 100cqw = largeur de la barre entière.
+   Passe devant le style porté et l'onglet Adjust, mais garde leur couleur (--l-fill).
+   Choisi carte par carte : data-i42-bar="regle" sur la carte (board/card.js). */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42 {
+  --b-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='16' viewBox='0 0 84 16' preserveAspectRatio='none'%3E%3Cpath d='M2.7 7.7v.6M8.7 7.4v1.2M14.7 7.4v1.1M20.7 3.7v8.6M26.7 6.1v3.7M32.7 3.2v9.6M38.7 5.4v5.1M44.7 5.1v5.8M50.7 5.1v5.8M56.7 4.8v6.3M62.7 7.3v1.4M68.7 6.8v2.5M74.7 3.8v8.4M80.7 6v3.9' stroke='%23000' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --b-slope: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 70L100 0V100H0z'/%3E%3C/svg%3E");
+  --b-water: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 4Q15-.5 30 4T60 4T90 4T120 4V14H0z' opacity='.55'/%3E%3Cpath d='M0 6Q20 1.5 40 6T80 6Q100 1.5 120 6V14H0z'/%3E%3C/svg%3E");
+  --b-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='12' viewBox='0 0 48 12' preserveAspectRatio='none'%3E%3Cpath d='M2 2h.01M2 6h.01M2 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='5.8'/%3E%3Cpath d='M6 0h.01M6 4h.01M6 8h.01M6 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='5.4'/%3E%3Cpath d='M10 2h.01M10 6h.01M10 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='5'/%3E%3Cpath d='M14 0h.01M14 4h.01M14 8h.01M14 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='4.6'/%3E%3Cpath d='M18 2h.01M18 6h.01M18 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='4.2'/%3E%3Cpath d='M22 0h.01M22 4h.01M22 8h.01M22 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='3.8'/%3E%3Cpath d='M26 2h.01M26 6h.01M26 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='3.4'/%3E%3Cpath d='M30 0h.01M30 4h.01M30 8h.01M30 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='3'/%3E%3Cpath d='M34 2h.01M34 6h.01M34 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='2.6'/%3E%3Cpath d='M38 0h.01M38 4h.01M38 8h.01M38 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='2.2'/%3E%3Cpath d='M42 2h.01M42 6h.01M42 10h.01' stroke='%23000' stroke-linecap='round' stroke-width='1.8'/%3E%3Cpath d='M46 0h.01M46 4h.01M46 8h.01M46 12h.01' stroke='%23000' stroke-linecap='round' stroke-width='1.4'/%3E%3C/svg%3E");
+  --b-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10' preserveAspectRatio='none'%3E%3Cpath d='M0 0h6l5 5-5 5H0l5-5z'/%3E%3C/svg%3E");
+  --b-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='15' viewBox='0 0 64 15' preserveAspectRatio='none'%3E%3Cpath d='M0 11L2 2.8L6 11.7L10 2.6L14 11.2L18 1.7L22 12.6L26 2.5L30 12.5L34 3.6L38 12.3L42 3.8L46 11.6L50 3.7L54 11.7L58 2.5L62 12.8L64 11M0 5L5 10.8L13 2.8L21 10.3L29 3.6L37 12.7L45 4.4L53 10.2L61 2.7L64 5' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+
+  /* ---------- Commun ---------- */
+  & [data-i42-bar] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 12px; --b-mask: none; --b-r: 0px; --b-track: color-mix(in oklab, var(--i-ink) 20%, transparent); --b-paint: var(--l-fill, var(--i-accent));
+    position: relative; container-type: inline-size; overflow: visible !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important;
+    background: none !important; box-shadow: none !important; -webkit-mask: none !important; mask: none !important;
+    &::after {
+      content: "" !important; position: absolute; left: 0; top: 50%; width: 100%; height: var(--b-h); translate: 0 -50%; border-radius: var(--b-r);
+      background: var(--b-track); -webkit-mask: var(--b-mask); mask: var(--b-mask); pointer-events: none;
+    }
+  }
+  & [data-i42-bar] :is(.i42-line, .i42-skills div, .v-bar) > i, & [data-i42-bar] :is(.i42-step.done, .i42-step.current) > i::before {
+    position: absolute; left: 0; top: 50%; z-index: 1; min-width: 0; height: var(--b-h) !important; translate: 0 -50%; border: 0 !important;
+    border-radius: var(--b-r) !important; background: var(--b-paint) !important; box-shadow: none !important; -webkit-mask: var(--b-mask);
+    mask: var(--b-mask); /* sans !important : il empêcherait l'animation */
+  }
+  & [data-i42-bar] .i42-step.done > i::before { content: ""; width: 100%; }
+  & [data-i42-bar] .v-chart .bad .v-bar { --l-fill: var(--i-bad); }
+
+  /* ---------- Règle : graduations, trait et curseur ---------- */
+  & [data-i42-bar="regle"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 13px; --b-big: color-mix(in oklab, var(--i-ink) 62%, transparent); --b-small: color-mix(in oklab, var(--i-ink) 34%, transparent);
+    --b-track: linear-gradient(var(--b-big), var(--b-big)) right bottom / 1.5px 10px no-repeat,
+      repeating-linear-gradient(90deg, var(--b-big) 0 1.5px, transparent 1.5px 10%) bottom / 100% 10px no-repeat,
+      repeating-linear-gradient(90deg, var(--b-small) 0 1px, transparent 1px 2%) bottom / 100% 5px no-repeat;
+    --b-mask: linear-gradient(#000 0 0) right / 3px 100% no-repeat, linear-gradient(#000 0 0) bottom / 100% 3px no-repeat;
+    --b-short: linear-gradient(var(--b-big), var(--b-big)) right bottom / 1.5px 10px no-repeat,
+      repeating-linear-gradient(90deg, var(--b-big) 0 1.5px, transparent 1.5px 50%) bottom / 100% 10px no-repeat,
+      repeating-linear-gradient(90deg, var(--b-small) 0 1px, transparent 1px max(10%, 5px)) bottom / 100% 5px no-repeat;
+    &::after { -webkit-mask: none; mask: none; }
+    @container (max-width: 220px) { &::after { background: var(--b-short); } }
+  }
+  & [data-i42-bar="regle"] .i42-step > i { --b-track: var(--b-short); }
+  & [data-i42-bar="regle"] .i42-step.done > i { --b-mask: linear-gradient(#000 0 0) bottom / 100% 3px no-repeat; }
+
+  /* ---------- Onde sonore ---------- */
+  & [data-i42-bar="onde"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) { --b-h: 16px; --b-mask: var(--b-wave) 0 0 / 84px 100% repeat-x; }
+
+  /* ---------- Escalier : des marches de plus en plus hautes ---------- */
+  & [data-i42-bar="escalier"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 16px; --b-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px) intersect, var(--b-slope) 0 0 / 100cqw 100% no-repeat;
+  }
+
+  /* ---------- Liquide : une surface qui ondule dans un tube ---------- */
+  & [data-i42-bar="liquide"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 12px; clip-path: inset(calc(50% - var(--b-h) / 2) 0 round 99px);
+    &::after { -webkit-mask: none; mask: none; }
+    & > i, &::before { --b-mask: var(--b-water) 0 0 / 120px 100% repeat-x; animation: i42-bar-water 6s linear infinite; }
+  }
+  & [data-i42-bar="liquide"] .i42-step.done > i::before { --b-mask: none; animation: none; }
+
+  /* ---------- Trame : des points qui se dispersent juste avant la valeur ---------- */
+  & [data-i42-bar="trame"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 10px;
+    &::after { -webkit-mask: radial-gradient(circle, #000 .8px, transparent 1.2px) 0 0 / 4px 4px; mask: radial-gradient(circle, #000 .8px, transparent 1.2px) 0 0 / 4px 4px; }
+    &::after { background: color-mix(in oklab, var(--i-ink) 45%, transparent); }
+    & > i, &::before {
+      --b-mask: linear-gradient(#000 0 0) 0 0 / calc(100% - 47px) 100% no-repeat, var(--b-dots) right / min(48px, 100%) 100% no-repeat;
+    }
+    & > i[style*="width: 100%"] { --b-mask: none; }
+  }
+  & [data-i42-bar="trame"] .i42-step.done > i::before { --b-mask: none; }
+
+  /* ---------- Chevrons : ils avancent là où quelque chose est en cours ---------- */
+  & [data-i42-bar="chevrons"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) { --b-h: 10px; --b-mask: var(--b-chevron) 0 0 / 12px 100% repeat-x; }
+  & [data-i42-bar="chevrons"] :is(.i42-line, .v-bar, .i42-step.current > i)::after, & [data-i42-bar="chevrons"] :is(.i42-line, .v-bar) > i,
+  & [data-i42-bar="chevrons"] .i42-step.current > i::before { animation: i42-bar-chevron 2.4s linear infinite; }
+
+  /* ---------- Vumètre : les segments chauffent vers la fin ---------- */
+  & [data-i42-bar="vu"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 12px; --b-warm: #e8b84a; --b-hot: #e2614f; --b-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
+    --b-paint: linear-gradient(90deg, transparent 62%, var(--b-warm) 62% 84%, var(--b-hot) 84%) 0 0 / 100cqw 100% no-repeat, var(--l-fill, var(--i-accent));
+  }
+  &.i42-light [data-i42-bar="vu"]:not(.i42-skin) :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar):not(.profile-banner *) { --b-warm: #c78a10; --b-hot: #cf4433; }
+  & [data-i42-bar="vu"] .i42-step.done > i { --b-paint: var(--l-fill, var(--i-accent)); }
+
+  /* ---------- Crayon : griffonné sur une ligne ---------- */
+  & [data-i42-bar="crayon"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) {
+    --b-h: 15px; --b-mask: var(--b-pencil) 0 0 / 64px 100% repeat-x;
+    &::after { height: 1.5px; translate: 0 calc(var(--b-h) / 2 - 1px); background: color-mix(in oklab, var(--i-ink) 42%, transparent); -webkit-mask: none; mask: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    & [data-i42-bar] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) { &::before, &::after, & > i { animation: none !important; } }
+  }
+}
+}
+@keyframes i42-bar-water { to { -webkit-mask-position: 120px 0; mask-position: 120px 0; } }
+@keyframes i42-bar-chevron { to { -webkit-mask-position: 12px 0; mask-position: 12px 0; } }

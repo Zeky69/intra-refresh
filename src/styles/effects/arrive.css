@@ -1,0 +1,15 @@
+/* Arrivée sur un profil (effects/arrive/, effects/signature/) : une couche plein écran que la souris traverse. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope):not(.i42) .i42-arrive { display: none; }
+
+html:where(:scope).i42.i42.i42 {
+  & .i42-arrive {
+    position: fixed; inset: 0; z-index: 2147483001; display: block; margin: 0; padding: 0; overflow: hidden; contain: strict;
+    background: #09090b; pointer-events: none; user-select: none;
+    & > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; background: none; pointer-events: none; }
+  }
+
+  /* Dans « Customize », le panneau et la barre du bas restent devant l'aperçu. */
+  &.i42-editing .i42-arrive { z-index: 999; }
+}
+}

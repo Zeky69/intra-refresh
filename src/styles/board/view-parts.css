@@ -1,0 +1,107 @@
+/* Vues : lignes, étiquettes, tuiles, chiffres et boutons partagés par plusieurs cartes. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .v-rows { display: flex; flex-direction: column; margin: 0 -8px; }
+  & .i42-view .v-event, & .v-friend {
+    display: flex; align-items: center; gap: 10px; min-width: 0; width: 100%; min-height: 36px; padding: 6px 8px; border-radius: var(--i-r-s);
+  }
+  & .i42-view .v-event:hover, & a.v-friend:hover { background: var(--i-raise); }
+  & .v-event > i { flex: none; align-self: stretch; width: 4px; border-radius: 4px; background: var(--c, var(--i-accent)); }
+  & .v-event strong, & .v-friend strong { min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  & .v-when { flex: none; min-width: 52px; color: var(--i-soft); }
+  & .v-event.big strong { font-size: 16px; }
+  & .v-friend > i { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--i-line); }
+  & .v-friend.online > i { background: var(--i-good); }
+  & .v-friend.online .v-right { color: var(--i-good); }
+  & a.v-friend:not(.online):has(> i, > .v-photo) strong { color: var(--i-soft); }
+  & .v-text { padding: 7px 8px; }
+  & .v-text strong, & .v-text span { display: block; }
+  & .v-text span { color: var(--i-soft); font-size: 13px; }
+  & .v-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  & .v-chips > * {
+    padding: 7px 13px; border-radius: var(--i-r); background: color-mix(in oklab, var(--i-accent) 16%, var(--i-card));
+    color: color-mix(in oklab, var(--i-accent) 65%, var(--i-ink)) !important; font-weight: 600;
+  }
+  & .v-chips > a:hover { background: color-mix(in oklab, var(--i-accent) 28%, var(--i-card)); }
+  & .v-chips.quiet { margin-top: 14px; }
+  & .v-chips.quiet > * { background: var(--i-raise); color: var(--i-soft) !important; font-weight: 500; }
+  & .v-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+  & .v-tiles > * {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; padding: 14px; border-radius: var(--i-r);
+    background: var(--i-raise);
+  }
+  & .v-tiles > a:hover { background: var(--i-line); }
+  & .v-tiles > * > strong { max-width: 100%; font-size: 15px; overflow-wrap: anywhere; }
+  & .v-tiles span { color: var(--i-soft); font-size: 13px; line-height: 18px; }
+  & .v-tiles i {
+    display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 6px; border-radius: min(9px, var(--i-r-s));
+    background: var(--i-accent); color: var(--i-on-accent); font-size: 14px; font-style: normal; font-weight: 700;
+  }
+  & .v-stars { margin-left: auto; color: var(--i-accent) !important; letter-spacing: 2px; }
+  & .v-tiles .v-stars { margin: 0; }
+  /* Projets terminés : nom et date à gauche, note à droite avec ses étoiles juste au-dessus */
+  & .v-done {
+    display: grid; grid-template-columns: minmax(0, 1fr) 36px; align-items: center; column-gap: 12px; min-height: 42px; padding: 5px 8px;
+    border-radius: var(--i-r-s);
+  }
+  & .v-done:hover { background: var(--i-raise); }
+  & .v-done strong { grid-column: 1; min-width: 0; overflow-wrap: anywhere; }
+  & .v-done > span { grid-column: 1; grid-row: 2; color: var(--i-soft); font-size: 13px; line-height: 18px; }
+  & .v-mark { display: flex; flex-direction: column; align-items: center; min-width: 32px; font-style: normal; }
+  & .v-mark b { line-height: 19px; }
+  & .v-done > em { grid-column: 2; grid-row: 1 / span 2; }
+  & .v-chart small, & .v-pairs small { display: block; color: var(--i-soft); font-size: 12px; line-height: 16px; }
+  & .v-pairs.links > a { align-items: center; }
+  & .v-tiles .v-what { color: var(--i-ink); font-weight: 600; }
+  & .v-done:not(:has(> span)) > em { grid-row: 1; }
+  & .v-done b { font-size: 15px; line-height: 19px; }
+  & :is(.w-done, .w-marks) .v-stars {
+    margin: 0; color: color-mix(in oklab, var(--i-good) 72%, var(--i-ink)) !important; font-size: 10px; line-height: 11px; letter-spacing: 1px;
+    margin-right: -1px;
+  }
+  & :is(.w-done, .w-marks) .v-tiles.marks > a > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  & :is(.w-done, .w-marks) .v-tiles.starred > a > div { min-height: 41px; }
+  & :is(.w-done, .w-marks) .v-tiles.marks .v-stars { font-size: 12px; line-height: 13px; }
+  & .v-month-of + .v-month-of { margin-top: 14px; }
+  & .v-month-of h3 { padding-bottom: 4px; color: var(--i-soft); font-size: 13px; font-weight: 500; line-height: 18px; }
+  & .w-done .v-numbers { flex: none; margin-bottom: 12px; }
+  & :is(.w-done, .w-marks) .good :is(b, strong:only-child, div > strong) { color: color-mix(in oklab, var(--i-good) 72%, var(--i-ink)); }
+  & :is(.w-done, .w-marks) .bad :is(b, strong:only-child, div > strong) { color: color-mix(in oklab, var(--i-bad) 78%, var(--i-ink)); }
+  @container (min-width: 440px) {
+    & .v-done { grid-template-columns: auto minmax(0, 1fr) 36px; }
+    & .v-done > span { grid-column: 2; grid-row: 1; }
+    & .v-done > em { grid-column: 3; grid-row: 1; }
+  }
+  & .v-pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 28px; }
+  & .v-pairs.one { grid-template-columns: 1fr; }
+  & .v-pairs > * { display: flex; justify-content: space-between; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--i-line); }
+  & .v-pairs span { min-width: 0; overflow-wrap: anywhere; color: var(--i-soft); }
+  & .v-pairs.links a:hover span { color: var(--i-accent); }
+  & .good b, & .v-tiles .good strong { color: var(--i-good); }
+  & .bad b, & .v-tiles .bad strong { color: var(--i-bad); }
+  & .v-tiles.marks strong { font-size: 22px; line-height: 28px; letter-spacing: -.02em; }
+  & .v-chart { display: grid; gap: 4px; }
+  & .v-chart > * { display: grid; grid-template-columns: minmax(70px, 34%) minmax(0, 1fr) 34px; align-items: center; gap: 14px; min-height: 30px; }
+  & .v-chart span { overflow-wrap: anywhere; line-height: 18px; }
+  & .v-chart b { text-align: right; }
+  & .v-chart .bad .v-bar i { background: var(--i-bad); }
+  & .v-chart a:hover span { color: var(--i-accent); }
+  & .v-numbers { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(74px, 1fr)); align-items: center; gap: 14px; text-align: center; }
+  & .v-numbers.left { grid-template-columns: repeat(auto-fit, minmax(104px, max-content)); justify-content: space-between; text-align: left; }
+  & .v-numbers strong { display: block; font-size: 30px; line-height: 36px; letter-spacing: -.03em; }
+  & .v-numbers.left strong { font-size: 19px; line-height: 26px; letter-spacing: -.01em; }
+  & .v-numbers span { color: var(--i-soft); }
+  & .v-numbers a:hover strong { color: var(--i-accent); }
+  & .i42-view .v-button, & .v-buttons button {
+    align-self: flex-start; padding: 8px 16px; border-radius: var(--i-r); background: var(--i-raise); font-weight: 600;
+  }
+  & .i42-view .v-button, & .i42-view .v-buttons .main { background: var(--i-accent); color: var(--i-on-accent) !important; }
+  & .i42-view :is(.v-button, .v-buttons button):hover { filter: brightness(1.12); }
+  & .v-buttons { display: flex; gap: 8px; margin-top: 12px; }
+  & .v-focus { flex: 1; display: flex; flex-direction: column; justify-content: safe center; gap: 8px; }
+  & .v-focus > span { color: var(--i-soft); }
+  & .v-focus .v-big { font-size: clamp(22px, min(9cqw, 18cqh), 40px); letter-spacing: -.02em; line-height: 1.15; }
+  & .i42-view a.v-big:hover { color: var(--i-accent) !important; }
+  & .v-focus + * { margin-top: 14px; }
+}
+}

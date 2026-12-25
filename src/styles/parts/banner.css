@@ -1,0 +1,90 @@
+/* Bannière de profil, toujours sur fond sombre : photo, nom, présence, poste. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-item.profile-item { background: transparent !important; border: 0 !important; padding: var(--i-gap) var(--i-gap) 0; }
+  & .profile-banner {
+    --i-ink: #f6f6f7; --i-soft: #cacace; --i-line: rgb(255 255 255 / .16); --i-raise: rgb(255 255 255 / .2);
+    --i-accent: oklch(from var(--i-seed) max(l, .78) c h);
+    --i-good: #7fdca4;
+    border-radius: var(--i-r-card) !important; overflow: hidden; background-size: cover; background-position: center;
+    position: relative; isolation: isolate; color: var(--i-ink) !important;
+  }
+  & .profile-banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(12 12 13 / .68) !important; }
+  & .profile-banner .coalition-span { color: var(--i-soft) !important; font-size: 13px; letter-spacing: 0; font-weight: 500; }
+  & .profile-banner .coalition-name .coalition-span { color: var(--i-accent) !important; font-weight: 600; font-size: 14px; }
+  /* Le graphique de présence ne sert à personne. */
+  & .profile-banner #attendance_container { display: none; }
+  & .profile-banner .user-image {
+    width: 168px; height: 168px; margin: 30px 24px 30px 32px; border-radius: calc(var(--i-radius) * 1.4) !important; box-shadow: none !important;
+  }
+  & .profile-banner .profile-name { color: var(--i-ink) !important; letter-spacing: 0; }
+  & .profile-banner .profile-name .name { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
+  & #coalition-score, & #coalition-rank { font-size: 14px; font-variant-numeric: tabular-nums; }
+  & #title-selector .btn { background: transparent !important; border: 0 !important; color: var(--i-soft) !important; font-size: 14px; }
+  & #title-selector .btn:hover { color: var(--i-ink) !important; }
+  & .button-actions { background: none !important; }
+  & .button-actions a { color: var(--i-ink) !important; }
+  & .button-actions a:hover { color: var(--i-accent) !important; }
+  & .profile-banner :is(.user-header-box, .user-infos-sub) {
+    background: none !important; border: 0 !important; font-family: var(--i-font); color: var(--i-ink) !important;
+  }
+  & .user-inline-stat, & .cursus-user-select { font-family: var(--i-font); color: var(--i-ink) !important; }
+  & .user-inline-stat > span:last-child { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--i-ink) !important; }
+  & .cursus-user-select { font-size: 15px; font-weight: 600; }
+  & .cursus-user-select option { background: #191a1c !important; color: #eeeeef !important; }
+  & .end-goal { font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -.01em; }
+  /* Le milestone et l'ETA sont déjà dans la frise : on ne les garde dans la bannière que si elle est absente. */
+  &.i42-charted .profile-banner :is(.milestone, .eta), &.i42-charted .profile-banner #milestones-tab:not(:has(.user-inline-stat, .progress)) {
+    display: none;
+  }
+  /* Sans présence ni milestone, il ne reste que le poste : tout s'aligne à gauche, sans hauteur imposée. */
+  &.i42-charted:not(.i42-goals) .profile-banner #goals-container:not(#i42) { display: none; }
+  & .profile-banner .user-data { height: auto; min-height: 0; margin: 0; }
+  /* Où la personne est connectée : le poste et la durée, dans le même style que « Unavailable », mais le poste en vert. Toujours centré. */
+  & .profile-banner .user-header-box.location {
+    flex: none; align-self: center; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 12px;
+    width: auto; height: auto; min-height: 0 !important; margin: 0 auto !important; padding: 9px 18px 9px 16px;
+    background: none !important; border-radius: var(--i-r) !important;
+  }
+  & .profile-banner :is(.user-poste-status, .user-poste-infos) {
+    width: auto; margin: 0; padding: 0; font-family: var(--i-font); letter-spacing: 0; color: var(--i-ink) !important;
+  }
+  & .profile-banner .user-poste-status { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 600; line-height: 28px; }
+  & .profile-banner .user-poste-status .icon-circle { display: none; }
+  & .profile-banner .user-poste-infos { display: none; }
+  & .profile-banner .location.i42-here .user-poste-infos {
+    display: block; font-size: 21px; font-weight: 600; line-height: 28px; color: var(--i-good) !important; font-variant-numeric: tabular-nums;
+  }
+  /* À la place de « Available » : depuis combien de temps. La place est réservée en attendant. */
+  & .profile-banner .location.i42-here .user-poste-status { order: 2; gap: 0; font-size: 0; }
+  & .profile-banner .location.i42-here .user-poste-status[data-i42-since]:not([data-i42-since=""])::after,
+  & .profile-banner .location.i42-asking .user-poste-status::after {
+    content: attr(data-i42-since); min-width: 66px; font-size: 21px; font-weight: 500; line-height: 28px; color: var(--i-ink); opacity: .72;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  & .profile-banner .location.i42-asking .user-poste-status::after {
+    content: ""; height: 16px; border-radius: 5px; background: rgb(255 255 255 / .2); opacity: 1;
+  }
+  /* Un clic sur le poste le montre sur la carte des clusters. */
+  & .profile-banner .location.i42-here { position: relative; }
+  & .profile-banner .i42-seat-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  & .profile-banner .i42-seat-link:hover { background: rgb(255 255 255 / .12); }
+  & .profile-banner .i42-seat-link:focus-visible { outline: 2px solid var(--i-ink); outline-offset: -2px; }
+  & .profile-on-users .user-infos-sub { justify-content: flex-start; gap: 6px 44px; margin: 14px 0 0; padding: 0; }
+  & .profile-on-users .user-inline-stat:not(.hidden) {
+    display: flex; flex-direction: column; align-items: flex-start; flex: none; width: auto; margin: 0; text-align: left;
+  }
+  & .profile-on-users .cursus-user-select { width: auto !important; margin: 0 0 0 -4px; padding: 0; }
+  & .profile-on-users .user-data { margin: 18px 0 26px; }
+  & .profile-on-users .profile-banner { min-height: 250px; }
+  & .profile-on-users .profile-left-box { align-items: center; padding: 0; }
+  & .profile-on-users .user-infos { padding-block: 0 22px; }
+  & .home-banner .user-data { margin: 0 0 24px; }
+  & .home-banner .profile-left-box { padding: 0; }
+  & .home-banner .user-primary .user-infos { padding-bottom: 0; }
+  & .home-banner .user-primary { width: 100%; }
+  & .user-progress { height: auto; }
+  & .milestone .end-goal { font-size: 28px; line-height: 1.15; }
+  & .eta .end-goal { font-size: 16px; font-weight: 550; }
+}
+}

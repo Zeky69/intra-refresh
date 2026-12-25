@@ -1,0 +1,43 @@
+/* Niveau dans la bannière, et disposition de la bannière selon la largeur.
+   La barre est construite par src/intra ; sinon c'est celle du site, arrondie. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .progress { background: var(--i-raise) !important; border-radius: var(--i-r) !important; box-shadow: none !important; }
+  & .progress-bar { background: var(--i-accent) !important; border-radius: var(--i-r) !important; box-shadow: none !important; }
+  & .on-progress { font-family: var(--i-font); font-size: 14px; font-weight: 600; letter-spacing: 0; }
+  & .progress:has(> .i42-level) { height: auto; background: none !important; border-radius: 0 !important; overflow: visible; }
+  & .progress:has(> .i42-level) > :not(.i42-level) { display: none; }
+  & .i42-level { color: var(--i-ink) !important; font-family: var(--i-font); }
+  & .i42-level { font-variant-numeric: tabular-nums; }
+
+  & .i42-level p { display: flex; align-items: baseline; gap: 8px; margin: 0 0 10px; font-size: 14px; line-height: 1; color: var(--i-soft) !important; }
+  & .i42-level strong { font-size: 24px; font-weight: 650; letter-spacing: -.02em; color: var(--i-ink) !important; }
+  & .i42-level .i42-left { margin-left: auto; }
+  & .i42-line { height: 8px; border-radius: 8px !important; background: var(--i-raise) !important; }
+  & .i42-line i {
+    display: block; width: var(--i-part); min-width: 8px; height: 100%; border-radius: inherit !important; background: var(--i-accent) !important;
+  }
+  & .profile-banner .title .coalition-span { font-size: 13px !important; }
+  & .profile-banner :is(.user-inline-stat, .user-inline-stat > span, .user-header-box, .progress *) { letter-spacing: 0; }
+  @media (min-width: 1100px) {
+    & .home-banner .user-column > div:last-child { display: flex; align-items: center; padding-bottom: 16px; }
+    & .home-banner .user-column .profile-right-box { flex: none; margin-block: 0; }
+    & .home-banner .user-column .profile-left-box { flex: 1; }
+    & .home-banner .user-data { margin-top: 0; }
+    & .profile-on-users .profile-banner > .profile-left-box { flex: 1; width: auto; }
+    & .profile-on-users .profile-banner > .profile-right-box { flex: none; width: 300px; height: auto; padding: 24px 0; }
+    & .profile-on-users .profile-banner > .profile-right-box > .user-header-box {
+      height: 100%; margin: 0; padding: 0 16px; justify-content: center;
+    }
+    & .profile-on-users .profile-right-box .profile-infos-bottom { width: 100%; }
+  }
+  @media (max-width: 1099px) {
+    & .profile-banner :is(.profile-right-box, .infos, .profile-infos-bottom) { background: transparent !important; }
+    & .profile-on-users .profile-right-box { width: 100%; }
+    & .profile-title .title-container { float: none !important; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    & .profile-title .title-container > * { margin: 0 !important; }
+  }
+  & .profile-infos-item, & .profile-infos-item a .coalition-span { font-size: 14px; color: var(--i-ink) !important; overflow-wrap: anywhere; }
+  & .profile-infos-item > span[class^="icon"] { color: var(--i-soft) !important; }
+}
+}

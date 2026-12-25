@@ -5,11 +5,12 @@ import { createHash, createPrivateKey, createPublicKey, createSign } from "node:
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const EXCLUDE_ROOT = new Set(["server", "propositions", "_metadata", "scripts", "docs", "dist", "node_modules", "LICENSE"]);
+// Seuls ces éléments partent dans l'extension : un dossier ajouté au dépôt n'y entre jamais par accident.
+const PACKAGE = ["manifest.json", "_locales", "fonts", "icons", "src"];
 const EXCLUDE_FILE = /\.(pem|crx|zip|md)$/i;
 
 function parseArgs(argv) {
@@ -50,10 +51,7 @@ function readConfiguredRepo(configSource) {
 
 function copyExtension(dest) {
   mkdirSync(dest, { recursive: true });
-  for (const entry of readdirSync(ROOT, { withFileTypes: true })) {
-    const name = entry.name;
-    if (name.startsWith(".") || EXCLUDE_ROOT.has(name)) continue;
-    if (!entry.isDirectory() && (EXCLUDE_FILE.test(name) || name === "updates.xml")) continue;
+  for (const name of PACKAGE) {
     cpSync(join(ROOT, name), join(dest, name), {
       recursive: true,
       filter: (src) => {
@@ -64,11 +62,30 @@ function copyExtension(dest) {
   }
 }
 
+// Fichiers atteints depuis un module (import, export … from) ou depuis une page (balises), écrits depuis la racine du paquet.
+const IMPORTS = [
+  /^\s*import\s*(?:[\w$*{}\s,]+?\sfrom\s*)?["']([^"'\n]+)["']/gm,
+  /^\s*export\s*(?:\*(?:\s*as\s+\w+)?|\{[^}]*\})\s*from\s*["']([^"'\n]+)["']/gm,
+  /\bimport\(\s*["']([^"'\n]+)["']\s*\)/g,
+];
+const TAGS = [/<(?:script|img)\b[^>]*?\ssrc="([^"]+)"/g, /<link\b[^>]*?\shref="([^"]+)"/g];
+function linkedFiles(dir, rel) {
+  const html = rel.endsWith(".html");
+  const source = readFileSync(join(dir, rel), "utf8");
+  return (html ? TAGS : IMPORTS).flatMap((pattern) => [...source.matchAll(pattern)].map(([, target]) => {
+    // Un navigateur ne connaît que les chemins : « ./x.js », « ../x.js » ou « /x.js ».
+    if (!html && !/^\.{0,2}\//.test(target)) throw new Error(`Import impossible dans un navigateur : « ${target} » (${rel}).`);
+    if (/^[a-z][a-z\d+.-]*:/i.test(target)) throw new Error(`Fichier hors du paquet : « ${target} » (${rel}).`);
+    return posix.join(target.startsWith("/") ? "" : posix.dirname(rel), target.split(/[?#]/)[0]);
+  }));
+}
+
 function verifyManifestFiles(dir, manifest) {
   const files = new Set();
   for (const icon of Object.values(manifest.icons ?? {})) files.add(icon);
   if (manifest.action?.default_popup) files.add(manifest.action.default_popup);
-  if (manifest.background?.service_worker) files.add(manifest.background.service_worker);
+  const { service_worker: worker, scripts = [] } = manifest.background ?? {};
+  for (const file of [...(worker ? [worker] : []), ...scripts]) files.add(file);
   for (const cs of manifest.content_scripts ?? []) {
     for (const file of [...(cs.js ?? []), ...(cs.css ?? [])]) files.add(file);
   }
@@ -76,7 +93,17 @@ function verifyManifestFiles(dir, manifest) {
     if (rule.path) files.add(rule.path);
   }
   if (manifest.default_locale) files.add(`_locales/${manifest.default_locale}/messages.json`);
-  const missing = [...files].filter((rel) => !existsSync(join(dir, rel)));
+  // Un Set se parcourt jusqu'aux éléments ajoutés en route : les imports des imports sont suivis aussi.
+  const from = new Map();
+  for (const rel of files) {
+    if (!/\.(m?js|html)$/.test(rel) || !existsSync(join(dir, rel))) continue;
+    for (const target of linkedFiles(dir, rel)) {
+      if (!files.has(target)) from.set(target, rel);
+      files.add(target);
+    }
+  }
+  const missing = [...files].filter((rel) => !existsSync(join(dir, rel)))
+    .map((rel) => (from.has(rel) ? `${rel} (demandé par ${from.get(rel)})` : rel));
   if (missing.length) throw new Error(`Fichiers manquants dans le paquet : ${missing.join(", ")}`);
 }
 
@@ -85,17 +112,17 @@ function verifyManifestFiles(dir, manifest) {
 function toFirefox(dir, base) {
   const { minimum_chrome_version, background, ...manifest } = base;
   manifest.permissions = base.permissions.filter((name) => name !== "alarms"); // sert aux mises à jour, que Firefox gère seul
-  manifest.background = { scripts: ["config.js", "clean.js", "langs.js", background.service_worker] };
+  manifest.background = { scripts: [background.service_worker], type: "module" };
   manifest.browser_specific_settings = {
     gecko: {
       id: "intra-refresh@42beauty.codeky.fr",
-      strict_min_version: "140.0",
+      strict_min_version: "146.0", // « @scope » dans les feuilles de style
       // Rien n'est envoyé sans compte. L'accord est demandé au moment de se connecter.
       data_collection_permissions: { required: ["none"], optional: ["personallyIdentifyingInfo", "authenticationInfo", "browsingActivity"] },
     },
   };
   writeFileSync(join(dir, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
-  for (const file of readdirSync(dir).filter((name) => name.endsWith(".css"))) {
+  for (const file of readdirSync(dir, { recursive: true }).filter((name) => name.endsWith(".css"))) {
     const css = readFileSync(join(dir, file), "utf8");
     writeFileSync(join(dir, file), css.replaceAll("chrome-extension://", "moz-extension://"));
   }
@@ -200,7 +227,7 @@ try {
   }
   writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
 
-  const configPath = join(stage, "config.js");
+  const configPath = join(stage, "src/shared/config.js");
   let configSource = readFileSync(configPath, "utf8");
   const repo = validRepo(args.repo) ? args.repo : readConfiguredRepo(configSource);
   if (repo && configSource.includes('"OWNER/REPO"')) {
@@ -226,7 +253,7 @@ try {
 
   const privateKey = loadPrivateKey(args.key);
   if (privateKey) {
-    if (!repo) throw new Error("Passe --repo <utilisateur/repo> (ou configure I42_REPO dans config.js) pour générer updates.xml.");
+    if (!repo) throw new Error("Passe --repo <utilisateur/repo> (ou configure I42_REPO dans src/shared/config.js) pour générer updates.xml.");
     const crxStage = join(work, "crx");
     cpSync(stage, crxStage, { recursive: true });
     const updateUrl = `https://github.com/${repo}/releases/latest/download/updates.xml`;

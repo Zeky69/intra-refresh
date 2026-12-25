@@ -1,0 +1,64 @@
+/* Page des slots : pleine largeur, heures bien marquées, demi-heures discrètes. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & #calendar { max-width: none; margin: 0 !important; }
+  & #calendar .fc-view-container { overflow-x: auto; }
+  & #calendar .fc-view { min-width: 860px; }
+  & #calendar .fc-scroller { height: max(420px, calc(100vh - 285px)) !important; scrollbar-width: thin; }
+  & #calendar .fc-view > table > :is(thead, tbody) > tr > td { border-width: 0 !important; }
+  & #calendar .fc-body > tr > td { border-top: 1px solid var(--i-line) !important; }
+  & #calendar .fc-axis { border: 0 !important; padding: 0 14px !important; }
+  & #calendar .fc-bg td.fc-day { border-width: 0 0 0 1px !important; }
+  & #calendar .fc-slats td { height: 29px; border-width: 1px 0 0 !important; }
+  & #calendar .fc-slats tr:first-child td { border-top-color: transparent !important; }
+  & #calendar .fc-slats .fc-minor td { border-top-color: color-mix(in srgb, var(--i-line) 40%, transparent) !important; }
+  & #calendar .fc-slats .fc-axis { vertical-align: top; font-size: 13px; line-height: 26px; font-variant-numeric: tabular-nums; }
+  & #calendar .fc-day-header { padding: 9px 0 11px !important; font-size: 14px; line-height: 20px; }
+  & #calendar .fc-view:has(.fc-mon.fc-today) th.fc-mon, & #calendar .fc-view:has(.fc-tue.fc-today) th.fc-tue,
+    & #calendar .fc-view:has(.fc-wed.fc-today) th.fc-wed,
+  & #calendar .fc-view:has(.fc-thu.fc-today) th.fc-thu, & #calendar .fc-view:has(.fc-fri.fc-today) th.fc-fri,
+    & #calendar .fc-view:has(.fc-sat.fc-today) th.fc-sat,
+  & #calendar .fc-view:has(.fc-sun.fc-today) th.fc-sun { color: var(--i-accent) !important; font-weight: 700; box-shadow: inset 0 -2px var(--i-accent); }
+  /* Libre : teinté. Réservé : plein. Fermé : hachuré. */
+  & #calendar .fc-event {
+    container-type: size; box-sizing: border-box; margin: 0 3px !important; padding: 6px 9px; border: 1px solid var(--i-accent) !important;
+    border-radius: var(--i-r) !important;
+    background: color-mix(in oklab, var(--i-accent) 28%, var(--i-card)) !important; color: var(--i-ink) !important; opacity: 1;
+    transition: background-color .15s;
+  }
+  & #calendar .fc-event:not(.closed):hover { background: color-mix(in oklab, var(--i-accent) 38%, var(--i-card)) !important; }
+  & #calendar .fc-event.reserved, & #calendar .fc-event.reserved:hover { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
+  & #calendar .fc-event :is(.fc-content, .fc-time, .fc-time span, .fc-title) { color: inherit !important; }
+  & #calendar .fc-event .fc-content { position: static; }
+  & #calendar .fc-event .fc-time { padding: 0; font-size: 13px; font-weight: 600; line-height: 17px; font-variant-numeric: tabular-nums; }
+  & #calendar .fc-event .fc-title { padding: 0; font-size: 12.5px; font-weight: 500; line-height: 17px; opacity: .85; }
+  & #calendar .fc-event .fc-bg { display: none; }
+  & #calendar .fc-event .delete {
+    position: absolute; top: 3px; right: 3px; float: none !important; width: 22px; height: 22px; margin: 0 !important; border-radius: var(--i-r-s);
+    font-size: 0; text-align: center; opacity: .75;
+  }
+  & #calendar .fc-event .delete::before { content: "\00d7"; font-size: 17px; font-weight: 500; line-height: 21px; }
+  & #calendar .fc-event .delete:hover { opacity: 1; background: color-mix(in srgb, currentColor 16%, transparent); }
+  & #calendar .fc-event .fc-resizer { font-size: 0; }
+  & #calendar .fc-event.fc-short { padding: 0 9px; }
+  & #calendar .fc-event.fc-short .fc-time { font-size: 11px; line-height: 13px; }
+  & #calendar .fc-event.fc-short .delete { top: -1px; width: 16px; height: 15px; }
+  & #calendar .fc-event.fc-short .delete::before { font-size: 14px; line-height: 14px; }
+  @container (height < 46px) {
+    & #calendar .fc-event .fc-title { display: none; }
+    & #calendar .fc-event:not(.fc-short) .fc-content { margin-top: -1px; }
+  }
+  @container (width < 130px) {
+    & #calendar .fc-event .fc-content { margin-inline: -3px; }
+    & #calendar .fc-event .fc-time { font-size: 11.5px; letter-spacing: -.02em; }
+    & #calendar .fc-event .delete { right: 1px; width: 17px; }
+  }
+  & #calendar .fc-event.closed {
+    margin: 0 !important; border: 0 !important; border-radius: 0 !important; cursor: default;
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--i-ink) 7%, transparent) 0 1px, transparent 1px 9px),
+      color-mix(in srgb, var(--i-bg) 45%, transparent) !important;
+  }
+  & #calendar .fc-event.closed .fc-content { display: none; }
+  & #calendar .fc-highlight { background: var(--i-accent); opacity: .2; }
+}
+}

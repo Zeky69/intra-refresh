@@ -1,0 +1,24 @@
+/* Succès, et couleurs des graphiques du site. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .achievement-item--container {
+    background: var(--i-raise) !important; border: 0 !important; border-radius: var(--i-r) !important; overflow: hidden;
+    color: var(--i-ink) !important;
+  }
+  & .achievement-item--image { background: color-mix(in srgb, var(--i-ink) 6%, transparent) !important; }
+  & .achievement-item--content h1 { font-size: 15px; font-weight: 650; color: var(--i-ink) !important; }
+  & .achievement-item--content :is(p, h6) { color: var(--i-soft) !important; }
+
+  /* ---------- Graphiques ---------- */
+  & .container-fullsize > .col-lg-6 #skill-chart { height: 372px; }
+  & .highcharts-background { fill: transparent !important; }
+  & .highcharts-container { font-family: var(--i-font) !important; }
+  & .highcharts-container svg { font-family: var(--i-font) !important; }
+  & .highcharts-container text, & .highcharts-container tspan {
+    fill: var(--i-soft) !important; color: var(--i-soft) !important; text-shadow: none !important; stroke: none !important;
+  }
+  & .highcharts-grid path, & .highcharts-axis path { stroke: var(--i-line) !important; }
+  & #skill-chart .highcharts-series path[fill^="#"] { fill: var(--i-accent) !important; fill-opacity: .28; }
+  & #skill-chart .highcharts-series path[stroke^="#"] { stroke: var(--i-accent) !important; }
+}
+}

@@ -1,0 +1,44 @@
+/* Accueil : place de chaque bloc selon la largeur.
+   Projets, évaluations, agenda et amis d'abord ; skills et expertises tout en bas. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .container-fullsize:has(> .row) { float: left; width: 100%; height: auto; padding: var(--i-gap); margin: 0; }
+  & .container-fullsize > .row { display: grid; gap: var(--i-gap); grid-template-columns: minmax(0, 1fr); padding: 0; margin: 0; }
+  & .container-fullsize > .row + .row { margin-top: var(--i-gap); }
+  & .container-fullsize > .row::before, & .container-fullsize > .row::after { content: none; }
+  & .container-fullsize > .row > [class*="col-"] { padding: 0; float: none; width: auto; height: auto; min-width: 0; }
+  & .container-fullsize > .row > :not([class*="col-"], .i42-friends) { position: absolute; }
+  & .container-fullsize > .row > [class*="col-"] > .boxed {
+    display: flex; flex-direction: column; margin: 0; height: 100%; max-height: none; padding: var(--i-pad) 24px;
+  }
+  & .row > [data-i42-block="projects"] { grid-area: projects; }
+  & .row > [data-i42-block="evals"] { grid-area: evals; }
+  & .row > [data-i42-block="agenda"] { grid-area: agenda; }
+  & .row > .i42-friends { grid-area: friends; }
+  & .row > [data-i42-block="logtime"] { grid-area: logtime; }
+  & .row > [data-i42-block="wins"] { grid-area: wins; }
+  & .row > [data-i42-block="skills"] { grid-area: skills; }
+  & .row > [data-i42-block="expertises"] { grid-area: expertises; }
+  & .row.i42-of-blocks { grid-template-areas: "friends" "evals" "projects" "agenda" "logtime" "wins" "skills" "expertises"; }
+  & .row.i42-of-blocks:not(.i42-of-friends) { grid-template-areas: "evals" "projects" "agenda" "logtime" "wins" "skills" "expertises"; }
+  @media (min-width: 860px) {
+    & .row.i42-of-blocks {
+      grid-template: "evals friends" auto "projects friends" 1fr "agenda wins" auto "logtime logtime" auto "skills expertises" auto / minmax(0, 1fr) 300px;
+    }
+    & .row.i42-of-blocks:not(.i42-of-friends) {
+      grid-template: "evals evals" auto "projects projects" 1fr "agenda wins" auto "logtime logtime" auto "skills expertises" auto / minmax(0, 1fr) 300px;
+    }
+  }
+  /* Agenda à gauche, évaluations puis projets au milieu, amis à droite ; logtime dessous. Le bloc le plus rempli donne la hauteur. */
+  @media (min-width: 1240px) {
+    & .row.i42-of-blocks {
+      grid-template: "agenda evals friends" auto "agenda projects friends" 1fr "logtime logtime logtime" auto "wins skills expertises" auto / minmax(0,
+        1.15fr) minmax(0, 1fr) clamp(270px, 21vw, 360px);
+    }
+    & .row.i42-of-blocks:not(.i42-of-friends) {
+      grid-template: "agenda evals evals" auto "agenda projects projects" 1fr "logtime logtime logtime" auto "wins skills expertises" auto / minmax(0,
+        1.15fr) minmax(0, 1fr) clamp(270px, 21vw, 360px);
+    }
+  }
+}
+}

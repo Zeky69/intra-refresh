@@ -1,0 +1,20 @@
+/* Équipes, listes et articles de la boutique. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .list-group-item { background: var(--i-raise) !important; border-color: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .team-item { border-radius: var(--i-r) !important; padding: 18px; }
+  & .team-item :not(.caret), & .project-item, & .project-item :not(.caret) { border-color: var(--i-line) !important; }
+  & .team-item :is(h4, .team-title, .team-subtitle, p) { color: var(--i-ink) !important; }
+  & .team-item .form-control { background: var(--i-card) !important; }
+  & .input-group-addon { background: var(--i-card) !important; border-color: var(--i-line) !important; color: var(--i-soft) !important; }
+  & :is(.top-legend, .project-duration, .project-difficulty, .project-difficulty span, .video-item-views) { color: var(--i-soft) !important; }
+  & .team-item :is(p, p span, .corrected-header, .corrected-header span) { color: var(--i-soft) !important; }
+  & .current-article { color: var(--i-ink) !important; }
+  & #graph_help { color: #eeeeef !important; }
+  & .shop-item {
+    background: var(--i-raise) !important; border: 0 !important; border-radius: var(--i-r) !important; overflow: hidden;
+    color: var(--i-ink) !important;
+  }
+  & .shop-item :is(.shop-item--top-description, .shop-item--bottom-description) { color: var(--i-ink) !important; }
+}
+}

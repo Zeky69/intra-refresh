@@ -1,0 +1,57 @@
+# Personnaliser : styles, effets, décoration
+
+Tout se règle dans « Customize », morceau par morceau. Rien n'est allumé au départ.
+
+| Quoi | Où c'est rangé | Où ça se règle |
+|---|---|---|
+| Style de l'intra | `look`, `shade`, `accent`, `tunes`, `fx`… | « Style » sur l'accueil, et le popup |
+| Style du profil | `profileStyle` (`{}` : comme l'intra) | « Style » sur le profil |
+| Style d'une carte | ses options : `skin`, `light`, `edge`, `motif`, `round`, `font`, `bar`, `barh`, `ring`, `cell` | un clic sur la carte, onglet « Look » |
+| Carte d'origine | son option `skin: "plain"` | « 42's own », dans les styles de la carte |
+| Page d'origine | `plain = { clusters: true, … }` | la fenêtre de l'extension |
+| Effets | `fx = { frame: "neon", frameColor: "#d1579b", … }` | photo, nom et bannière : un clic dessus ; « Effects » : le fond, l'arrivée sur le profil, le pointeur |
+| Autocollants, dessin | `deco` | « Stickers », sur le profil |
+
+`src/core/settings.js` choisit l'apparence de la page, `src/core/live.js` démarre les effets choisis et arrête les autres. Les autres voient tout ce qui est sur un profil partagé.
+
+## Ajouter un choix à une famille d'effets
+
+1. **La liste** : `src/shared/effects.js`, dans le groupe qui convient : `nom:English name`. Le nom : des lettres minuscules, 16 au plus. Le menu montre un titre par groupe.
+2. **L'effet** : tout en CSS si possible, dans `src/styles/effects/` (`html.i42[data-i42-fx~="bg-nom"] … { … }`). Sinon, un script dans `src/effects/` ; ce que rend la fonction remet tout comme avant :
+
+   ```js
+   I42.fx.add("bg", { nom: () => { const stop = I42.fx.loop(draw, 30); return () => { stop(); … }; } });
+   ```
+
+3. **La vignette** : un dessin de 96 × 60, dans un des fichiers `src/board/art-*.js`, avec `B.addArt("bg", { nom: () => [formes] })`. Sans dessin, celui de « None » est montré.
+
+Un détail (`bgColor`, `bgSpeed`…) se lit avec `I42.fx.more("bgSpeed", 100)`. Son nom commence par celui de sa famille : l'effet repart alors tout seul quand il change. Il se déclare dans `FX` de `src/shared/clean.js`, comme une nouvelle famille, sinon il n'est ni partagé ni sauvegardé.
+
+### Particularités
+
+- **Fond (`bg`)** : `I42.fx.backdrop({ fps, setup, step, draw })` prête la toile. Prendre ses couleurs avec `pen("accent", part)` : elles restent assez pâles pour qu'un texte se lise dessus. `pen.keep` dit le contraste à garder : bas sur l'accueil et le profil, où le texte est dans des cartes, 4,5 ailleurs. « See-through cards » (`seeCards`) rend les cartes un peu transparentes.
+- **Bannière (`cover`)** : une fonction dans `I42.covers.draw`, dessinée une fois ; le mouvement est en CSS, à la vitesse `--cv-pace`.
+- **Arrivée (`arrive`)** : jouée une fois à l'ouverture d'un profil, jamais en mouvement réduit ni sans carte graphique. Un clic, une touche ou un défilement la termine, et la page est libre après 4 secondes au plus. `I42.arrive.play("nom")` la rejoue.
+- **Designs en 3D (`src/effects/signature/`)** : cinq, chacun en cadre et en arrivée dans la même matière. `I42.signature.add("mercure", { time, colour, span, fine, ground, make(G, kind) })` : `make` rend la fonction qui dessine une image. `engine.js` donne la scène en haute lumière, le halo et les tons de cinéma ; `common.js`, le bruit et les reflets du studio ; `start.js` pose la toile autour de la photo, joue l'arrivée, et baisse la finesse si la machine ralentit. Deux toiles au plus à la fois. Sans carte graphique : un anneau simple.
+  L'éclairage de studio (`studio.js`) vient de « Studio Small 09 », Poly Haven, licence CC0. Une nouvelle vignette va dans `board/art-signatures.js`.
+- **Nom (`name`)** : le vrai texte ne change jamais, ni sa largeur.
+- **Autocollants** : les dessins sont dans `src/deco/stickers-art*.js`, rangés par thème ; `m` est le mouvement de chacun.
+
+## Ajouter un bord, un motif, une barre, un anneau ou une forme de jour
+
+Ce sont des options de carte, pas des effets de page.
+
+| Quoi | La liste | Le dessin |
+|---|---|---|
+| Bord (`edge`) | `I42_EDGES`, `src/shared/effects.js` | `.i42-edge.e-nom`, `src/styles/effects/edges-*.css` |
+| Motif (`motif`) | `I42_MOTIFS`, même fichier | `.i42-motif.m-nom`, `src/styles/effects/motifs-*.css` |
+| Barre (`bar`) | `I42_BARS`, même fichier | `src/styles/effects/bars*.css` |
+| Anneau (`ring`), jour (`cell`) | `RINGS` et `DAYS`, `src/board/panel-card.js` | `src/styles/effects/rings.css` |
+
+`src/board/card-decor.js` pose un calque par bord et par motif. Il donne la couleur choisie (`--e-ink`, `--m-ink`) et la force (`--e-k`, `--m-k`). Les vignettes des bords et des motifs sont les vrais calques, en petit : rien à dessiner en plus.
+
+## Ajouter un style
+
+1. Ses valeurs dans `src/styles/looks/values-N.css`, sa vignette dans `mini-N.css`, ce qui lui est propre dans `details-N.css`.
+2. Son nom dans `src/shared/looks.js`, et dans les sept langues (`STYLES` de `langs.js`, `looks` de chaque fichier de `langs/`).
+3. `npm run styles` : écrit `src/styles/looks/skins.css`, la version « une seule carte » de tous les détails. Ne pas la modifier à la main.

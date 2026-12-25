@@ -1,0 +1,114 @@
+/* Une carte qui a son propre style (i42-skin) ou ses propres détails (data-i42-edge, -font, -ring, -days), posés par board/card.js.
+   Les valeurs du style viennent de looks/values-*.css, ses détails de looks/skins.css. */
+
+/* Tout repart de zéro : la carte ne reprend rien du style de la page. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 .i42-skin {
+  --i-bg: #0c0c0d; --i-card: #141415; --i-raise: #1f1f21; --i-line: #2a2a2d; --i-ink: #f0f0f1; --i-soft: #a2a2a8; --i-good: #6fcf97; --i-bad: #f2807b;
+  --i-accent: oklch(from var(--i-seed) max(l, .72) c h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+  --i-radius: 14px; --i-r-card: var(--i-radius); --i-r: calc(var(--i-radius) * .7); --i-r-s: calc(var(--i-radius) * .45); --i-font: var(--f-grotesk);
+  color: var(--i-ink); font-family: var(--i-font); color-scheme: dark;
+  &.i42-light {
+    --i-bg: #f4f4f5; --i-card: #fff; --i-raise: #eeeef0; --i-line: #dededf; --i-ink: #18181a; --i-soft: #5f5f66; --i-good: #1b7f47; --i-bad: #c23539;
+    --i-accent: oklch(from var(--i-seed) min(l, .52) c h); --i-on-accent: #fff; color-scheme: light;
+  }
+}
+html:where(:scope).i42 {
+  --f-grotesk: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --f-system: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  --f-serif: ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif", serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --f-hand: "Bradley Hand", "Segoe Print", "Ink Free", "Comic Neue", "Chalkboard SE", cursive;
+  --f-round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", "Varela Round", system-ui, sans-serif;
+  --f-narrow: "Avenir Next Condensed", "DIN Condensed", "Bahnschrift Condensed", "Roboto Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
+}
+
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
+  /* Le calendrier suit la clarté de la carte, pas celle de la page. */
+  & .i42-skin:not(.i42-light):is([data-i42-look="base"], [data-i42-look="ligne"], [data-i42-look="relief"], [data-i42-look="verre"], [data-i42-look="contour"],
+  [data-i42-look="nuances"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="appareil"], [data-i42-look="porcelaine"], [data-i42-look="blocs"],
+  [data-i42-look="billet"], [data-i42-look="plan"], [data-i42-look="matrice"], [data-i42-look="graphite"], [data-i42-look="papier"], [data-i42-look="encre"],
+  [data-i42-look="topo"], [data-i42-look="departs"], [data-i42-look="vinyle"], [data-i42-look="couture"], [data-i42-look="pellicule"], [data-i42-look="fenetres"],
+  [data-i42-look="pixel"]) .i42-days .on {
+    background: oklch(from var(--i-accent) calc(.27 + (min(l, .62) - .27) * var(--i-hours)) calc(c * (.3 + .7 * var(--i-hours))) h);
+  }
+  & .i42-skin.i42-light:is([data-i42-look="base"], [data-i42-look="ligne"], [data-i42-look="relief"], [data-i42-look="verre"], [data-i42-look="contour"],
+  [data-i42-look="nuances"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="appareil"], [data-i42-look="porcelaine"], [data-i42-look="blocs"],
+  [data-i42-look="billet"], [data-i42-look="plan"], [data-i42-look="matrice"], [data-i42-look="graphite"], [data-i42-look="papier"], [data-i42-look="encre"],
+  [data-i42-look="topo"], [data-i42-look="departs"], [data-i42-look="vinyle"], [data-i42-look="couture"], [data-i42-look="pellicule"], [data-i42-look="fenetres"],
+  [data-i42-look="pixel"]) .i42-days .on {
+    background: oklch(from var(--i-accent) calc(.94 + (max(l, .7) - .94) * var(--i-hours)) calc(c * (.25 + .75 * var(--i-hours))) h);
+  }
+  /* Cartes translucides : le dégradé que ces styles mettent derrière la page passe derrière la carte. */
+  & .i42-skin:is([data-i42-look="verre"], [data-i42-look="crepuscule"]) { --l-month: var(--l-pop); }
+  & .i42-skin:is([data-i42-look="verre"], [data-i42-look="crepuscule"]):not([data-i42-bg], :has(> .boxed, > .profile-banner)),
+  & .i42-skin:is([data-i42-look="verre"], [data-i42-look="crepuscule"]):not([data-i42-bg]) > .boxed {
+    background: linear-gradient(var(--l-card, var(--i-card)) 0 0), var(--l-page) !important; background-attachment: scroll !important;
+  }
+
+  /* ---------- Bord ---------- */
+  --e-line: color-mix(in oklab, var(--i-ink) 30%, var(--i-card));
+  & :is([data-i42-edge]:not(:has(> .boxed, > .profile-banner)), [data-i42-edge] > :is(.boxed, .profile-banner)) {
+    border-top: 0 !important; outline: 0 !important; box-shadow: var(--e, none) !important;
+  }
+  & [data-i42-edge="thin"] { --e: inset 0 0 0 calc(1px * var(--e-k, 1)) var(--e-ink); }
+  & [data-i42-edge="thick"] { --e: inset 0 0 0 calc(3px * var(--e-k, 1)) var(--e-ink); }
+  & [data-i42-edge="double"] { --e: inset 0 0 0 2px var(--e-ink), inset 0 0 0 5px var(--e-gap, var(--i-card)), inset 0 0 0 6.5px var(--e-ink); }
+  & [data-i42-edge="glow"] { --e: inset 0 0 0 1.5px var(--e-ink), 0 0 20px -2px color-mix(in oklab, var(--e-ink) 70%, transparent), inset 0 0 20px -10px var(--e-ink); }
+  & [data-i42-edge] { --e-ink: var(--e-own, color-mix(in oklab, var(--i-accent) 75%, var(--i-line))); }
+  & [data-i42-edge]:has(> .profile-banner) { --e-gap: rgb(12 12 13 / .75); }
+  & :is([data-i42-edge="dashed"]:not(:has(> .boxed, > .profile-banner)), [data-i42-edge="dashed"] > :is(.boxed, .profile-banner)) {
+    outline: calc(2px * var(--e-k, 1)) dashed var(--e-ink) !important; outline-offset: -6px;
+  }
+
+  /* Calques du bord et du motif (board/card-decor.js). --e-ink et --m-ink : leur couleur ; --e-k et --m-k : leur épaisseur et leur force (1 au départ). */
+  & [data-i42-motif] { --m-ink: var(--m-own, var(--i-accent)); }
+  & .i42-decorated { position: relative; }
+  & .i42-decorated:has(> .i42-motif) { isolation: isolate; }
+  & :is(.i42-edge, .i42-motif) {
+    display: block !important; position: absolute !important; inset: 0; zoom: 1 !important; width: auto; height: auto; max-width: none; margin: 0 !important; padding: 0 !important;
+    border-radius: inherit; pointer-events: none; user-select: none;
+  }
+  & .i42-edge { z-index: 3; }
+  & .i42-motif { z-index: -1; overflow: hidden; }
+  /* L'en-tête des mois, plein pour rester en haut quand on défile, couperait le motif : il défile avec le reste. */
+  &.i42.i42.i42.i42 .i42-board [data-i42-motif] .i42-month > div:first-child { position: static; background: transparent !important; }
+
+  /* ---------- Arrondis (--c-r) et police ---------- */
+  & [data-i42-round] { --i-radius: var(--c-r); --i-r-card: var(--c-r); --i-r: min(calc(var(--c-r) * .7), 16px); --i-r-s: min(calc(var(--c-r) * .45), 10px); --l-r: var(--c-r); }
+  & :is([data-i42-round]:not(:has(> .boxed, > .profile-banner)), [data-i42-round] > :is(.boxed, .profile-banner)) { border-radius: var(--c-r) !important; }
+  & [data-i42-font="grotesk"] { --i-font: var(--f-grotesk); --l-font: var(--f-grotesk); }
+  & [data-i42-font="system"] { --i-font: var(--f-system); --l-font: var(--f-system); }
+  & [data-i42-font="serif"] { --i-font: var(--f-serif); --l-font: var(--f-serif); }
+  & [data-i42-font="mono"] { --i-font: var(--f-mono); --l-font: var(--f-mono); }
+  & [data-i42-font="hand"] { --i-font: var(--f-hand); --l-font: var(--f-hand); }
+  & [data-i42-font="round"] { --i-font: var(--f-round); --l-font: var(--f-round); }
+  & [data-i42-font="narrow"] { --i-font: var(--f-narrow); --l-font: var(--f-narrow); }
+  & [data-i42-font] { font-family: var(--i-font); }
+  & [data-i42-font="mono"] :is(.event-item, .project-item, .v-row) * { letter-spacing: -.03em; }
+
+  /* ---------- Barres (--c-bar) et anneaux ---------- */
+  & [data-i42-barh] { --l-bar-h: var(--c-bar); & :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) { --b-h: var(--c-bar) !important; height: var(--c-bar) !important; } }
+  & [data-i42-ring="thin"] { --l-ring-w: 1.5; --l-ring-on-w: 2.5; --l-ring-mask: none; }
+  & [data-i42-ring="thick"] { --l-ring-w: 12; --l-ring-on-w: 12; --l-ring-mask: none; }
+  & [data-i42-ring="segments"] { --l-ring-w: 8; --l-ring-on-w: 8; --l-ring-cap: butt; --l-ring-mask: repeating-conic-gradient(#000 0 9deg, transparent 9deg 13deg); }
+  & [data-i42-ring="dots"] { --l-ring-w: 6; --l-ring-on-w: 6; --l-ring-cap: butt; --l-ring-mask: repeating-conic-gradient(#000 0 4deg, transparent 5deg 9deg); }
+  & [data-i42-ring="double"] { --l-ring-w: 11; --l-ring-on-w: 11; --l-ring-cap: butt; --l-ring-mask: radial-gradient(closest-side, #000 86%, transparent 87% 91%, #000 92%); }
+
+  /* ---------- Jours du calendrier ---------- */
+  & [data-i42-days="square"] :is(.i42-days span, .v-mosaic span) { border-radius: 0 !important; }
+  & [data-i42-days="soft"] :is(.i42-days span, .v-mosaic span) { border-radius: 30% !important; }
+  & [data-i42-days="round"] :is(.i42-days span, .v-mosaic span) { border-radius: 50% !important; }
+  & [data-i42-days="diamond"] { --d: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  & [data-i42-days="hexagon"] { --d: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+  & [data-i42-days="star"] { --d: polygon(50% 0, 65% 28%, 99% 35%, 76% 61%, 80% 97%, 50% 82%, 20% 97%, 24% 61%, 1% 35%, 35% 28%); }
+  & [data-i42-days="heart"] { --d: polygon(50% 96%, 14% 62%, 2% 40%, 5% 20%, 18% 7%, 34% 7%, 50% 20%, 66% 7%, 82% 7%, 95% 20%, 98% 40%, 86% 62%); }
+  & :is([data-i42-days="diamond"], [data-i42-days="hexagon"], [data-i42-days="star"], [data-i42-days="heart"]) {
+    & :is(.i42-days span, .v-mosaic span) { border-radius: 0 !important; clip-path: var(--d); }
+    & .i42-days .today { background: var(--i-ink) !important; color: var(--i-bg) !important; }
+    & .i42-days [data-tip]:hover { border-radius: 4px !important; clip-path: none; } /* l'étiquette sort de la case */
+    & .i42-days { gap: 1px; font-size: 10px; }
+  }
+  & :is([data-i42-days="star"], [data-i42-days="heart"], [data-i42-days="diamond"]) .i42-days span { font-size: 9.5px; }
+}
+}

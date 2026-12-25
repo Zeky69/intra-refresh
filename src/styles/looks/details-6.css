@@ -1,0 +1,160 @@
+/* Détails propres à un seul style, suite : Aquarelle, Journal, BD, Origami, Bonbon. */
+
+@scope (:root) to (.i42-plain) {
+/* Titres et barres plus grands, mais les cartes gardent leur hauteur. */
+html:where(:scope).i42.i42.i42.i42.i42:is([data-i42-look="aquarelle"], [data-i42-look="journal"], [data-i42-look="bd"], [data-i42-look="origami"], [data-i42-look="bonbon"]) {
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; text-transform: none; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  &.i42-light .i42-plan-svg .i42-seat { fill: color-mix(in oklab, var(--i-ink) 14%, var(--i-bg)); }
+}
+
+/* Aquarelle : un lavis part du coin de chaque carte ; son bord est un trait de pinceau, d'épaisseur inégale, qui déborde un peu. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="aquarelle"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    position: relative; background-color: #fff !important; background-blend-mode: screen, multiply, difference, normal;
+    background-image: linear-gradient(var(--i-card) 0 0), var(--l-hues), linear-gradient(#fff 0 0), var(--l-wash) !important;
+    --l-area: var(--l-size, 560px 260px); background-size: auto, var(--l-area), auto, var(--l-area) !important; background-repeat: no-repeat !important;
+  }
+  @media (max-width: 767px) { & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { --l-size: 340px 150px; } }
+  &.i42-light :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    background-blend-mode: multiply, screen, normal; background-image: linear-gradient(var(--i-card) 0 0), var(--l-hues), var(--l-wash) !important;
+    --l-area: var(--l-size, 560px 260px); background-size: auto, var(--l-area), var(--l-area) !important;
+  }
+  /* Le lavis change de coin d'une carte à l'autre, et laisse le calendrier sur du papier uni. */
+  & :is(.i42-friends, .container-inner-item.boxed:has(.i42-logtime), [data-i42-block="projects"] .boxed, .container-item:nth-child(even) > .boxed):not(.i42-skin, .i42-skin *) { --l-wash: var(--l-wash-2); --l-size: 440px 190px; background-position: 100% 100% !important; }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *)::after, & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 0; background: var(--l-pigment); pointer-events: none; clip-path: inset(1px);
+    -webkit-mask: var(--l-paint-t) 20px 0 / calc(100% - 40px) 14px no-repeat, var(--l-paint-b) 20px 100% / calc(100% - 40px) 14px no-repeat, var(--l-paint-l) 0 20px / 14px calc(100% - 40px) no-repeat,
+      var(--l-paint-r) 100% 20px / 14px calc(100% - 40px) no-repeat, var(--l-paint-c);
+    mask: var(--l-paint-t) 20px 0 / calc(100% - 40px) 14px no-repeat, var(--l-paint-b) 20px 100% / calc(100% - 40px) 14px no-repeat, var(--l-paint-l) 0 20px / 14px calc(100% - 40px) no-repeat,
+      var(--l-paint-r) 100% 20px / 14px calc(100% - 40px) no-repeat, var(--l-paint-c);
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after { inset: 4px; background: #fff; opacity: .8; }
+  @media (max-width: 767px) { & .profile-banner:not(.i42-skin, .i42-skin *)::after { inset: -4px; } } /* son texte va presque jusqu'au bord */
+  & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong, .i42-title, .profile-name .name, .v-name):not(.i42-skin, .i42-skin *) { font-style: italic; }
+  & .profile-title > *:not(.i42-skin, .i42-skin *) { font-style: normal; }
+  & .profile-banner .i42-line:not(.i42-skin, .i42-skin *) { --l-fill: #fff; }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    --a: calc(.14 + .5 * var(--i-hours, .5)); box-shadow: none;
+    background: radial-gradient(circle at 44% 42%, oklch(from var(--l-pigment) l c h / calc(var(--a) * .55)) 25%, oklch(from var(--l-pigment) l c h / var(--a)) 62%, oklch(from var(--l-pigment) l c h / calc(var(--a) * 1.25)) 72%);
+  }
+  & .i42-days span:nth-child(3n):not(.i42-skin, .i42-skin *) { border-radius: 46% 54% 44% 56% / 57% 44% 56% 43%; }
+  & .i42-days span:nth-child(5n + 1):not(.i42-skin, .i42-skin *) { border-radius: 52% 48% 60% 40% / 42% 58% 47% 53%; }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 16px 11px 18px 10px / 11px 17px 10px 16px !important; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, currentcolor 65%, transparent);
+    background: radial-gradient(circle at 40% 35%, color-mix(in oklab, currentcolor 18%, transparent), color-mix(in oklab, currentcolor 42%, transparent) 85%) !important;
+  }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 22%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 17px 12px 19px 11px / 12px 18px 11px 17px; background: color-mix(in oklab, var(--l-pigment) 14%, var(--i-card)); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 58% 42% 55% 45% / 46% 57% 43% 54%; background: color-mix(in oklab, var(--l-pigment) 38%, var(--i-card)); color: var(--i-ink); }
+}
+
+/* Journal : un filet gras et un filet maigre en tête de chaque article, un filet sous chaque titre. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="journal"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    background: linear-gradient(var(--l-print) 0 0) 0 0 / 100% 5px no-repeat, linear-gradient(var(--l-print) 0 0) 0 8px / 100% 1px no-repeat, var(--l-news), var(--i-card) !important;
+  }
+  & .main-navbar { box-shadow: inset 0 -1px 0 var(--l-print), inset 0 -4px 0 var(--i-bg), inset 0 -7px 0 var(--l-print) !important; }
+  & :is(.boxed > .profile-title, .i42-friends-head, .i42-log-head, .v-head):not(.i42-skin, .i42-skin *) { box-shadow: -8px 9px 0 -8px var(--l-print), 8px 9px 0 -8px var(--l-print); }
+  & .profile-title > *:not(.i42-skin, .i42-skin *) { font-family: var(--i-font); }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: 0 0 0 1px var(--l-print); }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; box-shadow: inset 0 0 0 5px var(--i-bg), inset 0 0 0 6px var(--l-print);
+    background: radial-gradient(circle, rgb(0 0 0 / .55) .9px, transparent 1.3px) 0 0 / 4px 4px, radial-gradient(circle, rgb(0 0 0 / .55) .9px, transparent 1.3px) 2px 2px / 4px 4px;
+  }
+  & .profile-banner .profile-name .name:not(.i42-skin, .i42-skin *) { font-size: 34px; }
+  & .profile-banner .i42-line:not(.i42-skin, .i42-skin *) { --l-print: #f6f6f7; }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    background: repeating-linear-gradient(-45deg, color-mix(in oklab, var(--l-print) calc(16% + 24% * var(--i-hours, .5)), var(--i-card)) 0 1.2px, transparent 1.2px 3px), color-mix(in oklab, var(--l-print) calc(20% * var(--i-hours, .5)), var(--i-card));
+    box-shadow: var(--l-day-shadow);
+  }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { background: var(--l-print); box-shadow: none; color: var(--i-card); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 0 !important; background: transparent !important; box-shadow: inset 0 0 0 1px var(--l-print), inset 0 5px 0 currentcolor; }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; }
+  & [data-i42-block="agenda"] .event-left .date-day:not(.i42-skin, .i42-skin *) { font: 700 27px/27px var(--l-font) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 0; background: transparent; box-shadow: inset 0 2px 0 var(--l-print), inset 0 -1px 0 var(--l-print); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 0; background: var(--l-print); color: var(--i-card); }
+  & :is(.i42-friend-photo, .i42-friend-photo img):not(.i42-skin, .i42-skin *) { border-radius: 0; }
+}
+
+/* BD : les titres sont dans un cartouche jaune, le compte à rebours dans une explosion. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="bd"] {
+  & :is(.boxed > .profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong, .i42-title):not(.i42-skin, .i42-skin *) { text-transform: uppercase; }
+  & .profile-title > *:not(.i42-skin, .i42-skin *) { text-transform: none; }
+  /* Le cartouche s'arrête après le titre : les liens de droite prennent toute la place qui reste, sur le fond de la carte. */
+  & :is(.boxed:not([data-i42-bg] > *) > .profile-title, .i42-friends:not([data-i42-bg]) > .i42-friends-head > strong, .i42-log-head, .v-head > strong:only-child):not(.i42-skin, .i42-skin *) {
+    box-sizing: border-box; width: fit-content; margin-left: -6px; padding-inline: 10px !important; border-radius: 2px 4px 3px 5px / 4px 2px 5px 3px; background: var(--l-caption); box-shadow: inset 0 0 0 2px var(--l-inked), 2.5px 2.5px 0 var(--l-cast); color: #111 !important;
+  }
+  & .boxed:not([data-i42-bg] > *) > .profile-title:has(> .pull-right):not(.i42-skin, .i42-skin *) {
+    display: flex; width: auto; margin-left: -8px; padding-inline: 8px 0 !important; column-gap: 8px; box-shadow: none; line-height: 28px; font-size: min(17px, var(--l-head)) !important;
+    background: linear-gradient(var(--l-caption) 0 0) 2px 2px / calc(100% - 4px) 24px no-repeat, linear-gradient(var(--l-inked) 0 0) 0 0 / 100% 28px no-repeat;
+    & > .pull-right {
+      flex: 1 1 auto; align-self: stretch; display: flex; align-items: center; justify-content: flex-end; margin: 0 -8px 0 0 !important;
+      background: linear-gradient(var(--l-inked) 0 0) 0 0 / var(--l-edge-w, 2px) 28px no-repeat, var(--i-card) !important; box-shadow: 0 0 0 4px var(--i-card); clip-path: inset(-4px -4px -4px 0);
+    }
+  }
+  @media (max-width: 767px) { & [data-i42-block="projects"] .profile-title:not(.i42-skin, .i42-skin *) { --l-edge-w: 0px; } } /* les liens passent à la ligne */
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: 0 0 0 3px var(--l-inked), 9px 9px 0 2px var(--l-cast); }
+  & .profile-banner :is(.profile-name .name, .v-name):not(.i42-skin, .i42-skin *) { text-transform: uppercase; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 4px 4px 0 var(--l-tone); }
+  & .profile-banner .i42-line:not(.i42-skin, .i42-skin *) { --l-track: #fff; --l-fill: var(--l-tone); }
+  & .i42-ring:not(.i42-skin, .i42-skin *) {
+    --i-soft: #3a3320; & strong { color: #111 !important; }
+    &::before { content: ""; position: absolute; inset: 9%; background: var(--l-pow) 50% / 100% 100% no-repeat; }
+  }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    background: radial-gradient(circle, color-mix(in oklab, var(--l-tone) var(--l-ripe), var(--i-card)) calc(.5px + 1.7px * var(--i-hours, .5)), transparent calc(1px + 1.7px * var(--i-hours, .5))) 0 0 / 4.4px 4.4px, color-mix(in oklab, var(--l-tone) calc(8% + 26% * var(--i-hours, .5)), var(--i-card));
+  }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { background: var(--l-caption); box-shadow: inset 0 0 0 2px var(--l-inked); color: #111; }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) {
+    border-radius: 5px 8px 6px 9px / 9px 5px 8px 6px !important; background: color-mix(in oklab, currentcolor 62%, #fff) !important; box-shadow: inset 0 0 0 2.5px var(--l-inked), 3px 3px 0 color-mix(in oklab, var(--i-ink) 22%, transparent);
+  }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: #111 !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 5px 8px 6px 9px / 9px 5px 8px 6px; background: var(--i-raise); box-shadow: inset 0 0 0 2px var(--l-inked); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: var(--l-caption); box-shadow: inset 0 0 0 2px var(--l-inked); color: #111; }
+  & :is(.dropdown-menu, .tt-menu, .i42-panel, .i42-toolbar, .i42-palette, .i42-card, .modal-content, .notifications-container) { box-shadow: 0 0 0 3px var(--l-inked), 8px 8px 0 2px var(--l-cast) !important; }
+}
+
+/* Origami : le coin de chaque feuille est replié et montre son revers coloré. L'ombre d'une carte ne passe pas dessous : le coin coupé montre la page. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="origami"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) {
+    --k: var(--l-cut);
+    background: linear-gradient(45deg, transparent calc(50% - 5px), var(--l-under) 50%, transparent 0) 100% 0 / calc(var(--k) + 6px) calc(var(--k) + 6px) no-repeat,
+      linear-gradient(45deg, var(--l-flap-2), var(--l-flap) 50%, transparent 0) 100% 0 / var(--k) var(--k) no-repeat,
+      linear-gradient(225deg, transparent calc(var(--k) * .7071), color-mix(in oklab, var(--i-card) var(--l-veil), transparent) 0), var(--l-crease) 0 0 / 100% 100%, linear-gradient(225deg, transparent calc(var(--k) * .7071), var(--i-card) 0) !important;
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: var(--l-shadow) !important; }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+    background: linear-gradient(118deg, rgb(255 255 255 / .13) 24%, transparent 0 46%, rgb(0 0 0 / .32) 0 71%, transparent 0), linear-gradient(62deg, transparent 32%, rgb(255 255 255 / .1) 0 58%, rgb(0 0 0 / .22) 0);
+  }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) {
+    --p: calc(14% + (var(--l-tint) - 14%) * var(--i-hours, .5)); background: linear-gradient(135deg, color-mix(in oklab, var(--l-flap) var(--p), var(--i-card)) 50%, color-mix(in oklab, var(--l-flap-2) var(--p), var(--i-card)) 50%);
+  }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 0 !important; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *)::after { content: ""; position: absolute; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 0; background: linear-gradient(225deg, transparent 9px, color-mix(in oklab, var(--i-raise) 60%, var(--i-card)) 9.5px); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 0; background: linear-gradient(135deg, var(--l-flap) 50%, var(--l-flap-2) 50%); color: #10131a; }
+}
+
+/* Bonbon : une couche de sucre luisant sur chaque carte, des barres en sucre d'orge, des jours en dragées. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="bonbon"] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: radial-gradient(50% 100% at 50% 0, var(--l-sheen), transparent) 50% 3px / 100% 30px no-repeat, linear-gradient(var(--i-card) 55%, var(--l-base)) !important; }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 -7px 0 rgb(0 0 0 / .3), 0 6px 0 var(--l-lip) !important; }
+  & .profile-banner:not(.i42-skin, .i42-skin *)::after {
+    content: ""; position: absolute; inset: 6px 14px auto; height: min(26%, 62px); z-index: -1; pointer-events: none; border-radius: 22px 22px 50% 50% / 22px 22px 14px 14px;
+    background: linear-gradient(rgb(255 255 255 / .24), rgb(255 255 255 / .03));
+  }
+  & .i42-days span:not(.next):not(.i42-skin, .i42-skin *) { background: radial-gradient(46% 26% at 42% 20%, rgb(255 255 255 / var(--l-shine)), transparent), var(--d, color-mix(in oklab, var(--i-raise) 65%, var(--i-card))); }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { --d: color-mix(in oklab, var(--l-jelly) calc(26% + var(--l-ripe) * var(--i-hours, .5)), var(--i-card)); box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--l-jelly) 75%, #000); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2.5px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 18px !important; background: radial-gradient(70% 30% at 50% 12%, rgb(255 255 255 / .7), transparent), color-mix(in oklab, currentcolor 74%, #fff) !important; box-shadow: inset 0 -4px 0 color-mix(in oklab, currentcolor 88%, #000); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: #1c1320 !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 20px; background: var(--i-raise); box-shadow: inset 0 -3px 0 var(--l-lip); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: radial-gradient(70% 34% at 50% 20%, rgb(255 255 255 / .75), transparent), var(--l-jelly); color: #1c1320; }
+}
+}

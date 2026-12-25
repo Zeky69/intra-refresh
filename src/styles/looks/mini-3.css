@@ -1,0 +1,20 @@
+/* Vignettes de Topo, Départs, Vinyle, Couture, Pellicule et Holo : ce que les seules valeurs du style ne montrent pas. */
+
+.i42-mini[data-i42-look="topo"] { background: var(--l-map) -40px -60px / 420px, var(--i-bg); }
+.i42-mini[data-i42-look="topo"] circle:not(.on) { stroke: color-mix(in oklab, var(--l-bistre) 65%, var(--i-card)); stroke-dasharray: 1 3; }
+.i42-mini[data-i42-look="departs"] > div:first-child { background: var(--l-flap); }
+.i42-mini[data-i42-look="vinyle"] strong { font-stretch: 125%; }
+.i42-mini[data-i42-look="vinyle"] svg {
+  border-radius: 50%; background: radial-gradient(circle, var(--i-accent) 0 30%, transparent 31%), repeating-radial-gradient(circle, #0a0a0a 0 2px, #2b2826 2.5px 3px);
+}
+.i42-mini[data-i42-look="couture"] > div { outline: 1.5px dashed var(--l-thread); outline-offset: -5px; padding-inline: 12px; background: var(--l-felt), var(--i-card); }
+.i42-mini[data-i42-look="pellicule"] > div {
+  --l-film: repeating-linear-gradient(90deg, var(--l-hole) 0 4px, transparent 4px 9px);
+  background: var(--l-film) 50% 3px / calc(100% - 8px) 3px no-repeat, var(--l-film) 50% calc(100% - 3px) / calc(100% - 8px) 3px no-repeat, var(--i-card);
+}
+.i42-mini[data-i42-look="pellicule"] strong { text-transform: uppercase; }
+.i42-mini[data-i42-look="holo"] > div { position: relative; }
+.i42-mini[data-i42-look="holo"] > div::after {
+  content: ""; position: absolute; inset: 0; padding: 1.2px; border-radius: inherit; background: conic-gradient(from 40deg in oklab, var(--l-iris)); opacity: .8;
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}

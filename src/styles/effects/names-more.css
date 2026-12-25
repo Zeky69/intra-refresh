@@ -1,0 +1,158 @@
+/* Effets du nom, suite (effects/names-more.js). .i42-nameink porte la matière, posée sur le vrai texte ; .i42-namedeck, sans texte, ce qui dépasse.
+   #i42-name-matter : le filtre de la matière en cours (effects/names-matter.js). --mat : sa couleur, remplacée par celle choisie pour le nom. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42 {
+  & .i42-decked { position: relative; z-index: 0; }
+  & .i42-decked ~ :not(.v-actions, .i42-namedeck) { position: relative; z-index: 1; } /* ombre, stalactites et cadre passent sous le texte voisin */
+  & .i42-namedeck { line-height: normal; }
+  & .i42-namedeck.back { z-index: -1; }
+  & .i42-namedeck :is(svg, canvas, b, s) { position: absolute; margin: 0; padding: 0; background: none; text-decoration: none; }
+  & .i42-namedeck svg { overflow: visible; fill: none; }
+  & .i42-namedeck b { left: 0; top: 0; width: 100px; height: 100px; font-weight: inherit; font-family: inherit !important; font-size: inherit !important; font-size-adjust: inherit !important; color: inherit !important; }
+  & .i42-nameink { --at: var(--n-at, 0s); }
+  & .n-star { fill: #fff; stroke: rgb(0 0 0 / .55); stroke-width: .16; paint-order: stroke; opacity: 0; transform: scale(0); }
+
+  /* Les lettres qui débordent de leur boîte (écriture à la main) restent peintes ; la largeur du nom ne change pas. */
+  &:is([data-i42-fx~="name-or"], [data-i42-fx~="name-glace"], [data-i42-fx~="name-feu"], [data-i42-fx~="name-liquide"], [data-i42-fx~="name-arcenciel"], [data-i42-fx~="name-balayage"]) .i42-nameink { margin: 0 -.35em; padding: 0 .35em; }
+
+  /* ---------- Or : poli, avec un horizon sombre, et un reflet qui passe ---------- */
+  &[data-i42-fx~="name-or"] .i42-nameink {
+    --mat: #f2bb3b; -webkit-text-fill-color: transparent; text-shadow: none; filter: url("#i42-name-matter");
+    background:
+      linear-gradient(105deg, transparent 42%, rgb(255 255 255 / .55) 47%, #fff 50%, rgb(255 255 255 / .55) 53%, transparent 58%) 130% 0 / 260% 100% no-repeat,
+      linear-gradient(oklch(from var(--mat) calc(l + .13) calc(c * .55) h) 22%, oklch(from var(--mat) l c h) 44%, oklch(from var(--mat) calc(l - .17) c calc(h - 14)) 55%, oklch(from var(--mat) calc(l - .03) c calc(h - 4)) 61%, oklch(from var(--mat) calc(l + .1) calc(c * .7) h) 78%);
+    background-clip: text; -webkit-background-clip: text;
+  }
+
+  /* ---------- Glace : claire et transparente, givre sur le dessus, stalactites ---------- */
+  &[data-i42-fx~="name-glace"] .i42-nameink {
+    --mat: #8fd2f5; -webkit-text-fill-color: transparent; text-shadow: none; filter: url("#i42-name-matter");
+    background: linear-gradient(170deg, oklch(from var(--mat) .95 calc(c * .4) h) 24%, oklch(from var(--mat) .84 c h / .92) 52%, oklch(from var(--mat) .7 calc(c * 1.25) calc(h + 8) / .88) 80%);
+    background-clip: text; -webkit-background-clip: text;
+  }
+  & .n-spike { fill: oklch(from var(--mat, #a9dcf7) .9 calc(c * .6) h / .92); stroke: rgb(11 51 80 / .55); stroke-width: .4; }
+
+  /* ---------- Feu : des braises, et les flammes derrière ---------- */
+  &[data-i42-fx~="name-feu"] .i42-nameink {
+    --mat: #ff9a2e; -webkit-text-fill-color: transparent; text-shadow: none; filter: url("#i42-name-matter");
+    background: linear-gradient(oklch(from var(--mat) .85 calc(c * .9) calc(h + 4)) 25%, oklch(from var(--mat) .91 calc(c * .75) calc(h + 20)) 52%, oklch(from var(--mat) .97 calc(c * .45) calc(h + 32)) 78%);
+    background-clip: text; -webkit-background-clip: text;
+  }
+
+  /* ---------- Liquide : du verre qui se remplit ---------- */
+  &[data-i42-fx~="name-liquide"] .i42-nameink {
+    --l: oklch(from var(--i-seed) clamp(.7, l, .78) calc(c * 1.15) h); --l2: oklch(from var(--i-seed) clamp(.62, l - .1, .68) calc(c * 1.15) calc(h + 12)); --back: oklch(from var(--i-seed) .87 calc(c * .7) h);
+    -webkit-text-fill-color: transparent; text-shadow: none; filter: url("#i42-name-matter");
+    background:
+      radial-gradient(circle, rgb(255 255 255 / .85) 0 .045em, transparent .06em) 0 100% / .83em .9em,
+      radial-gradient(circle, rgb(255 255 255 / .7) 0 .03em, transparent .045em) .35em 100% / 1.27em .62em,
+      linear-gradient(var(--l), var(--l2)) 0 100% / 100% .62em no-repeat,
+      radial-gradient(50% 100% at 50% 0, transparent 96%, var(--l)) 0 calc(100% - .61em) / 1.05em .2em repeat-x,
+      radial-gradient(50% 100% at 50% 0, transparent 96%, var(--back)) 0 calc(100% - .61em) / 1.5em .32em repeat-x,
+      linear-gradient(#fff, #e9eff2);
+    background-clip: text; -webkit-background-clip: text;
+  }
+
+  /* ---------- Craie ---------- */
+  &[data-i42-fx~="name-craie"] .i42-nameink { -webkit-text-fill-color: color-mix(in srgb, var(--i-ink) 94%, #fffbe8); text-shadow: none; filter: url("#i42-name-matter"); }
+  & .n-chalk { stroke: oklch(from var(--i-seed) max(l, .82) c h); stroke-linecap: round; filter: url("#i42-name-matter"); }
+  & .n-dust { fill: #fff; opacity: 0; }
+
+  /* ---------- Arc-en-ciel : des bandes franches qui défilent ---------- */
+  &[data-i42-fx~="name-arcenciel"] .i42-nameink {
+    -webkit-text-fill-color: transparent; text-shadow: none; filter: drop-shadow(0 .03em 0 rgb(0 0 0 / .6)) drop-shadow(0 .05em .1em rgb(0 0 0 / .6));
+    background: repeating-linear-gradient(112deg, #ff5a5f 0 .42em, #ff9a3c .5em .92em, #ffe14d 1em 1.42em, #5fdc6b 1.5em 1.92em, #45c8ff 2em 2.42em, #8f8bff 2.5em 2.92em, #ff7ad9 3em 3.42em, #ff5a5f 3.5em) 0 0 / 3.775em 100%;
+    background-clip: text; -webkit-background-clip: text;
+  }
+
+  /* ---------- Étincelles ---------- */
+  & .n-etincelles .n-star.tint { fill: oklch(from var(--i-seed) max(l, .8) c h); }
+
+  /* ---------- Balayage : un trait de lumière traverse, les lettres s'allument ---------- */
+  &[data-i42-fx~="name-balayage"] .i42-nameink {
+    --dim: color-mix(in srgb, var(--i-ink) 66%, #6b7380); -webkit-text-fill-color: transparent; text-shadow: none;
+    background: linear-gradient(100deg, var(--dim) 34%, oklch(from var(--i-seed) max(l, .8) c h) 46%, #fff 49.5% 50.5%, var(--dim) 53%) 100% 0 / 300% 100% no-repeat var(--dim);
+    background-clip: text; -webkit-background-clip: text;
+  }
+  & b.n-beam {
+    width: 40px !important; margin-left: -20px !important; opacity: 0;
+    background: radial-gradient(1.6px 50% at 50% 50%, #fff, transparent), radial-gradient(50% 46% at 50% 50%, oklch(from var(--i-seed) max(l, .75) c h / .42), transparent);
+  }
+
+  /* ---------- Vague ---------- */
+  & .n-vague i { transform: translateY(calc(sin(var(--n) * .8) * -.13em)) rotate(calc(cos(var(--n) * .8) * -5deg)); }
+
+  /* ---------- Glitch ---------- */
+  & b.n-red { color: #ff2d55 !important; transform: translate(-.035em, 0); opacity: .85; }
+  & b.n-blue { color: #19e3ff !important; transform: translate(.035em, 0); opacity: .85; }
+  & s.n-bit { height: 2px; background: #19e3ff; opacity: 0; }
+  & s.n-bit.b1 { height: 1px; background: #ff2d55; }
+
+  /* ---------- Longue ombre ---------- */
+  &[data-i42-fx~="name-ombre"] .i42-nameink { --s: min(.042em, 1.15px); text-shadow: calc(var(--s) * 1) calc(var(--s) * 1) oklch(from var(--i-seed) .49 c h), calc(var(--s) * 2) calc(var(--s) * 2) oklch(from var(--i-seed) .48 c h), calc(var(--s) * 3) calc(var(--s) * 3) oklch(from var(--i-seed) .47 c h), calc(var(--s) * 4) calc(var(--s) * 4) oklch(from var(--i-seed) .47 c h), calc(var(--s) * 5) calc(var(--s) * 5) oklch(from var(--i-seed) .46 c h), calc(var(--s) * 6) calc(var(--s) * 6) oklch(from var(--i-seed) .45 c h), calc(var(--s) * 7) calc(var(--s) * 7) oklch(from var(--i-seed) .44 c h), calc(var(--s) * 8) calc(var(--s) * 8) oklch(from var(--i-seed) .43 c h / .93), calc(var(--s) * 9) calc(var(--s) * 9) oklch(from var(--i-seed) .42 c h / .86), calc(var(--s) * 10) calc(var(--s) * 10) oklch(from var(--i-seed) .41 c h / .80), calc(var(--s) * 11) calc(var(--s) * 11) oklch(from var(--i-seed) .41 c h / .73), calc(var(--s) * 12) calc(var(--s) * 12) oklch(from var(--i-seed) .40 c h / .66), calc(var(--s) * 13) calc(var(--s) * 13) oklch(from var(--i-seed) .39 c h / .60), calc(var(--s) * 14) calc(var(--s) * 14) oklch(from var(--i-seed) .38 c h / .53), calc(var(--s) * 15) calc(var(--s) * 15) oklch(from var(--i-seed) .37 c h / .47), calc(var(--s) * 16) calc(var(--s) * 16) oklch(from var(--i-seed) .36 c h / .40), calc(var(--s) * 17) calc(var(--s) * 17) oklch(from var(--i-seed) .36 c h / .34), calc(var(--s) * 18) calc(var(--s) * 18) oklch(from var(--i-seed) .35 c h / .28), calc(var(--s) * 19) calc(var(--s) * 19) oklch(from var(--i-seed) .34 c h / .22), calc(var(--s) * 20) calc(var(--s) * 20) oklch(from var(--i-seed) .33 c h / .16), calc(var(--s) * 21) calc(var(--s) * 21) oklch(from var(--i-seed) .32 c h / .10), calc(var(--s) * 22) calc(var(--s) * 22) oklch(from var(--i-seed) .31 c h / .05); }
+
+  /* ---------- Tampon ---------- */
+  & b.n-press { color: oklch(from var(--i-seed) max(l, .79) c h) !important; --tilt: -2deg; transform: rotate(var(--tilt)); filter: url("#i42-name-matter"); }
+  & .s-slim b.n-press { --tilt: -1deg; }
+  & .n-press rect { stroke: currentcolor; }
+  & .n-drop { fill: currentcolor; }
+
+  /* La couleur choisie pour le nom devient celle de la matière. */
+  &[data-i42-name~="color"]:is([data-i42-fx~="name-or"], [data-i42-fx~="name-glace"], [data-i42-fx~="name-feu"]) :is(.i42-nameink, .i42-namedeck) { --mat: oklch(from var(--n-color) clamp(.74, l, .84) c h); }
+
+  @media (prefers-reduced-motion: reduce) {
+    & .n-star { opacity: .95; transform: scale(.8); }
+    & .n-glitch .c2 { transform: translateX(.09em); }
+    &[data-i42-fx~="name-balayage"] .i42-nameink { background-position: 52% 0; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &[data-i42-fx~="name-or"] .i42-nameink { animation: i42-nm-gleam 6s linear calc(.3s + var(--at)) infinite backwards; }
+    & .n-or .n-star { animation: i42-nm-glint 6s linear calc(var(--late) + .3s + var(--n-at)) infinite; }
+    & .n-glace .n-star { animation: i42-nm-twinkle 4.2s ease-in-out calc(var(--late) + var(--n-at)) infinite; }
+    & .n-etincelles .n-star { animation: i42-nm-twinkle 2.6s ease-in-out calc(var(--late) - 2.6s + var(--n-at)) infinite; }
+    &[data-i42-fx~="name-liquide"] .i42-nameink {
+      animation: i42-nm-flow 3.2s linear infinite, i42-nm-bubble 4s linear infinite, i42-nm-fill 2s cubic-bezier(.3, 0, .2, 1) calc(.2s + var(--at)) backwards;
+    }
+    &[data-i42-fx~="name-arcenciel"] .i42-nameink { animation: i42-nm-bands 9s linear infinite; }
+    & .n-chalk path { stroke-dasharray: 1.02; animation: i42-nm-write .55s ease-out calc(.9s + var(--n-at)) backwards; }
+    & .n-chalk path + path { animation-delay: calc(1.4s + var(--n-at)); animation-duration: .3s; }
+    &[data-i42-fx~="name-craie"] .i42-nameink { animation: i42-nm-draw 1s linear calc(.1s + var(--at)) backwards; }
+    & .n-dust { animation: i42-nm-dust 1.6s cubic-bezier(.4, 0, .9, .6) calc(var(--late) + .2s + var(--n-at)) 2; }
+    &[data-i42-fx~="name-balayage"] .i42-nameink { animation: i42-nm-sweep 4s linear calc(.3s + var(--at)) infinite backwards; }
+    & .n-beam { animation: i42-nm-beam 4s linear calc(.3s + var(--n-at)) infinite; }
+    & .n-vague i { animation: i42-nm-wave 2.4s ease-in-out calc(var(--n) * .13s - 2.4s) infinite; }
+    & .n-glitch .c1 { animation: i42-nm-cut1 5.2s steps(1) infinite; }
+    & .n-glitch .c2 { animation: i42-nm-cut2 5.2s steps(1) infinite; }
+    & .n-glitch .c3 { animation: i42-nm-cut3 5.2s steps(1) infinite; }
+    & .n-red { animation: i42-nm-red 5.2s steps(1) infinite; }
+    & .n-blue { animation: i42-nm-blue 5.2s steps(1) infinite; }
+    & .n-bit { animation: i42-nm-bit 5.2s steps(1) infinite; }
+    & .n-bit.b1 { animation-delay: .06s; }
+    &[data-i42-fx~="name-ombre"] .i42-nameink { animation: i42-nm-grow .9s cubic-bezier(.2, .7, .2, 1) calc(.25s + var(--at)) backwards; }
+    & b.n-press { animation: i42-nm-press .5s calc(.35s + var(--n-at)) backwards; }
+    & .n-drop { animation: i42-nm-show .1s calc(.5s + var(--n-at)) backwards; }
+  }
+}
+}
+@keyframes i42-nm-gleam { 0% { background-position: 130% 0, 0 0; } 26%, 100% { background-position: -30% 0, 0 0; } }
+@keyframes i42-nm-glint { 0% { transform: scale(0) rotate(-20deg); opacity: 0; } 3% { transform: scale(1) rotate(8deg); opacity: 1; } 9%, 100% { transform: scale(0) rotate(40deg); opacity: 0; } }
+@keyframes i42-nm-twinkle { 0%, 100% { transform: scale(.1); opacity: 0; } 35% { transform: scale(1); opacity: 1; } 50% { transform: scale(.75); opacity: .85; } 62% { transform: scale(.95); opacity: 1; } 88% { transform: scale(.1) rotate(45deg); opacity: 0; } }
+@keyframes i42-nm-flow { to { background-position-x: 0, .35em, 0, -1.05em, 1.5em, 0; } }
+@keyframes i42-nm-bubble { from { background-position-y: .9em, 1.24em, 100%, calc(100% - .61em), calc(100% - .61em), 0; } 50% { background-position-y: 0em, .62em, 100%, calc(100% - .58em), calc(100% - .64em), 0; } to { background-position-y: -.9em, 0em, 100%, calc(100% - .61em), calc(100% - .61em), 0; } }
+@keyframes i42-nm-fill { from { background-position-y: 1.6em, 1.6em, calc(100% + .8em), calc(100% + .19em), calc(100% + .19em), 0; } }
+@keyframes i42-nm-bands { to { background-position-x: 3.775em; } }
+@keyframes i42-nm-draw { from { clip-path: inset(-40% 100% -60% -10%); } to { clip-path: inset(-40% -10% -60% -10%); } }
+@keyframes i42-nm-write { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+@keyframes i42-nm-dust { 0% { opacity: 0; } 15% { opacity: .9; } 100% { opacity: 0; transform: translate(2px, var(--fall)); } }
+@keyframes i42-nm-sweep { 0% { background-position: 85% 0; } 50%, 100% { background-position: -5% 0; } }
+@keyframes i42-nm-beam { 0% { transform: translateX(calc(var(--far) * -.2)) skewX(-10deg); opacity: 0; } 5%, 30% { opacity: 1; } 35%, 100% { opacity: 0; } 50%, 100% { transform: translateX(calc(var(--far) * 1.6)) skewX(-10deg); } }
+@keyframes i42-nm-wave { 0%, 100% { transform: translateY(.1em) rotate(3deg); } 50% { transform: translateY(-.16em) rotate(-3deg); } }
+@keyframes i42-nm-cut1 { 0%, 46%, 53%, 88%, 92%, 100% { transform: none; } 47% { transform: translateX(-.14em); } 49% { transform: translateX(.08em); } 51% { transform: none; } 89% { transform: translateX(.1em); } }
+@keyframes i42-nm-cut2 { 0%, 46%, 53%, 88%, 92%, 100% { transform: none; } 47% { transform: translateX(.34em); } 49% { transform: translateX(-.22em); } 51% { transform: translateX(.1em); } 89% { transform: translateX(-.3em); } }
+@keyframes i42-nm-cut3 { 0%, 46%, 53%, 88%, 92%, 100% { transform: none; } 47% { transform: translateX(-.05em); } 49% { transform: translateX(-.16em); } 51% { transform: none; } 90% { transform: translateX(.12em); } }
+@keyframes i42-nm-red { 0%, 46%, 53%, 88%, 92%, 100% { transform: translate(-.035em, 0); } 47% { transform: translate(-.17em, .02em); } 49% { transform: translate(.12em, -.03em); } 51% { transform: translate(-.09em, 0); } 89% { transform: translate(-.2em, 0); } }
+@keyframes i42-nm-blue { 0%, 46%, 53%, 88%, 92%, 100% { transform: translate(.035em, 0); } 47% { transform: translate(.15em, -.02em); } 49% { transform: translate(-.14em, .03em); } 51% { transform: translate(.1em, 0); } 89% { transform: translate(.17em, 0); } }
+@keyframes i42-nm-bit { 0%, 46%, 51%, 88%, 90%, 100% { opacity: 0; } 47%, 89% { opacity: 1; } 49% { opacity: .8; transform: translateX(14px); } }
+@keyframes i42-nm-grow { from { text-shadow: 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent, 0 0 transparent; } }
+@keyframes i42-nm-press { 0% { transform: rotate(5deg) scale(2.1); opacity: 0; } 30% { transform: rotate(var(--tilt)) scale(.95); opacity: 1; } 48% { transform: rotate(calc(var(--tilt) - .5deg)) scale(1.03); } 70% { transform: rotate(var(--tilt)) scale(.995); } }
+@keyframes i42-nm-show { from { opacity: 0; } }

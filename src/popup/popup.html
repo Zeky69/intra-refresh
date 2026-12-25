@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Intra Refresh</title>
+<link rel="stylesheet" href="../styles/looks/values-1.css">
+<link rel="stylesheet" href="../styles/looks/values-2.css">
+<link rel="stylesheet" href="../styles/looks/values-3.css">
+<link rel="stylesheet" href="../styles/looks/values-4.css">
+<link rel="stylesheet" href="../styles/looks/values-5.css">
+<link rel="stylesheet" href="../styles/looks/values-6.css">
+<link rel="stylesheet" href="../styles/looks/values-7.css">
+<link rel="stylesheet" href="../styles/looks/mini.css">
+<link rel="stylesheet" href="../styles/looks/mini-3.css">
+<link rel="stylesheet" href="../styles/looks/mini-4.css">
+<link rel="stylesheet" href="../styles/looks/mini-5.css">
+<link rel="stylesheet" href="../styles/looks/mini-6.css">
+<link rel="stylesheet" href="../styles/looks/mini-7.css">
+<link rel="stylesheet" href="../site/style.css">
+<link rel="stylesheet" href="popup.css">
+<!-- blocking="render" : rien n'est dessiné avant que les textes soient posés. -->
+<script type="module" src="popup.js" blocking="render"></script>
+</head>
+<body>
+  <label class="row top"><h1><img src="/icons/icon.svg" alt="" width="30" height="30">Intra Refresh</h1><input type="checkbox" id="on"></label>
+  <section class="update" id="update" hidden role="status">
+    <div class="update-head">
+      <strong id="update-title"></strong>
+      <button type="button" id="update-dismiss" class="icon-btn" data-t-label="dismiss">×</button>
+    </div>
+    <p id="update-notes" hidden></p>
+    <div class="update-actions">
+      <button type="button" id="update-get" class="primary" data-t="get"></button>
+      <button type="button" id="update-notes-btn" class="secondary" data-t="notes"></button>
+    </div>
+    <p class="update-hint" data-t="hint"></p>
+  </section>
+  <button type="button" id="customize" class="main" data-t="customize"></button>
+  <!-- Seulement quand une page de l'intra est ouverte : voir plain.js. -->
+  <label class="row" id="here" hidden><i><span data-t="plainHere"></span><small id="here-name"></small></i><input type="checkbox" id="here-plain"></label>
+  <div class="seg tabs" role="tablist">
+    <button type="button" role="tab" id="tab-style" aria-controls="style" data-t="tabStyle"></button>
+    <button type="button" role="tab" id="tab-account" aria-controls="account" data-t="account"></button>
+    <button type="button" role="tab" id="tab-settings" aria-controls="settings" data-t="tabSettings"></button>
+  </div>
+  <section role="tabpanel" id="style" aria-labelledby="tab-style">
+    <p id="apart" data-t="apart" hidden></p>
+    <fieldset id="shades" hidden>
+      <legend data-t="theme"></legend>
+      <div class="seg">
+        <label><input type="radio" name="shade" value="dark"><span data-t="dark"></span></label>
+        <label><input type="radio" name="shade" value="light"><span data-t="light"></span></label>
+        <label><input type="radio" name="shade" value="system"><span data-t="system"></span></label>
+      </div>
+    </fieldset>
+    <fieldset id="themes">
+      <legend data-t="theme"></legend>
+      <div class="seg">
+        <label><input type="radio" name="theme" value="dark"><span data-t="black"></span></label>
+        <label><input type="radio" name="theme" value="gray"><span data-t="gray"></span></label>
+        <label><input type="radio" name="theme" value="light"><span data-t="light"></span></label>
+        <label><input type="radio" name="theme" value="system"><span data-t="system"></span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend><i data-t="color"></i><span id="accent-name"></span></legend>
+      <div class="dots" id="accents"></div>
+    </fieldset>
+    <div class="legend"><i data-t="look"></i><span id="look-name"></span></div>
+    <div id="looks"></div>
+  </section>
+  <section role="tabpanel" id="account" aria-labelledby="tab-account" hidden>
+    <div id="out">
+      <p id="out-text" data-t="out"></p>
+      <button type="button" id="signin" data-t="signin"></button>
+    </div>
+    <div id="in" hidden>
+      <p class="who"><b id="who"></b><span id="when" role="status"></span></p>
+      <label class="row"><i data-t="share"></i><input type="checkbox" id="share"></label>
+      <p id="share-text" data-t="shareText"></p>
+    </div>
+    <label class="row"><i data-t="others"></i><input type="checkbox" id="seeOthers"></label>
+    <div class="part" id="give">
+      <h2 data-t="give"></h2>
+      <p data-t="giveText"></p>
+      <button type="button" id="give-link" data-t="copyLink"></button>
+      <button type="button" id="give-back" data-t="back" hidden></button>
+      <p id="give-status" role="status"></p>
+    </div>
+    <div class="foot" id="leave" hidden>
+      <button type="button" id="signout" class="link-btn" data-t="signout"></button>
+      <button type="button" id="erase" class="link-btn" data-t="erase"></button>
+    </div>
+  </section>
+  <section role="tabpanel" id="settings" aria-labelledby="tab-settings" hidden>
+    <label class="row"><i data-t="palette" id="palette-name"></i><input type="checkbox" id="palette"></label>
+    <label class="row"><i data-t="language"></i><select id="lang"></select></label>
+    <details class="fold" id="plain">
+      <summary data-t="plainPages"></summary>
+      <p data-t="plainText"></p>
+      <div id="plain-list"></div>
+    </details>
+    <details class="fold" id="backup">
+      <summary data-t="backup"></summary>
+      <p data-t="backupText"></p>
+      <div class="pair">
+        <button type="button" id="backup-all" data-t="backupAll"></button>
+        <button type="button" class="open-file" data-t="openFile"></button>
+      </div>
+    </details>
+    <details class="fold" id="report">
+      <summary data-t="report"></summary>
+      <p data-t="reportText"></p>
+      <div class="sent" id="report-sent"></div>
+      <button type="button" id="report-go" data-t="next"></button>
+    </details>
+    <details class="fold" id="back-to-start">
+      <summary data-t="reset"></summary>
+      <p data-t="resetText"></p>
+      <button type="button" id="reset" data-t="reset"></button>
+    </details>
+    <footer class="foot">
+      <span id="version"></span>
+      <button type="button" id="check-update" class="link-btn" data-t="check"></button>
+    </footer>
+  </section>
+  <!-- Seulement dans l'onglet ouvert par « Ouvrir un fichier » (popup.html?importer) : voir import.js. -->
+  <main id="import" hidden>
+    <h1><img src="/icons/icon.svg" alt="" width="30" height="30"><span data-t="openFile"></span></h1>
+    <p data-t="importText"></p>
+    <input type="file" id="import-file" accept=".json,application/json" hidden>
+    <button type="button" id="import-choose" class="main" data-t="choose"></button>
+    <div id="import-found"></div>
+    <p id="import-status" role="status"></p>
+  </main>
+</body>
+</html>

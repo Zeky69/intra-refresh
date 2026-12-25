@@ -1,0 +1,128 @@
+/* Valeurs des styles, suite : Topo, Départs, Vinyle, Couture, Pellicule, Holo.
+   Les polices citées en premier (Overpass, Barlow Condensed, Archivo, Young Serif, Bebas Neue) ne sont pas fournies :
+   le jour où leurs fichiers sont ajoutés dans base/fonts.css, elles prennent la place de celles du système. */
+
+/* Polices étroites du système, un peu agrandies : une lettre étroite paraît plus petite qu'une autre à la même taille. */
+@font-face {
+  font-family: "I42 Narrow"; font-weight: 300 550; size-adjust: 112%;
+  src: local("AvenirNextCondensed-Medium"), local("Roboto Condensed"), local("RobotoCondensed-Regular"), local("Arial Narrow"), local("Liberation Sans Narrow");
+}
+@font-face {
+  font-family: "I42 Narrow"; font-weight: 551 900; size-adjust: 112%;
+  src: local("AvenirNextCondensed-DemiBold"), local("Roboto Condensed Bold"), local("RobotoCondensed-Bold"), local("Arial Narrow Bold"),
+    local("Liberation Sans Narrow Bold");
+}
+
+/* Topo : une carte de randonnée. --l-map : courbes de niveau bistre, un carreau qui se répète sans couture. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="topo"] {
+  --l-map: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='%23a5824c' stroke-opacity='.5'%3E%3Cpath d='M330 322Q315 328 310 344Q305 360 310 376Q315 392 330 402Q345 413 366 409Q387 405 396 395Q405 385 407 365Q409 345 399 335Q390 325 368 320Q345 315 330 322M338 294Q315 296 304 306Q292 315 288 330Q283 345 285 360Q286 375 293 391Q300 406 315 419Q330 432 345 435Q360 438 375 434Q390 430 405 417Q420 405 427 391Q435 378 437 361Q439 345 431 330Q423 315 410 308Q397 300 378 296Q360 292 338 294M345 270Q330 269 315 272Q300 274 287 287Q274 300 271 315Q267 330 268 353Q270 375 275 390Q280 405 290 419Q300 434 312 442Q324 450 342 454Q360 458 376 454Q393 450 406 441Q420 432 432 419Q444 405 452 390Q460 375 463 360Q466 345 463 330Q460 315 448 302Q435 290 420 284Q405 278 383 274Q360 270 345 270M473 84Q450 88 443 99Q435 110 435 130Q434 150 442 159Q450 168 471 167Q491 165 501 153Q510 141 512 123Q514 105 505 92Q495 79 473 84M293 248Q285 250 273 260Q261 270 257 285Q252 300 252 323Q252 345 254 360Q256 375 263 397Q270 419 278 431Q285 443 299 454Q312 465 329 470Q345 476 368 473Q390 471 405 463Q420 455 432 445Q444 435 454 422Q465 410 473 398Q480 386 488 368Q495 350 497 333Q500 315 493 300Q487 285 476 276Q465 266 450 261Q435 255 413 252Q390 249 368 247Q345 246 323 246Q300 246 293 248M0 168Q30 165 53 158Q75 151 90 149Q105 147 120 151Q135 155 150 164Q165 173 180 181Q195 189 218 191Q240 193 263 192Q285 190 308 186Q330 183 344 174Q357 165 366 150Q374 135 381 120Q388 105 397 92Q405 78 413 69Q420 60 435 49Q450 38 473 34Q495 30 513 38Q530 45 543 60Q555 75 560 90Q565 105 567 120Q570 135 579 150Q589 165 600 168M0 332Q19 315 32 306Q45 296 60 287Q75 277 90 269Q105 262 120 256Q135 250 158 249Q180 248 192 259Q204 270 210 285Q217 300 221 319Q225 337 228 356Q231 375 236 396Q240 417 245 434Q250 450 259 465Q268 480 277 488Q286 495 307 503Q328 510 344 512Q360 513 375 511Q390 509 407 502Q423 495 437 487Q450 478 465 466Q480 455 492 445Q503 435 514 424Q525 414 536 402Q546 390 558 376Q570 362 578 354Q586 345 600 332M0 117Q30 130 50 125Q70 120 87 115Q105 109 121 115Q136 120 151 130Q165 140 180 149Q195 158 210 162Q225 167 248 167Q270 168 285 165Q300 163 315 156Q330 150 344 135Q357 120 366 106Q375 93 383 81Q390 70 400 57Q410 45 422 34Q435 23 450 17Q465 11 488 11Q510 12 525 19Q540 27 550 36Q560 45 570 60Q580 75 586 90Q593 105 600 117M0 364Q16 345 30 331Q45 317 57 308Q68 300 81 293Q94 285 115 278Q135 271 144 270Q154 270 170 278Q187 285 196 300Q205 315 210 330Q214 345 218 368Q222 390 225 405Q227 420 232 443Q237 465 242 480Q248 495 259 504Q270 514 288 519Q305 525 325 528Q345 532 368 531Q390 530 405 525Q420 520 435 512Q450 504 465 493Q480 483 493 474Q507 465 517 458Q528 450 541 438Q555 425 563 415Q571 405 581 390Q591 375 600 364M106 0Q90 27 83 40Q75 54 65 65Q55 75 38 75Q20 75 0 56M189 0Q172 30 166 45Q159 60 162 80Q165 100 173 110Q180 120 195 130Q210 139 233 144Q255 148 278 144Q300 139 315 130Q330 121 338 113Q345 104 355 90Q366 75 375 60Q385 45 395 31Q405 17 421 0M539 0Q560 15 573 27Q585 39 600 56M0 401Q15 375 26 360Q37 345 49 334Q60 323 75 313Q90 303 105 297Q120 291 143 291Q165 292 177 304Q189 315 195 330Q201 345 206 366Q210 386 212 403Q214 420 216 443Q217 465 214 488Q211 510 203 523Q195 535 180 543Q165 552 150 561Q135 570 127 577Q118 585 106 600M600 401Q585 428 577 439Q569 450 555 464Q540 477 527 486Q513 495 502 503Q490 510 478 519Q465 529 450 539Q435 549 420 553Q405 557 385 556Q365 555 347 553Q330 550 308 547Q285 544 263 545Q240 545 225 555Q210 565 203 577Q195 590 189 600M421 600Q450 582 473 582Q495 582 510 587Q525 592 539 600M0 13Q30 23 45 15Q60 7 66 0M224 0Q203 30 197 45Q191 60 193 77Q195 95 208 107Q222 120 238 124Q255 127 273 124Q292 120 305 113Q317 105 330 90Q344 75 352 61Q360 47 366 31Q372 15 372 0M582 0M0 446Q15 413 23 398Q30 382 38 371Q45 359 59 345Q73 330 85 323Q97 315 116 310Q135 304 151 310Q168 315 178 330Q188 345 192 360Q196 375 199 398Q201 420 200 443Q199 465 192 480Q186 495 176 506Q165 518 150 528Q135 539 124 547Q113 555 102 565Q90 576 66 600M600 446Q585 472 576 484Q566 495 553 510Q540 525 538 540Q536 555 546 565Q555 576 582 600M224 600Q240 585 258 577Q276 570 293 570Q310 570 328 574Q345 579 372 600M127 345Q105 344 94 352Q84 360 73 375Q62 390 56 405Q50 420 46 435Q43 450 40 473Q38 495 49 509Q60 523 81 517Q102 510 115 503Q128 495 139 486Q150 476 158 463Q167 450 170 428Q173 405 169 386Q165 367 157 356Q148 345 127 345M113 364Q105 367 94 378Q83 390 77 405Q71 420 71 443Q71 465 80 473Q90 481 105 477Q120 473 132 461Q144 450 149 435Q155 420 152 400Q150 380 135 371Q120 361 113 364'/%3E%3Cpath stroke-width='1.8' d='M0 211Q30 198 45 192Q60 187 83 184Q105 182 118 196Q131 210 118 223Q105 235 90 245Q75 254 61 262Q47 270 33 278Q20 285 0 296M600 211Q555 222 544 208Q533 195 537 173Q540 151 541 136Q542 120 540 105Q537 90 526 75Q515 60 497 55Q480 51 465 56Q450 60 435 74Q420 89 413 104Q405 119 402 134Q399 150 398 173Q397 195 386 204Q375 213 353 214Q330 216 308 217Q285 218 269 221Q254 225 243 240Q231 255 233 278Q234 300 236 323Q239 345 241 360Q243 375 249 398Q255 420 262 435Q269 450 277 459Q285 469 300 478Q315 487 338 491Q360 495 383 489Q405 484 420 475Q435 466 445 458Q455 450 467 437Q480 425 488 415Q497 405 508 390Q518 375 529 360Q539 345 547 336Q555 327 570 316Q585 304 600 296M267 0Q240 20 232 32Q223 45 224 66Q225 88 240 96Q255 103 278 97Q300 91 308 83Q317 75 325 60Q334 45 332 27Q330 10 317 0M0 503Q15 467 21 451Q26 435 31 420Q37 405 44 390Q52 375 64 361Q75 347 87 339Q99 330 117 325Q135 321 150 328Q165 336 173 350Q180 363 184 384Q187 405 186 428Q184 450 178 465Q171 480 161 492Q150 503 135 514Q120 525 108 532Q96 540 85 548Q75 555 60 564Q45 573 25 572Q6 570 0 565M600 503Q589 540 600 565M267 600Q300 596 317 600'/%3E%3C/svg%3E");
+  --l-leaf: oklch(from var(--i-seed) .24 min(c, .035) h); --l-bistre: #c9a872;
+  --i-bg: color-mix(in oklab, var(--l-leaf) 45%, #131914); --i-card: color-mix(in oklab, var(--l-leaf) 45%, #1e261f);
+  --i-raise: color-mix(in oklab, var(--l-leaf) 25%, #364137); --i-line: color-mix(in oklab, var(--l-leaf) 20%, #434e43);
+  --i-soft: #b3bca8; --i-ink: #f0f1e6; --i-radius: 6px;
+  --i-font: "Overpass", "Avenir Next", "Segoe UI", "Open Sans", "Noto Sans", sans-serif; --l-font: var(--i-font);
+  --l-page: var(--l-map) 0 0 / 600px 600px, var(--i-bg);
+  --l-edge: inset 0 0 0 1px color-mix(in oklab, var(--l-bistre) 45%, var(--i-card)); --l-shadow: var(--l-edge);
+  --l-head-w: 800; --l-num-w: 800; --l-bar-r: 3px; --l-ring-w: 5; --l-ring-on-w: 6; --l-ring-cap: butt;
+  --l-top-border: 1px solid color-mix(in oklab, var(--l-bistre) 40%, var(--i-card)); --l-top-r: 6px;
+  --l-nav: var(--i-card); --l-nav-r: 6px; --l-nav-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-bistre) 55%, var(--i-card));
+  --l-day-r: 3px; --l-photo-r: 6px; --l-chip: transparent; --l-chip-ink: var(--l-bistre); --l-chip-r: 4px;
+  --l-chip-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-bistre) 60%, var(--i-card));
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="topo"].i42-light {
+  --l-leaf: oklch(from var(--i-seed) .93 min(c, .03) h); --l-bistre: #80602c;
+  --i-bg: color-mix(in oklab, var(--l-leaf) 25%, #e9e6d6); --i-card: color-mix(in oklab, var(--l-leaf) 12%, #f9f7ee);
+  --i-raise: #dfdbc8; --i-line: #d5cfb9; --i-soft: #586252; --i-ink: #22322b; --i-good: #2c6a3a; --i-bad: #a8322c;
+  --i-accent: color-mix(in oklab, oklch(from var(--i-seed) min(l, .5) c h) 80%, #1b2a20);
+}
+
+/* Départs : un panneau d'aéroport à volets, en lettres étroites. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="departs"] {
+  --i-bg: #0c0c0d; --i-card: #18181a; --i-raise: #2d2d31; --i-line: #323237; --i-soft: #aeaba2; --i-ink: #f5f2e9; --i-radius: 9px;
+  --i-font: "Barlow Condensed", "I42 Narrow", Bahnschrift, "Open Sans", sans-serif; --l-font: var(--i-font);
+  --l-flap: linear-gradient(#2c2c30 50%, #232326 50%); --l-slit: #0c0c0d;
+  --l-shadow: inset 0 0 0 1px #2c2c30; --l-edge: inset 0 0 0 1px #2c2c30;
+  --l-head: 20px; --l-head-w: 600; --l-num-w: 600; --l-space: .005em; --l-title: 24px; --l-ring: 44px;
+  --l-bar-h: 10px; --l-bar-r: 2px; --l-bar-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px); --l-ring-w: 7; --l-ring-on-w: 7;
+  --l-ring-cap: butt; --l-top: var(--l-flap); --l-top-on: var(--i-raise); --l-top-r: 6px; --l-top-border: 0; --l-search: #18181a;
+  --l-search-shadow: inset 0 0 0 1px #2c2c30; --l-nav: var(--l-flap); --l-nav-r: 6px; --l-day: #232326; --l-day-r: 3px; --l-photo-r: 6px;
+  --l-item: transparent; --l-chip: var(--l-flap); --l-chip-ink: var(--i-ink); --l-chip-r: 4px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="departs"].i42-light {
+  --i-bg: #cfcdc6; --i-card: #e7e5df; --i-raise: #d3d0c7; --i-line: #cbc9c0; --i-soft: #54524a; --i-ink: #161618; --i-good: #14703d; --i-bad: #ab2328;
+  --i-accent: oklch(from var(--i-seed) min(l, .46) c h);
+  --l-flap: linear-gradient(#fff 50%, #f4f3ee 50%); --l-slit: #cbc9c0; --l-shadow: inset 0 0 0 1px #c5c3ba; --l-edge: inset 0 0 0 1px #c5c3ba;
+  --l-search: #f4f3ee; --l-search-shadow: inset 0 0 0 1px #c5c3ba; --l-top-on: #fff; --l-day: #d8d6ce;
+}
+
+/* Vinyle : des pochettes, des barres gravées en sillons et un anneau en disque. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="vinyle"] {
+  --i-bg: #100f0f; --i-card: #1b1a19; --i-raise: #33302e; --i-line: #302d2b; --i-soft: #aba499; --i-ink: #f4efe6; --i-radius: 4px;
+  --l-font: "Archivo", system-ui, "Segoe UI", "DejaVu Sans", Verdana, sans-serif; --l-wide: 120%; --l-head: 16px;
+  --l-shadow: inset 0 0 0 1px #302d2b, 3px 0 0 #080808, 4px 0 0 #302d2b; --l-edge: inset 0 0 0 1px #302d2b; --l-groove: rgb(255 255 255 / .035);
+  --l-head-w: 700; --l-num-w: 700; --l-space: 0; --l-ring: 27px;
+  --l-bar-h: 10px; --l-bar-r: 0px; --l-bar-mask: repeating-linear-gradient(#000 0 2px, transparent 2px 4px); --l-ring-w: 2.5; --l-ring-on-w: 3.5;
+  --l-top-r: 4px; --l-nav: #050505; --l-nav-r: 50%; --l-nav-inset: 7px 9px;
+  --l-nav-shadow: inset 0 0 0 1px #302d2b, inset 0 0 0 5px #050505, inset 0 0 0 6px #262423, inset 0 0 0 9px #050505, inset 0 0 0 10px #262423;
+  --l-day-r: 50%; --l-photo-r: 4px; --l-chip: transparent; --l-chip-shadow: inset 0 0 0 1px var(--i-line); --l-chip-ink: var(--i-ink); --l-chip-r: 20px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="vinyle"].i42-light {
+  --i-bg: #e0d9cc; --i-card: #f7f3ea; --i-raise: #ded6c7; --i-line: #d2c9b8; --i-soft: #61594d; --i-ink: #1d1a17; --i-good: #2b6b3c; --i-bad: #a8302b;
+  --i-accent: oklch(from var(--i-seed) min(l, .48) c h); --l-groove: rgb(60 40 10 / .055);
+  --l-shadow: inset 0 0 0 1px #d2c9b8, 3px 0 0 #1a1817, 4px 0 0 #d2c9b8; --l-edge: inset 0 0 0 1px #d2c9b8;
+  --l-nav: #171514; --l-nav-ink: oklch(from var(--i-seed) max(l, .76) c h);
+  --l-nav-shadow: inset 0 0 0 5px #171514, inset 0 0 0 6px #3a3633, inset 0 0 0 9px #171514, inset 0 0 0 10px #3a3633;
+}
+
+/* Couture : du feutre épais et des surpiqûres dans ta couleur. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="couture"] {
+  --i-bg: #24252a; --i-card: #34363d; --i-raise: #494c55; --i-line: #52555f; --i-soft: #c3c2c6; --i-ink: #f7f3eb; --i-radius: 24px;
+  --i-accent: oklch(from var(--i-seed) max(l, .77) c h); --i-bad: #ff9d97; --i-good: #83dba7;
+  --l-felt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.3 -.45'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)' opacity='.3'/%3E%3C/svg%3E");
+  --l-font: "Young Serif", "Iowan Old Style", "Palatino Linotype", "Noto Serif", Georgia, serif;
+  --l-page: var(--l-felt), var(--i-bg); --l-thread: color-mix(in oklab, var(--i-accent) 82%, var(--i-card));
+  --l-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 5px 9px -3px rgb(0 0 0 / .55); --l-edge: inset 0 1px 0 rgb(255 255 255 / .12), 0 5px 9px -3px rgb(0 0 0 / .55);
+  --l-head: 19px; --l-head-w: 700; --l-num-w: 700; --l-space: 0; --l-title: 23px; --l-ring: 36px;
+  --l-bar-h: 9px; --l-bar-r: 9px; --l-bar-shadow: inset 0 1px 2px rgb(0 0 0 / .35); --l-ring-w: 5; --l-ring-on-w: 5; --l-ring-cap: butt;
+  --l-ring-mask: repeating-conic-gradient(#000 0 7deg, transparent 7deg 12deg);
+  --l-top-border: 0; --l-top-r: 14px; --l-top-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 3px 6px -3px rgb(0 0 0 / .5); --l-nav-r: 18px;
+  --l-day-r: 8px; --l-day: #3f4149; --l-item-w: 2px; --l-item-s: dashed; --l-photo-r: 22px; --l-chip-r: 10px;
+  --l-chip: transparent; --l-chip-border: 1.5px dashed var(--i-accent);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="couture"].i42-light {
+  --i-bg: #d9d2c5; --i-card: #f1ebdf; --i-raise: #ded5c5; --i-line: #ccc2af; --i-soft: #595247; --i-ink: #2a2622; --i-good: #22683b; --i-bad: #a52d2a;
+  --i-accent: oklch(from var(--i-seed) min(l, .46) c h); --l-day: #e5ddcf; --l-thread: color-mix(in oklab, var(--i-accent) 72%, var(--i-card));
+  --l-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 5px 9px -4px rgb(80 62 30 / .4); --l-edge: inset 0 1px 0 rgb(255 255 255 / .8), 0 5px 9px -4px rgb(80 62 30 / .4);
+  --l-bar-shadow: inset 0 1px 2px rgb(80 62 30 / .25); --l-top-shadow: inset 0 1px 0 rgb(255 255 255 / .8), 0 3px 6px -3px rgb(80 62 30 / .35);
+}
+
+/* Pellicule : perforations en haut et en bas des cartes, numéros de vue, titres d'affiche. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="pellicule"] {
+  --i-bg: #050505; --i-card: #161412; --i-raise: #302b26; --i-line: #302b26; --i-soft: #b0a28e; --i-ink: #f3e9d8; --i-radius: 7px;
+  --l-font: "Bebas Neue", "DIN Condensed", Oswald, "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", "Liberation Sans Narrow", sans-serif;
+  --l-hole: #a59e92; --l-shadow: none; --l-edge: none; --l-head: 23px; --l-head-w: 400; --l-num-w: 400; --l-space: .025em; --l-title: 27px; --l-ring: 50px;
+  --l-bar-h: 7px; --l-bar-r: 1px; --l-ring-w: 4; --l-ring-on-w: 6; --l-ring-cap: butt;
+  --l-top-r: 5px; --l-top-border: 0; --l-nav-r: 5px; --l-nav-shadow: inset 3px 0 0 var(--i-accent);
+  --l-day-r: 2px; --l-day: #221e1b; --l-photo-r: 4px; --l-chip-r: 3px; --l-chip: var(--i-raise); --l-chip-ink: var(--i-ink);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="pellicule"].i42-light {
+  --i-bg: #dad2c4; --i-card: #f5efe3; --i-raise: #ddd3c1; --i-line: #d6ccb9; --i-soft: #62574a; --i-ink: #1f1913; --i-good: #2b6b3c; --i-bad: #a8302b;
+  --i-accent: oklch(from var(--i-seed) min(l, .48) c h); --l-hole: #8d8271; --l-day: #e6ddcd;
+}
+
+/* Holo : des cartes calmes, un fin bord irisé. --l-turn, l'angle du reflet, suit la souris (src/effects/looks-live.js).
+   Il n'est pas transmis aux enfants : le navigateur ne recalcule que les cartes, pas tout leur contenu. */
+@property --l-turn { syntax: "<angle>"; inherits: false; initial-value: 40deg; }
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="holo"] {
+  --i-bg: #0b0c0f; --i-card: #14151a; --i-raise: #282a33; --i-line: #282a33; --i-soft: #a4a8b4; --i-ink: #f5f6f8; --i-radius: 18px;
+  --l-iris: #7fbfe6, #a596ea, #e39bc4, #e5c98f, #9fdcb4, #7fbfe6; --l-shadow: none; --l-edge: inset 0 0 0 1px #383a47;
+  --l-head-w: 600; --l-bar-h: 7px; --l-bar-r: 7px; --l-fill: linear-gradient(90deg, #8fd3ff, #b7a6ff 45%, #ffb3d9); --l-ring-w: 4; --l-ring-on-w: 5;
+  --l-ring-on: #b7a6ff; --l-top-r: 12px; --l-nav-r: 14px; --l-nav: #1d1f27; --l-nav-shadow: inset 0 0 0 1px #4a4767; --l-nav-ink: #cbbfff;
+  --l-day: #1b1d23; --l-day-r: 6px; --l-photo-r: 18px; --l-chip: #1f2029; --l-chip-shadow: inset 0 0 0 1px #4a4767; --l-chip-ink: #cbbfff; --l-chip-r: 9px;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="holo"].i42-light {
+  --i-bg: #eceef3; --i-card: #fff; --i-raise: #e8e9f0; --i-line: #dfe1ea; --i-soft: #5a5e6b; --i-ink: #16171c;
+  --l-iris: #6db8e4, #9585e8, #dc82b5, #ddb566, #79c698, #6db8e4; --l-edge: inset 0 0 0 1px #d3d2e6; --l-fill: linear-gradient(90deg, #3f9fd6, #7a66dc 45%, #cf5d9f);
+  --l-ring-on: #7a66dc; --l-nav: #fff; --l-nav-shadow: inset 0 0 0 1px #c9c2ee; --l-nav-ink: #5b46c4; --l-day: #f1f2f6;
+  --l-chip: #f3f1fd; --l-chip-shadow: inset 0 0 0 1px #cfc8f0; --l-chip-ink: #5b46c4;
+}

@@ -1,0 +1,62 @@
+/* Formulaire de feedback. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  /* « :is(…, #i42) » : aucun élément ne s'appelle i42, c'est seulement pour passer devant les règles du site qui visent un id. */
+  & .container-item:has(#feedback_form) { padding: 32px; }
+  & .container-item:has(#feedback_form) .main-title {
+    font-size: 24px; font-weight: 700; letter-spacing: -.02em; text-align: left !important; margin: 0 0 24px; color: var(--i-ink) !important;
+  }
+  & .row:is(.i42-of-feedback, #i42) { display: grid; grid-template-columns: 120px minmax(0, 760px); gap: 40px; margin: 0; align-items: start; }
+  & .row:is(.i42-of-feedback, #i42)::before, & .row:is(.i42-of-feedback, #i42)::after { content: none; }
+  & .row:is(.i42-of-feedback, #i42) > * { width: auto; padding: 0; float: none; }
+  & .row:is(.i42-of-feedback, #i42) .bg-image-item {
+    width: 120px !important; height: 120px !important; margin: 0 0 12px !important; border-radius: calc(var(--i-radius) * 1.4) !important;
+  }
+  & #feedback_form .form-group, & #feedback_form [class*="col-"] { float: none; width: 100%; margin: 0; padding: 0; border: 0 !important; }
+  & #feedback_form .form-group.range { padding: calc(16px * var(--i-d)) 0; border-bottom: 1px solid var(--i-line) !important; }
+  & #feedback_form .form-group.range:first-of-type { padding-top: 0; }
+  & #feedback_form .form-group:not(.range) { margin-top: 24px; }
+  & #feedback_form input[type="range"] { display: none; }
+  & #feedback_form :has(> .i42-rate) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: center; }
+  & #feedback_form :has(> .i42-rate) > :not(.help-block, .i42-rate) { grid-column: 1 / -1; }
+  & #feedback_form .help-block { margin: 0 0 10px; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--i-ink) !important; }
+  & #feedback_form :has(> .i42-rate) > .help-block { margin: 0; }
+  & #feedback_form .i42-hint { display: block; font-size: 14px; font-weight: 400; color: var(--i-soft) !important; }
+  & .i42-rate { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+  & .i42-verdict { display: flex; align-items: flex-end; gap: 9px; font-size: 13.5px; line-height: 16px; color: var(--i-soft) !important; }
+  & .i42-rate.set .i42-verdict { color: var(--i-ink) !important; }
+  & .i42-bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
+  & .i42-bars i {
+    width: 3px; height: calc(4px + 10px * var(--i-k)); border-radius: 2px !important; background: var(--i-line) !important;
+    transition: background-color .15s;
+  }
+  & .i42-bars i.on { background: var(--i-accent) !important; }
+  & .i42-cells {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 46px; padding: 3px; border-radius: var(--i-r) !important;
+    background: var(--i-raise) !important;
+  }
+  & .i42-cells button {
+    height: 34px; margin: 0; padding: 0; border: 0 !important; border-radius: calc(var(--i-r) - 2px) !important; background: none !important;
+    color: var(--i-soft) !important;
+    font-size: 14.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color .12s, color .12s;
+  }
+  & .i42-cells button:hover { background: var(--i-line) !important; color: var(--i-ink) !important; }
+  & .i42-cells button[aria-pressed="true"] { background: var(--i-accent) !important; color: var(--i-on-accent) !important; }
+  & #feedback_form textarea { min-height: 130px; width: 100%; padding: 12px 14px; font-size: 15px; line-height: 1.5; resize: vertical; }
+  & .i42-rated { display: flex; align-items: center; gap: 12px; margin: 20px 0 14px; font-size: 14px; color: var(--i-soft) !important; }
+  & .i42-pips { flex: none; display: flex; gap: 3px; }
+  & .i42-pips i { width: 16px; height: 5px; border-radius: 3px !important; background: var(--i-line) !important; transition: background-color .15s; }
+  & .i42-pips i.on { background: var(--i-accent) !important; }
+  & .i42-rated.complete { color: var(--i-ink) !important; }
+  & #feedback_form [type="submit"] { height: 42px; padding: 0 22px; font-size: 15px; }
+  @media (max-width: 900px) {
+    & .container-item:has(#feedback_form) { padding: 20px; }
+    & .row:is(.i42-of-feedback, #i42) { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    & .row:is(.i42-of-feedback, #i42) > :first-child { text-align: left; }
+    & .row:is(.i42-of-feedback, #i42) .bg-image-item { width: 72px !important; height: 72px !important; margin: 0 0 8px !important; }
+    & #feedback_form :has(> .i42-rate) { grid-template-columns: minmax(0, 1fr); }
+    & .i42-rate { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+    & .i42-cells { grid-auto-columns: minmax(0, 1fr); }
+  }
+}
+}

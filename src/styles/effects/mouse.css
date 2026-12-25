@@ -1,0 +1,15 @@
+/* Souris et clics (effects/mouse.js, clicks.js) : une toile au-dessus de tout, que la souris traverse. */
+@scope (:root) to (.i42-plain) {
+canvas.i42-mouse {
+  position: fixed; inset: 0; z-index: 2147483000; display: block; width: 100vw; height: 100vh; max-width: none; margin: 0; padding: 0;
+  border: 0; background: none; pointer-events: none;
+  &.soft { opacity: .7; }
+}
+/* Forme du pointeur (effects/cursor.js). */
+html:where(:scope).i42[data-i42-fx*="cursor-"] {
+  &, & *:not(input, textarea, [contenteditable], .i42-tools, .i42-tools *) { cursor: var(--cur), auto !important; }
+  & :is(a[href], button, [role="button"], label, select, summary, input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"])):not(.i42-tools *),
+  & :is(a[href], button, [role="button"], label, summary) *:not(input, .i42-tools *) { cursor: var(--cur-on), pointer !important; }
+}
+@media print { canvas.i42-mouse { display: none; } }
+}

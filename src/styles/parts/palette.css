@@ -1,0 +1,83 @@
+/* Recherche rapide (Cmd+K). Couleurs, police et arrondis viennent du style porté. --l-pop : fond plein des styles translucides. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope):not(.i42) .i42-palette { display: none; }
+
+html:where(:scope).i42.i42.i42 {
+  & .i42-palette {
+    --k-r: clamp(14px, var(--i-r-card), 22px);
+    --k-row: clamp(8px, var(--i-r), 14px);
+    position: fixed; inset: min(14vh, 130px) 0 auto; box-sizing: border-box; width: min(560px, 100vw - 24px); max-width: none; max-height: none; margin: 0 auto; padding: 0;
+    overflow: hidden; border: 0; border-radius: var(--k-r); background: var(--l-pop, var(--i-card)); box-shadow: 0 0 0 1px var(--i-line), 0 16px 44px rgb(0 0 0 / .32);
+    color: var(--i-ink); font: 400 15px/20px var(--i-font); text-align: left;
+  }
+  & .i42-palette[open] { display: flex; flex-direction: column; animation: i42-palette .12s ease-out; }
+  & .i42-palette::backdrop { background: rgb(0 0 0 / .32); }
+  &.i42-light .i42-palette::backdrop { background: rgb(0 0 0 / .16); }
+  /* On essaie un style : la page derrière doit se voir telle quelle. */
+  & .i42-palette.looks::backdrop { background: rgb(0 0 0 / .06); }
+
+  & .k-top { flex: none; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 20px; border-bottom: 1px solid var(--i-line); }
+  & .k-top > .k-icon { color: var(--i-soft); }
+  & .i42-palette .k-input.k-input {
+    flex: 1; min-width: 0; width: auto; height: 56px; margin: 0; padding: 0; border: 0 !important; border-radius: 0; outline: none !important; background: transparent !important;
+    box-shadow: none !important; color: var(--i-ink) !important; caret-color: var(--i-accent); font: 500 17px/24px var(--i-font) !important;
+  }
+  & .k-input::placeholder { color: var(--i-soft) !important; opacity: 1; }
+  & .k-icon { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+  & .k-list { flex: 0 1 auto; max-height: min(400px, 62vh); padding: 8px; overflow: hidden auto; overscroll-behavior: contain; }
+  & .k-list:empty { display: none; }
+  & .k-group + .k-group { margin-top: 6px; }
+  & .k-title { padding: 8px 12px 6px; color: var(--i-soft); font-size: 13px; line-height: 18px; font-weight: 500; }
+  & .k-none { margin: 0; padding: 14px 12px; color: var(--i-soft); }
+
+  & .i42-palette .k-row {
+    display: flex; align-items: center; gap: 12px; min-height: 42px; box-sizing: border-box; padding: 7px 12px; scroll-margin: 8px; border-radius: var(--k-row);
+    color: var(--i-ink) !important; text-decoration: none; cursor: pointer; transition: none !important;
+  }
+  & .k-row[aria-selected="true"] { background: var(--i-raise); }
+  & .k-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; color: var(--i-soft); }
+  & .k-row[aria-selected="true"] .k-mark { color: var(--i-ink); }
+  & .k-mark.photo { overflow: hidden; border-radius: 50%; background: var(--i-raise); }
+  & .k-mark img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Un nom long passe à la ligne, jamais coupé. */
+  & .k-label { flex: 1; display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+  & .k-name { font-weight: 500; }
+  & .k-hint { color: var(--i-soft); font-size: 13px; line-height: 18px; }
+  & .k-side { flex: none; max-width: 40%; color: var(--i-soft); font-size: 13px; line-height: 18px; text-align: right; overflow-wrap: anywhere; }
+  & .k-side b { display: inline-block; min-width: 26px; margin-left: 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  & .k-side.good b { color: var(--i-good); }
+  & .k-side.bad b { color: var(--i-bad); }
+  & .k-side.on { color: var(--i-accent); }
+  & .k-seat { flex: none; padding: 2px 8px; border-radius: 7px; background: color-mix(in oklab, var(--i-good) 16%, transparent); color: var(--i-good); font-size: 13px; line-height: 18px; font-weight: 600; }
+  & .k-seat:hover { background: color-mix(in oklab, var(--i-good) 28%, transparent); }
+
+  & .i42-palette .k-key {
+    flex: none; display: inline-grid; place-items: center; box-sizing: border-box; min-width: 20px; height: 20px; margin: 0; padding: 0 5px; border: 0; border-radius: 6px;
+    background: var(--i-raise); box-shadow: inset 0 0 0 1px var(--i-line); color: var(--i-soft); font: 500 12px/1 var(--i-font);
+  }
+  & .k-key .k-icon { width: 13px; height: 13px; stroke-width: 2; }
+  & .k-row > .k-key { visibility: hidden; }
+  & .k-row[aria-selected="true"] > .k-key { visibility: visible; }
+  & .i42-palette :is(.k-esc, .k-act) { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 6px; border: 0; border-radius: 9px; background: transparent; color: var(--i-soft); font: 500 13px/18px var(--i-font); cursor: pointer; }
+  & .i42-palette .k-act:first-child { color: var(--i-ink); }
+  & .i42-palette :is(.k-esc, .k-act):hover { color: var(--i-ink); }
+  & .k-act .k-key:not(:first-of-type) { margin-left: -2px; }
+
+  & .k-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; min-height: 42px; box-sizing: border-box; padding: 5px 14px; border-top: 1px solid var(--i-line); }
+  & .k-foot:empty { visibility: hidden; }
+
+  /* Vignettes des styles : une carte, son titre et une barre. */
+  & .k-row .i42-mini { flex: none; grid-template-columns: minmax(0, 1fr); width: 92px; height: 56px; padding: 7px; box-shadow: 0 0 0 1px var(--i-line); }
+  & .k-row .i42-mini > div:last-child { display: none; }
+
+  @media (max-width: 600px) {
+    & .i42-palette { top: 12px; }
+    & .k-list { max-height: min(60vh, 60dvh); }
+    & .i42-palette .k-row { gap: 10px; padding-inline: 10px; }
+  }
+  @media (hover: none) { & .i42-palette :is(.k-row, .k-act) > .k-key { display: none; } & .i42-palette .k-act { min-height: 40px; } }
+  @media (prefers-reduced-motion: reduce) { & .i42-palette[open] { animation: none; } }
+}
+}
+@keyframes i42-palette { from { opacity: 0; translate: 0 -6px; } }

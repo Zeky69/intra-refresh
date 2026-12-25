@@ -1,0 +1,37 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_call: # release.yml attend ces tests avant de publier
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Installer Playwright
+        run: npm ci
+
+      - name: Tests unitaires
+        run: npm run test:unit
+
+      - name: Installer le navigateur
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests dans le navigateur
+        run: npm run test:e2e

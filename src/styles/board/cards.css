@@ -1,0 +1,64 @@
+/* Réglages d'une carte : fond, couleur, taille du texte, titre, éléments masqués de la bannière. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-widget, & .i42-fake {
+    display: flex; flex-direction: column; padding: var(--i-pad) 24px; overflow: hidden; border-radius: var(--i-r-card); background: var(--i-card);
+    box-shadow: inset 0 0 0 1px var(--i-line); color: var(--i-ink); font-family: var(--i-font);
+  }
+  & .i42-widget.bare, & .i42-fake.bare { padding: 0; background: none; box-shadow: none; }
+  & [data-i42-tone] {
+    --i-accent: oklch(from var(--i-seed) max(l, .72) c h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+    & .profile-banner { --i-accent: oklch(from var(--i-seed) max(l, .78) c h); }
+  }
+  &.i42-light [data-i42-tone]:not(.profile-item, .profile-banner, .i42-skin) { --i-accent: oklch(from var(--i-seed) min(l, .52) c h); --i-on-accent: #fff; }
+  & [data-i42-bg="tint"]:not(:has(> .boxed)), & [data-i42-bg="tint"] > .boxed {
+    background: color-mix(in oklab, var(--i-accent) 13%, var(--i-card)) !important; box-shadow: none !important;
+  }
+  & [data-i42-bg="line"]:not(:has(> .boxed)), & [data-i42-bg="line"] > .boxed {
+    background: transparent !important; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--i-accent) 55%, var(--i-line)) !important;
+  }
+  & [data-i42-bg="none"]:not(:has(> .boxed)), & [data-i42-bg="none"] > .boxed { background: transparent !important; box-shadow: none !important; }
+  & [data-i42-size="s"] :is(.i42-view, .boxed > *, .i42-track-head, .i42-ring, .i42-friends-head, .i42-friends > ul),
+  & [data-i42-size="s"].i42-friends > :not(.i42-tools, .i42-view), & [data-i42-size="s"].i42-track > :not(.i42-tools, .i42-view),
+  & [data-i42-size="s"] .profile-banner > :not(.i42-view, .improved-intra-banner) {
+    zoom: .88;
+  }
+  & [data-i42-size="l"] :is(.i42-view, .boxed > *), & [data-i42-size="l"].i42-friends > :not(.i42-tools, .i42-view),
+  & [data-i42-size="l"].i42-track > :not(.i42-tools, .i42-view), & [data-i42-size="l"] .profile-banner > :not(.i42-view, .improved-intra-banner) {
+    zoom: 1.14;
+  }
+  & [data-i42-size] .i42-view .i42-view, & [data-i42-size] .boxed > * > .boxed > * { zoom: 1; }
+  & [data-i42-title="off"] :is(.v-head, .profile-title, .i42-friends-head, .i42-log-head) { display: none !important; }
+
+  /* Bannière : photo, voile, éléments masqués */
+  & [data-i42-card="banner"] .profile-banner::before, & .i42-fake.profile-banner::before {
+    background: rgb(12 12 13 / var(--b-dim, 68%)) !important; backdrop-filter: blur(var(--b-blur, 0));
+  }
+  & [data-i42-card="banner"] .improved-intra-banner, & .i42-fake .improved-intra-banner { z-index: -2; }
+  & [data-i42-position="top"] :is(.improved-intra-banner, .profile-banner), & [data-i42-position="top"].profile-banner {
+    background-position: center 15% !important;
+  }
+  & [data-i42-position="bottom"] :is(.improved-intra-banner, .profile-banner), & [data-i42-position="bottom"].profile-banner {
+    background-position: center 90% !important;
+  }
+  & [data-i42-photo] .improved-intra-banner { display: none !important; }
+  & [data-i42-photo] .profile-banner, & [data-i42-photo].profile-banner { background-image: none !important; }
+  & [data-i42-photo="color"] .profile-banner, & [data-i42-photo="color"].profile-banner {
+    background-color: oklch(from var(--i-seed) .33 min(c, .09) h) !important;
+  }
+  & [data-i42-photo="plain"] .profile-banner, & [data-i42-photo="plain"].profile-banner {
+    background-color: #1a1a1c !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1) !important;
+  }
+  & [data-i42-photo] .profile-banner::before, & [data-i42-photo].profile-banner::before { display: none; }
+  & [data-i42-hide~="photo"] :is(.user-image, [data-part="photo"]), & [data-i42-hide~="title"] :is(#title-selector, [data-part="title"]),
+    & [data-i42-hide~="coalition"] :is(.user-banner, .coalition-name, .mini-banner, [data-part="coalition"]),
+  & [data-i42-hide~="wallet"] :is(.user-wallet, [data-part="wallet"]), & [data-i42-hide~="points"] :is(.user-correction-point, [data-part="points"]),
+    & [data-i42-hide~="cursus"] :is(.user-inline-stat:has(select), [data-part="cursus"]),
+  & [data-i42-hide~="grade"] :is(.user-inline-stat:has(.user-grade-value), [data-part="grade"]),
+    & [data-i42-hide~="place"] :is(.location, [data-part="place"]), & [data-i42-hide~="level"] :is(.user-progress, [data-part="level"]),
+  & [data-i42-hide~="contact"] :is(.profile-on-users .profile-right-box, .profile-right-box:has(.profile-infos-bottom), [data-part="contact"]),
+  & [data-i42-hide~="actions"] :is(.button-actions, [data-part="actions"]) {
+    display: none !important;
+  }
+}
+}

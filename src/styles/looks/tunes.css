@@ -1,0 +1,155 @@
+/* Réglages de la personne, par-dessus le style qu'elle porte (src/shared/looks.js, I42_TUNES) : des mots dans data-i42-tune sur <html>.
+   La classe est répétée pour passer devant les détails de chaque style.
+   Une carte qui a son propre fond ou sa propre couleur les garde : c'est le dernier bloc. */
+
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
+  --t-card: var(--i-card); --t-ground: var(--i-bg);
+  /* Styles dont les cartes ont la couleur de la page : un fond plein doit s'en détacher. */
+  &:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"], [data-i42-look="encre"]) {
+    --t-card: color-mix(in oklab, var(--i-ink) 6%, var(--i-card));
+  }
+
+  /* Teinte du fond : la clarté change peu, le texte reste lisible. */
+  &[data-i42-tune~="tint"] {
+    --t-mix: oklch(from var(--t-hue, var(--i-seed)) .27 min(c, .085) h);
+    --t-ground: color-mix(in oklab, var(--t-mix) calc(var(--t-tint) * .62), var(--i-bg));
+    --t-card: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .05) c h) calc(var(--t-tint) * .8), var(--i-card));
+    --t-raise: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .13) c h) calc(var(--t-tint) * .8), var(--i-raise));
+    --t-line: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .17) c h) calc(var(--t-tint) * .8), var(--i-line));
+    background: var(--t-ground) !important;
+    & body {
+      --i-bg: var(--t-ground); --i-card: var(--t-card); --i-raise: var(--t-raise); --i-line: var(--t-line);
+      --l-day: color-mix(in oklab, var(--t-raise) 55%, var(--t-card)); --l-month: var(--t-card);
+    }
+    &:is([data-i42-look="relief"], [data-i42-look="appareil"]) body {
+      --l-card: linear-gradient(180deg, color-mix(in oklab, var(--t-card) 95%, #fff), color-mix(in oklab, var(--t-card) 96%, #000));
+      --l-item: var(--t-line);
+      --l-key: linear-gradient(180deg, color-mix(in oklab, var(--t-raise) 94%, #fff), var(--t-raise));
+      --l-key-on: linear-gradient(180deg, color-mix(in oklab, var(--t-raise) 88%, #fff), color-mix(in oklab, var(--t-raise) 95%, #fff));
+      --l-groove: color-mix(in oklab, var(--t-ground) 72%, #000); --l-top: var(--l-key); --l-top-on: var(--l-key-on); --l-chip: var(--l-key);
+      --l-search: var(--l-groove); --l-nav: var(--l-groove); --l-track: var(--l-groove); --l-ring-track: var(--l-groove);
+    }
+    &.i42-light:is([data-i42-look="relief"], [data-i42-look="appareil"]) body { --l-groove: color-mix(in oklab, var(--t-raise) 92%, #000); }
+    &.i42-light[data-i42-look="appareil"] body { --l-track: #1a1e20; --l-ring-track: #1a1e20; }
+    &[data-i42-look="matrice"] { background: radial-gradient(circle, var(--t-line) 1px, transparent 1.4px) 0 0 / 14px 14px, var(--t-ground) !important; }
+  }
+  &.i42-light[data-i42-tune~="tint"] {
+    --t-mix: oklch(from var(--t-hue, var(--i-seed)) .9 min(c, .055) h);
+    --t-card: color-mix(in oklab, oklch(from var(--t-mix) .965 calc(c * .45) h) calc(var(--t-tint) * .8), var(--i-card));
+    --t-raise: color-mix(in oklab, oklch(from var(--t-mix) .86 c h) calc(var(--t-tint) * .8), var(--i-raise));
+    --t-line: color-mix(in oklab, oklch(from var(--t-mix) .81 c h) calc(var(--t-tint) * .8), var(--i-line));
+  }
+
+  /* Fond de page */
+  --t-trace: color-mix(in oklab, var(--i-ink) 8%, var(--t-ground));
+  &[data-i42-tune~="page-plain"] { background: var(--t-ground) !important; }
+  &[data-i42-tune~="page-gradient"] {
+    background: linear-gradient(165deg in oklab, color-mix(in oklab, var(--t-hue, var(--i-seed)) 24%, var(--t-ground)), var(--t-ground) 72%) fixed,
+      var(--t-ground) !important;
+  }
+  &[data-i42-tune~="page-dots"] {
+    background: radial-gradient(circle, color-mix(in oklab, var(--i-ink) 17%, var(--t-ground)) 1px, transparent 1.4px) 0 0 / 16px 16px,
+      var(--t-ground) !important;
+  }
+  &[data-i42-tune~="page-grid"] {
+    background: linear-gradient(var(--t-trace) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--t-trace) 1px, transparent 1px) 0 0 / 24px 24px, var(--t-ground) !important;
+  }
+  &[data-i42-tune~="page-lines"] { background: linear-gradient(var(--t-trace) 1px, transparent 1px) 0 0 / 100% 28px, var(--t-ground) !important; }
+
+  /* Cartes */
+  &:is([data-i42-tune~="cards-flat"], [data-i42-tune~="cards-line"], [data-i42-tune~="cards-bold"], [data-i42-tune~="cards-float"],
+  [data-i42-tune~="cards-clear"]) {
+    & :is(.container-inner-item.boxed, .scale-div, .i42-track.i42-track.i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *, .i42-skin, .i42-skin *) {
+      border-top: 0 !important; outline: 0; background: var(--t-face) !important; box-shadow: var(--t-edge) !important;
+    }
+    &:is([data-i42-look="ligne"], [data-i42-look="suisse"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends,
+    .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *, .i42-skin, .i42-skin *) {
+      padding-inline: 24px !important;
+    }
+    & .container-item:not(.profile-item, .scale-team-container) { box-shadow: var(--t-edge) !important; }
+  }
+  &[data-i42-tune~="cards-flat"] { --t-edge: none; }
+  &[data-i42-tune~="cards-line"] { --t-edge: inset 0 0 0 1px color-mix(in oklab, var(--i-ink) 20%, var(--t-card)); }
+  &[data-i42-tune~="cards-bold"] { --t-edge: inset 0 0 0 3px color-mix(in oklab, var(--i-ink) 28%, var(--t-card)); }
+  &[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -10px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .05); }
+  &.i42-light[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(20 24 34 / .08), 0 12px 28px -10px rgb(20 24 34 / .24); }
+  &[data-i42-tune~="cards-clear"] { --t-edge: none; }
+  & :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: var(--i-card); }
+  &:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"],
+  [data-i42-look="encre"]) :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) {
+    --t-face: var(--t-card);
+  }
+  &[data-i42-tune~="cards-clear"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: transparent; --l-month: var(--i-bg); }
+
+  /* Arrondis : valeur libre, posée dans --i-radius par src/intra */
+  &[data-i42-tune~="r"] {
+    --l-r: var(--i-radius); --l-top-r: min(var(--i-radius), 20px); --l-nav-r: min(var(--i-radius), 20px); --l-chip-r: calc(var(--i-radius) * .7);
+    --l-photo-r: calc(var(--i-radius) * 1.1);
+    & :is(.v-tiles > *, [data-i42-block="agenda"] .event-left) { border-radius: var(--i-r) !important; }
+    &:is([data-i42-look="ligne"], [data-i42-look="suisse"]) { --l-top-r: 0px; --l-nav-r: 0px; --l-chip-r: 0px; } /* ces boutons sont de simples traits */
+  }
+
+  /* Texte */
+  &[data-i42-tune~="text-grotesk"] { --i-font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  &[data-i42-tune~="text-system"] { --i-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  &[data-i42-tune~="text-serif"] { --i-font: ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif", serif; }
+  &[data-i42-tune~="text-mono"] { --i-font: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  &[data-i42-tune~="titles-grotesk"] { --l-font: "Host Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  &[data-i42-tune~="titles-system"] { --l-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  &[data-i42-tune~="titles-serif"] { --l-font: ui-serif, "New York", "Iowan Old Style", Georgia, "Noto Serif", serif; }
+  &[data-i42-tune~="titles-mono"] { --l-font: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+  &[data-i42-tune~="head-small"] { --l-head: 14px; --l-title: 17px; --l-ring: 32px; }
+  &[data-i42-tune~="head-big"] { --l-head: 20px; --l-title: 26px; --l-ring: 44px; }
+  &[data-i42-tune~="head-huge"] { --l-head: 24px; --l-title: 31px; --l-ring: 52px; }
+  &[data-i42-tune~="weight-light"] { --l-head-w: 400; --l-num-w: 400; }
+  &[data-i42-tune~="weight-medium"] { --l-head-w: 550; --l-num-w: 550; }
+  &[data-i42-tune~="weight-bold"] { --l-head-w: 800; --l-num-w: 800; }
+
+  /* Barres, anneaux, calendrier */
+  &[data-i42-tune~="bars-thin"] { --l-bar-h: 3px; --l-bar-pad: 0; --l-ring-w: 2; --l-ring-on-w: 3; }
+  &[data-i42-tune~="bars-medium"] { --l-bar-h: 8px; --l-bar-pad: 0; --l-ring-w: 6; --l-ring-on-w: 6; }
+  &[data-i42-tune~="bars-thick"] { --l-bar-h: 16px; --l-bar-pad: 0; --l-ring-w: 11; --l-ring-on-w: 11; }
+  &:is([data-i42-tune~="bars-thin"], [data-i42-tune~="bars-medium"], [data-i42-tune~="bars-thick"]) .i42-track:not(.i42-skin) .i42-step > i {
+    height: var(--l-bar-h) !important;
+  }
+  &[data-i42-tune~="fill-solid"] { --l-bar-mask: none; --l-fill-mask: none; --l-ring-mask: none; }
+  &[data-i42-tune~="fill-segments"] {
+    --l-bar-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 10px); --l-fill-mask: none;
+    --l-ring-mask: repeating-conic-gradient(#000 0 6deg, transparent 6deg 10deg); --l-ring-cap: butt;
+  }
+  &[data-i42-tune~="fill-stripes"] {
+    --l-bar-mask: none; --l-fill-mask: repeating-linear-gradient(135deg, #000 0 3px, transparent 3px 6px); --l-ring-mask: none;
+  }
+  &[data-i42-tune~="fill-dots"] { --l-ring-mask: repeating-conic-gradient(#000 0 3.5deg, transparent 3.5deg 9deg); --l-ring-cap: butt; --l-fill-mask: none; }
+  &[data-i42-tune~="fill-dots"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar):not(.i42-skin *) {
+    padding: 0; -webkit-mask: radial-gradient(circle closest-side, #000 82%, transparent) 0 0 / var(--l-bar-h, 8px) var(--l-bar-h, 8px) repeat-x;
+    mask: radial-gradient(circle closest-side, #000 82%, transparent) 0 0 / var(--l-bar-h, 8px) var(--l-bar-h, 8px) repeat-x;
+  }
+  &[data-i42-tune~="paint-accent"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *, .i42-skin *) {
+    --l-fill: var(--i-accent); --l-ring-on: var(--i-accent);
+  }
+  &[data-i42-tune~="paint-ink"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *, .i42-skin *) {
+    --l-fill: var(--i-ink); --l-ring-on: var(--i-ink);
+  }
+  &[data-i42-tune~="paint-gradient"] :is(.i42-line, .i42-step, .i42-skills, .v-bar, .i42-ring, .v-ring):not([data-i42-tone] *, .i42-skin *) {
+    --l-fill: linear-gradient(90deg, var(--i-accent), oklch(from var(--i-accent) l max(c, .09) calc(h + 75))); --l-ring-on: var(--i-accent);
+  }
+  &[data-i42-tune~="days-square"] { --l-day-r: 0px; }
+  &[data-i42-tune~="days-soft"] { --l-day-r: 6px; }
+  &[data-i42-tune~="days-round"] { --l-day-r: 50%; }
+}
+
+/* Le fond choisi pour une carte dans « Customize » passe devant le style. */
+html:where(:scope).i42.i42.i42.i42.i42.i42[data-i42-look] {
+  & :is([data-i42-card], .i42-fake):not([data-i42-bg]):has(> .w-notes.s-paper) { background: oklch(from var(--i-seed) .88 min(c, .07) h) !important; }
+  & [data-i42-bg="tint"]:not(:has(> .boxed)), & [data-i42-bg="tint"] > .boxed {
+    background: color-mix(in oklab, var(--i-accent) 13%, var(--i-card)) !important;
+  }
+  & [data-i42-bg="line"]:not(:has(> .boxed)), & [data-i42-bg="line"] > .boxed {
+    background: transparent !important; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--i-accent) 55%, var(--i-line)) !important;
+  }
+  & [data-i42-bg="none"]:not(:has(> .boxed)), & [data-i42-bg="none"] > .boxed { background: transparent !important; box-shadow: none !important; }
+}
+}

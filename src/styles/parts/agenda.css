@@ -1,0 +1,12 @@
+/* Événements et évaluations, partout où le site les affiche. L'agenda de l'accueil est dans home-blocks.css. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .profile-title .simple-link:has(.simple-link) { border: 0 !important; padding: 0; background: none !important; }
+  & .boxed :is(h1, h2, h3):not(.achievement-item--content *) { font-size: 16px; font-weight: 500; text-transform: none; color: var(--i-soft) !important; }
+  & .event-item { border-radius: var(--i-r) !important; overflow: hidden; border: 0 !important; background: var(--i-raise) !important; margin-bottom: 8px; }
+  & .event-main { background: transparent !important; color: var(--i-soft) !important; }
+  & .event-main :is(.event-name) { font-weight: 650; }
+  & .event-main .event-subname { color: var(--i-ink) !important; }
+  & .event-left { font-family: var(--i-font); }
+}
+}

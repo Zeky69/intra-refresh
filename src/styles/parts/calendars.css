@@ -1,0 +1,25 @@
+/* Calendriers du site (slots, agenda) : barre d'outils, jours, événements. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .fc { font-family: var(--i-font); }
+  & .fc :is(th, td, hr, thead, tbody, .fc-divider, .fc-row, .fc-popover) { border-color: var(--i-line) !important; }
+  & .fc :is(.fc-axis, .fc-day-header, .fc-day-header a) { color: var(--i-soft) !important; font-weight: 500; }
+  & .fc .fc-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  & .fc .fc-toolbar::before, & .fc .fc-toolbar::after, & .fc .fc-toolbar .fc-clear { display: none; }
+  & .fc .fc-toolbar .fc-center { order: -1; margin-right: auto; }
+  & .fc .fc-toolbar h2 { font-size: 18px; font-weight: 650; line-height: 38px; letter-spacing: -.01em; color: var(--i-ink) !important; }
+  & .fc .fc-toolbar :is(.fc-left, .fc-right, .fc-button-group) { display: flex; gap: 8px; }
+  & .fc .fc-button {
+    height: 38px; margin: 0 !important; padding: 0 14px !important; border: 1px solid var(--i-line) !important; border-radius: var(--i-r) !important;
+    background: var(--i-card) !important;
+    color: var(--i-ink) !important; font: 600 14px/36px var(--i-font) !important; text-shadow: none !important; box-shadow: none !important;
+    transition: background-color .15s;
+  }
+  & .fc .fc-button:is(:hover, .fc-state-active):not(.fc-state-disabled) { background: var(--i-raise) !important; }
+  & .fc .fc-button.fc-state-disabled { opacity: 1; color: var(--i-soft) !important; }
+  & .fc .fc-button:focus-visible { outline: 2px solid var(--i-accent) !important; outline-offset: 2px; }
+  & .fc .fc-today { border-style: solid; background: color-mix(in srgb, var(--i-ink) 4%, transparent) !important; }
+  & .fc .fc-day-top.fc-today { background: transparent !important; color: var(--i-accent) !important; font-weight: 700; }
+  & .fc .fc-event { border-radius: var(--i-r-s); font-family: var(--i-font); }
+}
+}

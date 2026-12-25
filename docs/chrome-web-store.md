@@ -19,13 +19,13 @@ Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur
 - **Single purpose** :
   > Modernizes the 42 Intra interface (`*.intra.42.fr`) with customizable themes, dashboard layout editing, cluster/project enhancements, and optional cross-browser preference sync via 42beauty.
 - **`storage`** :
-  > Stores user theme preferences, dashboard layout, notes, tasks, and optional sync session token locally and via `chrome.storage.sync`.
+  > Stores user theme preferences, dashboard layout, notes, tasks, the add-on's own last 5 errors (without addresses or logins, never sent automatically), and optional sync session token locally and via `chrome.storage.sync`.
 - **`alarms`** :
   > Periodically checks for updates when the extension is installed outside the Chrome Web Store.
 - **`declarativeNetRequestWithHostAccess`** :
   > Adjusts headers required for reading project details on `https://projects.intra.42.fr/*`.
 - **Host permissions (`https://projects.intra.42.fr/*`, `https://42intra.codeky.fr/*`)** :
-  > Reads project information on the 42 Intra and communicates with the optional 42beauty sync/public-profile server when the user chooses to sign in or view public styles.
+  > Reads project information on the 42 Intra and communicates with the optional 42beauty sync/public-profile server when the user chooses to sign in or view public styles. On `https://42intra.codeky.fr/style`, a content script reads a shared style from the address fragment (never sent to the server) and applies it only after the user clicks.
 - **Remote code** : **Non** *(tous les scripts sont inclus dans le paquet)*.
 
 4. Clique sur **Soumettre pour examen**. Note ton **ID d'élément** (`CWS_ITEM_ID`, les 32 lettres dans l'URL du dashboard) et ton **Publisher ID** (`CWS_PUBLISHER_ID`, dans *Compte* sur le dashboard).

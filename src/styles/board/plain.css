@@ -1,0 +1,15 @@
+/* Carte gardée telle que l'intra 42 la fait (classe i42-plain, posée par src/board/card.js).
+   Les autres feuilles s'arrêtent à elle : « @scope (:root) to (.i42-plain) ». Ici, seulement ce qu'elle recevrait de la page autour,
+   et nos ajouts à cacher. Les valeurs sont celles du CSS du site (body). */
+@scope (:root) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-plain {
+    color: #2c2c34; font: 14px/1.428571429 "futura-pt", "Helvetica", "Sans serif"; letter-spacing: normal; color-scheme: light;
+    -webkit-font-smoothing: auto; scrollbar-width: auto; scrollbar-color: auto;
+  }
+  /* Elle remplit sa place ; son contenu garde la mise en page du site. */
+  & .i42-plain > .boxed { height: 100% !important; margin: 0 !important; overflow: auto !important; }
+  & .i42-plain[data-i42-card="skills"] > .boxed { overflow: hidden !important; }
+  & .i42-plain [class^="i42-"]:not(.i42-tools, .i42-tools *, .i42-nameink) { display: none !important; }
+}
+}

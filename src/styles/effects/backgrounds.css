@@ -1,0 +1,23 @@
+/* Fonds vivants (réglage « fx.bg ») : une toile fixe derrière toute la page, au-dessus du fond du style. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42 > body > .i42-backdrop { display: block; position: fixed; top: 0; left: 0; z-index: -1; max-width: none; margin: 0; border: 0; pointer-events: none; }
+html:where(:scope):not(.i42) .i42-backdrop { display: none; }
+
+/* Le fond du style est déjà peint par <html> : <body> et les barres, de la même couleur, cacheraient la toile. */
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-fx*="bg-"] {
+  & body { background: transparent !important; }
+  @media (min-width: 768px) { & :is(.main-navbar, .main-navbar-logo, .main-left-navbar, .app-sidebar-left) { background: transparent !important; } }
+}
+
+/* Cartes sans fond ou translucides : le texte est posé sur la toile, elle s'efface encore. */
+html:where(:scope).i42:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"],
+[data-i42-look="encre"], [data-i42-look="verre"], [data-i42-look="crepuscule"], [data-i42-tune~="cards-clear"]) > body > .i42-backdrop { opacity: .6; }
+
+/* Cartes un peu transparentes (réglage « fx.seeCards ») : on voit le fond au travers. Une carte avec sa propre couleur la garde. */
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-see] {
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] *) {
+    background: color-mix(in srgb, var(--i-card) calc(100% - var(--i-see)), transparent) !important;
+  }
+  & .i42-board .i42-month > div:first-child { position: static; background: transparent !important; }
+}
+}

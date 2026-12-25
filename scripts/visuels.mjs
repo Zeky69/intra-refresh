@@ -50,12 +50,12 @@ const button = (file, width, title, sub, icon, main) => {
   write(`docs/assets/${file}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="76" viewBox="0 0 ${width} 76" role="img" aria-label="${title}"><style>${FACE}</style>${rings.map((color, i) => `<rect x="${i * 4}" y="${i * 4}" width="${width - i * 8}" height="${76 - i * 8}" rx="${38 - i * 4}" fill="${color}"/>`).join("")}<rect x="12" y="12" width="${width - 24}" height="52" rx="26" fill="${ground}"/><path transform="translate(32 26)" d="${icon}" fill="none" stroke="${main ? N0 : N3}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="70" y="36" fill="${ink}" font-size="17" font-weight="750" letter-spacing="-.3">${title}</text><text x="70" y="53" fill="${soft}" font-size="12.500" font-weight="550">${sub}</text></svg>\n`);
 };
 button("btn-download-zip", 300, "Télécharger l'extension", "Chrome, Brave, Edge, Opera (.zip)", DOWN, true);
-button("btn-download-firefox", 294, "Télécharger pour Firefox", "Firefox 140 ou plus récent (.zip)", DOWN, true);
+button("btn-download-firefox", 294, "Télécharger pour Firefox", "Firefox 146 ou plus récent (.zip)", DOWN, true);
 button("btn-chrome-web-store", 226, "Ajouter à Chrome", "Chrome Web Store", DOWN, true);
 button("btn-download-crx", 276, "Paquet auto-MAJ (.crx)", "Linux / Chromium (postes 42)", "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10", false);
 button("btn-releases", 256, "Toutes les versions", "Notes de version et archives", "M4 5h16M4 12h16M4 19h10", false);
 // Les mêmes pour README.en.md.
 button("btn-download-zip-en", 300, "Download the extension", "Chrome, Brave, Edge, Opera (.zip)", DOWN, true);
-button("btn-download-firefox-en", 294, "Download for Firefox", "Firefox 140 or newer (.zip)", DOWN, true);
+button("btn-download-firefox-en", 294, "Download for Firefox", "Firefox 146 or newer (.zip)", DOWN, true);
 button("btn-download-crx-en", 276, "Auto-updating (.crx)", "Linux / Chromium (42 campus)", "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10", false);
 button("btn-releases-en", 256, "All versions", "Release notes and archives", "M4 5h16M4 12h16M4 19h10", false);

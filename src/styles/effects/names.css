@@ -1,0 +1,94 @@
+/* Effets du nom : .i42-nameink entoure le vrai texte, .i42-letters porte des lettres dessinées par-dessus (effects/names.js).
+   --n-at : temps déjà passé, en négatif, pour qu'une bannière redessinée reprenne l'effet où il en était. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42 {
+  /* Même police que le nom : la règle générale du style vise tous les <span>. */
+  & :is(.i42-nameink, .i42-letters, .i42-letters i) {
+    font-family: inherit !important; font-size: inherit !important; font-size-adjust: inherit !important; font-stretch: inherit; letter-spacing: inherit !important; color: inherit !important;
+  }
+
+  /* ---------- Lettres posées sur le vrai nom, rendu transparent ---------- */
+  & .i42-laid { position: relative; -webkit-text-fill-color: transparent; text-shadow: none !important; }
+  & .i42-letters { position: absolute; left: 0; top: 0; width: 100px; height: 100px; margin: 0; pointer-events: none; white-space: pre; }
+  & .i42-letters i { position: absolute; display: flex; justify-content: center; font-style: inherit; text-transform: none !important; /* déjà mise en majuscule par names.js */ -webkit-text-fill-color: currentcolor; }
+  & .i42-letters i::before { content: attr(data-c); flex: none; font-size-adjust: inherit; }
+
+  & .n-frappe i { animation: i42-n-show 1ms calc(var(--n) * var(--n-step) + var(--n-at)) backwards; }
+  & .n-frappe i::after {
+    content: ""; position: absolute; left: calc(100% + 1px); top: 12%; width: 2px; height: 76%; background: var(--i-accent); opacity: 0;
+    animation: i42-n-caret var(--n-step) calc(var(--n) * var(--n-step) + var(--n-at));
+  }
+  & .n-frappe i:last-child::after { animation: i42-n-blink 640ms calc(var(--n) * var(--n-step) + var(--n-at)); }
+  & .n-volets i { transform-origin: 50% 50%; animation: i42-n-flap 500ms calc(var(--n) * var(--n-step) + var(--n-at)) backwards; }
+  & .n-decode .off { color: var(--i-accent) !important; }
+
+  /* ---------- Un seul span autour du nom ---------- */
+  & .i42-nameink { box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+  &[data-i42-fx~="name-marqueur"] .i42-nameink {
+    --m: oklch(from var(--i-seed) min(l, .5) c h / .92);
+    margin: 0 -.16em; padding: 0 .16em; background: linear-gradient(100deg, transparent .5%, var(--m) 2% 97.5%, transparent 99%) 0 78% / 100% 48% no-repeat;
+    animation: i42-n-mark .8s cubic-bezier(.6, 0, .2, 1) calc(.2s + var(--n-at)) backwards;
+  }
+
+  /* Rempli au départ, il se vide ; il se remplit quand la souris est sur la bannière. */
+  &[data-i42-fx~="name-evide"] .i42-nameink {
+    -webkit-text-stroke: max(.9px, .04em) var(--i-ink); -webkit-text-fill-color: transparent; paint-order: stroke; text-shadow: none;
+    background: linear-gradient(var(--i-ink), var(--i-ink)) 100% 0 / 0 100% no-repeat; background-clip: text; -webkit-background-clip: text;
+    transition: background-size .5s cubic-bezier(.3, 0, .2, 1); animation: i42-n-empty .9s cubic-bezier(.6, 0, .2, 1) calc(.35s + var(--n-at)) backwards;
+  }
+  /* Dans la barre fine, le nom est petit : un contour seul s'empâte. */
+  &[data-i42-fx~="name-evide"] .s-slim .i42-nameink { -webkit-text-stroke-width: .5px; -webkit-text-fill-color: color-mix(in srgb, var(--i-ink) 38%, transparent); }
+  &[data-i42-fx~="name-evide"] .profile-banner:hover .i42-nameink { background-size: 100% 100%; background-position: 0 0; }
+
+  &[data-i42-fx~="name-chrome"] .i42-nameink {
+    -webkit-text-fill-color: transparent; text-shadow: none;
+    background: linear-gradient(100deg, #a9b0b8 0 18%, #fff 30%, #bcc3ca 42%, #8e969f 50%, #f6f8fa 62%, #a9b0b8 80%) 62% 0 / 240% 100% no-repeat;
+    background-clip: text; -webkit-background-clip: text; animation: i42-n-shine 1.8s cubic-bezier(.4, 0, .2, 1) calc(.2s + var(--n-at)) backwards;
+  }
+
+  &[data-i42-fx~="name-decale"] .i42-nameink {
+    --a: oklch(from var(--i-seed) max(l, .6) c h / .9); --b: oklch(from var(--i-seed) .62 max(c, .13) calc(h + 170) / .8);
+    text-shadow: -.07em 0 var(--a), .07em .03em var(--b); animation: i42-n-shake 1.3s steps(1) calc(.2s + var(--n-at));
+  }
+  &[data-i42-fx~="name-neon"] .i42-nameink {
+    --g: oklch(from var(--i-seed) .75 max(c, .18) h); -webkit-text-stroke: .02em var(--g); -webkit-text-fill-color: #fff;
+    text-shadow: 0 0 .12em var(--g), 0 0 .35em var(--g), 0 0 .9em oklch(from var(--g) l c h / .7); animation: i42-n-tube 6s linear infinite;
+  }
+  &[data-i42-fx~="name-degrade"] .i42-nameink {
+    --g: oklch(from var(--i-seed) .8 max(c, .13) h); -webkit-text-fill-color: transparent; text-shadow: none;
+    background: linear-gradient(90deg, var(--g), oklch(from var(--g) l c calc(h + 70)), oklch(from var(--g) l c calc(h - 70)), var(--g)) 0 0 / 300% 100%;
+    background-clip: text; -webkit-background-clip: text; animation: i42-n-flow 7s linear infinite;
+  }
+
+  /* ---------- Police, couleur et taille du nom (effects/name-look.js) ---------- */
+  &[data-i42-name~="size"] :is(.profile-name .name, .i42-view.w-banner .v-name) { zoom: var(--n-size); }
+  &[data-i42-name~="color"] :is(.profile-name .name, .i42-view.w-banner .v-name) {
+    --i-seed: var(--n-color); --i-ink: oklch(from var(--n-color) max(l, .68) c h); color: var(--i-ink) !important; /* la bannière est toujours sombre */
+  }
+  &[data-i42-name~="color"][data-i42-fx~="name-marqueur"] :is(.profile-name .name, .i42-view.w-banner .v-name) { --i-ink: #fff; }
+  &[data-i42-name~="font-grotesk"] { --n-font: var(--f-grotesk); }
+  &[data-i42-name~="font-system"] { --n-font: var(--f-system); }
+  &[data-i42-name~="font-serif"] { --n-font: var(--f-serif); }
+  &[data-i42-name~="font-mono"] { --n-font: var(--f-mono); }
+  &[data-i42-name~="font-hand"] { --n-font: var(--f-hand); }
+  &[data-i42-name~="font-round"] { --n-font: var(--f-round); }
+  &[data-i42-name~="font-narrow"] { --n-font: var(--f-narrow); }
+  &[data-i42-name*="font-"] :is(.profile-name .name, .i42-view.w-banner .v-name) { font-family: var(--n-font) !important; font-size-adjust: none !important; }
+  @media (prefers-reduced-motion: reduce) { & .i42-nameink { animation: none !important; transition: none !important; } }
+}
+}
+@keyframes i42-n-show { from { visibility: hidden; } }
+@keyframes i42-n-caret { from, to { opacity: 1; } }
+@keyframes i42-n-blink { 0%, 30%, 60%, 80% { opacity: 1; } 31%, 59%, 81%, 100% { opacity: 0; } }
+@keyframes i42-n-flap { 0% { transform: perspective(300px) rotateX(-90deg); } 45% { transform: perspective(300px) rotateX(60deg); } 70% { transform: perspective(300px) rotateX(-25deg); } }
+@keyframes i42-n-mark { from { background-size: 0 48%; } }
+@keyframes i42-n-empty { from { background-size: 100% 100%; } }
+@keyframes i42-n-shine { from { background-position: 0 0; } }
+@keyframes i42-n-tube { 0%, 30%, 33%, 36%, 100% { opacity: 1; } 31.500%, 34.500% { opacity: .5; } }
+@keyframes i42-n-flow { to { background-position: -300% 0; } }
+@keyframes i42-n-shake {
+  0%, 30%, 62%, 88% { text-shadow: -.07em 0 var(--a), .07em .03em var(--b); }
+  12%, 52% { text-shadow: -.16em .03em var(--a), .1em -.03em var(--b); }
+  20%, 74% { text-shadow: .07em 0 var(--a), -.13em .03em var(--b); }
+}

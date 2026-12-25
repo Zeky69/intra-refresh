@@ -1,0 +1,92 @@
+/* Cadres de photo. La photo d'origine garde sa place ; le cadre et sa copie de la photo sont dessinés dedans, dans un carré (.f-box). */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42 {
+  & .i42-framed {
+    position: relative; overflow: visible; background-color: transparent !important; background-size: 0 0 !important; background-repeat: no-repeat !important;
+    -webkit-text-fill-color: transparent;
+  }
+  & .i42-framed > :not(.i42-portrait) { opacity: 0; }
+  & .i42-portrait {
+    position: absolute; inset: 0; display: grid; place-items: center; container-type: size; pointer-events: none;
+    --f-on: oklch(from var(--i-accent) .2 .03 h);
+  }
+  & .f-box { position: relative; display: block; width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+  & .s-poster .f-box { width: calc(min(100cqw, 100cqh) - 32px); height: calc(min(100cqw, 100cqh) - 32px); } /* sur l'affiche, la photo touche les bords de la carte */
+  & .f-box > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  & .f-box text { font-family: "Host Grotesk", system-ui, sans-serif !important; font-variant-numeric: tabular-nums; text-transform: none; letter-spacing: 0; }
+  & .f-photo {
+    position: absolute; inset: var(--f-in, 13%); display: grid; place-items: center; overflow: hidden; border-radius: var(--f-r, 50%); clip-path: var(--f-clip, none);
+    background: linear-gradient(var(--i-raise) 0 0) #26272a; color: var(--i-ink); -webkit-text-fill-color: currentcolor;
+  }
+  & .f-photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center 25%; }
+
+  & .f-viseur { --f-in: 10%; --f-r: 9%; }
+  & .f-hexagone { --f-in: 10%; --f-r: 0; --f-clip: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
+  & .f-timbre { --f-in: 9% 13% 19%; --f-r: 1px; }
+  & .f-orbite { --f-in: 14%; }
+  & .f-disque { --f-in: 25.500%; }
+  & .f-blason { --f-in: 12.500% 16% 16%; --f-r: 0; --f-clip: polygon(0 7%, 50% 0, 100% 7%, 100% 50%, 96% 63%, 87% 76%, 73% 88%, 50% 100%, 27% 88%, 13% 76%, 4% 63%, 0 50%); }
+  & .f-lauriers { --f-in: 17%; }
+  & .f-engrenage { --f-in: 17%; }
+  & .f-polaroid { --f-in: 7.500% 13.500% 20%; --f-r: 1px; }
+  & .f-polaroid .f-box { transform: rotate(-3deg) scale(.95); }
+  & .f-ecran { --f-in: 12% 17% 31%; --f-r: 6%; }
+  & .f-pixel { --f-in: 12%; --f-r: 0; --f-clip: polygon(18% 0, 82% 0, 82% 9%, 91% 9%, 91% 18%, 100% 18%, 100% 82%, 91% 82%, 91% 91%, 82% 91%, 82% 100%, 18% 100%, 18% 91%, 9% 91%, 9% 82%, 0 82%, 0 18%, 9% 18%, 9% 9%, 18% 9%); }
+
+  /* Cadres animés (effects/frame/moving.js). */
+  & .f-arcenciel { --f-in: calc(5% + 6% * var(--f-thick, 1)); }
+  & .f-arcenciel .f-box::before {
+    content: ""; position: absolute; inset: 4%; border-radius: 50%;
+    background: conic-gradient(in oklch longer hue, oklch(from var(--i-accent) .76 max(c, .15) h), oklch(from var(--i-accent) .76 max(c, .15) h));
+  }
+  & .f-neon { --f-in: 10%; }
+  & .f-neon .f-tube { filter: drop-shadow(0 0 5px var(--i-accent)) drop-shadow(0 0 12px var(--i-accent)); }
+  & .f-flammes { --f-in: 15%; }
+  & .f-flammes .f-fire { transform-origin: 60px 60px; }
+  & .f-radar { --f-in: 6%; }
+  & .f-radar .f-box::after {
+    content: ""; position: absolute; inset: 6%; border-radius: 50%; background: conic-gradient(transparent 62%, oklch(from var(--i-accent) l c h / .75));
+  }
+  & .f-couronne { --f-in: 11%; }
+  & .f-couronne .f-crown { transform-origin: 60px 27px; }
+  & .f-chat { --f-in: 12%; }
+
+  /* Cadres en 3D (effects/signature/) : une toile plus grande que la photo, posée par-dessus. */
+  & .f-signature { --f-in: 8%; }
+  & .f-singularite { --f-in: 13%; }
+  & .f-3d {
+    position: absolute; left: 50%; top: 50%; max-width: none; margin: 0; border: 0; background: none; transform: translate(-50%, -50%); pointer-events: none; opacity: 0;
+    &.on { opacity: 1; transition: opacity .25s; }
+  }
+  &[data-i42-signature] .f-3d { opacity: 0 !important; transition: none; }
+  & .f-flat .f-photo { overflow: visible; box-shadow: 0 0 0 3px var(--i-accent), 0 0 22px oklch(from var(--i-accent) l c h / .55); } /* sans carte graphique */
+  & .f-flat .f-photo img { border-radius: 50%; }
+
+  /* L'écusson de la coalition, en bas du blason. */
+  & .f-icon { position: absolute; left: 50%; bottom: 3%; width: 21%; height: 21%; margin-left: -10.5%; }
+  & .f-icon svg { position: static; display: block; width: 100%; height: 100%; fill: #fff; }
+
+  /* Une petite photo (barre fine) garde le dessin, pas les textes. */
+  @container (max-width: 90px) { & .i42-portrait :is(text, .small, .f-icon) { display: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    & .f-spin { animation: i42-f-turn 60s linear infinite; animation-delay: var(--f-at, 0s); will-change: transform; }
+    & .f-disque .f-spin { animation-duration: 24s; }
+    & .f-arcenciel .f-box::before { animation: i42-f-turn 7s linear infinite; }
+    & .f-radar .f-box::after { animation: i42-f-turn 3.6s linear infinite; }
+    & .f-radar .f-blip { animation: i42-f-blip 3.6s -2.900s ease-out infinite; }
+    & .f-neon .f-tube { animation: i42-f-tube 5s linear infinite; }
+    & .f-flammes .f-fire { animation: i42-f-fire 1.300s ease-in-out infinite alternate; }
+    & .f-flammes .f-fire.b { animation-duration: .9s; animation-direction: alternate-reverse; }
+    & .f-couronne .f-crown { animation: i42-f-crown 4s ease-in-out infinite; }
+    & .f-chat .f-ear { transform-origin: 32px 38px; animation: i42-f-ear 5s ease-in-out infinite; }
+    & .f-chat .f-ear.r { animation-delay: -1.900s; }
+  }
+}
+}
+@keyframes i42-f-blip { from { opacity: 1; } 70%, to { opacity: .1; } }
+@keyframes i42-f-tube { 0%, 41%, 44%, 47%, 100% { opacity: 1; } 42.500%, 45.500% { opacity: .35; } 75% { opacity: .82; } }
+@keyframes i42-f-fire { from { transform: rotate(-5deg) scale(.97); } to { transform: rotate(5deg) scale(1.05); } }
+@keyframes i42-f-crown { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-2px); } }
+@keyframes i42-f-ear { 0%, 86%, 100% { transform: none; } 90%, 96% { transform: rotate(-9deg); } 93% { transform: rotate(3deg); } }
+@keyframes i42-f-turn { to { transform: rotate(1turn); } }

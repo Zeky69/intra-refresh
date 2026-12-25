@@ -1,0 +1,115 @@
+/* Page d'un projet : en-tête, colonne de gauche, description. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  &.i42-project #project-show .i42-told, &.i42-project #project-show .i42-raw-charts, &.i42-project #projects_registrations_stats > hr {
+    display: none !important;
+  }
+  &.i42-project #project-show {
+    background: transparent !important; border: 0 !important; box-shadow: none !important; outline: 0 !important; padding: 8px 0 24px !important;
+    margin: 0 24px 0 24px !important;
+  }
+  &.i42-project #project-show::before, &.i42-project #project-show::after { display: none !important; }
+  &.i42-project #project-show .project-header { margin: 0 0 calc(22px * var(--i-d)); text-align: left; }
+  &.i42-project #project-show .project-header h3 {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0; font-size: 30px; line-height: 1.2; text-align: left !important;
+    text-wrap: balance;
+  }
+  &.i42-project #project-show .project-header h3 > a { color: var(--i-ink) !important; }
+  &.i42-project #project-show .project-header h3 > a[href*="/users/"] { color: var(--i-soft) !important; font-weight: 500; }
+  &.i42-project #project-show .project-header h3 > a:hover { color: var(--i-accent) !important; }
+  &.i42-project #project-show .project-dropdown > .btn {
+    display: grid; place-items: center; width: 38px; height: 38px; padding: 0; font-size: 17px; line-height: 1; background: transparent !important;
+    color: var(--i-soft) !important;
+  }
+  &.i42-project #project-show .project-dropdown > .btn:hover { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & .i42-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+  & .i42-chips > li { padding: 4px 11px; border-radius: var(--i-r); background: var(--i-raise); color: var(--i-ink); font-size: 13.5px; line-height: 20px; }
+  &.i42-project #project-show .project-header .i42-chips { margin-top: 12px; }
+  &.i42-project #project-show .project-header .i42-chips > li { border: 1px solid var(--i-line); background: var(--i-card); color: var(--i-soft); }
+
+  &.i42-project #project-show .project-main { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--i-gap); align-items: start; }
+  &.i42-project :is(.project-summary, .project-description) { float: none; width: auto; min-width: 0; margin: 0 !important; }
+  &.i42-project #project-show .project-description { padding: 0 !important; }
+  &.i42-project #project-show .project-description, &.i42-project #project-show .project-description > .list-group {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--i-gap); margin: 0;
+  }
+  &.i42-project #project-show .container-inner-item.boxed {
+    width: auto; height: auto; min-height: 0; max-height: none; overflow: visible; margin: 0; padding: var(--i-pad);
+  }
+
+  /* Colonne de gauche : statut, action, fichiers, conditions. */
+  &.i42-project #project-show .project-summary { display: flex; flex-direction: column; gap: 16px; padding: 14px !important; }
+  &.i42-project #project-show .project-summary-item {
+    padding: 0 !important; overflow-wrap: anywhere; white-space: normal; border: 0 !important; font-size: 14px; line-height: 21px;
+  }
+  &.i42-project #project-show .project-summary-item:has(.btn, button) { order: -1; }
+  &.i42-project #project-show .project-summary .project-status-box {
+    --tone: var(--i-accent); order: -2; display: flex; flex-flow: row wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px;
+    height: auto !important; min-height: 0 !important; margin: 0; padding: 14px 16px;
+    background: color-mix(in oklab, var(--tone) 15%, transparent) !important; color: var(--i-ink) !important; font-size: 16px; font-weight: 600;
+  }
+  &.i42-project #project-show .project-status-box[data-status="success"] { --tone: var(--i-good); }
+  &.i42-project #project-show .project-status-box:is([data-status="fail"], [data-status="forbidden"], [data-status="closed"]) { --tone: var(--i-bad); }
+  &.i42-project #project-show .project-status-box[data-status="not recommended"] { --tone: #e0a060; }
+  &.i42-project #project-show .project-status-box > * { margin: 0 !important; color: var(--i-ink) !important; }
+  &.i42-project #project-show .project-status-box > :first-child { font-size: 16px; line-height: 24px; }
+  &.i42-project #project-show .project-status-box > :first-child { text-transform: capitalize; }
+  &.i42-project #project-show .project-status-box::before { display: none; }
+  &.i42-project #project-show .project-status-box [class*="iconf-"], &.i42-project #project-show .project-status-box [class*="iconf-"]::before {
+    color: var(--tone) !important;
+  }
+  &.i42-project #project-show .project-status-box > [class*="iconf-"]:first-child { color: var(--i-ink) !important; }
+  &.i42-project #project-show .project-status-box > span { font-size: 22px !important; line-height: 1; }
+  &.i42-project #project-show .project-status-box > span:not([class*="iconf-"]) {
+    flex-basis: 100%; font-size: 40px !important; line-height: 44px; font-weight: 650; letter-spacing: -.02em;
+  }
+  &.i42-project #project-show .project-status-box > span:not([class*="iconf-"])::after {
+    font-size: 14px !important; font-weight: 500; letter-spacing: 0; color: var(--i-soft); margin-left: 3px;
+  }
+  &.i42-project #project-show :is(.project-summary, .project-summary *) { white-space: normal !important; }
+  &.i42-project #project-show .project-summary-item :is(.btn, form.btn) { display: block; width: 100%; margin: 0; }
+  &.i42-project #project-show .project-summary-item > .btn:not(form) { padding: 10px 14px; font-size: 14px; }
+  &.i42-project #project-show .project-summary-item form.btn { position: relative; padding: 0; overflow: hidden; }
+  &.i42-project #project-show .project-summary-item form.btn button {
+    float: none; width: 100%; padding: 10px 14px; border: 0; background: transparent; color: inherit; font-size: 14px; font-weight: 650;
+  }
+  &.i42-project #project-show .project-attachments-list { display: grid; gap: 2px; margin: 0 -8px; }
+  &.i42-project #project-show .project-attachment-item { width: 100%; padding: 0; }
+  &.i42-project #project-show .project-attachment-item .attachment-name {
+    display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; line-height: 20px;
+  }
+  &.i42-project #project-show .project-attachment-item .attachment-name a {
+    flex: 1; min-width: 0; margin-left: -32px; padding: 7px 8px 7px 32px; border-radius: var(--i-r-s); color: var(--i-ink) !important;
+    overflow-wrap: anywhere;
+  }
+  &.i42-project #project-show .project-attachment-item .attachment-name a:hover { background: var(--i-raise); color: var(--i-ink) !important; }
+  &.i42-project #project-show .project-attachment-item .attachment-name > span {
+    flex: none; position: relative; z-index: 1; width: 16px; margin-left: 8px; color: var(--i-accent) !important; pointer-events: none;
+  }
+  /* Conditions d'inscription : une ligne par condition, le cadenas porte la couleur. */
+  &.i42-project #project-show .project-summary-item:has(> :is(.iconf-lock-1, .iconf-lock-2, .iconf-lock-3, .iconf-lock-4, .iconf-lock-5, .iconf-lock-unlock-1, .iconf-lock-unlock-2)) { display: grid; gap: 10px; }
+  &.i42-project #project-show .project-summary-item:has(> :is(.iconf-lock-1, .iconf-lock-2, .iconf-lock-3, .iconf-lock-4, .iconf-lock-5, .iconf-lock-unlock-1, .iconf-lock-unlock-2)) > br { display: none; }
+  &.i42-project #project-show .project-summary-item > [class*="iconf-lock"] {
+    display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; color: var(--i-ink) !important; font-size: 13.5px; line-height: 20px;
+    overflow-wrap: anywhere;
+  }
+  &.i42-project #project-show .project-summary-item > .iconf-lock-unlock-1 { color: var(--i-soft) !important; }
+  &.i42-project #project-show .project-summary-item > .text-danger::before { color: var(--i-bad); }
+  &.i42-project #project-show .project-summary-item > .text-success::before { color: var(--i-good); }
+  &.i42-project #project-show .project-children { display: grid; gap: 2px; }
+  &.i42-project #project-show .project-children .project-item { margin: 0 -8px; padding: 6px 8px; border: 0 !important; background: transparent !important; }
+  &.i42-project #project-show .project-children .project-item a { color: var(--i-ink) !important; }
+  &.i42-project #project-show .project-children .project-item a:hover { color: var(--i-accent) !important; }
+
+  /* Description et mots-clés. */
+  &.i42-project #project-show .project-desc-item { padding: 0; border: 0 !important; }
+  &.i42-project #project-show .project-desc-item + .project-desc-item { margin-top: 22px; }
+  &.i42-project #project-show .project-desc-item h4 { margin: 0 0 8px; }
+  &.i42-project #project-show .project-desc-item p { max-width: 75ch; margin: 0; font-size: 15px; line-height: 24px; text-wrap: pretty; }
+  &.i42-project #project-show .i42-about .row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; margin: 0;
+  }
+  &.i42-project #project-show .i42-about .row::before, &.i42-project #project-show .i42-about .row::after { display: none; }
+  &.i42-project #project-show .i42-about .row > div { float: none; width: auto; max-width: none; margin: 0; padding: 0; }
+}
+}

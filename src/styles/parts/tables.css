@@ -1,0 +1,13 @@
+/* Tableaux et pied de page. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .table > :is(thead, tbody, tfoot) > tr > :is(th, td) { border-color: var(--i-line); color: var(--i-ink); background: transparent; }
+  & .table > thead > tr > th { color: var(--i-soft); font-weight: 600; font-size: 13px; }
+  & .table > tbody > tr:hover > td { background: var(--i-raise); }
+
+  /* ---------- Pied de page ---------- */
+  & .legal-mentions { padding: 8px 24px; margin: 0 !important; }
+  & .legal-mentions a { color: var(--i-soft) !important; font-size: 12px; }
+  & .legal-mentions a:hover { color: var(--i-ink) !important; }
+}
+}

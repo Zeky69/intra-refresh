@@ -1,0 +1,21 @@
+/* Page d'un projet sur petit écran. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  @media (max-width: 1080px) {
+    &.i42-project #project-show .project-main { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    &.i42-project #project-show { margin: 0 !important; }
+    &.i42-project #project-show .project-header h3 { font-size: 25px; }
+    & .i42-stats, & .i42-stat-flags { grid-template-columns: minmax(0, 1fr); gap: var(--i-gap); }
+    & .i42-stat-flags { gap: 18px 0; }
+    & .i42-stat-flags > header { margin-bottom: -6px; }
+    & .i42-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    & .i42-marks { padding-left: 0; }
+    & .i42-marks-lines { display: none; }
+    & .i42-mark b { font-size: 11px; }
+    & .i42-mark > span { margin-inline: -4px; font-size: 10.5px; }
+    & .i42-rows > li, & .i42-stat-flags .i42-rows > li { grid-template-columns: minmax(0, 8em) minmax(0, 1fr) auto; }
+  }
+}
+}

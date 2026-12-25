@@ -1,0 +1,22 @@
+/* Photo de profil en grand. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .profile-banner [data-i42-zoom] { cursor: zoom-in; }
+  & .profile-banner [data-i42-zoom]:focus-visible { outline: 3px solid var(--i-accent); outline-offset: 3px; }
+  &.i42-editing .profile-banner [data-i42-zoom] { cursor: inherit; }
+  & .i42-photo {
+    position: fixed; inset: 0; width: fit-content; height: fit-content; max-width: none; max-height: none; margin: auto; padding: 0; border: 0;
+    overflow: visible; background: none; cursor: zoom-out;
+  }
+  & .i42-photo::backdrop { background: rgb(0 0 0 / .82); }
+  & .i42-photo img {
+    position: static !important; display: block; margin: 0 !important; width: auto; height: auto; min-width: min(420px, 90vw); max-width: 92vw;
+    max-height: 88vh; border-radius: var(--i-r); object-fit: contain;
+  }
+  & .i42-photo button {
+    position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: rgb(0 0 0 / .62);
+    color: #fff; font: 400 24px/36px var(--i-font); cursor: pointer;
+  }
+  & .i42-photo button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+}
+}

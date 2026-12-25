@@ -1,0 +1,107 @@
+/* Mode « Customize » : dans le panneau, choix des styles, champs et galerie de cartes. */
+@scope (:root) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  /* Les vignettes hors de vue ne sont ni calculées ni dessinées : leur taille ne dépend pas de leur contenu. */
+  & .i42-panel :is(.i42-mini, .i42-preview, .i42-art) { content-visibility: auto; }
+  & .i42-looks > button { padding: 5px 5px 8px; }
+  & .i42-looks .i42-mini { margin-bottom: 6px; border-radius: calc(var(--i-r) - 3px); }
+  /* « 42's own » : les couleurs du site, sans arrondis. */
+  & .i42-mini-42 { --i-bg: #fafafa; --i-accent: #00babc; --i-radius: 2px; --i-font: Helvetica, Arial, sans-serif; }
+  & .i42-note { margin: 0 0 16px; color: var(--i-soft); font-size: 14px; line-height: 20px; }
+  & .i42-styles.wide { grid-template-columns: minmax(0, 1fr); }
+  & .i42-styles > button { min-width: 0; padding: 4px 4px 7px; background: var(--i-bg); box-shadow: inset 0 0 0 1px var(--i-line); text-align: center; }
+  & .i42-styles > button:hover { background: var(--i-raise); }
+  & .i42-styles > button[aria-pressed="true"] { box-shadow: inset 0 0 0 2.5px var(--i-accent); }
+  & .i42-preview {
+    height: 128px; margin-bottom: 6px; overflow: hidden; border-radius: calc(var(--i-r) - 3px); background: var(--i-bg); text-align: left;
+    pointer-events: none;
+  }
+  & .i42-preview.wide { height: 108px; }
+  & .i42-fake { box-sizing: border-box; width: 100%; height: 100%; zoom: .5; }
+  & .i42-preview.wide .i42-fake { zoom: .4; }
+  & .i42-fake > * { flex: 1; width: 100%; max-width: none; height: 100%; margin: 0 !important; }
+  & .i42-fake > * > .boxed { display: flex; flex-direction: column; height: 100%; margin: 0; padding: var(--i-pad) 24px; overflow: hidden; }
+  & .i42-fake.bare > [class*="col-"] { padding: 0 !important; }
+  & .i42-fake .container-item.profile-item { padding: 0 !important; }
+  & .i42-fake .profile-item > .profile-banner { height: 100%; min-height: 0; margin: 0; }
+  & .i42-fake.profile-banner { position: relative; padding: 0; }
+  & .i42-fake .improved-intra-banner { position: absolute; inset: 0; height: 100%; }
+  & .i42-fake.profile-banner > .i42-view { position: relative; z-index: 1; }
+  & .i42-field { margin-top: 13px; }
+  & .i42-panel section > .i42-field:first-of-type { margin-top: 0; }
+  & .i42-field > :is(label, span:first-child) { display: block; margin: 0 0 6px; color: var(--i-ink); font-size: 14px; font-weight: 500; }
+  & .i42-field.row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 30px; margin-right: 0; margin-left: 0; }
+  & .i42-field.row::before, & .i42-field.row::after { display: none; } /* bootstrap */
+  & .i42-field.row > label { flex: 1; margin: 0; padding: 0; cursor: pointer; }
+  & .i42-field > .i42-field.row { margin: 0; }
+  & .i42-field.row > span { color: var(--i-soft); font-variant-numeric: tabular-nums; }
+  & .i42-choice {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; padding: 3px; border-radius: var(--i-r); background: var(--i-raise);
+  }
+  & .i42-choice button { height: 32px; padding: 0 4px; border-radius: calc(var(--i-r) - 3px); color: var(--i-soft); font-size: 13.5px; }
+  & .i42-choice button:hover { color: var(--i-ink); }
+  & .i42-choice.many { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  & .i42-tabs { margin-bottom: 16px; }
+  & .i42-panel .i42-end button:disabled { opacity: .5; cursor: default; }
+  & .i42-choice button[aria-pressed="true"] { background: var(--i-card); color: var(--i-ink); box-shadow: 0 0 0 1px var(--i-line); }
+  & .i42-panel input:is([type="text"], [type="url"], [type="date"], [type="number"]) {
+    box-sizing: border-box; width: 100%; height: 38px; margin: 0; padding: 0 12px; border: 0 !important; border-radius: var(--i-r) !important;
+    background: var(--i-raise) !important; box-shadow: none; color: var(--i-ink) !important; font: 400 14px var(--i-font);
+  }
+  & .i42-panel input[type="number"] { width: 84px; }
+  & .i42-panel input::placeholder { color: var(--i-soft); opacity: 1; }
+  & .i42-panel input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--i-accent); }
+  & .i42-parts { min-width: 0; margin: 16px 0 0; padding: 0; border: 0; }
+  & .i42-parts legend { width: auto; margin: 0 0 4px; padding: 0; border: 0; color: var(--i-ink); font-size: 14px; font-weight: 500; line-height: 20px; }
+  & .i42-parts label {
+    display: inline-flex; align-items: center; gap: 9px; width: 49%; min-height: 32px; margin: 0; color: var(--i-ink); font-weight: 400;
+    cursor: pointer;
+  }
+  & .i42-dots { display: flex; align-items: center; justify-content: space-between; }
+  & .i42-dots button { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: var(--c) !important; }
+  & .i42-dots button[aria-pressed="true"] { outline: 2px solid var(--i-ink); outline-offset: 2px; }
+  & .i42-dots input { width: 34px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: transparent; cursor: pointer; }
+  & .i42-links > div { display: grid; grid-template-columns: 2fr 3fr 34px; gap: 6px; margin-bottom: 7px; }
+  & .i42-links > div button { display: grid; place-items: center; padding: 0; }
+  & .i42-pad { display: flex; align-items: center; justify-content: space-between; min-height: 42px; }
+  & .i42-pad > div { display: flex; gap: 5px; }
+  & .i42-panel .i42-pad button { display: grid; place-items: center; width: 40px; height: 36px; padding: 0; background: var(--i-raise); font-size: 17px; }
+  & .i42-panel .i42-pad button:hover { background: var(--i-line); }
+  & .i42-end { display: flex; gap: 8px; margin-top: 22px; }
+  & .i42-panel .i42-end button, & .i42-panel .i42-wide { flex: 1; width: 100%; height: 38px; background: var(--i-raise); }
+  & .i42-panel .i42-wide:has(+ .i42-styles) { margin-bottom: 12px; }
+  & .i42-panel :is(.i42-end button, .i42-wide):hover { background: var(--i-line); }
+  & .i42-gallery { display: grid; gap: 8px; }
+  & .i42-panel .i42-entry {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); align-items: center; gap: 14px; width: 100%; padding: 5px; background: var(--i-bg);
+    box-shadow: inset 0 0 0 1px var(--i-line); text-align: left;
+  }
+  & .i42-panel .i42-entry:hover { background: var(--i-raise); }
+  & .i42-entry .i42-preview { height: 104px; margin: 0; }
+  & .i42-entry .i42-preview.wide .i42-fake { zoom: .25; }
+  & .i42-entry strong { display: block; font-weight: 600; }
+  & .i42-entry div > span:last-child { color: var(--i-soft); font-weight: 400; }
+  & .i42-entry .i42-preview span { color: revert-layer; }
+  & .i42-plan { position: relative; height: 104px; }
+  & .i42-plan i {
+    position: absolute; border: 2px solid transparent; border-radius: 6px;
+    background: color-mix(in oklab, var(--i-accent) 45%, var(--i-raise)) padding-box;
+  }
+
+  @media (max-width: 1640px) { & .i42-panel { bottom: 126px; } }
+  /* Deux rangées : ce qu'on ouvre, puis annuler et terminer. */
+  @media (max-width: 980px) {
+    & .i42-toolbar > div { flex-direction: column; }
+    & .i42-toolbar > div > div + div::before { display: none; }
+    & .i42-panel { bottom: 170px; }
+  }
+  @media (max-width: 767px) {
+    & .i42-panel, & .i42-panel.left {
+      top: auto; right: 0; bottom: 0; left: 0; width: auto; max-width: none; height: 62vh; z-index: 1020;
+      border-radius: var(--i-r-card) var(--i-r-card) 0 0;
+    }
+    & .i42-toolbar p { display: none; }
+  }
+}
+}

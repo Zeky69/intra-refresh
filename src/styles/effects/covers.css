@@ -1,0 +1,54 @@
+/* Bannières dessinées : le dessin remplace la photo, sous le contenu. Posé par src/effects/cover/start.js. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
+  /* Le fond suit le réglage « Background » de la carte : photo (ici, le dessin sur fond sombre), couleur ou uni. */
+  & .profile-banner {
+    --cv-ink: #f3f4f4;
+    --cv-accent: oklch(from var(--cv-seed, var(--i-seed)) clamp(.66, l, .84) c h);
+    --cv-deep: oklch(from var(--cv-seed, var(--i-seed)) min(l, .52) c h);
+    --cv-base: oklch(from var(--cv-seed, var(--i-seed)) .185 min(c, .018) h);
+    background-image: none !important; background-color: var(--cv-base) !important;
+  }
+  & [data-i42-photo="color"] .profile-banner, & [data-i42-photo="color"].profile-banner {
+    --cv-base: oklch(from var(--cv-seed, var(--i-seed)) .33 min(c, .09) h); --cv-shade: oklch(from var(--cv-seed, var(--i-seed)) .23 min(c, .07) h);
+  }
+  & [data-i42-photo="plain"] .profile-banner, & [data-i42-photo="plain"].profile-banner { --cv-base: #1a1a1c; }
+  & .profile-banner > .improved-intra-banner { display: none !important; }
+
+  & .w-banner .v-photo { background-color: color-mix(in oklab, #fff 17%, var(--cv-base)) !important; }
+
+  /* « Darken the photo » : léger au réglage de départ, franc au-delà de 70 %. */
+  & .profile-banner::before {
+    --dim: var(--b-dim, 68%);
+    background: color-mix(in srgb, #0c0c0d max(var(--dim) * .15, (var(--dim) - 60%) * 1.4), transparent) !important;
+  }
+
+  & .profile-banner > .i42-cover.i42-cover {
+    display: block !important; position: absolute !important; inset: 0; z-index: -2 !important; zoom: 1 !important; margin: 0 !important; padding: 0 !important;
+    width: auto; height: auto; overflow: hidden; pointer-events: none; user-select: none; background: none !important;
+  }
+  & .i42-cover svg { position: absolute; inset: 0; display: block; max-width: none; fill: none; font-family: var(--i-font); }
+  & .i42-cover-shade { fill: var(--cv-shade, var(--cv-base)); opacity: .77; filter: blur(14px); }
+  & .i42-cover :is(text, tspan) { font-family: inherit !important; letter-spacing: inherit; }
+  & .i42-cover-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important; }
+  & .i42-cover-word { font-family: var(--l-font, var(--i-font)) !important; }
+  /* Bannières animées (effects/cover/moving.js) : --t la durée, --cv-pace la vitesse choisie. */
+  @media (prefers-reduced-motion: no-preference) {
+    & .i42-cover :is(.cv-drift, .cv-slide, .cv-road, .cv-twinkle, .cv-shoot) { animation: i42-cv-drift calc(var(--t) / var(--cv-pace, 1)) var(--late) infinite linear; }
+    & .i42-cover .cv-drift { animation-timing-function: ease-in-out; animation-direction: alternate; }
+    & .i42-cover .cv-slide { animation-name: i42-cv-slide; }
+    & .i42-cover .cv-road { animation-name: i42-cv-road; }
+    & .i42-cover .cv-twinkle { animation-name: i42-cv-twinkle; animation-timing-function: ease-in-out; }
+    & .i42-cover .cv-shoot { animation-name: i42-cv-shoot; }
+  }
+  & .i42-cover .cv-road { translate: 0 var(--a); }
+  & .i42-cover .cv-shoot { opacity: 0; }
+  & .i42-cover-in { animation: i42-cover-in .4s ease both; }
+}
+}
+@keyframes i42-cover-in { from { opacity: 0; } }
+@keyframes i42-cv-drift { from { translate: calc(var(--dx) * -1) calc(var(--dy) * -1); } to { translate: var(--dx) var(--dy); } }
+@keyframes i42-cv-slide { to { translate: var(--dx) 0; } }
+@keyframes i42-cv-road { from { translate: 0 var(--a); } to { translate: 0 var(--b); } }
+@keyframes i42-cv-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .2; } }
+@keyframes i42-cv-shoot { 0%, 88% { opacity: 0; translate: var(--x) var(--y); } 90% { opacity: .9; } 100% { opacity: 0; translate: calc(var(--x) - 340px) calc(var(--y) + 128px); } }

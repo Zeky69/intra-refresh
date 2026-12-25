@@ -1,0 +1,72 @@
+/* Vues : les autres styles de la bannière. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .profile-banner > .i42-view { height: 100%; margin: 0; padding: 26px 32px; gap: 16px; }
+  & .w-banner .v-name { color: var(--i-ink) !important; font-size: 28px; font-weight: 700; line-height: 34px; letter-spacing: -.02em; }
+  & .w-banner .v-title { color: var(--i-soft); font-size: 15px; }
+  & .v-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  & .v-coalition { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: var(--i-soft); }
+  & .v-coalition b { color: oklch(from var(--c, var(--i-seed)) max(l, .78) c h); }
+  & .v-stats { display: flex; flex-wrap: wrap; gap: 10px 38px; }
+  & .v-stat > span { display: block; color: var(--i-soft); font-size: 13px; }
+  & .v-stat strong { font-size: 17px; line-height: 24px; }
+  & .i42-view .v-stat select {
+    max-width: 160px; height: 24px; margin: 0 0 0 -4px; padding: 0; border: 0; background: transparent; box-shadow: none; color: var(--i-ink);
+    font: 600 16px/24px var(--i-font);
+  }
+  & .v-stat option { background: #191a1c; color: #eeeeef; }
+  & .v-place { display: flex; align-items: baseline; gap: 10px; color: var(--i-soft); font-size: 18px; font-weight: 600; line-height: 26px; }
+  & .v-place.here strong { color: var(--i-good); }
+  & a.v-place { width: fit-content; text-decoration: none; }
+  & a.v-place:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+  & .v-place span { font-weight: 500; }
+  & .v-level p { display: flex; align-items: baseline; gap: 8px; margin-bottom: 9px; color: var(--i-soft); }
+  & .v-level p strong { color: var(--i-ink); font-size: 24px; line-height: 28px; letter-spacing: -.02em; }
+  & .w-banner .v-photo { width: 128px; height: 128px; border-radius: calc(var(--i-radius) * 1.3); font-size: 34px; }
+  & .w-banner .v-photo img { object-position: center 25%; }
+  & .w-banner .v-actions { display: flex; align-items: center; gap: 4px; }
+  & .w-banner .v-actions > * { margin: 0; padding: 6px 10px; border-radius: var(--i-r); font-size: 15px; }
+  & .w-banner .v-actions > :hover { background: rgb(255 255 255 / .16); }
+  & .w-banner .v-actions .icon { padding: 0 !important; }
+  & .v-contact { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--i-soft); }
+  & .i42-view .v-contact a:hover { color: var(--i-accent) !important; }
+  & .v-top, & .v-bottom { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 40px; }
+  & .v-top { align-items: flex-start; }
+  & .s-cover .v-bottom { margin-top: auto; }
+  & .s-cover .v-name { font-size: clamp(30px, 4.4cqw, 48px); line-height: 1.1; }
+  & .s-center { position: relative; align-items: center; justify-content: safe center; gap: 12px !important; text-align: center; }
+  & .s-center .v-actions { position: absolute; top: 18px; right: 20px; }
+  & .s-center .v-photo { border-radius: 50%; }
+  & .s-center :is(.v-stats, .v-line, .v-contact, .v-place) { justify-content: center; }
+  & .s-center .v-level { width: min(460px, 100%); text-align: left; }
+  & .w-banner.s-poster { flex-direction: row; align-items: stretch; gap: 32px; padding: 0 32px 0 0; }
+  & .s-poster .v-photo { width: clamp(130px, 21cqw, 250px); height: 100%; border-radius: 0; }
+  & .v-side { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; padding: 22px 0; }
+  & .s-poster:has(.v-photo[data-part="photo"]):not(:has(.v-photo)) { padding-left: 32px; }
+  & [data-i42-hide~="photo"] .s-poster { padding-left: 32px; }
+  & .w-banner.s-slim { justify-content: safe center; gap: 10px; padding: 10px 24px 14px; }
+  & .v-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 30px; }
+  & .s-slim .v-photo { width: 48px; height: 48px; margin-right: -14px; border-radius: 50%; font-size: 15px; }
+  & .s-slim .v-name { font-size: 18px; line-height: 23px; }
+  & .s-slim .v-title { font-size: 13px; line-height: 17px; }
+  & .s-slim .v-stats { gap: 6px 26px; }
+  & .s-slim .v-stat strong, & .i42-view.s-slim .v-stat select { font-size: 15px; line-height: 20px; }
+  & .i42-view.s-slim .v-stat select { height: 20px; }
+  & .s-slim .v-place { font-size: 15px; }
+  & .s-slim .v-actions { margin-left: auto; }
+  & .s-slim .v-level { display: flex; align-items: center; gap: 14px; }
+  & .s-slim .v-level p { margin: 0; }
+  & .s-slim .v-level p strong { font-size: 16px; line-height: 18px; }
+  & .s-slim .v-level .v-right { order: 3; }
+  & .s-slim .v-level .v-bar { flex: 1; height: 6px; }
+  /* Téléphone : la bannière prend la hauteur de son contenu. Ces vues ont déjà leur photo, celle de l'intra ferait double. */
+  @media (max-width: 767px) {
+    & .i42-board .profile-banner:has(> .i42-view) { display: flex; flex-direction: column; }
+    & .i42-board .profile-banner > .i42-view { flex: 1 0 auto; height: auto; container-type: inline-size; }
+    & .i42-board .profile-mobile-image:has(~ .profile-banner > .i42-view) { display: none !important; }
+    & .w-banner.s-poster { flex-direction: column; gap: 0; padding: 0; }
+    & .s-poster .v-photo { width: 100%; height: 220px; }
+    & .s-poster .v-side { flex: 1 0 auto; padding: 22px 24px; }
+  }
+}
+}
