@@ -109,6 +109,7 @@ essai("écran étroit : rien ne dépasse dans aucun panneau", async ({ ouvrir })
 
 essai("style partagé : la page d'aperçu cite les effets portés", { sync: { lang: "fr", look: "cahier", fx: { frame: "chat", name: "marqueur" } } }, async ({ ouvrir, popup }) => {
   const fenetre = await ouvrir(popup);
+  await fenetre.locator('html[lang="fr"]').waitFor({ state: "attached" }); // elle se recharge une fois pour changer de langue
   await fenetre.evaluate(() => { navigator.clipboard.writeText = async (lien) => { window.lien = lien; }; });
   await fenetre.locator("#tab-account").click();
   await fenetre.locator("#give-link").click();

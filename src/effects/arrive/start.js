@@ -5,14 +5,16 @@
   const A = I42?.arrive;
   if (!A || !I42.settings.onProfile) return;
   const { visit } = I42.settings;
-  const TOO_LATE = visit.guest ? 1500 : 500; // ms après l'affichage : tout de suite ou pas du tout, jamais par-dessus une page qu'on lit déjà
+  // ms après l'affichage : tout de suite ou pas du tout, jamais par-dessus une page qu'on lit déjà. Chez quelqu'un, le temps que sa réponse arrive :
+  // on ne sait qu'elle partage qu'à ce moment-là, donc à lire au moment de jouer.
+  const tooLate = () => (visit.guest ? 1500 : 500);
   let played = false;
 
   const mine = () => (I42.mine ?? I42.onMyProfile)();
   const chosen = () => (visit.guest || mine() ? I42.fx.of("arrive") : "");
   const editing = () => document.documentElement.classList.contains("i42-editing") || location.hash === "#customize";
   const paintedAt = () => performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
-  const reading = (since) => performance.now() - since > TOO_LATE || navigator.userActivation?.hasBeenActive || scrollY > 40;
+  const reading = (since) => performance.now() - since > tooLate() || navigator.userActivation?.hasBeenActive || scrollY > 40;
 
   let waiting = false;
   function arrive() {

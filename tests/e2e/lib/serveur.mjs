@@ -9,16 +9,18 @@ export function fauxServeur() {
   const serveur = {
     demandes: [],
     enPanne: false,
+    retard: 0, // ms avant chaque réponse : un vrai serveur n'est pas instantané
     relais: null, // port d'un vrai serveur lancé pour le test : les demandes lui sont passées telles quelles
     partager(login, profil, rev = 1) { profils[login] = { rev, profil }; },
     repondre(route, reponse) { ensemble[route] = reponse; },
     corps: [], // ce qui a été envoyé aux adresses de « repondre » : [route, corps, connecté]
-    remettre() { profils = {}; ensemble = {}; serveur.corps.length = 0; serveur.demandes.length = 0; serveur.enPanne = false; serveur.relais = null; },
+    remettre() { profils = {}; ensemble = {}; serveur.corps.length = 0; serveur.demandes.length = 0; serveur.enPanne = false; serveur.retard = 0; serveur.relais = null; },
     async traiter(route) {
       const demande = route.request();
       const url = new URL(demande.url());
       serveur.demandes.push(`${demande.method()} ${url.pathname}`);
       if (serveur.enPanne) return route.abort();
+      if (serveur.retard) await new Promise((suite) => setTimeout(suite, serveur.retard));
       if (serveur.relais) {
         const { host, ...headers } = demande.headers();
         const reponse = await fetch(`http://127.0.0.1:${serveur.relais}${url.pathname}${url.search}`, { method: demande.method(), headers, body: demande.postData() ?? undefined });

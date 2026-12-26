@@ -29,14 +29,16 @@ const reste = (page) => page.evaluate((cartes) => {
 }, CARTES);
 const RIEN = { couche: 0, cartes: [], styles: 0, bouge: 0 };
 const anime = (page) => page.emulateMedia({ reducedMotion: "no-preference" });
-async function ouvrirAnime(ouvrir, adresse) {
+async function ouvrirAnime(ouvrir, adresse, jouee = false) {
   const page = await ouvrir();
   await anime(page);
   // Note toute couche posée, même très courte.
-  await page.addInitScript(() => { window.vues = []; new MutationObserver((list) => { for (const { addedNodes } of list) for (const n of addedNodes) if (n.classList?.contains("i42-arrive")) window.vues.push(n.className); }).observe(document, { childList: true, subtree: true }); });
-  await page.goto(adresse, { waitUntil: "commit" });
+  await page.addInitScript(() => { window.vues = []; new MutationObserver((list) => { for (const { addedNodes } of list) for (const n of addedNodes) if (n.classList?.contains("i42-arrive")) { window.vues.push(n.className); console.log("arrivée posée"); } }).observe(document, { childList: true, subtree: true }); });
+  await Promise.all([jouee && attendre(page), page.goto(adresse, { waitUntil: "commit" })]);
   return page;
 }
+// Sans rien demander à la page : pour le navigateur, l'interroger compte comme un geste de la personne, et un geste annule l'arrivée.
+const attendre = (page) => page.waitForEvent("console", { predicate: (m) => m.text() === "arrivée posée", timeout: 6000 });
 const vues = (page) => page.evaluate(() => window.vues);
 
 essai("chaque arrivée se joue une fois, laisse passer la souris et ne laisse rien", { sync: { fx: { arrive: "mercure", arriveSpeed: 200 } } }, async ({ ouvrir, stockage }) => {
@@ -120,8 +122,7 @@ essai("mouvement réduit, accueil ou profil de quelqu'un qui n'a rien choisi : j
 essai("chez quelqu'un qui partage son profil : la sienne, une fois, dès que sa réponse arrive", { sync: { fx: { arrive: "mercure" } } }, async ({ ouvrir, serveur }) => {
   serveur.partager(AUTRE.login, { v: 1, skin: { look: "", fx: { arrive: "cristal", arriveSpeed: 200 } } });
   for (const visite of ["première", "deuxième"]) {
-    const page = await ouvrirAnime(ouvrir, `${PROFIL}/users/${AUTRE.login}`);
-    await jusqua(async () => (await vues(page))?.length, `${visite} visite`);
+    const page = await ouvrirAnime(ouvrir, `${PROFIL}/users/${AUTRE.login}`, true);
     await couche(page).waitFor({ state: "detached", timeout: 4500 });
     await page.waitForTimeout(400);
     const jouees = await vues(page);
@@ -129,6 +130,14 @@ essai("chez quelqu'un qui partage son profil : la sienne, une fois, dès que sa 
     assert.deepEqual(await reste(page), RIEN);
     await page.close();
   }
+});
+
+essai("chez quelqu'un qui partage : une réponse qui tarde un peu ne la fait pas manquer", { sync: {} }, async ({ ouvrir, serveur }) => {
+  serveur.partager(AUTRE.login, { v: 1, skin: { look: "", fx: { arrive: "cristal", arriveSpeed: 200 } } });
+  serveur.retard = 450; // deux demandes à la suite : la liste, puis le profil
+  const page = await ouvrirAnime(ouvrir, `${PROFIL}/users/${AUTRE.login}`, true);
+  await couche(page).waitFor({ state: "detached", timeout: 4500 });
+  assert.deepEqual(await reste(page), RIEN);
 });
 
 essai("dans « Customize » : choisir la joue, « Play it again » la rejoue", { sync: {} }, async ({ ouvrir }) => {
