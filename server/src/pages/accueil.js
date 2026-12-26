@@ -1,6 +1,8 @@
 // La page d'accueil du site : présentation, téléchargement, vie privée. Ses textes sont dans src/langues/.
 import { flow, graph, lip, mark, signature, tile } from "../../marque.js";
 import { LANGS, NAMES, textsOf } from "../langues/index.js";
+import { STORE } from "../langues/liens.js";
+import { older } from "../store.js";
 import { safe } from "./gabarit.js";
 
 // Les styles à essayer sur la page (les captures sont dans public/img).
@@ -33,11 +35,14 @@ const stepsOf = (list, extras) => list.map(([title, text], i) => point(["one", "
 const board = ([label, title, words], i) => `<div class="tile" tabindex="0" aria-label="${safe(label)}">`
   + `<span class="grip" aria-hidden="true"></span><strong>${safe(title)}</strong>${BODIES[i](words)}</div>`;
 
-export function home(lang = "fr", version = "", site = "", numbers = {}) {
+export function home(lang = "fr", version = "", site = "", numbers = {}, store = "") {
   const t = textsOf(lang);
   const amount = (name) => (numbers[name] > 0 ? [safe(t[name][numbers[name] === 1 ? 0 : 1].replace("{n}", numbers[name].toLocaleString(lang)))] : []);
   const figures = [...amount("people"), ...amount("downloads")].join(" · ");
-  const ver = version ? ` · v${safe(version)}` : "";
+  // Le Store est en retard sur GitHub : la page propose les deux versions. Sinon, seulement le Store.
+  const late = older(store, version);
+  const latest = (text) => safe(text.replace("{v}", version));
+  const ver = version && !late ? ` · v${safe(version)}` : "";
   const picks = LOOKS.map((id, i) => `<label>${radio("look", id, i === 0)}<span>${safe(t.looks[id === "origine" ? "" : id])}</span></label>`).join("");
   const seeds = SEEDS.map((color, i) => {
     const name = safe(t.seeds[i]);
@@ -46,7 +51,9 @@ export function home(lang = "fr", version = "", site = "", numbers = {}) {
   const tiles = t.tiles.map(board).join("");
   const address = (url) => `<div class="address"><code>${url}</code><button type="button" data-done="${safe(t.copy[1])}">${safe(t.copy[0])}</button></div>`;
   const get = (href, text) => `<a class="get" href="${href}">${safe(text)}</a>`;
-  const steps = stepsOf(t.steps, [get("/download", t.download), address("chrome://extensions")]);
+  const steps = stepsOf(t.steps, [get(STORE, t.cta)]);
+  const stepsLatest = late && stepsOf(t.latest.steps, [get("/download", t.latest.download), address("chrome://extensions")]);
+  const choice = (value, name, number, text, checked) => `<label>${radio("version", value, checked)}<span><b>${safe(name)}</b><strong>v${safe(number)}</strong><small>${safe(text)}</small></span></label>`;
   const stepsFirefox = stepsOf(t.stepsFirefox, [get("/download/firefox", t.ctaFirefox), address("about:debugging#/runtime/this-firefox")]);
   const more = t.more.map(([title, text], i) => point(["sync", "projects", "play", "update"][i], title, text)).join("");
   const privacy = t.privacy.map(([dt, dd]) => `<div><dt>${safe(dt)}</dt><dd>${safe(dd)}</dd></div>`).join("");
@@ -92,7 +99,11 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
     <div class="words">
       <h1>${safe(t.heroTitle)}</h1>
       <p class="lead">${safe(t.lead)}</p>
-      <a class="get" href="/download" data-firefox="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
+      <div class="gets">
+        <a class="get" href="${STORE}" data-firefox="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
+        ${late ? `<a class="get second" href="#install">${latest(t.latest.get)}</a>` : ""}
+      </div>
+      ${late ? `<p class="fine wait">${latest(t.latest.wait)}</p>` : ""}
       ${figures && `<p class="fine count">${figures}</p>`}
       <p class="fine">${safe(t.fine)}${ver}</p>
       <p class="fine warn" data-phone="${safe(t.warnPhone)}" data-other="${safe(t.warnOther)}"></p>
@@ -165,8 +176,19 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
         <label><input type="radio" name="browser" value="firefox"><span>Firefox</span></label>
       </fieldset>
       <div class="for-chrome">
-        <ol class="steps">${steps}</ol>
-        <p class="note">${t.installNote}</p>
+        ${late ? `<fieldset class="versions">
+          <legend>${safe(t.latest.legend)}</legend>
+          ${choice("store", "Chrome Web Store", store, t.latest.store, true)}
+          ${choice("latest", t.latest.fresh[0], version, t.latest.fresh[1], false)}
+        </fieldset>` : ""}
+        <div class="from-store">
+          <ol class="steps">${steps}</ol>
+          <p class="note">${safe(t.installNote)}${late ? ` ${latest(t.latest.wait)}` : ""}</p>
+        </div>
+        ${late ? `<div class="from-github">
+          <ol class="steps">${stepsLatest}</ol>
+          <p class="note">${t.latest.note}</p>
+        </div>` : ""}
       </div>
       <div class="for-firefox">
         <ol class="steps">${stepsFirefox}</ol>

@@ -39,7 +39,7 @@ export const call = (port, method, path, { headers = {}, body } = {}) => new Pro
       let answer = "";
       for await (const part of response) answer += part;
       const isJson = /json/.test(response.headers["content-type"]);
-      done({ status: response.statusCode, headers: response.headers, body: isJson ? JSON.parse(answer) : answer });
+      done({ status: response.statusCode, headers: response.headers, body: isJson && answer ? JSON.parse(answer) : answer });
     });
   request.on("error", fail);
   request.end(text);
@@ -51,7 +51,7 @@ export async function bench(t, more = {}) {
   const far = await fake42();
   const port = await freePort();
   const env = {
-    PATH: process.env.PATH, NODE_NO_WARNINGS: "1", CLIENT_ID: "id", CLIENT_SECRET: "secret", GITHUB_REPO: "OWNER/REPO",
+    PATH: process.env.PATH, NODE_NO_WARNINGS: "1", CLIENT_ID: "id", CLIENT_SECRET: "secret", GITHUB_REPO: "OWNER/REPO", STORE_API: `http://${HOST}:${far.port}/store`,
     API_42: `http://${HOST}:${far.port}`, PORT: String(port), PUBLIC_URL: `http://localhost:${port}`, DATA: join(folder, "42beauty.db"), ...more,
   };
   let child = null;

@@ -1,5 +1,5 @@
 // Portugais : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: a intra 42, do seu jeito",
@@ -9,7 +9,7 @@ export default {
   lead: "Um design moderno, 42 estilos completos, cartões que você move e clusters enfim legíveis. Sem perder nada da sua intra.",
   seeds: ["Turquesa", "Azul", "Verde", "Rosa", "Vermelho", "Laranja", "Neutro"],
   seedLegend: "Escolha a sua cor e o site inteiro acompanha. A extensão também.",
-  cta: "Baixar a extensão",
+  cta: "Adicionar ao Chrome",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Grátis e de código aberto",
   people: ["{n} pessoa usa o Intra Refresh", "{n} pessoas usam o Intra Refresh"],
   downloads: ["{n} download", "{n} downloads"],
@@ -40,24 +40,37 @@ export default {
     ["A sua página acompanha você", "Entre com a 42 e encontre a mesma página em todos os seus navegadores."],
     ["Projetos mais claros", "As informações úteis de um projeto aparecem direto na página dele."],
     ["E-learning, loja, FAQ", "Miniaturas nítidas, textos legíveis e etiquetas que não escondem mais as imagens."],
-    ["Avisos de atualização", "Um selo “NEW” aparece na extensão assim que sai uma versão."],
+    ["Sempre em dia", "Pela Chrome Web Store, as novas versões são instaladas sozinhas."],
   ],
   closing: "Renove a sua intra.",
   installTitle: "Instalada em um minuto.",
   browserLegend: "Seu navegador",
-  download: "Baixar (.zip)",
   copy: ["Copiar", "Copiado"],
   steps: [
-    ["Baixar", "Baixe a última versão da extensão e descompacte o arquivo numa pasta que você vá manter."],
-    ["Abrir as extensões", "Copie o endereço abaixo na barra do navegador e ative o “Modo do desenvolvedor”."],
-    ["Carregar a pasta", "Clique em “Carregar sem compactação”, escolha a pasta descompactada e recarregue a intra 42."],
+    ["Abrir a página da loja", "O Intra Refresh está na Chrome Web Store. Também funciona no Brave, Edge e Opera."],
+    ["Adicionar a extensão", "Clique em “Usar no Chrome” ou “Adicionar ao Chrome” e confirme. No Edge, permita antes as extensões de outras lojas, se ele pedir."],
+    ["Recarregar a intra", "Recarregue a intra 42: a sua página mudou. Um clique no ícone da extensão abre os ajustes."],
   ],
   stepsFirefox: [
     ["Baixar", "Baixe a versão para Firefox e deixe o arquivo .zip como está, sem descompactar. É preciso ter o Firefox 146 ou mais recente."],
     ["Abrir a página de testes", "Copie o endereço abaixo na barra de endereço do Firefox."],
     ["Carregar o arquivo", "Clique em “Carregar extensão temporária…”, escolha o arquivo .zip e recarregue a intra 42."],
   ],
-  installNote: `As atualizações são avisadas na própria extensão (selo “NEW”). No Linux / Chromium (computadores da 42), também há um <a href="/download/crx">pacote .crx que se atualiza sozinho</a> no <a href="${RELEASES}">GitHub Releases</a>.`,
+  installNote: "As atualizações são instaladas sozinhas.",
+  latest: {
+    get: "Obter a v{v} agora",
+    wait: "A v{v} chega à loja assim que o Google a aprovar.",
+    legend: "Sua versão",
+    store: "Um clique, e ela se atualiza sozinha.",
+    fresh: ["Última versão", "As novidades na hora, com instalação manual."],
+    download: "Baixar (.zip)",
+    steps: [
+      ["Baixar", "Baixe a última versão da extensão e descompacte o arquivo numa pasta que você vá manter."],
+      ["Abrir as extensões", "Copie o endereço abaixo na barra do navegador e ative o “Modo do desenvolvedor”."],
+      ["Carregar a pasta", "Clique em “Carregar sem compactação”, escolha a pasta descompactada e recarregue a intra 42."],
+    ],
+    note: `Esta versão não se atualiza sozinha: a extensão avisa (selo “NEW”). Mantenha só uma das duas versões no navegador. No Linux / Chromium (computadores da 42), o <a href="/download/crx">.crx</a> se atualiza sozinho: as etapas estão <a href="${GUIDE}">no GitHub</a>.`,
+  },
   installNoteFirefox: "O Firefox remove a extensão ao ser fechado, porque a Mozilla ainda não a assinou. É preciso então refazer a etapa 3. Entre com a 42 na extensão para recuperar os seus ajustes.",
   privacyTitle: "Sua conta, sua privacidade.",
   privacyLead: "Entrar com a 42 é totalmente opcional. Serve apenas para ter a sua página em todos os seus navegadores e, se você quiser, mostrar o seu estilo aos outros.",

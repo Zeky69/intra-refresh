@@ -12,11 +12,12 @@ import { stylePage } from "./pages/style.js";
 import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
 import { profileList, profileOf, publish, unpublish } from "./profiles.js";
 import { downloadRedirect, firefoxDownload, knownVersion, latestRelease } from "./releases.js";
+import { storeVersion } from "./store.js";
 import { staticAsset } from "./static.js";
 import { sync } from "./sync.js";
 
 const homePage = (lang, headers = {}) =>
-  page(200, home(lang, knownVersion() || VERSION, PUBLIC_URL, { people: people(), downloads: downloads() }), { "cache-control": "public, max-age=60", ...headers });
+  page(200, home(lang, knownVersion() || VERSION, PUBLIC_URL, { people: people(), downloads: downloads() }, storeVersion()), { "cache-control": "public, max-age=60", ...headers });
 
 // Un style partagé. Il est après « # » dans l'adresse : le navigateur ne l'envoie pas, le serveur ne sait donc pas quel style est ouvert.
 const sharedStyle = (lang, headers = {}) =>
@@ -57,8 +58,11 @@ const MINE = {
 
 export async function answer(request) {
   const url = new URL(request.url, "http://local");
-  const route = `${request.method} ${url.pathname}`;
-  const get = request.method === "GET";
+  // HEAD demande la même chose que GET, sans le contenu (Node ne l'envoie pas) : le Chrome Web Store et d'autres sites
+  // vérifient ainsi qu'un lien existe. Pas pour la connexion ni l'API, qui n'en ont pas besoin.
+  const method = request.method === "HEAD" && !/^\/(?:auth|api)\//.test(url.pathname) ? "GET" : request.method;
+  const route = `${method} ${url.pathname}`;
+  const get = method === "GET";
   const spoken = get && LANGS.find((lang) => url.pathname === `/${lang}`);
   // Le serveur n'écoute que la machine elle-même : cet en-tête vient forcément de Caddy.
   const ip = request.headers["x-real-ip"] ?? request.socket.remoteAddress;

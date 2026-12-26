@@ -2,6 +2,7 @@
 // Dans chaque fichier : seeds suit l'ordre turquoise, bleu, vert, rose, rouge, orange, neutre ;
 // tiles suit l'ordre milestones, amis, logtime, calendrier, agenda ; steps donne trois étapes [titre, texte].
 // people et downloads : le nombre de personnes et de téléchargements, au singulier puis au pluriel.
+// latest : quand le Store est en retard sur GitHub, le choix entre les deux versions ({v} : la plus récente).
 // style : la page d'un style partagé (pages/style.js).
 import { NAMES, TEXTS } from "../partage.js";
 import fr from "./fr.js";

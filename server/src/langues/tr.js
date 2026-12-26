@@ -1,5 +1,5 @@
 // Turc : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: 42 intrası, senin tarzınla",
@@ -9,7 +9,7 @@ export default {
   lead: "Modern bir tasarım, 42 eksiksiz stil, taşıyabildiğin kartlar ve sonunda okunabilen cluster haritaları. İntrandan hiçbir şey kaybetmeden.",
   seeds: ["Turkuaz", "Mavi", "Yeşil", "Pembe", "Kırmızı", "Turuncu", "Nötr"],
   seedLegend: "Rengini seç, tüm site sana uysun. Uzantı da.",
-  cta: "Uzantıyı indir",
+  cta: "Chrome’a ekle",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Ücretsiz ve açık kaynak",
   people: ["Intra Refresh’i {n} kişi kullanıyor", "Intra Refresh’i {n} kişi kullanıyor"],
   downloads: ["{n} indirme", "{n} indirme"],
@@ -40,24 +40,37 @@ export default {
     ["Sayfan seninle gelir", "42 ile giriş yap, tüm tarayıcılarında aynı sayfayı bul."],
     ["Daha net projeler", "Bir projenin işe yarar bilgileri doğrudan kendi sayfasında görünür."],
     ["E-öğrenme, mağaza, SSS", "Net küçük resimler, okunaklı metinler ve artık görselleri kapatmayan etiketler."],
-    ["Güncellemelerden haberdar", "Yeni bir sürüm çıkar çıkmaz uzantıda “NEW” rozeti belirir."],
+    ["Her zaman güncel", "Chrome Web Mağazası’ndan yüklediğinde yeni sürümler kendiliğinden kurulur."],
   ],
   closing: "İntranı tazele.",
   installTitle: "Bir dakikada yüklenir.",
   browserLegend: "Tarayıcın",
-  download: "İndir (.zip)",
   copy: ["Kopyala", "Kopyalandı"],
   steps: [
-    ["İndir", "Uzantının son sürümünü indir ve arşivi silmeyeceğin bir klasöre çıkar."],
-    ["Uzantıları aç", "Aşağıdaki adresi tarayıcının adres çubuğuna yapıştır ve “Geliştirici modu” seçeneğini aç."],
-    ["Klasörü yükle", "“Paketlenmemiş öğe yükle” düğmesine tıkla, çıkardığın klasörü seç ve 42 intrasını yenile."],
+    ["Mağaza sayfasını aç", "Intra Refresh, Chrome Web Mağazası’nda. Brave, Edge ve Opera’ya da yüklenir."],
+    ["Uzantıyı ekle", "“Chrome’a ekle” düğmesine tıkla ve onayla. Edge sorarsa önce diğer mağazalardan uzantılara izin ver."],
+    ["İntrayı yenile", "42 intrasını yenile: sayfan değişti. Uzantının simgesine tıklayınca ayarlar açılır."],
   ],
   stepsFirefox: [
     ["İndir", "Firefox sürümünü indir ve .zip dosyasını açmadan olduğu gibi bırak. Firefox 146 veya daha yenisi gerekir."],
     ["Test sayfasını aç", "Aşağıdaki adresi Firefox’un adres çubuğuna yapıştır."],
     ["Dosyayı yükle", "“Geçici eklenti yükle…” düğmesine tıkla, .zip dosyasını seç ve 42 intrasını yenile."],
   ],
-  installNote: `Güncellemeler doğrudan uzantıda gösterilir (“NEW” rozeti). Linux / Chromium (42 bilgisayarları) için <a href="${RELEASES}">GitHub Releases</a> üzerinde <a href="/download/crx">kendini güncelleyen bir .crx paketi</a> de var.`,
+  installNote: "Güncellemeler kendiliğinden kurulur.",
+  latest: {
+    get: "v{v} sürümünü şimdi al",
+    wait: "v{v}, Google onayladığında mağazaya gelecek.",
+    legend: "Sürümün",
+    store: "Tek tık, sonra kendini günceller.",
+    fresh: ["En son sürüm", "Yenilikler hemen, elle kurulumla."],
+    download: "İndir (.zip)",
+    steps: [
+      ["İndir", "Uzantının son sürümünü indir ve arşivi silmeyeceğin bir klasöre çıkar."],
+      ["Uzantıları aç", "Aşağıdaki adresi tarayıcının adres çubuğuna yapıştır ve “Geliştirici modu” seçeneğini aç."],
+      ["Klasörü yükle", "“Paketlenmemiş öğe yükle” düğmesine tıkla, çıkardığın klasörü seç ve 42 intrasını yenile."],
+    ],
+    note: `Bu sürüm kendini güncellemez: uzantı sana haber verir (“NEW” rozeti). Tarayıcında iki sürümden yalnızca birini tut. Linux / Chromium (42 bilgisayarları) için <a href="/download/crx">.crx paketi</a> kendini günceller: adımlar <a href="${GUIDE}">GitHub’da</a>.`,
+  },
   installNoteFirefox: "Mozilla henüz imzalamadığı için Firefox kapanırken uzantıyı kaldırır. O zaman 3. adımı yeniden yapman gerekir. Ayarlarını geri almak için uzantıda 42 ile giriş yap.",
   privacyTitle: "Senin hesabın, senin gizliliğin.",
   privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Yalnızca sayfanı tüm tarayıcılarında bulmana ve istersen stilini başkalarına göstermene yarar.",

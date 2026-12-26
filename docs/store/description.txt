@@ -1,0 +1,34 @@
+Make the 42 intra yours.
+
+Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
+
+42 STYLES, ONE CLICK
+Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
+
+A PROFILE NOBODY ELSE HAS
+• 3D frames around your picture: black hole, liquid metal, blaze, crystal, reactor
+• Living banners: planets, a volcano, mountains, an arcade game…
+• Name effects: gold, chrome, ice, fire, neon
+• Your own banner and profile picture
+• Stickers, drawings, moving backgrounds and pointers
+
+A PAGE YOU BUILD YOURSELF
+Click a card to change it, drag it to move it, pull its edges to resize it. Add milestones, projects, logtime, skills, notes, tasks, countdowns, quick links or friends.
+
+EASIER TO USE, EVERY DAY
+• Clusters you can read at a glance
+• A redrawn Holy Graph, with search and filters
+• Project details right on the intra
+• Quick search with ⌘K or Ctrl+K
+
+YOUR PAGE FOLLOWS YOU (OPTIONAL)
+Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use Intra Refresh.
+
+PRIVACY
+• No ads, no third-party tracking
+• Your password and 42 access token are never stored
+• Sharing is off until you turn it on. Notes, tasks and friends are never shared
+• "Erase everything" deletes your account and its data from the server
+
+Free and open source: https://github.com/Zeky69/intra-refresh
+Unofficial extension, made by a student. Not affiliated with 42.

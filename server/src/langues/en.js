@@ -1,5 +1,5 @@
 // Anglais : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: 42 Intra, your way",
@@ -9,7 +9,7 @@ export default {
   lead: "A clean modern look, 42 full styles, cards you can move, and clusters you can finally read. Without losing anything from the intra.",
   seeds: ["Teal", "Blue", "Green", "Pink", "Red", "Orange", "Neutral"],
   seedLegend: "Pick your colour and the whole site follows. So does the extension.",
-  cta: "Download extension",
+  cta: "Add to Chrome",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Free & open source",
   people: ["{n} person uses Intra Refresh", "{n} people use Intra Refresh"],
   downloads: ["{n} download", "{n} downloads"],
@@ -40,24 +40,37 @@ export default {
     ["Your page follows you", "Sign in with 42 and get the same page in every browser."],
     ["Clearer projects", "The useful facts about a project show right on its page."],
     ["E-learning, shop, FAQ", "Sharp thumbnails, readable text, and labels that no longer hide the pictures."],
-    ["Told about updates", "A “NEW” badge shows on the extension as soon as a version is out."],
+    ["Always up to date", "From the Chrome Web Store, new versions install by themselves."],
   ],
   closing: "Refresh your intra.",
   installTitle: "Installed in one minute.",
   browserLegend: "Your browser",
-  download: "Download (.zip)",
   copy: ["Copy", "Copied"],
   steps: [
-    ["Download", "Download the latest archive and unzip it into a folder you keep."],
-    ["Open extensions", "Paste the address below into your browser bar and enable “Developer mode”."],
-    ["Load unpacked", "Click “Load unpacked”, pick the unzipped folder, and reload the 42 Intra."],
+    ["Open the store page", "Intra Refresh is on the Chrome Web Store. It also installs in Brave, Edge and Opera."],
+    ["Add the extension", "Click “Add to Chrome” and confirm. On Edge, first allow extensions from other stores if it asks."],
+    ["Reload the intra", "Reload the 42 Intra: your page has changed. Click the extension's icon to open its settings."],
   ],
   stepsFirefox: [
     ["Download", "Get the Firefox version and keep the .zip file as it is, without unzipping it. You need Firefox 146 or newer."],
     ["Open the testing page", "Paste the address below into the Firefox address bar."],
     ["Load the file", "Click “Load Temporary Add-on…”, pick the .zip file, and reload the 42 Intra."],
   ],
-  installNote: `Updates are highlighted directly on the extension (“NEW” badge). On Linux / Chromium (42 campus), an auto-updating <a href="/download/crx">.crx package</a> is also available on <a href="${RELEASES}">GitHub Releases</a>.`,
+  installNote: "Updates install by themselves.",
+  latest: {
+    get: "Get v{v} now",
+    wait: "v{v} reaches the Store as soon as Google approves it.",
+    legend: "Your version",
+    store: "One click, and it updates by itself.",
+    fresh: ["Latest version", "The newest features right away, installed by hand."],
+    download: "Download (.zip)",
+    steps: [
+      ["Download", "Download the latest archive and unzip it into a folder you keep."],
+      ["Open extensions", "Paste the address below into your browser bar and enable “Developer mode”."],
+      ["Load unpacked", "Click “Load unpacked”, pick the unzipped folder, and reload the 42 Intra."],
+    ],
+    note: `This version does not update by itself: the extension tells you (“NEW” badge). Keep only one of the two versions in your browser. On Linux / Chromium (42 campus), the <a href="/download/crx">.crx package</a> updates by itself: the steps are <a href="${GUIDE}">on GitHub</a>.`,
+  },
   installNoteFirefox: "Firefox removes the extension when you close it, because Mozilla has not signed it yet. You then need to do step 3 again. Sign in with 42 in the extension to get your settings back.",
   privacyTitle: "Your account, your privacy.",
   privacyLead: "Signing in with 42 is completely optional. It keeps your Intra Refresh page the same in every browser, and lets others see your profile the way you styled it.",

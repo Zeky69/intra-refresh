@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip"><img src="docs/assets/btn-download-zip.svg" alt="Télécharger pour Chrome, Brave, Edge et Opera (.zip)" height="68"></a>
+  <a href="https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl"><img src="docs/assets/btn-chrome-web-store.svg" alt="Ajouter à Chrome, Brave, Edge ou Opera depuis le Chrome Web Store" height="68"></a>
   &nbsp;
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip"><img src="docs/assets/btn-download-firefox.svg" alt="Télécharger pour Firefox (.zip)" height="68"></a>
 </p>
@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Un badge <code>MAJ</code> te prévient dès qu'une version sort.</td>
+    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Depuis le Chrome Web Store, les mises à jour se font toutes seules.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
@@ -106,12 +106,25 @@ Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) 
 
 ### Chrome, Brave, Edge, Opera
 
-1. Clique sur **Télécharger l'extension** en haut de cette page et dézippe l'archive dans un dossier fixe.
+1. Ouvre [Intra Refresh sur le Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
+2. Clique sur **Ajouter à Chrome** et confirme. Sur Edge, autorise d'abord les extensions d'autres magasins s'il te le demande.
+3. Recharge l'intra.
+
+Les mises à jour se font toutes seules.
+
+> **Tu avais la version `.zip` ?** Connecte-toi avec 42 dans l'extension, ou sauvegarde tes réglages dans un fichier. Installe ensuite la version du Store, puis supprime l'ancienne dans `chrome://extensions` : les deux ne doivent pas tourner ensemble.
+
+<details>
+<summary>Installer sans le Chrome Web Store (.zip)</summary>
+
+1. Télécharge [intra-refresh.zip](https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip) et dézippe l'archive dans un dossier fixe.
 2. Ouvre `chrome://extensions` *(ou `brave://extensions`, `edge://extensions`, `opera://extensions`)*.
 3. Active le **Mode développeur** en haut à droite.
 4. Clique sur **Charger l'extension non empaquetée** et sélectionne le dossier dézippé.
 
-> **Mise à jour :** dès qu'une nouvelle version est publiée, un badge `MAJ` apparaît sur l'icône de l'extension. Télécharge le nouveau `.zip` depuis la popup, remplace les fichiers du dossier puis clique sur l'icône de rechargement dans `chrome://extensions`.
+Dès qu'une nouvelle version est publiée, un badge `MAJ` apparaît sur l'icône de l'extension. Télécharge le nouveau `.zip` depuis la popup, remplace les fichiers du dossier puis clique sur l'icône de rechargement dans `chrome://extensions`.
+
+</details>
 
 ### Firefox
 

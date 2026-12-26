@@ -83,6 +83,8 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 - **Personnes** : les comptes connectés avec 42, un par personne. « Tout effacer » en retire un.
 - **Téléchargements** : le total de GitHub pour tous les `.zip` et `.crx` de toutes les versions, relu toutes les heures. Il compte aussi quelqu'un qui télécharge deux fois, et les mises à jour automatiques du `.crx`.
 
+**La version du Chrome Web Store** est relue toutes les dix minutes, à l'adresse où Chrome cherche ses mises à jour ([server/src/store.js](../server/src/store.js)). Si elle est plus ancienne que la dernière release GitHub, le site propose les deux. Sinon, seulement le Store. Rien à faire à la main.
+
 ## Tester
 
 ```sh

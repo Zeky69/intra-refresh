@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash, randomBytes } from "node:crypto";
 import { createServer } from "node:http";
 import { test } from "node:test";
 import { bench } from "./banc.mjs";
@@ -84,4 +85,37 @@ test("un arrêt demandé se termine proprement", async (t) => {
   const b = await bench(t);
   await b.start();
   assert.equal(await b.stop("SIGINT"), 0);
+});
+
+test("HEAD répond comme GET sur le site, sans contenu, et n'ouvre ni l'API ni la connexion", async (t) => {
+  const b = await bench(t);
+  await b.start();
+  const langue = { "accept-language": "en" };
+  for (const [path, status] of [["/", 302], ["/en", 200], ["/fr", 200], ["/style", 200], ["/site.css", 200], ["/rien", 404], ["/api/profiles", 404], [`/auth/start?c=${"a".repeat(43)}`, 404]]) {
+    const response = await b.call("HEAD", path, { headers: langue });
+    assert.equal(response.status, status, path);
+    assert.ok(!response.body, path);
+  }
+});
+
+test("l'ancienne adresse marche encore : connexion, synchro et profils des versions 2.6 à 2.8", async (t) => {
+  const b = await bench(t, { PUBLIC_URL: "https://42intra.codeky.fr" });
+  await b.start();
+  const host = "42beauty.codeky.fr";
+  const old = (method, path, { headers, ...rest } = {}) => b.call(method, path, { headers: { host, ...headers }, ...rest });
+  assert.equal((await old("GET", "/en")).headers.location, "https://42intra.codeky.fr/en", "le site mène au nouveau");
+  const verifier = randomBytes(32).toString("base64url");
+  const started = await old("GET", `/auth/start?c=${createHash("sha256").update(verifier).digest("base64url")}`);
+  const to = new URL(started.headers.location).searchParams;
+  assert.equal(to.get("redirect_uri"), `https://${host}/auth/callback`, "42 renvoie là où l'ancienne extension attend");
+  const state = to.get("state");
+  const page = await old("GET", `/auth/callback?state=${state}&code=7.alice`, { headers: { cookie: `state=${state}` } });
+  assert.equal(page.status, 200);
+  const { body } = await old("POST", "/api/claim", { body: { code: page.body.match(/data-code="([^"]+)"/)[1], verifier } });
+  const headers = { authorization: `Bearer ${body.token}` };
+  const synced = await old("POST", "/api/sync", { headers, body: { since: 0, changes: { look: "verre", "board-home": null, boardNotes: { a: "lait" } } } });
+  assert.equal(synced.status, 200);
+  assert.equal(synced.body.login, "alice");
+  assert.equal((await old("PUT", "/api/profile", { headers, body: { items: null, skin: { look: "verre" } } })).status, 200);
+  assert.ok((await old("GET", "/api/profiles")).body.alice);
 });

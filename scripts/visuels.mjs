@@ -51,10 +51,11 @@ const button = (file, width, title, sub, icon, main) => {
 };
 button("btn-download-zip", 300, "Télécharger l'extension", "Chrome, Brave, Edge, Opera (.zip)", DOWN, true);
 button("btn-download-firefox", 294, "Télécharger pour Firefox", "Firefox 146 ou plus récent (.zip)", DOWN, true);
-button("btn-chrome-web-store", 226, "Ajouter à Chrome", "Chrome Web Store", DOWN, true);
+button("btn-chrome-web-store", 300, "Ajouter à Chrome", "Aussi pour Brave, Edge et Opera", DOWN, true);
 button("btn-download-crx", 276, "Paquet auto-MAJ (.crx)", "Linux / Chromium (postes 42)", "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10", false);
 button("btn-releases", 256, "Toutes les versions", "Notes de version et archives", "M4 5h16M4 12h16M4 19h10", false);
 // Les mêmes pour README.en.md.
+button("btn-chrome-web-store-en", 300, "Add to Chrome", "Also for Brave, Edge and Opera", DOWN, true);
 button("btn-download-zip-en", 300, "Download the extension", "Chrome, Brave, Edge, Opera (.zip)", DOWN, true);
 button("btn-download-firefox-en", 294, "Download for Firefox", "Firefox 146 or newer (.zip)", DOWN, true);
 button("btn-download-crx-en", 276, "Auto-updating (.crx)", "Linux / Chromium (42 campus)", "M12 2 3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10", false);

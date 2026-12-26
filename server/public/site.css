@@ -80,6 +80,9 @@ legend { padding: 0; }
 .get { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 32px; border-radius: 60px; background: #fff; color: var(--n0); font-size: 18px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; box-shadow: 0 0 0 0 var(--n3), 0 0 0 0 var(--n2); transition: box-shadow .25s cubic-bezier(.2, .8, .2, 1); }
 .get:hover, .get:focus-visible { box-shadow: 0 0 0 9px var(--n3), 0 0 0 18px var(--n2); outline: 0; }
 .get:active { box-shadow: 0 0 0 5px var(--n3), 0 0 0 9px var(--n2); }
+.gets { display: flex; flex-wrap: wrap; gap: 14px; }
+.get.second { background: none; color: #fff; box-shadow: inset 0 0 0 2px var(--n3); }
+.get.second:hover, .get.second:focus-visible { box-shadow: inset 0 0 0 2px var(--n3), 0 0 0 9px var(--n2), 0 0 0 18px var(--n1); }
 
 /* ---------- Accueil ---------- */
 .hero { position: relative; display: flex; flex-direction: column; min-height: min(980px, 100svh); overflow: clip; }
@@ -113,7 +116,7 @@ header nav a:hover, footer a:hover { text-decoration: underline; }
 .seeds legend { margin-bottom: 8px; font-size: 16px; }
 .seeds label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; margin-left: -6px; cursor: pointer; }
 .seeds label + label { margin-left: 0; }
-.seeds input, .pick input, .browsers input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seeds input, .pick input, .browsers input, .versions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .seeds span { width: 26px; height: 26px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px var(--n0); transition: box-shadow .2s; }
 .seeds label:hover span { box-shadow: 0 0 0 3px var(--n0), 0 0 0 5px rgb(255 255 255 / .5); }
 .seeds input:checked + span { box-shadow: 0 0 0 4px var(--n0), 0 0 0 7px #fff; }
@@ -138,7 +141,7 @@ section { position: relative; }
 .stage h2 { font-family: var(--title); font-weight: var(--weight); letter-spacing: var(--track); }
 .pick { display: flex; flex-wrap: wrap; gap: 2px 0; margin-top: 14px; }
 .pick legend { max-width: 60ch; margin-bottom: 22px; color: var(--soft); font-size: 18px; }
-.pick label, .browsers label { position: relative; cursor: pointer; }
+.pick label, .browsers label, .versions label { position: relative; cursor: pointer; }
 .pick span { display: block; padding: 10px 14px; border-radius: min(var(--r), 22px); color: var(--soft); font-size: 16px; font-weight: 600; transition: color .15s; }
 .pick label:first-of-type { margin-left: -4px; }
 .pick label:hover span { color: var(--ink); }
@@ -219,7 +222,21 @@ section { position: relative; }
 .browsers input:focus-visible + span { outline: 3px solid var(--n2); outline-offset: 2px; }
 .for-firefox, .browsers:has([value="firefox"]:checked) ~ .for-chrome { display: none; }
 .browsers:has([value="firefox"]:checked) ~ .for-firefox { display: block; }
+/* Le Store est en retard : deux versions au choix, la choisie s'entoure des anneaux du 42. */
+.versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 860px; margin-top: 44px; }
+.versions legend { position: absolute; clip-path: inset(50%); }
+.versions span { display: flex; flex-direction: column; height: 100%; padding: 24px 28px 26px; border-radius: 28px; background: #fff; color: var(--n0); cursor: pointer; transition: box-shadow .25s cubic-bezier(.2, .8, .2, 1), background-color .2s, color .2s; }
+.versions b { font-size: 16px; font-weight: 650; }
+.versions strong { margin-top: 6px; font-size: 44px; font-weight: 700; letter-spacing: -.04em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.versions small { margin-top: 10px; color: var(--deep); font-size: 16px; }
+.versions label:hover span { box-shadow: 0 0 0 5px color-mix(in oklab, var(--n3) 45%, var(--pale)); }
+.versions input:checked + span { background: var(--n0); color: #fff; box-shadow: 0 0 0 7px var(--n2), 0 0 0 14px var(--n3); }
+.versions input:checked + span small { color: var(--mist); }
+.versions input:focus-visible + span { outline: 3px solid var(--n0); outline-offset: 18px; }
+.from-github, .versions:has([value="latest"]:checked) ~ .from-store { display: none; }
+.versions:has([value="latest"]:checked) ~ .from-github { display: block; }
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 44px; }
+.versions ~ div .steps { margin-top: 64px; }
 .steps .picto { width: 132px; }
 .steps h3 { margin-top: 24px; font-size: 26px; letter-spacing: -.025em; }
 .steps p { margin-top: 8px; color: var(--deep); }
@@ -299,6 +316,7 @@ footer a { text-decoration: none; }
   .more { grid-template-columns: minmax(0, 1fr); }
   .map { width: calc(100% - 20px); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
   .steps li { flex-direction: column; gap: 18px; }
+  .versions { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-inline: 14px; }
   .graph text { font-size: 28px; }
   .board { grid-auto-rows: 70px; gap: 10px; }
   .tile { padding: 15px; border-radius: 20px; }

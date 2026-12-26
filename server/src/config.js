@@ -20,6 +20,7 @@ export const {
   GITHUB_REPO = REPO,
   GITHUB_TOKEN = "",
   GITHUB_API = "https://api.github.com",
+  STORE_API = "https://clients2.google.com/service/update2/crx",
   SUPABASE_URL = "",
   SUPABASE_SECRET_KEY = "",
 } = process.env;

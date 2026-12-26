@@ -1,5 +1,5 @@
 // Français : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh : l'intra 42, à ta façon",
@@ -9,7 +9,7 @@ export default {
   lead: "Un design moderne, 42 styles complets, des cartes à déplacer et des clusters enfin lisibles. Sans rien perdre de ton intra.",
   seeds: ["Turquoise", "Bleu", "Vert", "Rose", "Rouge", "Orange", "Neutre"],
   seedLegend: "Prends ta couleur, tout le site suit. Dans l'extension aussi.",
-  cta: "Télécharger l'extension",
+  cta: "Ajouter à Chrome",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratuit & open source",
   people: ["{n} personne utilise Intra Refresh", "{n} personnes utilisent Intra Refresh"],
   downloads: ["{n} téléchargement", "{n} téléchargements"],
@@ -40,24 +40,37 @@ export default {
     ["Ta page te suit", "Connecte-toi avec 42 et retrouve la même page sur tous tes navigateurs."],
     ["Des projets plus clairs", "Les infos utiles d'un projet s'affichent directement sur sa page."],
     ["E-learning, boutique, FAQ", "Des vignettes nettes, des textes lisibles et des étiquettes qui ne cachent plus les images."],
-    ["Prévenu des mises à jour", "Un badge « MAJ » apparaît sur l'extension dès qu'une version sort."],
+    ["Toujours à jour", "Depuis le Chrome Web Store, les nouvelles versions s'installent toutes seules."],
   ],
   closing: "Rafraîchis ton intra.",
   installTitle: "Installé en une minute.",
   browserLegend: "Ton navigateur",
-  download: "Télécharger (.zip)",
   copy: ["Copier", "Copié"],
   steps: [
-    ["Télécharger", "Récupère la dernière version de l'extension et dézippe l'archive dans un dossier fixe."],
-    ["Ouvrir les extensions", "Copie l'adresse ci-dessous dans la barre d'adresse de ton navigateur, puis active le « Mode développeur »."],
-    ["Charger le dossier", "Clique sur « Charger l'extension non empaquetée », sélectionne le dossier dézippé et recharge l'intra 42."],
+    ["Ouvrir la fiche", "Intra Refresh est sur le Chrome Web Store. Il s'installe aussi dans Brave, Edge et Opera."],
+    ["Ajouter l'extension", "Clique sur « Ajouter à Chrome » et confirme. Sur Edge, autorise d'abord les extensions d'autres magasins s'il te le demande."],
+    ["Recharger l'intra", "Recharge l'intra 42 : ta page a changé. Un clic sur l'icône de l'extension ouvre les réglages."],
   ],
   stepsFirefox: [
     ["Télécharger", "Récupère la version Firefox et garde le fichier .zip tel quel, sans le dézipper. Il faut Firefox 146 ou plus récent."],
     ["Ouvrir la page de test", "Copie l'adresse ci-dessous dans la barre d'adresse de Firefox."],
     ["Charger le fichier", "Clique sur « Charger un module complémentaire temporaire… », choisis le fichier .zip et recharge l'intra 42."],
   ],
-  installNote: `Les mises à jour sont signalées directement dans l'extension (badge « MAJ »). Sur Linux / Chromium (postes 42), le paquet <a href="/download/crx">.crx auto-mis à jour</a> est aussi disponible sur <a href="${RELEASES}">GitHub Releases</a>.`,
+  installNote: "Les mises à jour se font toutes seules.",
+  latest: {
+    get: "Avoir la v{v} maintenant",
+    wait: "La v{v} arrivera sur le Store dès que Google l'aura validée.",
+    legend: "Ta version",
+    store: "Un clic, et elle se met à jour toute seule.",
+    fresh: ["Dernière version", "Les nouveautés tout de suite, à installer à la main."],
+    download: "Télécharger (.zip)",
+    steps: [
+      ["Télécharger", "Récupère la dernière version de l'extension et dézippe l'archive dans un dossier fixe."],
+      ["Ouvrir les extensions", "Copie l'adresse ci-dessous dans la barre d'adresse de ton navigateur, puis active le « Mode développeur »."],
+      ["Charger le dossier", "Clique sur « Charger l'extension non empaquetée », sélectionne le dossier dézippé et recharge l'intra 42."],
+    ],
+    note: `Cette version ne se met pas à jour toute seule : l'extension te prévient (badge « MAJ »). Garde une seule des deux versions dans ton navigateur. Sur Linux / Chromium (postes 42), le <a href="/download/crx">.crx</a> se met à jour tout seul : les étapes sont <a href="${GUIDE}">sur GitHub</a>.`,
+  },
   installNoteFirefox: "Firefox retire l'extension quand tu le fermes, car Mozilla ne l'a pas encore signée. Il faut alors refaire l'étape 3. Connecte-toi avec 42 dans l'extension pour retrouver tes réglages.",
   privacyTitle: "Ton compte, ta vie privée.",
   privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert uniquement à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres.",

@@ -17,7 +17,7 @@
 </p>
 
 <p>
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip"><img src="docs/assets/btn-download-zip-en.svg" alt="Download for Chrome, Brave, Edge and Opera (.zip)" height="68"></a>
+  <a href="https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl"><img src="docs/assets/btn-chrome-web-store-en.svg" alt="Add to Chrome, Brave, Edge or Opera from the Chrome Web Store" height="68"></a>
   &nbsp;
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip"><img src="docs/assets/btn-download-firefox-en.svg" alt="Download for Firefox (.zip)" height="68"></a>
 </p>
@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and, if you like, show your style to others. Your notes, tasks and friends always stay private. A <code>NEW</code> badge tells you as soon as a version is out.</td>
+    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and, if you like, show your style to others. Your notes, tasks and friends always stay private. From the Chrome Web Store, updates install by themselves.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
@@ -108,12 +108,25 @@ Pick your browser: [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) · [Fi
 
 ### Chrome, Brave, Edge, Opera
 
-1. Click **Download the extension** at the top of this page and unzip the archive into a folder you keep.
+1. Open [Intra Refresh on the Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
+2. Click **Add to Chrome** and confirm. On Edge, first allow extensions from other stores if it asks.
+3. Reload the intra.
+
+Updates install by themselves.
+
+> **Did you have the `.zip` version?** Sign in with 42 in the extension, or save your settings to a file. Then install the store version and remove the old one in `chrome://extensions`: the two should not run together.
+
+<details>
+<summary>Install without the Chrome Web Store (.zip)</summary>
+
+1. Download [intra-refresh.zip](https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.zip) and unzip the archive into a folder you keep.
 2. Open `chrome://extensions` *(or `brave://extensions`, `edge://extensions`, `opera://extensions`)*.
 3. Turn on **Developer mode** in the top right corner.
 4. Click **Load unpacked** and select the unzipped folder.
 
-> **Updates:** as soon as a new version is published, a `NEW` badge appears on the extension's icon. Download the new `.zip` from the popup, replace the files in the folder, then click the reload icon in `chrome://extensions`.
+As soon as a new version is published, a `NEW` badge appears on the extension's icon. Download the new `.zip` from the popup, replace the files in the folder, then click the reload icon in `chrome://extensions`.
+
+</details>
 
 ### Firefox
 

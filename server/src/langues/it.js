@@ -1,5 +1,5 @@
 // Italien : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: l'intra 42, a modo tuo",
@@ -9,7 +9,7 @@ export default {
   lead: "Un design moderno, 42 stili completi, card da spostare e cluster finalmente leggibili. Senza perdere nulla della tua intra.",
   seeds: ["Turchese", "Blu", "Verde", "Rosa", "Rosso", "Arancione", "Neutro"],
   seedLegend: "Scegli il tuo colore e tutto il sito ti segue. Anche l'estensione.",
-  cta: "Scarica l'estensione",
+  cta: "Aggiungi a Chrome",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratis e open source",
   people: ["{n} persona usa Intra Refresh", "{n} persone usano Intra Refresh"],
   downloads: ["{n} download", "{n} download"],
@@ -40,24 +40,37 @@ export default {
     ["La tua pagina ti segue", "Accedi con 42 e ritrova la stessa pagina in tutti i tuoi browser."],
     ["Progetti più chiari", "Le informazioni utili di un progetto appaiono direttamente nella sua pagina."],
     ["E-learning, negozio, FAQ", "Miniature nitide, testi leggibili ed etichette che non coprono più le immagini."],
-    ["Avvisi di aggiornamento", "Un badge «NEW» appare sull'estensione appena esce una versione."],
+    ["Sempre aggiornata", "Dal Chrome Web Store, le nuove versioni si installano da sole."],
   ],
   closing: "Rinfresca la tua intra.",
   installTitle: "Installata in un minuto.",
   browserLegend: "Il tuo browser",
-  download: "Scarica (.zip)",
   copy: ["Copia", "Copiato"],
   steps: [
-    ["Scarica", "Scarica l'ultima versione dell'estensione e decomprimi l'archivio in una cartella da conservare."],
-    ["Apri le estensioni", "Copia l'indirizzo qui sotto nella barra del browser e attiva la «Modalità sviluppatore»."],
-    ["Carica la cartella", "Clicca su «Carica estensione non pacchettizzata», scegli la cartella decompressa e ricarica l'intra 42."],
+    ["Apri la scheda", "Intra Refresh è sul Chrome Web Store. Si installa anche in Brave, Edge e Opera."],
+    ["Aggiungi l'estensione", "Clicca su «Aggiungi» e conferma. Su Edge, se te lo chiede, consenti prima le estensioni di altri store."],
+    ["Ricarica l'intra", "Ricarica l'intra 42: la tua pagina è cambiata. Un clic sull'icona dell'estensione apre le impostazioni."],
   ],
   stepsFirefox: [
     ["Scarica", "Scarica la versione per Firefox e lascia il file .zip così com'è, senza decomprimerlo. Serve Firefox 146 o più recente."],
     ["Apri la pagina di test", "Copia l'indirizzo qui sotto nella barra degli indirizzi di Firefox."],
     ["Carica il file", "Clicca su «Carica componente aggiuntivo temporaneo…», scegli il file .zip e ricarica l'intra 42."],
   ],
-  installNote: `Gli aggiornamenti sono segnalati direttamente sull'estensione (badge «NEW»). Su Linux / Chromium (postazioni 42) è disponibile anche un <a href="/download/crx">pacchetto .crx che si aggiorna da solo</a> su <a href="${RELEASES}">GitHub Releases</a>.`,
+  installNote: "Gli aggiornamenti si installano da soli.",
+  latest: {
+    get: "Prendi subito la v{v}",
+    wait: "La v{v} arriverà sullo store appena Google la approva.",
+    legend: "La tua versione",
+    store: "Un clic, e si aggiorna da sola.",
+    fresh: ["Ultima versione", "Le novità subito, da installare a mano."],
+    download: "Scarica (.zip)",
+    steps: [
+      ["Scarica", "Scarica l'ultima versione dell'estensione e decomprimi l'archivio in una cartella da conservare."],
+      ["Apri le estensioni", "Copia l'indirizzo qui sotto nella barra del browser e attiva la «Modalità sviluppatore»."],
+      ["Carica la cartella", "Clicca su «Carica estensione non pacchettizzata», scegli la cartella decompressa e ricarica l'intra 42."],
+    ],
+    note: `Questa versione non si aggiorna da sola: l'estensione ti avvisa (badge «NEW»). Tieni una sola delle due versioni nel browser. Su Linux / Chromium (postazioni 42), il <a href="/download/crx">.crx</a> si aggiorna da solo: i passaggi sono <a href="${GUIDE}">su GitHub</a>.`,
+  },
   installNoteFirefox: "Firefox rimuove l'estensione quando lo chiudi, perché Mozilla non l'ha ancora firmata. Bisogna quindi rifare il passaggio 3. Accedi con 42 nell'estensione per ritrovare le tue impostazioni.",
   privacyTitle: "Il tuo account, la tua privacy.",
   privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve solo a ritrovare la tua pagina in tutti i tuoi browser e, se vuoi, a mostrare il tuo stile agli altri.",

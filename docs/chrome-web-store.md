@@ -10,8 +10,7 @@ Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur
 2. Clique sur **Nouvel élément** et importe le fichier **`intra-refresh.zip`** généré par ta dernière release GitHub *(le script de release retire automatiquement `http://localhost:4242/*` pour passer la revue sans souci)*.
 3. Renseigne la fiche :
    - **Catégorie** : *Productivité* ou *Outils de développement*
-   - **Icône** : `icons/128.png`
-   - **Captures d'écran** : convertis quelques aperçus de `server/public/img/` en PNG `1280×800`
+   - **Images** et **description** : voir la section 3
    - **Politique de confidentialité** : `https://42intra.codeky.fr/`
 
 ### Justifications des permissions (à copier-coller dans l'onglet *Confidentialité*)
@@ -52,12 +51,66 @@ rm cws-sa.json
 
 ---
 
-## 3. Mettre le bouton « Ajouter à Chrome » dans le README
+## 3. Envoyer une version à la main
 
-Une fois l'extension approuvée, remplace le bouton principal dans [README.md](../README.md) par le bouton déjà prêt (`docs/assets/btn-chrome-web-store.svg`) pointant vers l'URL de ta fiche Chrome Web Store :
+La fiche : <https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl>
 
-```html
-<a href="https://chromewebstore.google.com/detail/intra-refresh/TON_ITEM_ID">
-  <img src="docs/assets/btn-chrome-web-store.svg" alt="Ajouter à Chrome" height="62">
-</a>
+1. Dans le [tableau de bord](https://chrome.google.com/webstore/devconsole), ouvre Intra Refresh, puis **Package → Upload New Package** et choisis `intra-refresh.zip`.
+2. Mets à jour **Store listing** et **Privacy practices** si quelque chose a changé.
+3. Clique sur **Submit for Review**. La version en ligne reste disponible pendant l'examen.
+
+### Description à copier (anglais)
+
+```text
+Make the 42 intra yours.
+
+Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
+
+42 STYLES, ONE CLICK
+Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
+
+A PROFILE NOBODY ELSE HAS
+• 3D frames around your picture: black hole, liquid metal, blaze, crystal, reactor
+• Living banners: planets, a volcano, mountains, an arcade game…
+• Name effects: gold, chrome, ice, fire, neon
+• Your own banner and profile picture
+• Stickers, drawings, moving backgrounds and pointers
+
+A PAGE YOU BUILD YOURSELF
+Click a card to change it, drag it to move it, pull its edges to resize it. Add milestones, projects, logtime, skills, notes, tasks, countdowns, quick links or friends.
+
+EASIER TO USE, EVERY DAY
+• Clusters you can read at a glance
+• A redrawn Holy Graph, with search and filters
+• Project details right on the intra
+• Quick search with ⌘K or Ctrl+K
+
+YOUR PAGE FOLLOWS YOU (OPTIONAL)
+Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use Intra Refresh.
+
+PRIVACY
+• No ads, no third-party tracking
+• Your password and 42 access token are never stored
+• Sharing is off until you turn it on. Notes, tasks and friends are never shared
+• "Erase everything" deletes your account and its data from the server
+
+Free and open source: https://github.com/Zeky69/intra-refresh
+Unofficial extension, made by a student. Not affiliated with 42.
 ```
+
+Le résumé court vient du paquet (`_locales/en/messages.json`), déjà en anglais.
+
+### Images à envoyer
+
+| Champ du tableau de bord | Fichier |
+| --- | --- |
+| Store icon | [icon-128.png](store/icon-128.png) |
+| Screenshots, dans cet ordre | [1-hero](store/1-hero.png), [2-styles](store/2-styles.png), [3-profile](store/3-profile.png), [4-editor](store/4-editor.png), [5-home](store/5-home.png) |
+| Small promo tile | [promo-440x280.png](store/promo-440x280.png) |
+| Marquee promo tile | [marquee-1400x560.png](store/marquee-1400x560.png) |
+
+Ce sont de vraies captures de l'extension, avec des personnes inventées.
+
+- **Site web** et **politique de confidentialité** : `https://42intra.codeky.fr/`
+
+Le bouton « Ajouter à Chrome » des README et du site pointe déjà vers la fiche (adresse du site : [liens.js](../server/src/langues/liens.js)).

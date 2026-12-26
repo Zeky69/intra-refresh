@@ -115,20 +115,22 @@
   });
 
   // ---------- Installation ----------
-  const code = $(".for-chrome .address code");
   const agent = navigator.userAgent;
-  const scheme = navigator.brave ? "brave" : /Edg\//.test(agent) ? "edge" : /OPR\//.test(agent) ? "opera" : "chrome";
-  code.textContent = `${scheme}://extensions`;
   const phone = /Android|iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
   const warn = $(".warn");
   if (phone) warn.textContent = warn.dataset.phone;
   else if (/Safari\//.test(agent) && !/Chrome\//.test(agent)) warn.textContent = warn.dataset.other;
   else if (/Firefox\//.test(agent)) {
     const get = $(".hero .get");
+    for (const other of document.querySelectorAll(".hero .second, .hero .wait")) other.remove(); // le Store ne concerne pas Firefox
     get.href = "/download/firefox";
     get.textContent = get.dataset.firefox;
     $('.browsers [value="firefox"]').checked = true;
+    // Le téléchargement démarre, et la page montre la suite.
+    get.addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
   }
+  // « La dernière version » mène à ses étapes, déjà choisies.
+  $(".hero .second")?.addEventListener("click", () => { $('.browsers [value="chrome"]').checked = true; $('.versions [value="latest"]').checked = true; });
   for (const copy of document.querySelectorAll(".address button")) {
     const text = copy.textContent;
     copy.addEventListener("click", async () => {
@@ -137,6 +139,4 @@
       setTimeout(() => { copy.textContent = text; }, 1600);
     });
   }
-  // Le téléchargement démarre, et la page montre la suite.
-  $(".hero .get").addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
 })();

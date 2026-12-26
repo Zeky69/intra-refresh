@@ -1,5 +1,5 @@
 // Espagnol : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: la intra 42, a tu manera",
@@ -9,7 +9,7 @@ export default {
   lead: "Un diseño moderno, 42 estilos completos, tarjetas que puedes mover y clusters que por fin se leen bien. Sin perder nada de tu intra.",
   seeds: ["Turquesa", "Azul", "Verde", "Rosa", "Rojo", "Naranja", "Neutro"],
   seedLegend: "Elige tu color y todo el sitio te sigue. La extensión también.",
-  cta: "Descargar la extensión",
+  cta: "Añadir a Chrome",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratis y de código abierto",
   people: ["{n} persona usa Intra Refresh", "{n} personas usan Intra Refresh"],
   downloads: ["{n} descarga", "{n} descargas"],
@@ -40,24 +40,37 @@ export default {
     ["Tu página te sigue", "Inicia sesión con 42 y encuentra la misma página en todos tus navegadores."],
     ["Proyectos más claros", "La información útil de un proyecto aparece directamente en su página."],
     ["E-learning, tienda, FAQ", "Miniaturas nítidas, textos legibles y etiquetas que ya no tapan las imágenes."],
-    ["Al tanto de las novedades", "Un aviso «NEW» aparece en la extensión en cuanto sale una versión."],
+    ["Siempre al día", "Desde la Chrome Web Store, las nuevas versiones se instalan solas."],
   ],
   closing: "Refresca tu intra.",
   installTitle: "Instalada en un minuto.",
   browserLegend: "Tu navegador",
-  download: "Descargar (.zip)",
   copy: ["Copiar", "Copiado"],
   steps: [
-    ["Descargar", "Descarga la última versión de la extensión y descomprímela en una carpeta que vayas a conservar."],
-    ["Abrir las extensiones", "Copia esta dirección en la barra de tu navegador y activa el «Modo Desarrollador»."],
-    ["Cargar la carpeta", "Haz clic en «Cargar descomprimida», elige la carpeta descomprimida y recarga la intra 42."],
+    ["Abrir la ficha", "Intra Refresh está en la Chrome Web Store. También se instala en Brave, Edge y Opera."],
+    ["Añadir la extensión", "Haz clic en «Añadir a Chrome» y confirma. En Edge, permite antes las extensiones de otras tiendas si te lo pide."],
+    ["Recargar la intra", "Recarga la intra 42: tu página ha cambiado. Un clic en el icono de la extensión abre los ajustes."],
   ],
   stepsFirefox: [
     ["Descargar", "Descarga la versión para Firefox y deja el archivo .zip tal cual, sin descomprimirlo. Necesitas Firefox 146 o posterior."],
     ["Abrir la página de pruebas", "Copia esta dirección en la barra de direcciones de Firefox."],
     ["Cargar el archivo", "Haz clic en «Cargar complemento temporal…», elige el archivo .zip y recarga la intra 42."],
   ],
-  installNote: `Las actualizaciones se avisan en la propia extensión (aviso «NEW»). En Linux / Chromium (puestos de 42), también hay un <a href="/download/crx">paquete .crx que se actualiza solo</a> en <a href="${RELEASES}">GitHub Releases</a>.`,
+  installNote: "Las actualizaciones se instalan solas.",
+  latest: {
+    get: "Obtener la v{v} ahora",
+    wait: "La v{v} llegará a la tienda en cuanto Google la apruebe.",
+    legend: "Tu versión",
+    store: "Un clic, y se actualiza sola.",
+    fresh: ["Última versión", "Las novedades ya mismo, con instalación manual."],
+    download: "Descargar (.zip)",
+    steps: [
+      ["Descargar", "Descarga la última versión de la extensión y descomprímela en una carpeta que vayas a conservar."],
+      ["Abrir las extensiones", "Copia esta dirección en la barra de tu navegador y activa el «Modo Desarrollador»."],
+      ["Cargar la carpeta", "Haz clic en «Cargar descomprimida», elige la carpeta descomprimida y recarga la intra 42."],
+    ],
+    note: `Esta versión no se actualiza sola: la extensión te avisa (aviso «NEW»). Conserva solo una de las dos versiones en tu navegador. En Linux / Chromium (puestos de 42), el <a href="/download/crx">.crx</a> se actualiza solo: los pasos están <a href="${GUIDE}">en GitHub</a>.`,
+  },
   installNoteFirefox: "Firefox quita la extensión al cerrarse, porque Mozilla todavía no la ha firmado. Entonces hay que repetir el paso 3. Inicia sesión con 42 en la extensión para recuperar tus ajustes.",
   privacyTitle: "Tu cuenta, tu privacidad.",
   privacyLead: "Iniciar sesión con 42 es totalmente opcional. Solo sirve para tener tu página en todos tus navegadores y, si quieres, mostrar tu estilo a los demás.",

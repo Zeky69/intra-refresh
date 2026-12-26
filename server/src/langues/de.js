@@ -1,5 +1,5 @@
 // Allemand : les textes du site. L'ordre des listes est expliqué dans index.js.
-import { RELEASES } from "./liens.js";
+import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: das 42-Intra auf deine Art",
@@ -9,7 +9,7 @@ export default {
   lead: "Ein modernes Design, 42 komplette Stile, Karten zum Verschieben und Cluster, die man endlich lesen kann. Ohne etwas von deinem Intra zu verlieren.",
   seeds: ["Türkis", "Blau", "Grün", "Rosa", "Rot", "Orange", "Neutral"],
   seedLegend: "Wähle deine Farbe und die ganze Seite zieht mit. Die Erweiterung auch.",
-  cta: "Erweiterung herunterladen",
+  cta: "Zu Chrome hinzufügen",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Kostenlos & Open Source",
   people: ["{n} Person nutzt Intra Refresh", "{n} Personen nutzen Intra Refresh"],
   downloads: ["{n} Download", "{n} Downloads"],
@@ -40,24 +40,37 @@ export default {
     ["Deine Seite kommt mit", "Melde dich mit 42 an und finde dieselbe Seite in all deinen Browsern."],
     ["Klarere Projekte", "Die nützlichen Infos zu einem Projekt stehen direkt auf seiner Seite."],
     ["E-Learning, Shop, FAQ", "Scharfe Vorschaubilder, lesbare Texte und Labels, die keine Bilder mehr verdecken."],
-    ["Über Updates informiert", "Ein „NEW“-Badge erscheint an der Erweiterung, sobald eine Version da ist."],
+    ["Immer aktuell", "Aus dem Chrome Web Store installieren sich neue Versionen von selbst."],
   ],
   closing: "Frisch dein Intra auf.",
   installTitle: "In einer Minute installiert.",
   browserLegend: "Dein Browser",
-  download: "Herunterladen (.zip)",
   copy: ["Kopieren", "Kopiert"],
   steps: [
-    ["Herunterladen", "Lade die neueste Version herunter und entpacke das Archiv in einen Ordner, den du behältst."],
-    ["Erweiterungen öffnen", "Kopiere die Adresse unten in die Adressleiste deines Browsers und aktiviere den „Entwicklermodus“."],
-    ["Ordner laden", "Klicke auf „Entpackte Erweiterung laden“, wähle den entpackten Ordner und lade das 42-Intra neu."],
+    ["Store-Seite öffnen", "Intra Refresh ist im Chrome Web Store. Es läuft auch in Brave, Edge und Opera."],
+    ["Erweiterung hinzufügen", "Klicke auf „Hinzufügen“ und bestätige. In Edge musst du eventuell zuerst Erweiterungen aus anderen Stores zulassen."],
+    ["Intra neu laden", "Lade das 42-Intra neu: Deine Seite sieht jetzt anders aus. Ein Klick auf das Symbol der Erweiterung öffnet die Einstellungen."],
   ],
   stepsFirefox: [
     ["Herunterladen", "Lade die Firefox-Version herunter und lass die .zip-Datei, wie sie ist, ohne sie zu entpacken. Du brauchst Firefox 146 oder neuer."],
     ["Testseite öffnen", "Kopiere die Adresse unten in die Adressleiste von Firefox."],
     ["Datei laden", "Klicke auf „Temporäres Add-on laden…“, wähle die .zip-Datei und lade das 42-Intra neu."],
   ],
-  installNote: `Updates werden direkt an der Erweiterung angezeigt („NEW“-Badge). Für Linux / Chromium (42-Rechner) gibt es auf <a href="${RELEASES}">GitHub Releases</a> auch ein <a href="/download/crx">.crx-Paket, das sich selbst aktualisiert</a>.`,
+  installNote: "Updates installieren sich von selbst.",
+  latest: {
+    get: "v{v} jetzt holen",
+    wait: "v{v} kommt in den Store, sobald Google sie freigibt.",
+    legend: "Deine Version",
+    store: "Ein Klick, und sie aktualisiert sich selbst.",
+    fresh: ["Neueste Version", "Alle Neuerungen sofort, von Hand installiert."],
+    download: "Herunterladen (.zip)",
+    steps: [
+      ["Herunterladen", "Lade die neueste Version herunter und entpacke das Archiv in einen Ordner, den du behältst."],
+      ["Erweiterungen öffnen", "Kopiere die Adresse unten in die Adressleiste deines Browsers und aktiviere den „Entwicklermodus“."],
+      ["Ordner laden", "Klicke auf „Entpackte Erweiterung laden“, wähle den entpackten Ordner und lade das 42-Intra neu."],
+    ],
+    note: `Diese Version aktualisiert sich nicht selbst: Die Erweiterung sagt dir Bescheid („NEW“-Badge). Behalte nur eine der beiden Versionen im Browser. Für Linux / Chromium (42-Rechner) aktualisiert sich das <a href="/download/crx">.crx-Paket</a> von selbst: Die Schritte stehen <a href="${GUIDE}">auf GitHub</a>.`,
+  },
   installNoteFirefox: "Firefox entfernt die Erweiterung beim Schließen, weil Mozilla sie noch nicht signiert hat. Dann musst du Schritt 3 wiederholen. Melde dich in der Erweiterung mit 42 an, um deine Einstellungen zurückzubekommen.",
   privacyTitle: "Dein Konto, deine Daten.",
   privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient nur dazu, deine Seite in all deinen Browsern zu haben und, wenn du willst, anderen deinen Stil zu zeigen.",
