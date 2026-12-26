@@ -24,8 +24,10 @@
     const value = item.select ? cursusSelect(item) : h("strong", "", item.value);
     return tag(h("div", "v-stat", [h("span", "", item.label), value]), STAT_KEYS[item.label] ?? "other");
   }
-  function coalitionNode({ name, color, score, rank }) {
-    const node = tag(h("div", "v-coalition", [
+  // Un lien si le site en a un au même endroit.
+  const linked = (href, className, content) => (href ? link(href, className, content) : h("div", className, content));
+  function coalitionNode({ name, color, score, rank, href }) {
+    const node = tag(linked(href, "v-coalition", [
       h("b", "", name),
       ...(score ? [h("span", "", `${Number(score).toLocaleString("en-US")} points`)] : []),
       ...(rank ? [h("span", "", `#${rank}`)] : []),
@@ -40,7 +42,7 @@
     node.title = "Show on the cluster map";
     return tag(node, "place");
   }
-  const levelNode = (d) => tag(h("div", "v-level", [
+  const levelNode = (d) => tag(linked(d.experience, "v-level", [
     h("p", "", [h("span", "", "Level"), h("strong", "", d.level.toFixed(2)), h("span", "v-right", d.left)]),
     bar((d.level % 1) * 100),
   ]), "level");

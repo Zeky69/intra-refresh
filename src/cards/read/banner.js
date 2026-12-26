@@ -35,7 +35,7 @@
     const name = $$(".coalition-name .coalition-span", banner).find((node) => text(node));
     if (!name) return null;
     return {
-      name: text(name), color: name.style.color,
+      name: text(name), color: name.style.color, href: name.closest("a")?.href ?? "",
       score: text($("#coalition-score .value", banner)), rank: text($("#coalition-rank .value", banner)),
     };
   }
@@ -58,7 +58,7 @@
     const seat = $(".location.i42-here .user-poste-infos", banner);
     return {
       name: text($(".name", banner)), login, title: text(title),
-      level: source ? I42.level(text(source)) : null, photo: photoOf(login),
+      level: source ? I42.level(text(source)) : null, experience: source?.closest("a")?.href ?? "", photo: photoOf(login),
       left: text($(".i42-level .i42-left", source?.closest(".progress") ?? banner)),
       place: seat ? text(seat) : "", map: $(".location .i42-seat-link", banner)?.href ?? "", since: $(".location .user-poste-status", banner)?.dataset.i42Since ?? "",
       coalition: readCoalition(banner), stats: readStats(banner),

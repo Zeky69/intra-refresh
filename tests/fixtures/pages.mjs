@@ -40,7 +40,7 @@ export const evenement = () => {
 const teinte = (qui, texte) => `<span class="coalition-span" style="color: ${qui.couleur}">${texte}</span>`;
 const nombre = (qui, nom, valeur) => `<div class="user-inline-stat">${teinte(qui, nom)}<span>${valeur}</span></div>`;
 
-const titre = (qui) => `<h2 class="profile-name"><span class="coalition-name"><a>${teinte(qui, qui.coalition)}</a>
+const titre = (qui) => `<h2 class="profile-name"><span class="coalition-name"><a href="/blocs/66/coalitions/335">${teinte(qui, qui.coalition)}</a>
   <span id="coalition-score"><span class="value">120</span></span><span id="coalition-rank"><span class="value">7</span></span></span>
   <span class="name">${qui.nom}</span><span class="login" data-login="${qui.login}">${qui.login}</span>
   <div class="pull-right button-actions"><a href="#"><span class="iconf-globe"></span></a></div></h2>`;

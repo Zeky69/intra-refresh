@@ -23,6 +23,7 @@ function adresses(reglages) {
       ? json({ login, usual_full_name: personne(login).nom, image: { versions: {} }, cursus: [{ "42cursus": { level: 6.4 } }], groups: [] })
       : html(pages.profil(personne(login), reglages)))],
     ["profile", /^\/(events|exams)\/\d+$/, () => html(pages.evenement())],
+    ["profile", /^\/blocs\/\d+\/coalitions\/\d+$/, () => html("<!DOCTYPE html><title>Coalition</title>")],
     ["profile", /^\/slots$/, () => html(pages.creneaux())],
     ["projects", /^\/scale_teams\/1\/feedbacks\/new$/, () => html(pages.feedback())],
     ["profile-v3", /^\//, () => html(pages.v3())],

@@ -7,6 +7,10 @@ html:where(:scope).i42.i42.i42 {
   & .v-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
   & .v-coalition { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; color: var(--i-soft); }
   & .v-coalition b { color: oklch(from var(--c, var(--i-seed)) max(l, .78) c h); }
+  & a.v-coalition { width: fit-content; color: var(--i-soft) !important; text-decoration: none; }
+  & a.v-coalition:hover b { text-decoration: underline; text-underline-offset: 4px; }
+  & a.v-level { display: block; color: var(--i-ink) !important; text-decoration: none; }
+  & a:is(.v-coalition, .v-level):focus-visible { outline: 2px solid var(--i-ink); outline-offset: 4px; border-radius: 4px; }
   & .v-stats { display: flex; flex-wrap: wrap; gap: 10px 38px; }
   & .v-stat > span { display: block; color: var(--i-soft); font-size: 13px; }
   & .v-stat strong { font-size: 17px; line-height: 24px; }
@@ -54,7 +58,7 @@ html:where(:scope).i42.i42.i42 {
   & .i42-view.s-slim .v-stat select { height: 20px; }
   & .s-slim .v-place { font-size: 15px; }
   & .s-slim .v-actions { margin-left: auto; }
-  & .s-slim .v-level { display: flex; align-items: center; gap: 14px; }
+  & .s-slim .v-level, & .s-slim a.v-level { display: flex; align-items: center; gap: 14px; }
   & .s-slim .v-level p { margin: 0; }
   & .s-slim .v-level p strong { font-size: 16px; line-height: 18px; }
   & .s-slim .v-level .v-right { order: 3; }

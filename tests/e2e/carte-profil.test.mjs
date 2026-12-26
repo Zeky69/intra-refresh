@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { MOI } from "../fixtures/monde.mjs";
 import { PROFIL, jusqua, navigateur } from "./lib/index.mjs";
+import "../../src/shared/looks.js";
 
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
@@ -101,3 +102,26 @@ essai("la bannière du site aussi : photo agrandie, la carte grandit autour", av
   assert.deepEqual(await image.evaluate((n) => [n.offsetWidth, n.offsetHeight]), [336, 336]);
   await jusqua(() => image.evaluate((n) => { const [a, b] = [n.closest(".profile-banner"), n].map((x) => x.getBoundingClientRect()); return b.top >= a.top && b.bottom <= a.bottom; }), "elle tient dans la carte");
 });
+
+for (const s of ["classic", "cover", "center", "poster", "slim"]) {
+  essai(`${s} : la coalition et le niveau mènent à leur page, comme sur le site`, s === "classic" ? {} : avec(s), async ({ ouvrir }) => {
+    const page = await ouvrir(MIEN);
+    const carte = page.locator(".profile-banner");
+    if (s !== "classic") await page.locator(".i42-view.w-banner").waitFor();
+    const [coalition, niveau] = s === "classic" ? [".coalition-name a", ".progress-container:not(.hidden)"] : ["a.v-coalition b", "a.v-level"];
+    // Ce que la souris touche vraiment, sous chaque style.
+    const touche = (cible) => carte.locator(cible).first().evaluate((n) => {
+      const { x, y, width, height } = n.getBoundingClientRect();
+      return document.elementFromPoint(x + width / 2, y + height / 2)?.closest("a")?.pathname ?? "";
+    });
+    for (const style of Object.keys(globalThis.I42_LOOKS)) {
+      await page.evaluate((nom) => { document.documentElement.dataset.i42Look = nom; }, style);
+      assert.equal(await touche(coalition), "/blocs/66/coalitions/335", `coalition, style « ${style} »`);
+      assert.equal(await touche(niveau), `/users/${MOI.login}/experiences/cursus_id/21`, `niveau, style « ${style} »`);
+    }
+    await page.evaluate(() => { document.documentElement.dataset.i42Look = ""; });
+    const ouverte = page.waitForRequest((demande) => demande.isNavigationRequest() && demande.url().endsWith("/blocs/66/coalitions/335"));
+    await carte.locator(coalition).first().click({ noWaitAfter: true });
+    await ouverte;
+  });
+}
