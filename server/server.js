@@ -3,6 +3,7 @@
 import "./src/cles.js";
 import { createServer } from "node:http";
 import { scheduleBackups } from "./src/backup.js";
+import { countDownloads } from "./src/compteur.js";
 import { PORT, PUBLIC_URL } from "./src/config.js";
 import { db } from "./src/database.js";
 import { send, sendError } from "./src/http.js";
@@ -35,4 +36,5 @@ await openMirror();
 server.listen(Number(PORT), "127.0.0.1", () => {
   console.log(`42beauty : ${PUBLIC_URL} (port ${PORT})`);
   scheduleBackups();
+  countDownloads();
 });

@@ -15,7 +15,7 @@ Le script copie le code en place, envoie le nouveau, sauvegarde les comptes, pui
 
 ## Où sont les données
 
-**Sur Supabase** (projet en Irlande) : les comptes, sessions, réglages, profils et le compteur du site dans les tables `i42_…`, les images dans le stockage de fichiers `pictures`. Seul le serveur y a accès, avec `SUPABASE_URL` et `SUPABASE_SECRET_KEY` dans son `.env`. Les tables sont décrites dans [server/supabase/schema.sql](../server/supabase/schema.sql).
+**Sur Supabase** (projet en Irlande) : les comptes, sessions, réglages, profils et le total des téléchargements dans les tables `i42_…`, les images dans le stockage de fichiers `pictures`. Seul le serveur y a accès, avec `SUPABASE_URL` et `SUPABASE_SECRET_KEY` dans son `.env`. Les tables sont décrites dans [server/supabase/schema.sql](../server/supabase/schema.sql).
 
 **Sur le Pi**, dans `server/data/`, une copie de travail pour répondre en quelques millisecondes :
 
@@ -76,9 +76,12 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 - WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de moins de 1 Mo part tel quel.
 - Déploie le serveur avant l'extension. Devant un ancien serveur, les images restent dans le navigateur de la personne.
 
-## Compteur du site
+## Chiffres du site
 
-« N personnes utilisent Intra Refresh » : un navigateur compte une fois, à son premier téléchargement depuis le site. C'est lui qui retient qu'il est compté ; le serveur n'ajoute que 1 (`POST /api/count`), sans rien noter d'autre. Le total a commencé au nombre de comptes, le 26 décembre 2026.
+« N personnes utilisent Intra Refresh · N téléchargements » :
+
+- **Personnes** : les comptes connectés avec 42, un par personne. « Tout effacer » en retire un.
+- **Téléchargements** : le total de GitHub pour tous les `.zip` et `.crx` de toutes les versions, relu toutes les heures. Il compte aussi quelqu'un qui télécharge deux fois, et les mises à jour automatiques du `.crx`.
 
 ## Tester
 

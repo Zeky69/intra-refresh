@@ -1,12 +1,12 @@
 // La dernière version publiée sur GitHub, mise en cache pour tout le campus, et les adresses de téléchargement.
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { GITHUB_REPO, GITHUB_TOKEN, PUBLIC_DIR } from "./config.js";
+import { GITHUB_API, GITHUB_REPO, GITHUB_TOKEN, PUBLIC_DIR } from "./config.js";
 import { Refusal } from "./http.js";
 
 const LIFE = 5 * 6e4;
 const FIREFOX_ZIP = "intra-refresh-firefox.zip";
-const configured = /^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPO) && GITHUB_REPO !== "OWNER/REPO";
+export const configured = /^[\w.-]+\/[\w.-]+$/.test(GITHUB_REPO) && GITHUB_REPO !== "OWNER/REPO";
 let cache = { at: 0, etag: "", data: null };
 let asking = null;
 
@@ -16,7 +16,7 @@ async function ask() {
   const headers = { accept: "application/vnd.github+json", "user-agent": "42beauty" };
   if (GITHUB_TOKEN) headers.authorization = `Bearer ${GITHUB_TOKEN}`;
   if (cache.etag) headers["if-none-match"] = cache.etag;
-  const response = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, { headers, signal: AbortSignal.timeout(10000) });
+  const response = await fetch(`${GITHUB_API}/repos/${GITHUB_REPO}/releases/latest`, { headers, signal: AbortSignal.timeout(10000) });
   if (response.status === 304 && cache.data) { cache.at = Date.now(); return cache.data; }
   if (!response.ok) throw new Error(`github ${response.status}`);
   const data = read(await response.json());

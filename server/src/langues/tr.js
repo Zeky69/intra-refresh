@@ -12,6 +12,7 @@ export default {
   cta: "Uzantıyı indir",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Ücretsiz ve açık kaynak",
   people: ["Intra Refresh’i {n} kişi kullanıyor", "Intra Refresh’i {n} kişi kullanıyor"],
+  downloads: ["{n} indirme", "{n} indirme"],
   ctaFirefox: "Firefox için indir",
   warnPhone: "Intra Refresh bir bilgisayar uzantısıdır: yüklemek için bu sayfayı PC veya Mac’inde aç.",
   warnOther: "Safari, Intra Refresh’i yükleyemez. Bu sayfayı Chrome, Brave, Edge, Opera veya Firefox’ta aç.",

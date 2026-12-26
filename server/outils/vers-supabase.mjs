@@ -36,8 +36,8 @@ for (const { user, kind, id, data } of db.prepare("SELECT user, kind, id, data F
   await putFile(`${user}/${kind}-${id}`, type, Buffer.from(body, "base64"));
   files += 1;
 }
-// Le compteur du site part du nombre de comptes, s'il n'a pas encore commencé.
-if (!db.prepare("SELECT 1 FROM counts WHERE name = 'downloads'").get()) db.exec("INSERT INTO counts (name, n) SELECT 'downloads', count(*) FROM users");
+// Cette ligne dit aussi au serveur que la copie a été faite (miroir.js). Le vrai total vient de GitHub.
+if (!db.prepare("SELECT 1 FROM counts WHERE name = 'downloads'").get()) db.exec("INSERT INTO counts (name, n) VALUES ('downloads', 0)");
 const ops = [
   ...before.users.map(({ id }) => ({ t: "users", k: { id }, row: null })),
   ...Object.keys(TABLES).flatMap((t) => rows(t).map((row) => ({ t, k: {}, row }))),

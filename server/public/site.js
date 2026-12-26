@@ -137,17 +137,6 @@
       setTimeout(() => { copy.textContent = text; }, 1600);
     });
   }
-  // Le premier téléchargement de ce navigateur compte pour une personne. Seul ce navigateur retient qu'il est compté.
-  for (const link of document.querySelectorAll('a[href^="/download"]')) {
-    link.addEventListener("click", async () => {
-      try {
-        if (localStorage.getItem("counted")) return;
-        localStorage.setItem("counted", "1");
-        const { ok } = await fetch("/api/count", { method: "POST", keepalive: true }).catch(() => ({}));
-        if (!ok) localStorage.removeItem("counted"); // compté au prochain téléchargement
-      } catch {}
-    });
-  }
   // Le téléchargement démarre, et la page montre la suite.
   $(".hero .get").addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
 })();

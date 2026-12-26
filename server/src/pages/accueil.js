@@ -33,9 +33,10 @@ const stepsOf = (list, extras) => list.map(([title, text], i) => point(["one", "
 const board = ([label, title, words], i) => `<div class="tile" tabindex="0" aria-label="${safe(label)}">`
   + `<span class="grip" aria-hidden="true"></span><strong>${safe(title)}</strong>${BODIES[i](words)}</div>`;
 
-export function home(lang = "fr", version = "", site = "", people = 0) {
+export function home(lang = "fr", version = "", site = "", numbers = {}) {
   const t = textsOf(lang);
-  const users = people > 0 ? `<p class="fine count">${safe(t.people[people === 1 ? 0 : 1].replace("{n}", people.toLocaleString(lang)))}</p>` : "";
+  const amount = (name) => (numbers[name] > 0 ? [safe(t[name][numbers[name] === 1 ? 0 : 1].replace("{n}", numbers[name].toLocaleString(lang)))] : []);
+  const figures = [...amount("people"), ...amount("downloads")].join(" · ");
   const ver = version ? ` · v${safe(version)}` : "";
   const picks = LOOKS.map((id, i) => `<label>${radio("look", id, i === 0)}<span>${safe(t.looks[id === "origine" ? "" : id])}</span></label>`).join("");
   const seeds = SEEDS.map((color, i) => {
@@ -92,7 +93,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
       <h1>${safe(t.heroTitle)}</h1>
       <p class="lead">${safe(t.lead)}</p>
       <a class="get" href="/download" data-firefox="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
-      ${users}
+      ${figures && `<p class="fine count">${figures}</p>`}
       <p class="fine">${safe(t.fine)}${ver}</p>
       <p class="fine warn" data-phone="${safe(t.warnPhone)}" data-other="${safe(t.warnOther)}"></p>
       <fieldset class="seeds">

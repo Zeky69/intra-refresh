@@ -1,6 +1,7 @@
 // Avec Supabase : tout y est écrit avant la réponse, la copie locale répond aux lectures, et une panne ne perd rien.
 import assert from "node:assert/strict";
 import { rmSync } from "node:fs";
+import { createServer } from "node:http";
 import { test } from "node:test";
 import { bench, query } from "./banc.mjs";
 import { fakeSupabase } from "./faux-supabase.mjs";
@@ -8,7 +9,6 @@ import "../../../src/shared/clean.js";
 
 const GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const ID = await globalThis.I42_CLEAN.pictureId(GIF);
-const count = (b, headers = { "sec-fetch-site": "same-origin" }) => b.call("POST", "/api/count", { headers });
 async function ready(t) {
   const far = await fakeSupabase(t);
   far.tables.counts.set('["downloads"]', { name: "downloads", n: 4 });
@@ -79,7 +79,6 @@ test("Supabase en panne : on lit, on n'écrit pas, personne n'est déconnecté, 
   assert.equal((await alice.ask("POST", "/api/sync", { since: 1, changes: { theme: "light" } })).status, 503);
   assert.equal((await b.call("GET", "/fr")).status, 200);
   assert.equal((await b.call("GET", "/health")).body.storage, false);
-  assert.equal((await count(b)).status, 503);
   await b.stop();
   await b.start(); // le site démarre même sans Supabase
   assert.equal((await b.call("GET", "/fr")).status, 200);
@@ -122,11 +121,27 @@ test("un Supabase vide n'efface pas la base d'ici ; l'outil la copie, puis le se
   assert.match((await b.call("GET", "/fr")).body, /1 personne utilise Intra Refresh/);
 });
 
-test("le site dit combien de personnes l'utilisent, et n'ajoute que celles qui viennent de lui", async (t) => {
-  const { far, b } = await ready(t);
-  assert.match((await b.call("GET", "/fr")).body, /4 personnes utilisent Intra Refresh/);
-  assert.equal((await count(b, {})).status, 403);
-  assert.equal((await count(b)).status, 200);
-  assert.deepEqual(far.rows("counts"), [{ name: "downloads", n: 5 }]);
-  assert.match((await b.call("GET", "/en")).body, /5 people use Intra Refresh/);
+test("le site dit combien de personnes ont un compte, et combien de téléchargements GitHub a comptés", async (t) => {
+  const far = await fakeSupabase(t);
+  far.tables.counts.set('["downloads"]', { name: "downloads", n: 0 });
+  const asset = (name, n) => ({ name, download_count: n });
+  const github = createServer((request, response) => {
+    const first = request.url.endsWith("page=1");
+    const filler = Array.from({ length: 98 }, () => ({ assets: [] }));
+    response.end(JSON.stringify(first ? [{ assets: [asset("a.zip", 20), asset("a.crx", 5), asset("updates.xml", 900)] }, { assets: [asset("b.zip", 3)] }, ...filler] : [{ assets: [asset("c.zip", 2)] }]));
+  });
+  await new Promise((done) => { github.listen(0, "127.0.0.1", done); });
+  t.after(() => github.close());
+  const b = await bench(t, { ...far.env, GITHUB_REPO: "essai/essai", GITHUB_API: `http://127.0.0.1:${github.address().port}` });
+  await b.start();
+  const line = async (lang) => (await b.call("GET", `/${lang}`)).body.match(/fine count">([^<]*)/)?.[1];
+  assert.ok(await until(async () => await line("fr") === "30 téléchargements"));
+  const alice = await b.signIn(7, "alice");
+  await b.signIn(7, "alice"); // un deuxième navigateur : toujours une personne
+  assert.equal(await line("fr"), "1 personne utilise Intra Refresh · 30 téléchargements");
+  await b.signIn(8, "bob");
+  assert.equal(await line("en"), "2 people use Intra Refresh · 30 downloads");
+  await alice.ask("DELETE", "/api/account");
+  assert.equal(await line("fr"), "1 personne utilise Intra Refresh · 30 téléchargements");
+  assert.deepEqual(far.rows("counts"), [{ name: "downloads", n: 30 }]);
 });

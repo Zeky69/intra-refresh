@@ -19,6 +19,7 @@ export const {
   API_42 = "https://api.intra.42.fr",
   GITHUB_REPO = REPO,
   GITHUB_TOKEN = "",
+  GITHUB_API = "https://api.github.com",
   SUPABASE_URL = "",
   SUPABASE_SECRET_KEY = "",
 } = process.env;

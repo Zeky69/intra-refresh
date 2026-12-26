@@ -12,6 +12,7 @@ export default {
   cta: "Télécharger l'extension",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratuit & open source",
   people: ["{n} personne utilise Intra Refresh", "{n} personnes utilisent Intra Refresh"],
+  downloads: ["{n} téléchargement", "{n} téléchargements"],
   ctaFirefox: "Télécharger pour Firefox",
   warnPhone: "Intra Refresh est une extension pour ordinateur : ouvre cette page sur ton PC ou Mac pour l'installer.",
   warnOther: "Safari ne peut pas installer Intra Refresh. Ouvre cette page dans Chrome, Brave, Edge, Opera ou Firefox.",
