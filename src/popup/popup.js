@@ -7,6 +7,7 @@ import "./updates.js";
 import { buildAppearance, showWorn } from "./appearance.js";
 import { buildGive } from "./give.js";
 import { buildImport } from "./import.js";
+import { buildMove } from "./move.js";
 import { buildPlain } from "./plain.js";
 import "./report.js";
 import { buildSections } from "./sections.js";
@@ -18,6 +19,7 @@ load(() => {
   buildPlain();
   buildGive();
   buildImport();
+  buildMove();
   draw();
   showWorn();
 });

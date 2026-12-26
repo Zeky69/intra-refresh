@@ -8,7 +8,7 @@ import { profileOf, share } from "./profiles.js";
 import { BOARDS, KEYS, NEAR, accountOf, inLine } from "./store.js";
 import { readStyle, restore, styleBack, wearStyle } from "./style.js";
 import { syncNow } from "./sync.js";
-import { UPDATE_ALARM, checkUpdate, dismissUpdate, ensureUpdateAlarm } from "./updates.js";
+import { UPDATE_ALARM, checkUpdate, dismissUpdate, ensureUpdateAlarm, storeLater } from "./updates.js";
 
 // ---------- Mises à jour ----------
 const lookForUpdate = () => { checkUpdate(false).catch(() => {}); };
@@ -47,6 +47,7 @@ const TASKS = {
   hello,
   checkUpdate: ({ force } = {}) => checkUpdate(Boolean(force)),
   dismissUpdate: ({ version } = {}) => dismissUpdate(version),
+  storeLater,
   now: () => inLine(syncNow),
   signin: signIn,
   consented: () => inLine(consented),

@@ -1,8 +1,12 @@
 // Page affichée après la connexion avec 42 : termine la connexion dans ce navigateur.
-(() => {
+(async () => {
   const box = document.getElementById("i42-connect");
   if (!box?.dataset.code) return;
+  // Deux versions de l'extension peuvent être là en même temps (passage du .zip au Store) : celle qui n'a pas demandé la connexion laisse passer l'autre.
+  const { signing } = await chrome.storage.local.get({ signing: null });
+  if (!signing) await new Promise((next) => { setTimeout(next, 1500); });
   const { code } = box.dataset;
+  if (!code) return;
   delete box.dataset.code;
   history.replaceState(null, "", "/"); // le code de 42 ne reste pas dans la barre d'adresse
   const make = (tag, content) => { const node = document.createElement(tag); node.textContent = content; return node; };

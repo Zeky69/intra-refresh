@@ -23,6 +23,16 @@
 </head>
 <body>
   <label class="row top"><h1><img src="/icons/icon.svg" alt="" width="30" height="30">Intra Refresh</h1><input type="checkbox" id="on"></label>
+  <section class="update" id="move-card" hidden>
+    <div class="update-head">
+      <strong data-t="moveTitle"></strong>
+      <button type="button" id="move-later" class="icon-btn" data-t-label="moveLater">×</button>
+    </div>
+    <p data-t="moveText"></p>
+    <div class="update-actions">
+      <button type="button" id="move-go" class="primary" data-t="moveGo"></button>
+    </div>
+  </section>
   <section class="update" id="update" hidden role="status">
     <div class="update-head">
       <strong id="update-title"></strong>
@@ -132,6 +142,13 @@
     <button type="button" id="import-choose" class="main" data-t="choose"></button>
     <div id="import-found"></div>
     <p id="import-status" role="status"></p>
+  </main>
+  <!-- Seulement dans l'onglet du passage au Store (popup.html?store) : voir move.js. -->
+  <main id="move" hidden>
+    <h1><img src="/icons/icon.svg" alt="" width="30" height="30"><span data-t="moveTitle"></span></h1>
+    <p data-t="moveText"></p>
+    <p id="move-status" role="status"></p>
+    <ol id="move-steps"></ol>
   </main>
 </body>
 </html>

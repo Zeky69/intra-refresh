@@ -125,7 +125,7 @@ body:not(.importing) > :is(#account, #settings) {
 label.row:has(+ .fold) { margin-bottom: 8px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* Selon la langue, un texte de bouton peut prendre deux lignes : il n'est jamais coupé. */
-:is(.fold, .part, #out, #import) button { height: auto; min-height: 34px; padding: 6px 10px; line-height: 1.25; }
+:is(.fold, .part, #out, #import, #move) button { height: auto; min-height: 34px; padding: 6px 10px; line-height: 1.25; }
 #give-status { margin-top: 8px; }
 .sent {
   margin-top: 10px; padding: 10px 12px; border-radius: calc(var(--radius) * .7);
@@ -136,16 +136,27 @@ label.row:has(+ .fold) { margin-bottom: 8px; }
 
 /* ---------- Ouvrir un fichier, dans un onglet ---------- */
 body.importing { width: min(560px, 100%); margin: 0 auto; padding: 48px 24px; font-size: 15px; }
-body.importing > :not(#import) { display: none !important; }
-#import h1 { font-size: 22px; }
-#import h2 { margin: 26px 0 4px; font-size: 18px; letter-spacing: -.01em; }
-#import p { margin: 10px 0 0; color: var(--soft); line-height: 1.5; }
-#import p:empty { display: none; }
-#import button { width: auto; min-height: 38px; margin: 18px 8px 0 0; padding: 6px 18px; }
+body.importing > :not(main) { display: none !important; }
+:is(#import, #move) h1 { font-size: 22px; }
+:is(#import, #move) h2 { margin: 26px 0 4px; font-size: 18px; letter-spacing: -.01em; }
+:is(#import, #move) p { margin: 10px 0 0; color: var(--soft); line-height: 1.5; }
+:is(#import, #move) p:empty { display: none; }
+:is(#import, #move) button { width: auto; min-height: 38px; margin: 18px 8px 0 0; padding: 6px 18px; }
 #import .row { margin-top: 14px; }
 #import table { width: 100%; margin-top: 14px; border-collapse: collapse; }
 #import :is(th, td) { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 450; }
 #import thead th { color: var(--soft); font-size: 13px; }
+#move-steps { margin: 30px 0 0; padding: 0; list-style: none; counter-reset: step; }
+#move-steps li { position: relative; padding: 0 0 30px 48px; counter-increment: step; }
+#move-steps li::before {
+  content: counter(step); position: absolute; top: 0; left: 0; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--raise); font-size: 14px; font-weight: 650; line-height: 30px; text-align: center;
+}
+#move-steps li:not(:last-child)::after { content: ""; position: absolute; top: 38px; bottom: 8px; left: 14px; width: 2px; border-radius: 2px; background: var(--line); }
+#move-steps li.done::before { content: "✓"; background: var(--accent); color: var(--on-accent); }
+#move-steps h2 { margin: 0; line-height: 30px; }
+#move-steps p { margin-top: 4px; }
+#move-steps button { margin-top: 12px; }
 .update {
   margin: 10px 0 6px; padding: 10px 12px; border: 1px solid color-mix(in oklch, var(--accent) 45%, var(--line));
   border-radius: calc(var(--radius) * .7); background: color-mix(in oklch, var(--accent) 10%, var(--bg));

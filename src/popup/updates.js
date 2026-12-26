@@ -4,6 +4,7 @@ import { newer } from "../background/version.js";
 import { ask } from "./ask.js";
 import { $ } from "./dom.js";
 import { T } from "./language.js";
+import { canMove } from "./move.js";
 
 const MANIFEST = chrome.runtime.getManifest();
 const VERSION = MANIFEST.version;
@@ -14,7 +15,10 @@ $("check-update").hidden = FIREFOX; // Firefox met à jour lui-même
 
 function drawUpdate(update) {
   latestUpdate = update;
-  const show = !MANAGED_UPDATE && Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
+  // Un seul encart à la fois : le Store d'abord, il règle aussi les prochaines mises à jour.
+  const move = canMove(update);
+  $("move-card").hidden = !move;
+  const show = !move && !MANAGED_UPDATE && Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
   $("update").hidden = !show;
   if (!show) return;
   $("update-title").textContent = T.update(update.version);

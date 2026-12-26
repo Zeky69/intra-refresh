@@ -50,6 +50,7 @@ function normalizeRelease(raw, fallbackUrl) {
     tag,
     url,
     download,
+    store: cleanVersion(raw.store), // la version du Chrome Web Store, donnée par le serveur (popup/move.js)
     crx: safeLink(raw.crx || crx?.browser_download_url),
     notes: typeof (raw.notes ?? raw.body) === "string" ? (raw.notes ?? raw.body).trim().slice(0, 1200) : "",
     at: String(raw.at || raw.published_at || ""),
@@ -112,6 +113,7 @@ export async function checkUpdate(force = false) {
         : {
           ...result.release,
           etag: result.etag ?? prev?.etag ?? "",
+          storeLater: force ? "" : prev?.storeLater ?? "",
           checkedAt: Date.now(),
           dismissed: force ? "" : prev?.dismissed === result.release.version ? prev.dismissed : "",
         };
@@ -127,6 +129,12 @@ export async function checkUpdate(force = false) {
   const kept = run.finally(() => { if (checkingUpdate === kept) checkingUpdate = null; });
   checkingUpdate = kept;
   return kept;
+}
+
+// « Plus tard » : le passage au Store n'est reproposé qu'à sa prochaine version.
+export async function storeLater() {
+  const { update } = await local.get({ update: null });
+  if (update) await local.set({ update: { ...update, storeLater: update.store } });
 }
 
 export async function dismissUpdate(version) {

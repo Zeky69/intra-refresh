@@ -35,7 +35,7 @@ const ROUTES = {
   "GET /download/crx": () => downloadRedirect("intra-refresh.crx"),
   "GET /download/firefox": () => firefoxDownload(),
   "GET /health": () => json(health()),
-  "GET /api/update": async () => json(await latestRelease(), { "cache-control": "public, max-age=300" }),
+  "GET /api/update": async () => json({ ...(await latestRelease()), store: storeVersion() }, { "cache-control": "public, max-age=300" }),
   "GET /auth/start": (request, { url }) => start(request, url),
   "GET /auth/callback": (request, { url }) => callback(request, url),
   "POST /api/claim": async (request) => json(await claim(request)),

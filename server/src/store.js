@@ -1,6 +1,6 @@
 // La version proposée par le Chrome Web Store, relue régulièrement. Google relit chaque version avant de la publier : le Store peut donc être en retard sur GitHub.
 import { STORE_API } from "./config.js";
-import { STORE_ID } from "./langues/liens.js";
+import { STORE_ID } from "./partage.js";
 import { configured, latestRelease } from "./releases.js";
 
 const EVERY = 10 * 6e4;

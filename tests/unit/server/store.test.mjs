@@ -43,6 +43,8 @@ test("Store en retard : la page donne le choix, avec les deux numéros", async (
   assert.ok(await until(async () => (await page()).includes('class="versions"')));
   const html = await page();
   for (const text of ["<strong>v2.6.0</strong>", "<strong>v7.8.9</strong>", "Avoir la v7.8.9 maintenant", 'href="/download"', "chrome://extensions"]) assert.ok(html.includes(text), text);
+  const { version, store } = (await b.call("GET", "/api/update")).body;
+  assert.deepEqual([version, store], ["7.8.9", "2.6.0"], "l'extension reçoit les deux numéros");
   assert.ok(asked.some((url) => url.startsWith("/store?") && url.includes("kghacgoengjdfhnpkjieeemmeelpokjl")));
 });
 
