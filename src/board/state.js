@@ -38,8 +38,8 @@
   const isPlain = (item) => optionsOf(item).skin === "plain" && canBePlain(item);
   const styleOf = (item) => (defOf(item.id).styles[item.s] && !isPlain(item) ? item.s : firstStyle(item.id));
   const floats = (item) => Boolean(defOf(item.id).styles[styleOf(item)].floats);
-  // La bannière du site ne défile pas : elle prend toujours la hauteur de son contenu.
-  const grows = (item) => (isPlain(item) && item.id === "banner") || (optionsOf(item).grow ?? defOf(item.id).grow ?? false);
+  // La bannière du site ne défile pas : elle prend toujours la hauteur de son contenu. Pareil quand on y agrandit sa photo.
+  const grows = (item) => (item.id === "banner" && (isPlain(item) || Boolean(optionsOf(item).shape || optionsOf(item).photoSize))) || (optionsOf(item).grow ?? defOf(item.id).grow ?? false);
   const nameOf = (item) => optionsOf(item).label || defOf(item.id).name;
   function minOf(item) {
     const def = defOf(item.id);

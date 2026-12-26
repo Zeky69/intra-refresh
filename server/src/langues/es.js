@@ -11,6 +11,7 @@ export default {
   seedLegend: "Elige tu color y todo el sitio te sigue. La extensión también.",
   cta: "Descargar la extensión",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratis y de código abierto",
+  people: ["{n} persona usa Intra Refresh", "{n} personas usan Intra Refresh"],
   ctaFirefox: "Descargar para Firefox",
   warnPhone: "Intra Refresh es una extensión para ordenador: abre esta página en tu PC o Mac para instalarla.",
   warnOther: "Safari no puede instalar Intra Refresh. Abre esta página en Chrome, Brave, Edge, Opera o Firefox.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Tu cuenta, tu privacidad.",
   privacyLead: "Iniciar sesión con 42 es totalmente opcional. Solo sirve para tener tu página en todos tus navegadores y, si quieres, mostrar tu estilo a los demás.",
   privacy: [
-    ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión."],
-    ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros."],
+    ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión. Se guarda en Supabase, en Irlanda, con una copia en nuestro servidor."],
+    ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total."],
     ["Compartes si quieres", "Los demás solo ven el estilo y las imágenes de tu perfil si activas la opción. Tus notas, tareas y amigos nunca se comparten."],
     ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta y todos sus datos del servidor."],
   ],

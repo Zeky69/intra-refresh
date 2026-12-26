@@ -4,7 +4,7 @@
   if (!B) return;
   const { P, R, C, G, times, fade } = B.art.tools;
   const paint = (color) => ({ style: `fill: ${color}` });
-  const hue = (turn, light = .74) => ({ style: `fill: oklch(from var(--i-accent) ${light} max(c, .13) calc(h + ${turn}))` });
+  const hue = (turn, light = .74) => ({ style: `fill: oklch(from var(--i-accent) ${light} max(c, min(.13, c * 8)) calc(h + ${turn}))` });
   const point = (x, y, r, deg) => `${(x + r * Math.sin(deg * Math.PI / 180)).toFixed(1)} ${(y - r * Math.cos(deg * Math.PI / 180)).toFixed(1)}`;
 
   // ---------- Barres : de 10 à 86, remplies jusqu'à 60 ----------

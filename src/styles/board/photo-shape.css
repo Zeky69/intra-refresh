@@ -1,0 +1,26 @@
+/* La photo de la carte de profil : sa forme (data-i42-shape, posé sur la carte par board/card.js). Sa taille (--ph) est dans view-banner.css.
+   « #i42 » n'existe pas : il donne à ces règles plus de poids qu'à la forme de photo de chaque style. */
+@scope (:root) to (.i42-plain) {
+/* Une forme ou une taille choisie : le texte à côté ne la tasse plus. */
+html:where(:scope).i42.i42.i42 [data-i42-sized] .profile-banner .user-image { flex: none; }
+html:where(:scope).i42.i42.i42 [data-i42-shape]:is([data-i42-shape], #i42) {
+  --ph-a: 1; --ph-r: 50%; --ph-clip: none;
+  & .profile-banner .user-image, &.profile-banner .user-image, & .w-banner .v-photo {
+    flex: none; height: auto; aspect-ratio: var(--ph-a); border-radius: var(--ph-r) !important;
+    &:not(.i42-framed) { clip-path: var(--ph-clip); }
+    &.i42-framed { aspect-ratio: 1; } /* un cadre a sa propre forme, toujours dans un carré */
+  }
+  &[data-i42-shape="soft"] { --ph-r: 27%; }
+  &[data-i42-shape="square"] { --ph-r: 3px; }
+  &[data-i42-shape="portrait"] { --ph-a: 3 / 4; --ph-r: 12% / 9%; --ph-k: .84; }
+  &[data-i42-shape="arch"] { --ph-a: 3 / 4; --ph-r: 50% 50% 6% 6% / 37.5% 37.5% 4.5% 4.5%; --ph-k: .84; }
+  &[data-i42-shape="hexagon"] { --ph-a: .866; --ph-r: 0; --ph-clip: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+  &[data-i42-shape="leaf"] { --ph-r: 48% 6% 48% 6%; }
+  /* L'affiche : la photo ne touche plus les bords de la carte, elle s'y pose. */
+  & .s-poster .v-photo { align-self: safe center; width: calc(clamp(110px, 17cqw, 208px) * var(--ph, 1) * var(--ph-k, 1)); margin: 24px 0 24px 32px; }
+  & .s-poster .f-box { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+  @media (max-width: 767px) {
+    & .s-poster .v-photo { align-self: flex-start; width: calc(150px * var(--ph, 1) * var(--ph-k, 1)); margin: 24px 24px 0; }
+  }
+}
+}

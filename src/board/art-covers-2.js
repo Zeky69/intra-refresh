@@ -4,7 +4,7 @@
   if (!B) return;
   const { P, R, C, T, G, times, dice, fade } = B.art.tools;
   const n1 = (n) => n.toFixed(1);
-  const dye = (turn, light = "l") => ({ style: `fill: oklch(from var(--i-accent) ${light} max(c, .1) calc(h + ${turn}))` });
+  const dye = (turn, light = "l") => ({ style: `fill: oklch(from var(--i-accent) ${light} max(c, min(.1, c * 8)) calc(h + ${turn}))` });
   const ray = (x, y, r, from, a) => `M${n1(x + Math.cos(a) * r * from)} ${n1(y + Math.sin(a) * r * from)}L${n1(x + Math.cos(a) * r)} ${n1(y + Math.sin(a) * r)}`;
   const spin = (n, fn) => times(n, (i) => fn((i / n) * 6.283));
   // Un petit dessin en pixels : des lignes de lettres, une classe par lettre.

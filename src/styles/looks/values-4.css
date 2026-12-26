@@ -31,7 +31,7 @@
 /* Riso : deux encres un peu décalées sur du papier. --l-ink2 : la deuxième, franche, tirée de ta couleur. */
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="riso"] {
   --i-bg: #211f1e; --i-card: #2c2a28; --i-raise: #403c38; --i-line: #4b4641; --i-ink: #f6eedd; --i-soft: #c0b6a5; --i-radius: 12px;
-  --i-accent: oklch(from var(--i-seed) max(l, .78) .13 h); --l-ink2: oklch(from var(--i-seed) .64 .17 h);
+  --i-accent: oklch(from var(--i-seed) max(l, .78) min(.13, c * 8) h); --l-ink2: oklch(from var(--i-seed) .64 min(.17, c * 8) h);
   --l-font: "Archivo", "Helvetica Neue", Arial, "Liberation Sans", sans-serif; --i-font: "Archivo", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
   --l-adjust: .52;
   --l-shadow: 5px 5px 0 color-mix(in oklab, var(--l-ink2) 78%, var(--i-bg)); --l-edge: 5px 5px 0 color-mix(in oklab, var(--l-ink2) 78%, var(--i-bg));
@@ -45,7 +45,7 @@
 }
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="riso"].i42-light {
   --i-bg: #f3eee3; --i-card: #e9e2d3; --i-raise: #d8cfbd; --i-line: #cdc3af; --i-ink: #23305c; --i-soft: #4b5277; --i-good: #17673a; --i-bad: #b0232d;
-  --i-accent: oklch(from var(--i-seed) min(l, .45) .15 h);
+  --i-accent: oklch(from var(--i-seed) min(l, .45) min(.15, c * 8) h);
   --l-shadow: 5px 5px 0 color-mix(in oklab, var(--l-ink2) 66%, var(--i-bg)); --l-edge: 5px 5px 0 color-mix(in oklab, var(--l-ink2) 66%, var(--i-bg));
   --l-top-shadow: 3px 3px 0 color-mix(in oklab, var(--l-ink2) 66%, var(--i-bg));
 }

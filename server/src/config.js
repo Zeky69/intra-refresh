@@ -19,6 +19,8 @@ export const {
   API_42 = "https://api.intra.42.fr",
   GITHUB_REPO = REPO,
   GITHUB_TOKEN = "",
+  SUPABASE_URL = "",
+  SUPABASE_SECRET_KEY = "",
 } = process.env;
 export const DATA = resolve(process.env.DATA || resolve(SERVER, "data/42beauty.db"));
 export const SECURE = PUBLIC_URL.startsWith("https:");

@@ -37,6 +37,8 @@
       if (banner) {
         fake.classList.add("profile-banner");
         fake.style.backgroundImage = banner.style.backgroundImage;
+        const at = banner.style.backgroundPosition;
+        if (at) fake.style.setProperty("background-position", at, "important");
         const photo = !banner.classList.contains("i42-pictured") && $(".improved-intra-banner", banner)?.cloneNode();
         if (photo) fake.append(photo);
       }

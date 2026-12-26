@@ -8,13 +8,13 @@
   const { el: h } = I42.dom;
   const { state, button, icon, say, optionsOf, typeOf } = B;
   const { isPicture, pictureId, GIF_MAX } = globalThis.I42_CLEAN;
-  // max : largeur et hauteur ; size : poids visé, en octets.
+  // max : largeur et hauteur ; size : poids visé, en octets. whole : l'originale gardée ici, plus grande, pour zoomer sans flou.
   const KINDS = {
-    banner: { name: "Banner picture", max: [1920, 2400], size: 45e4 },
-    photo: { name: "Profile picture", max: [720, 900], size: 15e4 },
+    banner: { name: "Banner picture", max: [1600, 2000], size: 16e4, whole: { max: [3200, 4000], size: 9e5 } },
+    photo: { name: "Profile picture", max: [560, 700], size: 4e4, whole: { max: [1800, 2250], size: 5e5 } },
   };
   // Essais, du plus beau au plus léger : [échelle, qualité].
-  const TRIES = [[1, 0.86], [1, 0.72], [0.8, 0.66], [0.6, 0.6], [0.4, 0.5]];
+  const TRIES = [[1, 0.8], [1, 0.68], [1, 0.55], [0.8, 0.55], [0.6, 0.5], [0.4, 0.5]];
   let busy = "";
   let problem = "";
 
@@ -24,29 +24,42 @@
     reader.onerror = () => fail(reader.error);
     reader.readAsDataURL(blob);
   });
-  async function shrink(file, { max, size }) {
+  // part : le morceau à garder, [x, y, largeur, hauteur].
+  async function encode(picture, { max, size }, part = [0, 0, picture.width, picture.height]) {
+    const fit = Math.min(1, max[0] / part[2], max[1] / part[3]);
+    let blob = null;
+    for (const [scale, quality] of TRIES) {
+      const canvas = new OffscreenCanvas(Math.max(1, Math.round(part[2] * fit * scale)), Math.max(1, Math.round(part[3] * fit * scale)));
+      const pen = canvas.getContext("2d");
+      pen.imageSmoothingQuality = "high";
+      pen.drawImage(picture, ...part, 0, 0, canvas.width, canvas.height);
+      blob = await canvas.convertToBlob({ type: "image/webp", quality });
+      if (blob.size <= size) break;
+    }
+    return dataOf(blob);
+  }
+  // Rend l'image à montrer et, si elle a dû être réduite, une plus grande pour la recadrer.
+  async function shrink(file, kind) {
     const picture = await createImageBitmap(file); // échoue si ce n'est pas une image lisible
     try {
-      if (file.type === "image/gif" && file.size <= GIF_MAX) return await dataOf(file); // gardé tel quel : il reste animé
-      const fit = Math.min(1, max[0] / picture.width, max[1] / picture.height);
-      let blob = null;
-      for (const [scale, quality] of TRIES) {
-        const canvas = new OffscreenCanvas(Math.max(1, Math.round(picture.width * fit * scale)), Math.max(1, Math.round(picture.height * fit * scale)));
-        const pen = canvas.getContext("2d");
-        pen.imageSmoothingQuality = "high";
-        pen.drawImage(picture, 0, 0, canvas.width, canvas.height);
-        blob = await canvas.convertToBlob({ type: "image/webp", quality });
-        if (blob.size <= size) break;
-      }
-      return await dataOf(blob);
+      if (file.type === "image/gif" && file.size <= GIF_MAX) return { data: await dataOf(file) }; // gardé tel quel : il reste animé
+      const big = picture.width > kind.max[0] || picture.height > kind.max[1];
+      const [data, whole] = await Promise.all([encode(picture, kind), big ? encode(picture, kind.whole) : ""]);
+      return { data, whole };
     } finally { picture.close(); }
   }
 
   // TAG : tout ce qu'un choix change se défait d'un seul Undo.
   const TAG = "picture";
-  function wear(kind, id, tag) {
-    const { [kind]: gone, ...rest } = I42.pictures.ids();
-    I42.deco.set("pictures", id ? { ...rest, [kind]: id } : rest, tag);
+  // at : sa place, [x, y] ; une nouvelle image repart de la place habituelle.
+  function wear(kind, id, tag, at) {
+    const deco = { ...I42.state.deco };
+    for (const [key, value] of [["pictures", id], ["crop", id && at]]) {
+      const { [kind]: gone, ...rest } = deco[key] ?? {};
+      const next = value ? { ...rest, [kind]: value } : rest;
+      if (Object.keys(next).length) deco[key] = next; else delete deco[key];
+    }
+    B.wear({ deco }, tag);
   }
   // Une image qu'on vient de choisir doit se voir : ce qui la cachait s'efface. Undo le remet.
   function uncover(kind) {
@@ -64,10 +77,11 @@
     [busy, problem] = [kind, ""];
     B.drawPanel();
     try {
-      const data = await shrink(file, KINDS[kind]);
+      const [{ data, whole }] = await Promise.all([shrink(file, KINDS[kind]), I42.pictures.readSources()]);
       if (!isPicture(data)) throw new Error("too large");
       const id = await pictureId(data);
       if (state.edit !== edit) return; // « Customize » a été fermé entre-temps
+      if (isPicture(whole)) I42.pictures.source(id, { data: whole, zoom: 1 });
       I42.pictures.add({ [id]: data });
       edit.tag = "";
       uncover(kind);
@@ -86,7 +100,8 @@
     const id = I42.pictures.ids()[kind];
     const url = I42.pictures.urlOf(id);
     const thumb = h("span", `i42-pic ${kind}`, url ? "" : [icon("plus")], { "aria-hidden": "true" });
-    if (url) thumb.style.backgroundImage = `url("${url}")`;
+    const at = I42.state.deco?.crop?.[kind];
+    if (url) Object.assign(thumb.style, { backgroundImage: `url("${url}")`, backgroundPosition: at ? at.map((n) => `${n / 10}%`).join(" ") : "" });
     const input = Object.assign(h("input", ""), { type: "file", accept: "image/*", hidden: true });
     input.dataset.picture = kind;
     input.addEventListener("change", () => { if (input.files[0]) choose(kind, input.files[0]); });
@@ -98,9 +113,10 @@
     for (const node of drop) { node.setAttribute("aria-label", `Remove: ${name}`); node.dataset.key = `picture-${kind}-off`; }
     return h("div", "", [thumb, h("div", "", [h("strong", "", name), h("div", "", [pick, ...drop, input])])]);
   }
-  // Appelé par panel-banner.js : la photo dans l'onglet « Picture », la bannière ailleurs.
-  B.pictures = () => [
-    h("div", "i42-pics", [row(state.edit.part === "photo" ? "photo" : "banner")]),
+  // kind : « photo » dans l'onglet « Picture » (panel-photo.js), « banner » dans l'onglet « Banner » (panel-banner.js).
+  B.pictureTools = { encode, wear, KINDS };
+  B.pictures = (kind) => [
+    h("div", "i42-pics", [row(kind)]), ...(busy ? [] : B.crop(kind)),
     problem ? h("p", "i42-pics-note", problem, { role: "alert" })
       : h("p", "i42-pics-note", "Only people with Intra Refresh can see it, and only if you share your profile."),
   ];

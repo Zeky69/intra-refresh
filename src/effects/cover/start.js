@@ -97,8 +97,6 @@
 
   function start(name) {
     const root = document.documentElement;
-    const color = I42.fx.more("coverColor");
-    if (color) root.style.setProperty("--cv-seed", color);
     root.style.setProperty("--cv-pace", I42.fx.more("coverSpeed", 100) / 100);
     active = { name, box: el("div", "i42-cover", "", { "aria-hidden": "true" }), key: "", since: performance.now(), timer: null, watcher: new ResizeObserver(later) };
     const mine = active;
@@ -113,12 +111,18 @@
       clearTimeout(queued);
       queued = 0;
       mine.box.remove();
-      root.style.removeProperty("--cv-seed");
       root.style.removeProperty("--cv-pace");
       if (active === mine) active = null;
     };
   }
 
   I42.onScan(later);
-  I42.fx.add("cover", Object.fromEntries(Object.keys(covers.draw).map((name) => [name, () => start(name)])));
+  I42.fx.add("cover", Object.fromEntries(Object.keys(covers.draw).map((name) => [name, () => start(name)])), ["coverColor", "coverStill"]);
+  // La couleur seule : le dessin garde sa place et son mouvement. Le drapeau, lui, prend sa couleur dans son dessin.
+  I42.fx.detail("cover colour", () => (I42.fx.of("cover") && I42.fx.more("coverColor")) || "", (color) => {
+    const root = document.documentElement;
+    root.style.setProperty("--cv-seed", color);
+    if (active?.name === "drapeau") { active.key = "again"; later(); }
+    return () => { root.style.removeProperty("--cv-seed"); if (active?.name === "drapeau") { active.key = "again"; later(); } };
+  });
 })();

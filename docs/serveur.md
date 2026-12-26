@@ -15,9 +15,18 @@ Le script copie le code en place, envoie le nouveau, sauvegarde les comptes, pui
 
 ## Où sont les données
 
+**Sur Supabase** (projet en Irlande) : les comptes, sessions, réglages, profils et le compteur du site dans les tables `i42_…`, les images dans le stockage de fichiers `pictures`. Seul le serveur y a accès, avec `SUPABASE_URL` et `SUPABASE_SECRET_KEY` dans son `.env`. Les tables sont décrites dans [server/supabase/schema.sql](../server/supabase/schema.sql).
+
+**Sur le Pi**, dans `server/data/`, une copie de travail pour répondre en quelques millisecondes :
+
+- Au démarrage, elle est refaite à partir de Supabase.
+- Chaque changement est écrit sur Supabase avant la réponse. S'il n'y arrive pas, l'extension reçoit une erreur et réessaie plus tard.
+- Supabase en panne ou en pause : le site et les profils partagés marchent encore, les changements attendent, et le serveur réessaie tout seul. `/health` donne alors `"storage": false`.
+- Un seul serveur à la fois doit avoir ces deux clés. Sans elles, tout reste dans `server/data/`, comme sur ton Mac.
+
 | Dans `server/data/` | Contenu |
 | --- | --- |
-| `42beauty.db` | La base : comptes, réglages, dispositions, profils publics, images choisies (deux au plus par compte, 1 Mo chacune) |
+| `42beauty.db` | La base : comptes, réglages, dispositions, profils publics, empreintes des images |
 | `sauvegardes/` | Une copie vérifiée par jour : les 7 derniers jours, puis une par semaine pendant 4 semaines. L'heure du nom est en temps universel |
 | `mises-de-cote/` | Les bases remplacées par une restauration. Rien ne les supprime tout seul |
 | `effacements.json` | N'existe que si un effacement n'a pas pu atteindre une copie. Le serveur réessaie toutes les heures |
@@ -36,7 +45,7 @@ Les sauvegardes sont sur la même carte que la base : elles ne protègent pas d'
 
 ## Restaurer
 
-Si la base est abîmée ou absente au démarrage, le serveur remet tout seul la dernière sauvegarde valide et l'écrit dans son journal. Une base saine n'est jamais remplacée toute seule. Si elle s'abîme pendant qu'il tourne, relance-le : `pm2 restart 42beauty`.
+Si la base est abîmée ou absente au démarrage, le serveur remet tout seul la dernière sauvegarde valide et l'écrit dans son journal. Avec Supabase, elle est ensuite remplacée par ce qui est là-bas. Une base saine n'est jamais remplacée par une sauvegarde toute seule. Si elle s'abîme pendant qu'il tourne, relance-le : `pm2 restart 42beauty`.
 
 À la main, sur le Pi :
 
@@ -44,6 +53,7 @@ Si la base est abîmée ou absente au démarrage, le serveur remet tout seul la 
 node server/outils/restaurer.mjs             # liste les sauvegardes
 pm2 stop 42beauty
 node server/outils/restaurer.mjs <fichier>   # l'ancienne base est mise de côté
+node server/outils/vers-supabase.mjs --remplacer   # avec Supabase : met cette base à la place de ce qui est là-bas
 pm2 restart 42beauty
 ```
 
@@ -53,7 +63,7 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 
 ## Effacer
 
-« Tout effacer » retire la personne de la base, de toutes les sauvegardes et des bases mises de côté. Ne plus partager son profil le retire partout aussi. Seule exception : une base mise de côté trop abîmée pour être modifiée. Le journal donne alors son nom ; supprime-la quand elle ne sert plus.
+« Tout effacer » retire la personne de Supabase (données et images), de la base, de toutes les sauvegardes et des bases mises de côté. Ne plus partager son profil le retire partout aussi. Seule exception : une base mise de côté trop abîmée pour être modifiée. Le journal donne alors son nom ; supprime-la quand elle ne sert plus.
 
 ## Images
 
@@ -63,8 +73,12 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 | `GET /api/profiles/login/pictures/empreinte` | L'image d'un profil partagé, sans compte |
 
 - Les réglages (`deco.pictures`) et le profil partagé ne portent que l'empreinte de l'image. Elle n'est publique que si le profil partagé la porte ; ne plus partager la cache tout de suite.
-- WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi, ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de moins de 1 Mo part tel quel.
+- WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de moins de 1 Mo part tel quel.
 - Déploie le serveur avant l'extension. Devant un ancien serveur, les images restent dans le navigateur de la personne.
+
+## Compteur du site
+
+« N personnes utilisent Intra Refresh » : un navigateur compte une fois, à son premier téléchargement depuis le site. C'est lui qui retient qu'il est compté ; le serveur n'ajoute que 1 (`POST /api/count`), sans rien noter d'autre. Le total a commencé au nombre de comptes, le 26 décembre 2026.
 
 ## Tester
 

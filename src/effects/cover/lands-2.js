@@ -114,7 +114,7 @@
       school(16, 0.42, 5.4, tone(0.84, 0.07, 228, 40), 34, 0.55), school(12, 0.62, 4.6, tone(0.66, 0.09, 228, 34), 44, 0.3),
       path(mid.d, tone(0.27, 0.08, 245, 34)),
       ...reef.map((x, i) => coral(w * x + 20 * u, mid.at(w * x) + 10, (52 + random() * 30) * u, [violet, tone(0.42, 0.11, 280, 22), tone(0.46, 0.12, 350, 16)][i % 3])),
-      jelly(random, a.x, a.y, 19 * u, own(0.8, 20, "max(c, .08)"), 1.3), jelly(random, b.x, b.y, 13 * u, tone(0.8, 0.13, 330, 14), 0.4), jelly(random, w * 0.36, h * 0.52, 9 * u, own(0.82), 2.1),
+      jelly(random, a.x, a.y, 19 * u, own(0.8, 20, "max(c, min(.08, c * 8))"), 1.3), jelly(random, b.x, b.y, 13 * u, tone(0.8, 0.13, 330, 14), 0.4), jelly(random, w * 0.36, h * 0.52, 9 * u, own(0.82), 2.1),
       swimmer(0.55, 13, orange, tone(0.62, 0.18, 35, 5), 26, 0.52), swimmer(0.72, 10, mine, own(0.55), 32, 0.9), swimmer(0.24, 9, tone(0.85, 0.15, 95, 5), tone(0.7, 0.15, 75, 5), 38, 0.7), swimmer(0.64, 11, pink, tone(0.55, 0.18, 350, 8), 30, 0.12),
       path(sand.d, url("oc-sand")),
       // Le récif du premier plan.

@@ -41,6 +41,7 @@
   }
   function travel(from, to) {
     const { edit } = state;
+    B.settle();
     const past = edit[from].pop();
     if (!past) return;
     edit[to].push(snapshot());

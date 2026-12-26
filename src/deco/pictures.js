@@ -1,12 +1,14 @@
 // Tes images à la place de celles du site : la bannière et la photo de profil. Chez quelqu'un qui partage son profil, les siennes.
 // Les réglages (deco.pictures) ne portent que l'empreinte de chaque image. Le contenu est à part, dans ce navigateur : « pictureFiles ».
-// Choisir une image : src/board/panel-pictures.js. L'envoyer ou la recevoir : src/background/pictures.js.
+// Sa place dans son cadre : deco.crop. Une image zoomée garde ici son originale, pour être recadrée plus tard : « pictureSources ».
+// Choisir une image : src/board/panel-pictures.js. La recadrer : src/board/crop.js. L'envoyer ou la recevoir : src/background/pictures.js.
 (() => {
   const I42 = globalThis.I42;
   const { $$ } = I42.dom;
   const { state } = I42;
   const files = new Map(); // empreinte -> « data:image/webp;base64,… »
-  const urls = new Map(); // empreinte -> adresse courte (blob:), la même tant que la page est ouverte
+  const urls = new Map(); // contenu -> adresse courte (blob:), la même tant que la page est ouverte
+  const sources = new Map(); // empreinte -> { data : l'image entière, zoom }
   const asked = new Set(); // images d'une autre personne déjà demandées
   const worn = new Map(); // élément -> { before : ce que le site y avait mis, now : ce que nous y avons mis, url }
 
@@ -15,21 +17,27 @@
   const visited = () => location.pathname.match(/^\/users\/([\w-]+)\/?$/)?.[1]?.toLowerCase() ?? "";
 
   // ---------- Contenu ----------
-  function urlOf(id) {
-    if (!id || !files.has(id)) return "";
-    if (!urls.has(id)) {
-      const [head, body] = files.get(id).split(",");
-      const bytes = Uint8Array.from(atob(body), (letter) => letter.charCodeAt(0));
-      urls.set(id, URL.createObjectURL(new Blob([bytes], { type: head.slice(5, head.indexOf(";")) })));
-    }
-    return urls.get(id);
+  function blobOf(data) {
+    const [head, body] = data.split(",");
+    return new Blob([Uint8Array.from(atob(body), (letter) => letter.charCodeAt(0))], { type: head.slice(5, head.indexOf(";")) });
   }
+  function urlOfData(data) {
+    if (!urls.has(data)) urls.set(data, URL.createObjectURL(blobOf(data)));
+    return urls.get(data);
+  }
+  const urlOf = (id) => (id && files.has(id) ? urlOfData(files.get(id)) : "");
   function add(found) {
     for (const [id, data] of Object.entries(found ?? {})) files.set(id, data);
     I42.scan();
     I42.refresh?.(); // les cartes redessinées reprennent la photo
   }
   const load = () => chrome.storage.local.get({ pictureFiles: {} }, ({ pictureFiles }) => add(pictureFiles));
+  // Les originales ne servent qu'à recadrer : elles ne sont lues qu'à ce moment-là, jamais au chargement d'une page.
+  let read = null, ready = false;
+  const readSources = () => (read ??= chrome.storage.local.get({ pictureSources: {} }).catch(() => ({})).then(({ pictureSources }) => {
+    for (const [id, source] of Object.entries(pictureSources ?? {})) if (!sources.has(id) && globalThis.I42_CLEAN.isPicture(source?.data)) sources.set(id, { data: source.data, zoom: Math.min(4, Math.max(1, Number(source.zoom) || 1)) });
+    ready = true;
+  }));
   // L'image d'une autre personne passe par le fond, seul à parler au serveur.
   async function ask(id) {
     if (asked.has(id)) return;
@@ -39,48 +47,63 @@
   }
 
   // ---------- Dans la page ----------
+  let faced = "";
   const isImage = (node) => node.tagName === "IMG";
-  const read = (node) => (isImage(node) ? node.getAttribute("src") ?? "" : node.style.backgroundImage);
+  const worth = (node) => (isImage(node) ? node.getAttribute("src") ?? "" : node.style.backgroundImage);
   function write(node, value) {
     if (!isImage(node)) node.style.backgroundImage = value;
     else if (value) node.setAttribute("src", value); else node.removeAttribute("src");
   }
   // Pose l'image, ou remet celle du site. Si le site a changé la sienne entre-temps, c'est la nouvelle qui reviendra.
-  function dress(node, url) {
+  // at : sa place dans son cadre, « 50% 20% », ou rien pour la place habituelle.
+  const place = (node, at) => { const name = isImage(node) ? "object-position" : "background-position"; if (at) node.style.setProperty(name, at, "important"); else node.style.removeProperty(name); };
+  function dress(node, url, at = "") {
     const was = worn.get(node);
-    const ours = Boolean(was) && read(node) === was.now;
+    const ours = Boolean(was) && worth(node) === was.now;
     if (!url) {
       if (!was) return;
       if (ours) write(node, was.before);
+      if (was.at) place(node, "");
       worn.delete(node);
       node.classList.remove("i42-pictured");
       return;
     }
-    if (ours && was.url === url) return;
-    const before = ours ? was.before : read(node);
+    if (at !== (was?.at ?? "")) place(node, at);
+    if (ours && was.url === url) { was.at = at; return; }
+    const before = ours ? was.before : worth(node);
     write(node, isImage(node) ? url : `url("${url}")`);
-    worn.set(node, { before, now: read(node), url });
+    worn.set(node, { before, now: worth(node), url, at });
     node.classList.add("i42-pictured");
   }
+  const spot = (crop, kind) => (crop?.[kind] ? crop[kind].map((n) => `${n / 10}%`).join(" ") : "");
   function apply() {
     const [own, here] = [mine(), shown()];
+    const crop = I42.deco.shown("crop");
+    // Les cartes redessinées et les cadres prennent la même place (view-banner.css, frames.css).
+    const face = here.photo ? spot(crop, "photo") : "";
+    if (face !== faced) { faced = face; if (face) document.documentElement.style.setProperty("--pic-at", face); else document.documentElement.style.removeProperty("--pic-at"); }
     if (!worn.size && !own.photo && !here.photo && !here.banner) return;
     for (const id of [here.banner, here.photo]) if (id && !files.has(id) && id !== own.banner && id !== own.photo) ask(id);
     for (const node of worn.keys()) if (!node.isConnected) worn.delete(node);
     const kept = (node) => node.closest(".i42-plain"); // bannière gardée d'origine
-    for (const node of $$(".profile-item > .profile-banner")) dress(node, kept(node) ? "" : urlOf(here.banner));
-    for (const node of $$(".profile-on-users .user-image, .profile-item > .profile-mobile-image")) dress(node, kept(node) ? "" : urlOf(here.photo));
-    for (const node of $$(".main-navbar .user-profile-picture")) dress(node, urlOf(own.photo)); // la barre du haut : toujours toi
+    for (const node of $$(".profile-item > .profile-banner")) dress(node, kept(node) ? "" : urlOf(here.banner), spot(crop, "banner"));
+    for (const node of $$(".profile-on-users .user-image, .profile-item > .profile-mobile-image")) dress(node, kept(node) ? "" : urlOf(here.photo), face);
+    for (const node of $$(".main-navbar .user-profile-picture")) dress(node, urlOf(own.photo), spot(state.deco?.crop, "photo")); // la barre du haut : toujours toi
   }
 
   I42.pictures = {
-    add, urlOf,
+    add, urlOf, urlOfData, blobOf, readSources,
+    dataOf: (id) => files.get(id) ?? "",
+    sourcesRead: () => ready,
+    sourceOf: (id) => sources.get(id),
+    source: (id, value) => { sources.set(id, value); },
     ids: mine,
     photo: () => urlOf(shown().photo), // la photo choisie pour cette page, ou rien
     // Ce qu'il faut garder dans ce navigateur pour cette décoration : seulement les images portées. Rien n'est jeté tant qu'il en manque une.
     kept(deco) {
       const ids = Object.values(deco?.pictures ?? {});
-      return ids.every((id) => files.has(id)) ? { pictureFiles: Object.fromEntries(ids.map((id) => [id, files.get(id)])) } : {};
+      const pick = (from) => Object.fromEntries(ids.filter((id) => from.has(id)).map((id) => [id, from.get(id)]));
+      return ids.every((id) => files.has(id)) ? { pictureFiles: pick(files), ...(ready ? { pictureSources: pick(sources) } : {}) } : {};
     },
   };
 

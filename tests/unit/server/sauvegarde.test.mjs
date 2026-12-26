@@ -15,7 +15,7 @@ test("une sauvegarde au premier démarrage, privée, et sa date dans /health", a
   assert.equal(mode(b.backups), "700");
   assert.equal(mode(join(b.backups, name)), "600");
   const { body } = await b.call("GET", "/health");
-  assert.deepEqual(Object.keys(body), ["ok", "backup"]);
+  assert.deepEqual(Object.keys(body), ["ok", "storage", "backup"]);
   assert.ok(Math.abs(Date.now() - Date.parse(body.backup)) < 60000);
 });
 
@@ -54,7 +54,7 @@ test("une sauvegarde impossible ne fait pas tomber le serveur", async (t) => {
   assert.match(b.log, /Sauvegarde ratée/);
   const { status, body } = await b.call("GET", "/health");
   assert.equal(status, 200);
-  assert.deepEqual(body, { ok: true, backup: null });
+  assert.deepEqual(body, { ok: true, storage: true, backup: null });
   await b.signIn(7, "alice");
 });
 

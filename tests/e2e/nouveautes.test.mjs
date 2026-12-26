@@ -106,7 +106,8 @@ essai("sauvegarde : un fichier sans jeton, remis tel quel", { sync: { look: "pap
   await page.locator("#import-found table").waitFor();
   assert.equal((await stockage.lire("sync")).look, "suisse", "rien n'est remplacé sans confirmation");
   await page.locator("#import-found button.main").click();
-  await jusqua(async () => (await stockage.lire("sync")).look === "papier", "les réglages sont revenus");
+  await page.locator("#import-found button.main").waitFor({ state: "detached" }); // « Remplacé » : tout est écrit, notes comprises
+  assert.equal((await stockage.lire("sync")).look, "papier", "les réglages sont revenus");
   const { friends, "board-home": accueil } = await stockage.lire("sync");
   assert.deepEqual(friends, ["ocomete"]);
   assert.equal(accueil.find(({ id }) => id === "notes-moi").o.label, "Mot intime");

@@ -11,6 +11,7 @@ export default {
   seedLegend: "Wähle deine Farbe und die ganze Seite zieht mit. Die Erweiterung auch.",
   cta: "Erweiterung herunterladen",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Kostenlos & Open Source",
+  people: ["{n} Person nutzt Intra Refresh", "{n} Personen nutzen Intra Refresh"],
   ctaFirefox: "Für Firefox herunterladen",
   warnPhone: "Intra Refresh ist eine Erweiterung für den Computer: Öffne diese Seite auf deinem PC oder Mac, um sie zu installieren.",
   warnOther: "Safari kann Intra Refresh nicht installieren. Öffne diese Seite in Chrome, Brave, Edge, Opera oder Firefox.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Dein Konto, deine Daten.",
   privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient nur dazu, deine Seite in all deinen Browsern zu haben und, wenn du willst, anderen deinen Stil zu zeigen.",
   privacy: [
-    ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest."],
-    ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten."],
+    ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest. Gespeichert wird bei Supabase in Irland, mit einer Kopie auf unserem Server."],
+    ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe."],
     ["Teilen nur auf Wunsch", "Andere sehen den Stil und die Bilder deines Profils nur, wenn du das Teilen einschaltest. Notizen, Aufgaben und Freunde werden nie geteilt."],
     ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto und alle zugehörigen Daten vom Server."],
   ],

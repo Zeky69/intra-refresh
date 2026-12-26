@@ -14,6 +14,9 @@
   // Chez quelqu'un qui partage son style, « state.fx » contient déjà ses effets : fond, cadre, souris… Tu vois son profil comme il l'a fait.
   const known = Object.fromEntries(FX.map(({ key, options }) => [key, new Set(options.map(([value]) => value))]));
   const effectOf = (key) => (state.on && known[key].has(state.fx?.[key]) ? state.fx[key] : "");
+  // Figé par la personne (réglage nameStill, frameStill…), ou par son ordinateur, qui demande moins de mouvement.
+  const STILL = ["bg", "cover", "frame", "name"];
+  const still = (key) => calm() || Boolean(state.fx?.[`${key}Still`]);
   // Un détail d'effet (couleur, vitesse, taille…), ou sa valeur de départ.
   const moreOf = (key, otherwise) => state.fx?.[key] ?? otherwise;
   // Sur le profil d'une autre personne : ce qu'elle montre, jamais ce qui est à toi.
@@ -36,6 +39,8 @@
   function sync() {
     const words = FX.flatMap(({ key }) => (effectOf(key) ? [`${key}-${effectOf(key)}`] : [])).join(" ");
     if (words) { if (root.dataset.i42Fx !== words) root.dataset.i42Fx = words; } else delete root.dataset.i42Fx;
+    const quiet = STILL.filter((key) => effectOf(key) && state.fx[`${key}Still`]).join(" ");
+    if (quiet) { if (root.dataset.i42Still !== quiet) root.dataset.i42Still = quiet; } else delete root.dataset.i42Still;
     // Des cartes un peu transparentes, pour voir le fond au travers.
     const see = effectOf("bg") && state.fx.seeCards;
     root.toggleAttribute("data-i42-see", Boolean(see));
@@ -50,8 +55,9 @@
   }
   const detail = (name, read, start) => watch(`fx ${name}`, read, start);
   // Un effet repart quand un de ses détails change : bg suit bgColor, bgSpeed…
-  const detailsOf = (key) => Object.entries(state.fx ?? {}).filter(([name]) => name.length > key.length && name.startsWith(key)).sort();
-  const add = (key, starts) => watch(`fx ${key}`, () => (Object.hasOwn(starts, effectOf(key)) ? [effectOf(key), detailsOf(key)] : ""), ([value]) => starts[value]());
+  // Sauf les détails de « live » : l'effet les suit tout seul, sans repartir de zéro.
+  const detailsOf = (key, live) => Object.entries(state.fx ?? {}).filter(([name]) => name.length > key.length && name.startsWith(key) && !live.includes(name)).sort();
+  const add = (key, starts, live = []) => watch(`fx ${key}`, () => (Object.hasOwn(starts, effectOf(key)) ? [effectOf(key), detailsOf(key, live)] : ""), ([value]) => starts[value]());
 
   // ---------- Une seule boucle ----------
   const running = new Set();
@@ -119,7 +125,7 @@
     return { node, ctx, remove: () => { removeEventListener("resize", size); node.remove(); } };
   }
 
-  I42.fx = { of: effectOf, more: moreOf, add, detail, loop, mouse, paint, canvas, calm, sync };
+  I42.fx = { of: effectOf, more: moreOf, add, detail, loop, mouse, paint, canvas, calm, still, sync };
 
   // ---------- Autocollants et dessin ----------
   // En cours de « Customize », un changement passe par l'historique (Undo, Cancel). Rangés à part : trop gros pour le stockage synchronisé du navigateur.

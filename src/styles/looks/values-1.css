@@ -53,10 +53,10 @@
 
 /* Verre : des cartes en verre dépoli sur un dégradé calme, à peine teinté par l'accent. */
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="verre"] {
-  --i-bg: oklch(from var(--i-seed) .22 .014 h); --i-card: rgb(255 255 255 / .065); --i-raise: rgb(255 255 255 / .11);
+  --i-bg: oklch(from var(--i-seed) .22 min(.014, c * 8) h); --i-card: rgb(255 255 255 / .065); --i-raise: rgb(255 255 255 / .11);
   --i-line: rgb(255 255 255 / .15); --i-soft: #cdcfd5; --i-ink: #fafafa; --i-radius: 20px;
-  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .3 .022 h), oklch(from var(--i-seed) .2 .012 h) 70%) fixed, var(--i-bg);
-  --l-pop: oklch(from var(--i-seed) .27 .016 h);
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .3 min(.022, c * 8) h), oklch(from var(--i-seed) .2 min(.012, c * 8) h) 70%) fixed, var(--i-bg);
+  --l-pop: oklch(from var(--i-seed) .27 min(.016, c * 8) h);
   --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .13), inset 0 1px 0 rgb(255 255 255 / .16); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .13);
   --l-bar-h: 10px; --l-bar-r: 10px; --l-track: rgb(255 255 255 / .17); --l-fill: #fff; --l-ring-track: rgb(255 255 255 / .17); --l-ring-on: #fff;
   --l-ring-w: 9; --l-ring-on-w: 7;
@@ -67,7 +67,7 @@
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="verre"].i42-light {
   --i-bg: #dfe2e6; --i-card: rgb(255 255 255 / .66); --i-raise: rgb(20 24 32 / .09); --i-line: rgb(20 24 32 / .13); --i-soft: #474c55;
   --i-ink: #15171b; --i-accent: oklch(from var(--i-seed) .42 c h);
-  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .9 .018 h), oklch(from var(--i-seed) .95 .007 h) 70%) fixed, var(--i-bg);
+  --l-page: linear-gradient(160deg in oklab, oklch(from var(--i-seed) .9 min(.018, c * 8) h), oklch(from var(--i-seed) .95 min(.007, c * 8) h) 70%) fixed, var(--i-bg);
   --l-pop: #f4f5f7;
   --l-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 10px 30px -12px rgb(20 24 32 / .2); --l-edge: inset 0 0 0 1px rgb(255 255 255 / .6);
   --l-track: rgb(20 24 32 / .13); --l-fill: #1b1e24; --l-ring-track: rgb(20 24 32 / .13); --l-ring-on: #1b1e24;
@@ -94,19 +94,19 @@
 
 /* Nuances : pas de bordure, chaque carte a sa teinte sourde tirée de ta couleur. */
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="nuances"] {
-  --i-bg: oklch(from var(--i-seed) .155 .012 h); --i-card: oklch(from var(--i-seed) .245 .03 h); --i-raise: rgb(255 255 255 / .1);
+  --i-bg: oklch(from var(--i-seed) .155 min(.012, c * 8) h); --i-card: oklch(from var(--i-seed) .245 min(.03, c * 8) h); --i-raise: rgb(255 255 255 / .1);
   --i-line: rgb(255 255 255 / .12); --i-soft: #c2c5cb; --i-ink: #f2f3f4; --i-radius: 26px;
-  --l-edge: none; --l-pop: oklch(from var(--i-seed) .25 .025 h); --l-head: 19px; --l-head-w: 600; --l-title: 24px; --l-bar-h: 16px; --l-bar-r: 16px;
+  --l-edge: none; --l-pop: oklch(from var(--i-seed) .25 min(.025, c * 8) h); --l-head: 19px; --l-head-w: 600; --l-title: 24px; --l-bar-h: 16px; --l-bar-r: 16px;
   --l-ring-w: 12; --l-ring-on-w: 12;
-  --l-top: oklch(from var(--i-seed) .25 .025 h); --l-top-on: oklch(from var(--i-seed) .31 .03 h); --l-top-border: 0; --l-top-r: 22px;
+  --l-top: oklch(from var(--i-seed) .25 min(.025, c * 8) h); --l-top-on: oklch(from var(--i-seed) .31 min(.03, c * 8) h); --l-top-border: 0; --l-top-r: 22px;
   --l-nav: var(--i-accent); --l-nav-ink: var(--i-on-accent); --l-nav-r: 22px; --l-nav-inset: 14px 7px;
   --l-day: rgb(255 255 255 / .05); --l-day-r: 50%; --l-item: transparent; --l-photo-r: 34px; --l-chip: rgb(255 255 255 / .08);
 }
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="nuances"].i42-light {
-  --i-bg: oklch(from var(--i-seed) .98 .006 h); --i-card: oklch(from var(--i-seed) .925 .03 h); --i-raise: rgb(0 0 0 / .08);
+  --i-bg: oklch(from var(--i-seed) .98 min(.006, c * 8) h); --i-card: oklch(from var(--i-seed) .925 min(.03, c * 8) h); --i-raise: rgb(0 0 0 / .08);
   --i-line: rgb(0 0 0 / .1); --i-soft: #4e525a; --i-ink: #17191c; --i-good: #14703d; --i-bad: #ab2328;
   --i-accent: oklch(from var(--i-seed) min(l, .47) c h);
-  --l-pop: oklch(from var(--i-seed) .955 .015 h); --l-top: oklch(from var(--i-seed) .94 .02 h); --l-top-on: oklch(from var(--i-seed) .9 .03 h);
+  --l-pop: oklch(from var(--i-seed) .955 min(.015, c * 8) h); --l-top: oklch(from var(--i-seed) .94 min(.02, c * 8) h); --l-top-on: oklch(from var(--i-seed) .9 min(.03, c * 8) h);
   --l-day: rgb(0 0 0 / .045); --l-chip: rgb(255 255 255 / .55);
 }
 

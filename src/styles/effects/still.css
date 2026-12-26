@@ -1,0 +1,22 @@
+/* Effets figés (« Animation : Still »). Toutes les animations sont déjà facultatives : sans elles, le dessin reste entier.
+   data-i42-still : sur <html>, « name frame cover bg » ; sur une carte, « edge motif bar ring ». */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42.i42.i42 {
+  &[data-i42-still~="name"] :is(.i42-nameink, .i42-letters, .i42-letters *),
+  &[data-i42-still~="frame"] .i42-portrait *,
+  &[data-i42-still~="cover"] .i42-cover svg:not(.i42-cover-in) *,
+  &[data-i42-still~="cover"] .i42-cover .i42-cover-in *,
+  & [data-i42-still~="edge"] .i42-edge > i,
+  & [data-i42-still~="motif"] .i42-motif,
+  & [data-i42-still~="bar"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar),
+  & [data-i42-still~="bar"] :is(.i42-line, .i42-step > i, .i42-skills div, .v-bar) > i,
+  & [data-i42-still~="ring"] :is(.i42-ring, .v-ring) {
+    &, &::before, &::after { animation: none !important; }
+  }
+  &[data-i42-still~="name"] {
+    & .n-star { opacity: .95; transform: scale(.8); }
+    & .n-glitch .c2 { transform: translateX(.09em); }
+    &[data-i42-fx~="name-balayage"] .i42-nameink { background-position: 52% 0; }
+  }
+}
+}

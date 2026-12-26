@@ -77,12 +77,16 @@
     const now = optionsOf(item)[key];
     return B.slide(`card-${key}`, label, { min, max, value: now ?? base, text: (v) => ((v ?? now) === undefined ? "Style's own" : `${v ?? now} px`) }, (v) => B.setOption(item.id, key, v, key + item.id));
   }
+  // Une décoration qui bouge peut rester figée ; le choix n'apparaît que pour celles-là.
+  const motionOf = (item, key, moves) => (moves ? [pickOf(item, `${key}Still`, "Animation", [["", "Moving"], [true, "Still"]])] : []);
+  const inMotion = (options, value) => options.some(([one, , group]) => one === value && group === "Moving");
   const pickOf = (item, key, label, options) => field(item.id, { key, label, type: "choice", options }, optionsOf(item));
   // Les barres : aussi le panneau « Level » de la bannière.
   function barFields(item) {
     const set = (value) => { B.setOption(item.id, "bar", value); B.drawPanel(); };
     return [
       B.fxTools.gallery("bar", "Bars", BARS, optionsOf(item).bar ?? "", (value) => B.fxArt("bar", value), set),
+      ...motionOf(item, "bar", inMotion(BARS, optionsOf(item).bar)),
       slideOf(item, "barh", "Thickness", 2, 28, 8),
       ...(B.isBanner(item) ? [field(item.id, { key: "color", label: "Colour", type: "color" }, optionsOf(item))] : []),
     ];
@@ -96,7 +100,7 @@
     const slider = () => B.slide(`card-${amount}`, name, { min, max, value: o[amount] ?? 100, text: (v) => `${v ?? o[amount] ?? 100} %` }, (v) => B.setOption(item.id, amount, v === 100 ? "" : v, amount + item.id));
     return [
       B.fxTools.gallery(key, label, options, o[key] ?? "", (value) => B.decorArt(key, value), set),
-      ...(o[key] && o[key] !== "none" ? [field(item.id, { key: `${key}Color`, label: `${label} colour`, type: "color" }, o), slider()] : []),
+      ...(o[key] && o[key] !== "none" ? [field(item.id, { key: `${key}Color`, label: `${label} colour`, type: "color" }, o), ...motionOf(item, key, inMotion(options, o[key])), slider()] : []),
     ];
   }
   function copyLook(item) {
@@ -131,7 +135,7 @@
       ...(banner ? [] : [section("Pattern", decorFields(item, "motif", "Pattern", MOTIFS, ["motifForce", "Strength", 20, 200]))])]),
       section("Text and colour", [field(id, { key: "color", label: "Colour", type: "color" }, o), pickOf(item, "font", "Font", B.FONTS), pickOf(item, "size", "Text size", SIZES)]),
       ...(has("bars", item) && !banner ? [section("Bars", barFields(item))] : []),
-      ...(has("rings", item) ? [section("Ring", [shapesOf(item, "ring", "Ring", RINGS)])] : []),
+      ...(has("rings", item) ? [section("Ring", [shapesOf(item, "ring", "Ring", RINGS), ...motionOf(item, "ring", o.ring === "lueur")])] : []),
       ...(has("days", item) ? [section("Days", [shapesOf(item, "cell", "Days", DAYS)])] : []),
       h("div", "i42-end", [all]),
     ];
@@ -158,6 +162,12 @@
   }
 
   // ---------- View : la disposition et le contenu ----------
+  const fieldsOf = (item, wanted = () => true) => (defOf(item.id).fields ?? [])
+    .filter((f) => wanted(f.key) && (!f.when || f.when(optionsOf(item), styleOf(item))))
+    .map((f) => {
+      const lacks = defOf(item.id).styles[styleOf(item)].lacks ?? [];
+      return field(item.id, f.type === "parts" ? { ...f, options: f.options.filter(([part]) => !lacks.includes(part)) } : f, optionsOf(item));
+    });
   function viewOf(item) {
     const { id } = item;
     const def = defOf(id);
@@ -165,7 +175,7 @@
     const current = styleOf(item);
     const grow = field(id, { key: "grow", label: "Grow to fit its content", type: "check", base: def.grow ?? false }, o);
     if (isPlain(item)) return [section("Content", [KEPT(), grow])];
-    const fields = (def.fields ?? []).filter((f) => !f.when || f.when(o, current)).map((f) => field(id, f, o));
+    const fields = fieldsOf(item);
     return [
       section("Layout of this card", [stylesOf(item)]),
       section("Content", [
@@ -195,7 +205,7 @@
     const { edit } = B.state;
     const now = TABS.find(([key]) => key === (edit.cardTab ?? "")) ?? TABS[0];
     const tabs = h("div", "i42-choice i42-tabs", TABS.map(([key, name]) => {
-      const node = button("", name, () => { edit.cardTab = key; if (!B.isBanner(item)) B.state.panel.scrollTop = 0; B.drawPanel(); });
+      const node = button("", name, () => { edit.cardTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
       node.setAttribute("aria-pressed", String(now[0] === key));
       node.dataset.key = `card-tab-${key}`;
       return node;
@@ -204,5 +214,5 @@
   }
   const settings = (item) => (B.isBanner(item) ? B.banner(item, () => common(item)) : common(item));
 
-  Object.assign(B, { settings, barFields });
+  Object.assign(B, { settings, barFields, cardParts: { stylesOf, fieldsOf, looksOf, placeOf } });
 })();

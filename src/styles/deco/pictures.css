@@ -18,6 +18,25 @@ html:where(:scope).i42.i42.i42 {
   & .i42-panel .i42-pics button:hover { background: var(--i-line); }
   & .i42-panel .i42-pics button:disabled { opacity: .5; cursor: default; }
   & .i42-panel .i42-pics-note { margin: 12px 0 20px; color: var(--i-soft); font-size: 13px; line-height: 18px; }
+
+  /* Recadrer : la fenêtre a la forme de l'image sur la page ; ce qui en dépasse reste visible, en pâle. */
+  & .i42-panel .i42-crop {
+    position: relative; display: grid; place-items: center; margin-top: 14px; padding: 26px 16px; overflow: hidden; border-radius: var(--i-r);
+    background: var(--i-raise); cursor: grab; touch-action: none; user-select: none;
+    &:active { cursor: grabbing; }
+    &:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
+    & .window { position: relative; width: 100%; }
+    &.photo .window { width: auto; height: 168px; max-width: 100%; }
+    & img { position: absolute; max-width: none; pointer-events: none; }
+    & .back { opacity: .28; }
+    & .clip { position: absolute; inset: 0; overflow: hidden; }
+  }
+  & .i42-panel .i42-crop + .i42-field { margin-top: 14px; }
+  & .i42-panel .i42-crop-end {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px;
+    & > p { margin: 0; }
+    & > button { flex: none; height: 34px; padding: 0 14px; background: var(--i-raise); &:disabled { opacity: .5; cursor: default; } }
+  }
   & .i42-panel .i42-pics-note[role="alert"] { color: var(--i-bad); }
 }
 }

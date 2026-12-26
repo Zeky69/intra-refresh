@@ -20,12 +20,12 @@ const banniere = (page) => fond(page, ".profile-item > .profile-banner");
 const photo = (page) => fond(page, ".profile-on-users .user-image");
 const posee = (page, lire) => jusqua(async () => /blob:/.test(await lire(page)), "l'image est posée");
 const finir = (page, nom = "Done") => page.getByRole("toolbar", BARRE).getByRole("button", { name: nom, exact: true }).click();
-async function regler(ouvrir, morceau = "") {
+async function regler(ouvrir, morceau = "Banner") {
   const page = await ouvrir(MIEN);
   await page.locator(".i42-level").first().waitFor({ state: "attached" });
   await page.getByRole("button", BARRE).click();
   await page.locator('[data-i42-card="banner"] .i42-grip').press("Enter");
-  if (morceau) await page.getByRole("group", { name: "Part of the banner" }).getByRole("button", { name: morceau, exact: true }).click();
+  if (morceau) await page.getByRole("group", { name: "Part of the profile card" }).getByRole("button", { name: morceau, exact: true }).click();
   return page;
 }
 const donner = (page, genre, buffer, name = "image.png", mimeType = "image/png") => page.locator(`input[data-picture="${genre}"]`).setInputFiles({ name, mimeType, buffer });
@@ -50,6 +50,7 @@ essai("bannière : choisie, réduite, enregistrée, et toujours là après un re
   // Retirée : celle du site revient, et le contenu ne reste pas dans le navigateur.
   await page.getByRole("button", BARRE).click();
   await page.locator('[data-i42-card="banner"] .i42-grip').press("Enter");
+  await page.getByRole("group", { name: "Part of the profile card" }).getByRole("button", { name: "Banner", exact: true }).click();
   await page.getByRole("button", { name: "Remove: Banner picture" }).click();
   await jusqua(async () => (await banniere(page)) === origine, "la bannière du site revient");
   await finir(page);

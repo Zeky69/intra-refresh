@@ -104,6 +104,8 @@ header nav a:hover, footer a:hover { text-decoration: underline; }
 .lead { max-width: 33em; margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
 .words .get { margin-top: 32px; }
 .fine { margin-top: 16px; color: var(--mist); font-size: 15px; }
+.fine.count { color: inherit; font-weight: 600; }
+.fine.count + .fine { margin-top: 4px; }
 .warn { color: #fff; font-weight: 600; }
 .warn:empty { display: none; }
 .opening .mark { justify-self: end; width: min(100%, 600px); aspect-ratio: 1; }

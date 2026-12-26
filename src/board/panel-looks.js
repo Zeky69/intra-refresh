@@ -5,7 +5,7 @@
   if (!B) return;
   const { el: h } = I42.dom;
   const { state, button, section, say, wear } = B;
-  const COLORS = [["#d4d4d8", "Neutral"], ["#3b82e0", "Blue"], ["#e0574f", "Red"], ["#e08a2e", "Orange"], ["#3fa65a", "Green"], ["#d1579b", "Pink"]];
+  const COLORS = [["#ffffff", "White"], ["#d4d4d8", "Neutral"], ["#3b82e0", "Blue"], ["#e0574f", "Red"], ["#e08a2e", "Orange"], ["#3fa65a", "Green"], ["#d1579b", "Pink"]];
 
   // ---------- Champs ----------
   function pick(key, label, options, value, set) {
@@ -24,13 +24,15 @@
     const range = Object.assign(h("input", ""), { type: "range", min, max, value, id: `i42-tune-${key}` });
     range.dataset.key = key;
     const shown = h("span", "", text(null));
-    range.addEventListener("input", () => { shown.textContent = text(Number(range.value)); set(Number(range.value)); });
-    range.addEventListener("change", () => B.drawPanel());
+    const push = B.gentle(set);
+    range.addEventListener("input", () => { shown.textContent = text(Number(range.value)); push(Number(range.value)); });
+    range.addEventListener("change", () => { push.end(); B.drawPanel(); });
     const name = h("label", "", label);
     name.htmlFor = range.id;
     return h("div", "i42-field", [h("div", "i42-field row", [name, shown]), range]);
   }
-  function colours(key, label, first, value, set) {
+  // show(couleur) : l'aperçu pendant qu'on glisse dans la palette (gentle.js).
+  function colours(key, label, first, value, set, show) {
     const dots = [first, ...COLORS].map(([v, text]) => {
       const dot = button("", "", () => set(v), text);
       dot.setAttribute("aria-pressed", String(v === value));
@@ -41,7 +43,9 @@
     const custom = Object.assign(h("input", ""), { type: "color", value: value.startsWith("#") ? value : "#7c9cf0" });
     custom.setAttribute("aria-label", `${label}: another colour`);
     custom.dataset.key = `${key}-custom`;
-    custom.addEventListener("input", () => set(custom.value, key));
+    const push = B.gentle((color) => set(color, key), show);
+    custom.addEventListener("input", () => push(custom.value));
+    custom.addEventListener("change", () => { push.end(); B.drawPanel(); });
     return h("div", "i42-field", [h("span", "", label), h("div", "i42-dots", [...dots, custom])]);
   }
 
@@ -75,6 +79,8 @@
     return [tabs, h("p", "i42-note", note), ...(B.page === "profile" ? [same] : []), grid];
   }
 
+  const MOVING = ["holo", "vitrail", "cosmos"]; // les styles qui bougent d'eux-mêmes
+
   // ---------- Onglet Adjust ----------
   // Réglages du style porté. Chaque style garde les siens.
   function adjust(now) {
@@ -104,7 +110,7 @@
       : slide("r", "Corners", { min: 0, max: 32, value: site.radius, text: (v) => `${v ?? site.radius} px` }, (v) => wear({ radius: v }, "r"));
     const tint = () => [
       slide("tint", "Background tint", { min: 0, max: 100, value: tune.tint ?? 0, text: (v) => `${v ?? tune.tint ?? 0} %` }, (v) => set({ tint: v }, "tint")),
-      ...(tune.tint ? [colours("hue", "Tint colour", ["", "Same as the main colour"], tune.hue ?? "", (v, tag) => set({ hue: v }, tag))] : []),
+      ...(tune.tint ? [colours("hue", "Tint colour", ["", "Same as the main colour"], tune.hue ?? "", (v, tag) => set({ hue: v }, tag), (v) => { document.documentElement.style.setProperty("--t-hue", v); })] : []),
     ];
     const back = button("i42-wide", "Reset this style", () => {
       set(Object.fromEntries(Object.keys(tune).map((key) => [key, ""])));
@@ -116,9 +122,10 @@
       h("p", "i42-note", `For the ${LOOKS[now].en} style. Each style keeps its own adjustments.`),
       section("Colours", [
         bright,
-        colours("accent", "Main colour", ["auto", "My coalition"], site.accent, (v, tag) => wear({ accent: v }, tag)),
+        colours("accent", "Main colour", ["auto", "My coalition"], site.accent, (v, tag) => wear({ accent: v }, tag), (v) => { document.documentElement.style.setProperty("--i-seed", v); }),
         ...(LOOKS[now].seeded ? [] : tint()), // certains styles tirent déjà leur fond de la couleur principale
         ...list(["page"]),
+        ...(MOVING.includes(now) ? [pick("motion", "Animation", [["", "Moving"], ["still", "Still"]], tune.motion ?? "", (v) => set({ motion: v }))] : []),
       ]),
       section("Shapes", [...list(["cards"]), corners, pick("density", "Spacing", SPACES, site.density, (v) => wear({ density: v }))]),
       section("Text", list(["text", "titles", "head", "weight"])),

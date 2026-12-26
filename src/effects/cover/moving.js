@@ -7,7 +7,7 @@
   const [INK, ACCENT, BASE] = ["var(--cv-ink)", "var(--cv-accent)", "var(--cv-base)"];
   const n1 = (n) => n.toFixed(1);
   const times = (n, fn) => Array.from({ length: Math.max(0, n) }, (_, i) => fn(i));
-  const turned = (degrees, light = "l") => `oklch(from var(--cv-accent) ${light} max(c, .1) calc(h + ${degrees}))`;
+  const turned = (degrees, light = "l") => `oklch(from var(--cv-accent) ${light} max(c, min(.1, c * 8)) calc(h + ${degrees}))`;
   const stops = (list) => list.map(([offset, color, opacity]) => svg("stop", { offset, "stop-color": color, "stop-opacity": opacity }));
   // Durée et départ du mouvement ; la vitesse choisie s'applique dans la feuille de style.
   const moves = (seconds, late = 0, more = "") => `--t:${seconds}s;--late:${n1(-late)}s;${more}`;

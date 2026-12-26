@@ -79,7 +79,7 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="plan"] {
 
 html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="crepuscule"] {
   & .i42-step.done:not(.i42-skin, .i42-skin *) { --l-fill: oklch(from var(--i-seed) .84 min(c, .1) h); }
-  &.i42-light .i42-step.done:not(.i42-skin, .i42-skin *) { --l-fill: oklch(from var(--i-seed) .58 .11 h); }
+  &.i42-light .i42-step.done:not(.i42-skin, .i42-skin *) { --l-fill: oklch(from var(--i-seed) .58 min(.11, c * 8) h); }
   & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 14px !important; background: rgb(255 255 255 / .92) !important; }
   & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 45%, #15131c) !important; }
   & .i42-days .on:not(.i42-skin, .i42-skin *) { background: rgb(255 255 255 / calc(.16 + .3 * var(--i-hours, .5))); }

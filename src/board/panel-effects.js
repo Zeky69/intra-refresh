@@ -31,7 +31,16 @@
     const { en, options } = FX.get(key);
     return gallery(`fx-${key}`, en, options, valueOf(key), (value) => B.fxArt(key, value), (value) => put(key, value));
   };
-  const colour = (key, label = "Colour", first = "Same as the page") => B.colours(`fx-${key}`, label, ["", first], valueOf(key), (value, tag) => put(key, value, tag));
+  const colour = (key, label = "Colour", first = "Same as the page") => B.colours(`fx-${key}`, label, ["", first], valueOf(key), (value, tag) => put(key, value, tag), SHOWS[key]?.());
+  // Pendant qu'on glisse dans la palette, seule la couleur bouge. Les matières et la 3D la reçoivent en JavaScript : pas d'aperçu, le vrai réglage est espacé.
+  const MATTERS = ["or", "glace", "feu", "liquide", "arcenciel", "craie"];
+  const SHOWS = {
+    nameColor: () => (MATTERS.includes(valueOf("name")) ? undefined : B.paintOn(".profile-name .name, .i42-view.w-banner .v-name", "--n-color")),
+    coverColor: () => (valueOf("cover") === "drapeau" ? undefined : B.paintOn(".profile-banner", "--cv-seed")),
+    frameColor: () => (I42.signature.all[valueOf("frame")] ? undefined : (color) => { for (const node of I42.dom.$$(".i42-portrait")) node.style.setProperty("--i-accent", color); }),
+  };
+  // Un effet qui bouge peut rester figé. Rien à proposer pour ceux qui ne bougent pas.
+  const motion = (key) => (calm() ? [] : [B.pick(`fx-${key}Still`, "Animation", [["", "Moving"], [true, "Still"]], valueOf(`${key}Still`), (value) => put(`${key}Still`, value))]);
   // La couleur d'un cadre ou d'une arrivée. Un design en 3D garde sa matière tant qu'aucune couleur n'est choisie.
   function matter(family) {
     const own = I42.signature?.all[valueOf(family)]?.colour, field = colour(`${family}Color`, "Colour", own ? "Its own colour" : undefined);
@@ -48,7 +57,7 @@
 
   const backdrop = () => [
     seen(), ...still(), choices("bg"),
-    ...(valueOf("bg") ? [section("Adjust", [colour("bgColor"), slider("bgSpeed", "Speed", 20, 300), slider("bgForce", "Strength", 20, 200), slider("seeCards", "See-through cards", 0, 50, 0)])] : []),
+    ...(valueOf("bg") ? [section("Adjust", [colour("bgColor"), ...motion("bg"), ...(valueOf("bgStill") ? [] : [slider("bgSpeed", "Speed", 20, 300)]), slider("bgForce", "Strength", 20, 200), slider("seeCards", "See-through cards", 0, 50, 0)])] : []),
   ];
   const SIZES = [["s", "Small"], ["", "Normal"], ["l", "Large"]];
   const pointer = () => [
@@ -85,5 +94,5 @@
     return [tabs, ...now[2]()];
   }
 
-  Object.assign(B, { fxTools: { valueOf, put, choices, colour, matter, slider, still, note, gallery }, effects });
+  Object.assign(B, { fxTools: { valueOf, put, choices, colour, matter, motion, slider, still, note, gallery }, effects });
 })();

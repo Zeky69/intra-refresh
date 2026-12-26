@@ -11,6 +11,7 @@ export default {
   seedLegend: "Scegli il tuo colore e tutto il sito ti segue. Anche l'estensione.",
   cta: "Scarica l'estensione",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratis e open source",
+  people: ["{n} persona usa Intra Refresh", "{n} persone usano Intra Refresh"],
   ctaFirefox: "Scarica per Firefox",
   warnPhone: "Intra Refresh è un'estensione per computer: apri questa pagina sul tuo PC o Mac per installarla.",
   warnOther: "Safari non può installare Intra Refresh. Apri questa pagina in Chrome, Brave, Edge, Opera o Firefox.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Il tuo account, la tua privacy.",
   privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve solo a ritrovare la tua pagina in tutti i tuoi browser e, se vuoi, a mostrare il tuo stile agli altri.",
   privacy: [
-    ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi."],
-    ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi."],
+    ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi. È conservato da Supabase, in Irlanda, con una copia sul nostro server."],
+    ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale."],
     ["Condividi se vuoi", "Gli altri vedono lo stile e le immagini del tuo profilo solo se attivi la condivisione. Note, attività e amici non vengono mai condivisi."],
     ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account e tutti i suoi dati dal server."],
   ],

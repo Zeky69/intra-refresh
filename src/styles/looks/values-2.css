@@ -80,9 +80,9 @@
 
 /* Plan : papier quadrillé, repères d'angle, hachures. */
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="plan"] {
-  --i-bg: oklch(from var(--i-seed) .215 .028 h); --i-card: oklch(from var(--i-seed) .215 .028 h); --i-raise: oklch(from var(--i-seed) .3 .035 h);
-  --i-line: oklch(from var(--i-seed) .42 .045 h); --i-soft: oklch(from var(--i-seed) .8 .03 h); --i-ink: #f3f8f8; --i-radius: 4px;
-  --l-grid: oklch(from var(--i-seed) .265 .034 h);
+  --i-bg: oklch(from var(--i-seed) .215 min(.028, c * 8) h); --i-card: oklch(from var(--i-seed) .215 min(.028, c * 8) h); --i-raise: oklch(from var(--i-seed) .3 min(.035, c * 8) h);
+  --i-line: oklch(from var(--i-seed) .42 min(.045, c * 8) h); --i-soft: oklch(from var(--i-seed) .8 min(.03, c * 8) h); --i-ink: #f3f8f8; --i-radius: 4px;
+  --l-grid: oklch(from var(--i-seed) .265 min(.034, c * 8) h);
   --l-page: linear-gradient(var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px,
     linear-gradient(90deg, var(--l-grid) 1px, transparent 1px) 0 0 / 22px 22px, var(--i-bg);
   --l-r: 0px; --l-head: 16px; --l-head-w: 600; --l-num-w: 500; --l-bar-h: 13px; --l-bar-r: 0px; --l-track: transparent;
@@ -94,21 +94,21 @@
   --l-chip-shadow: inset 0 0 0 1px var(--i-soft); --l-chip-ink: var(--i-ink);
 }
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="plan"].i42-light {
-  --i-bg: oklch(from var(--i-seed) .97 .01 h); --i-card: oklch(from var(--i-seed) .97 .01 h); --i-raise: oklch(from var(--i-seed) .91 .02 h);
-  --i-line: oklch(from var(--i-seed) .8 .035 h); --i-soft: oklch(from var(--i-seed) .45 .04 h); --i-ink: oklch(from var(--i-seed) .22 .03 h);
-  --l-grid: oklch(from var(--i-seed) .925 .02 h);
+  --i-bg: oklch(from var(--i-seed) .97 min(.01, c * 8) h); --i-card: oklch(from var(--i-seed) .97 min(.01, c * 8) h); --i-raise: oklch(from var(--i-seed) .91 min(.02, c * 8) h);
+  --i-line: oklch(from var(--i-seed) .8 min(.035, c * 8) h); --i-soft: oklch(from var(--i-seed) .45 min(.04, c * 8) h); --i-ink: oklch(from var(--i-seed) .22 min(.03, c * 8) h);
+  --l-grid: oklch(from var(--i-seed) .925 min(.02, c * 8) h);
 }
 
 /* Crépuscule : un grand dégradé derrière des cartes translucides. */
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="crepuscule"] {
-  --i-bg: oklch(from var(--i-seed) .3 .08 calc(h + 60)); --i-card: rgb(255 255 255 / .08); --i-raise: rgb(255 255 255 / .14);
+  --i-bg: oklch(from var(--i-seed) .3 min(.08, c * 8) calc(h + 60)); --i-card: rgb(255 255 255 / .08); --i-raise: rgb(255 255 255 / .14);
   --i-line: rgb(255 255 255 / .15); --i-soft: rgb(255 255 255 / .78); --i-ink: #fff; --i-bad: #ffa09b; --i-radius: 20px;
   --i-accent: oklch(from var(--i-seed) .84 min(c, .1) calc(h + 70)); --i-on-accent: #1a1722;
-  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .36 .07 h), oklch(from var(--i-seed) .29 .085 calc(h + 75)) 48%,
-    oklch(from var(--i-seed) .2 .05 calc(h + 105))) fixed, var(--i-bg);
-  --l-pop: oklch(from var(--i-seed) .3 .055 calc(h + 60));
+  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .36 min(.07, c * 8) h), oklch(from var(--i-seed) .29 min(.085, c * 8) calc(h + 75)) 48%,
+    oklch(from var(--i-seed) .2 min(.05, c * 8) calc(h + 105))) fixed, var(--i-bg);
+  --l-pop: oklch(from var(--i-seed) .3 min(.055, c * 8) calc(h + 60));
   --l-edge: none; --l-head: 18px; --l-head-w: 600; --l-bar-h: 8px; --l-bar-r: 8px; --l-track: rgb(255 255 255 / .15);
-  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .84 min(c, .1) h), oklch(from var(--i-seed) .8 .12 calc(h + 90)));
+  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .84 min(c, .1) h), oklch(from var(--i-seed) .8 min(.12, c * 8) calc(h + 90)));
   --l-ring-track: rgb(255 255 255 / .15);
   --l-top: rgb(255 255 255 / .1); --l-top-on: rgb(255 255 255 / .18); --l-top-border: 0; --l-top-r: 20px; --l-nav: rgb(255 255 255 / .17);
   --l-nav-ink: #fff; --l-nav-r: 18px; --l-side: rgb(255 255 255 / .82);
@@ -116,14 +116,14 @@
   --l-chip-ink: var(--l-solid-ink); --l-chip-r: 20px;
 }
 :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="crepuscule"].i42-light {
-  --i-bg: oklch(from var(--i-seed) .92 .04 calc(h + 60)); --i-card: rgb(255 255 255 / .62); --i-raise: rgb(30 20 50 / .08);
-  --i-line: rgb(30 20 50 / .13); --i-soft: #4d4858; --i-ink: #1c1826; --i-bad: #b3262b; --i-accent: oklch(from var(--i-seed) .44 .13 calc(h + 70));
+  --i-bg: oklch(from var(--i-seed) .92 min(.04, c * 8) calc(h + 60)); --i-card: rgb(255 255 255 / .62); --i-raise: rgb(30 20 50 / .08);
+  --i-line: rgb(30 20 50 / .13); --i-soft: #4d4858; --i-ink: #1c1826; --i-bad: #b3262b; --i-accent: oklch(from var(--i-seed) .44 min(.13, c * 8) calc(h + 70));
   --i-on-accent: #fff;
-  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .93 .05 h), oklch(from var(--i-seed) .9 .06 calc(h + 75)) 48%,
-    oklch(from var(--i-seed) .87 .06 calc(h + 115))) fixed, var(--i-bg);
+  --l-page: linear-gradient(165deg in oklab, oklch(from var(--i-seed) .93 min(.05, c * 8) h), oklch(from var(--i-seed) .9 min(.06, c * 8) calc(h + 75)) 48%,
+    oklch(from var(--i-seed) .87 min(.06, c * 8) calc(h + 115))) fixed, var(--i-bg);
   --l-pop: #faf9fc;
   --l-track: rgb(30 20 50 / .11); --l-ring-track: rgb(30 20 50 / .11);
-  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .58 .11 h), oklch(from var(--i-seed) .52 .14 calc(h + 90)));
+  --l-fill: linear-gradient(90deg, oklch(from var(--i-seed) .58 min(.11, c * 8) h), oklch(from var(--i-seed) .52 min(.14, c * 8) calc(h + 90)));
   --l-top: rgb(255 255 255 / .6); --l-top-on: rgb(255 255 255 / .85); --l-nav: rgb(255 255 255 / .7); --l-nav-ink: #1c1826; --l-side: #3b3647;
   --l-day: rgb(30 20 50 / .05); --l-solid: #241f31; --l-solid-ink: #fff;
 }

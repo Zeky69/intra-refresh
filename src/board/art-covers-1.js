@@ -5,7 +5,7 @@
   const { P, R, C, T, G, times, dice, fade } = B.art.tools;
   const tint = (color) => ({ style: `fill: ${color}` });
   // Une teinte naturelle tirée vers la couleur de la personne, comme dans la vraie bannière (effects/cover/lands-tools.js).
-  const mixed = (l, c, h) => `color-mix(in oklch, oklch(${l} ${c} ${h}), oklch(from var(--i-accent) ${l} min(c, ${c}) h) 38%)`;
+  const mixed = (l, c, h) => `color-mix(in oklch, oklch(${l} ${c} ${h}), oklch(from var(--i-accent) ${l} min(c, ${c}) calc(h * min(1, c * 25) + ${h} * (1 - min(1, c * 25)))) 38%)`;
   const own = (...color) => tint(mixed(...color));
   const white = (width, more) => ({ style: "fill: none; stroke: #fff; stroke-linecap: round", "stroke-width": width, ...more });
   const E = (cx, cy, rx, ry, more) => G({ transform: `translate(${cx} ${cy}) scale(1 ${(ry / rx).toFixed(2)})` }, [C(0, 0, rx, "", more)]);

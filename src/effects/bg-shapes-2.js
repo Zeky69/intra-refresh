@@ -222,5 +222,5 @@
     lave: backdrop({ fps: 24, setup: placeLava, draw: drawLava }),
     facettes: backdrop({ fps: 24, setup: placeFacets, draw: drawFacets }),
     hexagones: backdrop({ fps: 24, setup: placeHexes, draw: drawHexes }),
-  });
+  }, ["bgColor"]);
 })();

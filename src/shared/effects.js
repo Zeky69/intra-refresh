@@ -62,3 +62,6 @@
     Moving: "aurore:Aurora, etoiles:Stars, bulles:Bubbles, neige:Snow, pluie:Code rain, houle:Swell, lave:Lava, braises:Embers, rayons:Rays, lucioles:Fireflies",
   });
 })();
+
+// La forme de la photo, sur la carte de profil. Dessinées dans styles/board/photo-shape.css.
+globalThis.I42_SHAPES = [["", "Layout's own"], ["circle", "Circle"], ["soft", "Rounded"], ["square", "Square"], ["portrait", "Portrait"], ["arch", "Arch"], ["hexagon", "Hexagon"], ["leaf", "Leaf"]];

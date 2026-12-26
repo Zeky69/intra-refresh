@@ -88,6 +88,7 @@ essai("carte ajoutée par l'extension : pas de version d'origine, et la bannièr
   await page.locator('.i42-panel [data-key="skin-base"]').waitFor();
   assert.equal(await page.locator('.i42-panel [data-key="skin-plain"]').count(), 0);
   await page.locator('[data-i42-card="banner"] .i42-grip').click();
+  await page.locator('.i42-panel [data-key="part-look"]').click();
   await page.locator('.i42-panel [data-key="skin-plain"]').click();
   await page.locator('[data-i42-card="banner"].i42-plain .on-progress').first().waitFor();
   assert.equal(await page.locator('[data-i42-card="banner"] .i42-level').evaluateAll((l) => l.some((n) => n.getClientRects().length)), false);

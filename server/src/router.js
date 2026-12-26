@@ -3,8 +3,10 @@ import { callback, claim, eraseAccount, signOut, start, userOf } from "./auth.js
 import { lastBackup } from "./backup.js";
 import { isOld, PUBLIC_URL, VERSION } from "./config.js";
 import { sql } from "./database.js";
+import { addOne, people } from "./compteur.js";
 import { bodyOf, json, limit, page, Refusal } from "./http.js";
 import { LANGS, preferred } from "./langues/index.js";
+import { isUp, saved, writable } from "./miroir.js";
 import { home } from "./pages/accueil.js";
 import { stylePage } from "./pages/style.js";
 import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
@@ -14,7 +16,7 @@ import { staticAsset } from "./static.js";
 import { sync } from "./sync.js";
 
 const homePage = (lang, headers = {}) =>
-  page(200, home(lang, knownVersion() || VERSION, PUBLIC_URL), { "cache-control": "public, max-age=60", ...headers });
+  page(200, home(lang, knownVersion() || VERSION, PUBLIC_URL, people()), { "cache-control": "public, max-age=60", ...headers });
 
 // Un style partagé. Il est après « # » dans l'adresse : le navigateur ne l'envoie pas, le serveur ne sait donc pas quel style est ouvert.
 const sharedStyle = (lang, headers = {}) =>
@@ -24,7 +26,7 @@ function health() {
   sql("SELECT 1").get();
   let last = null;
   try { last = lastBackup(); } catch (error) { console.error(`Dossier des sauvegardes illisible : ${error.message}`); }
-  return { ok: true, backup: last && new Date(last).toISOString() };
+  return { ok: true, storage: isUp(), backup: last && new Date(last).toISOString() };
 }
 
 const ROUTES = {
@@ -36,6 +38,14 @@ const ROUTES = {
   "GET /auth/start": (request, { url }) => start(request, url),
   "GET /auth/callback": (request, { url }) => callback(request, url),
   "POST /api/claim": async (request) => json(await claim(request)),
+  "POST /api/count": async (request, { ip }) => {
+    if (request.headers["sec-fetch-site"] !== "same-origin") throw new Refusal(403, "From the website only.");
+    limit(`count ${ip}`, 20); // tout un campus peut partager la même adresse
+    writable();
+    const done = addOne();
+    await saved();
+    return json(done);
+  },
   "GET /api/profiles": () => json(profileList(), { "cache-control": "public, max-age=60" }),
 };
 const SIGN_IN = new Set(["GET /auth/start", "GET /auth/callback", "POST /api/claim"]);
@@ -76,8 +86,12 @@ export async function answer(request) {
   if (styled) return sharedStyle(styled);
 
   if (SIGN_IN.has(route)) limit(`auth ${ip}`, 60);
-  if (Object.hasOwn(ROUTES, route)) return ROUTES[route](request, { url });
-  if (Object.hasOwn(MINE, route)) return json(await MINE[route](userOf(request), request));
+  if (Object.hasOwn(ROUTES, route)) return ROUTES[route](request, { url, ip });
+  if (Object.hasOwn(MINE, route)) {
+    const user = userOf(request);
+    if (!get) writable();
+    return json(await MINE[route](user, request));
+  }
 
   const asset = get && staticAsset(url.pathname);
   if (asset) return asset;
@@ -85,7 +99,7 @@ export async function answer(request) {
   const profile = login && profileOf(login);
   if (profile) return json(profile);
   const [, owner, id] = (get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})\/pictures\/([\da-f]{32})$/)) || [];
-  const picture = owner && publicPicture(owner, id);
+  const picture = owner && await publicPicture(owner, id);
   if (picture) return json(picture, { "cache-control": "public, max-age=3600" });
   throw new Refusal(404, "Not found.");
 }

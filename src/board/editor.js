@@ -62,8 +62,10 @@
   }
 
   function leave(keep) {
+    if (!state.edit) return;
+    B.settle(); // une couleur encore en train de glisser
+    if (keep && B.pending) return void B.pending.then(() => leave(keep)); // une image recadrée, bientôt prête (crop.js)
     const { edit, saved } = state;
-    if (!edit) return;
     const now = JSON.stringify(edit.items);
     if (JSON.stringify(skin()) !== edit.worn) { if (keep) B.keepSkin(); else I42.wear(JSON.parse(edit.worn)); }
     if (keep) { if (now === edit.pristine) { if (saved) store(null); } else if (now !== edit.start || !saved) store(edit.items); }

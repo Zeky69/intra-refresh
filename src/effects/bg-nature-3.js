@@ -293,5 +293,5 @@
     },
   });
 
-  fx.add("bg", { averse: shower, orage: storm, aurore: lights, poissons: pond });
+  fx.add("bg", { averse: shower, orage: storm, aurore: lights, poissons: pond }, ["bgColor"]);
 })();

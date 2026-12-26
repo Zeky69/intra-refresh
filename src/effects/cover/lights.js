@@ -10,7 +10,7 @@
   const times = (n, fn) => Array.from({ length: Math.max(0, Math.round(n)) }, (_, i) => fn(i));
   // La couleur choisie, tournée sur le cercle des teintes. Un gris reste presque gris ; un jaune tourne vers l'orange, jamais vers le vert.
   const WAY = "clamp(-.6, (max(h - 90, 90 - h) - 32) / 2, 1)";
-  const hue = (degrees, light = "l", color = "min(c + .06, max(c, .15))") => `oklch(from var(--cv-accent) ${light} ${color} calc(h + ${degrees} * ${WAY}))`;
+  const hue = (degrees, light = "l", color = "min(c + min(.06, c * 8), max(c, .15))") => `oklch(from var(--cv-accent) ${light} ${color} calc(h + ${degrees} * ${WAY}))`;
   // Les fonds : presque noirs, tirés vers le bleu nuit, sans vert ni brun criard.
   const deep = (degrees, light) => `color-mix(in oklab, ${hue(degrees, light, "min(c, .07)")}, oklch(${light} .05 268) 50%)`;
   const stops = (list) => list.map(([offset, color, opacity = 1]) => svg("stop", { offset, "stop-color": color, "stop-opacity": opacity }));
@@ -113,7 +113,7 @@
       [best.x + 34, best.y + 8, big * 0.75, "anneau", -60], [w * 0.4, h * 0.3, big, "chrysantheme", 40], [w * 0.86, h * 0.42, big, "saule", null], [best.x - 46, best.y, big * 0.7, "pivoine", 95], [w * 0.22, h * 0.45, big * 0.62, "anneau", 110],
     ].filter((_, i) => !narrow || i !== 4);
     const shells = list.map(([x, y, r, kind, turn], i) => {
-      const color = turn === null ? GOLD : hue(turn, ".82", "max(c, .13)");
+      const color = turn === null ? GOLD : hue(turn, ".82", "max(c, min(.13, c * 8))");
       const paint = `burst${i}`;
       const [rays, sparks] = BURSTS[kind](r, url(paint), random);
       const late = loop - (i * loop) / list.length;

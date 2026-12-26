@@ -130,5 +130,5 @@
     ciel: backdrop({ fps: 10, step: skyMoves, draw: drawSky }),
     vie: backdrop({ fps: FPS, setup: placeCells, step: turnCells, draw: cells }),
     pluie: backdrop({ fps: 12, setup: placeRain, step: rainMoves, draw: rain }),
-  });
+  }, ["bgColor"]);
 })();

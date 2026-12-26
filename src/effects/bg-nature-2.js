@@ -211,5 +211,5 @@
     },
   });
 
-  fx.add("bg", { saisons: seasons, brume: mist, lucioles: flies });
+  fx.add("bg", { saisons: seasons, brume: mist, lucioles: flies }, ["bgColor"]);
 })();

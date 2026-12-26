@@ -28,6 +28,8 @@
   // Les détails qu'une carte peut avoir à elle. Il leur faut les règles communes des styles (theme.js, apart).
   const DETAILS = ["skin", "edge", "round", "font", "bar", "barh", "ring", "cell"];
   const EDGES = new Set(globalThis.I42_EDGES.map(([key]) => key));
+  const STILL = ["edge", "motif", "bar", "ring"]; // ce qu'une carte peut figer : styles/effects/still.css
+  const SHAPES = new Set(globalThis.I42_SHAPES.map(([key]) => key));
   const isApart = (item) => !isPlain(item) && DETAILS.some((key) => optionsOf(item)[key] !== undefined);
 
   function dress(node, item) {
@@ -44,6 +46,7 @@
     setData(node, "i42Days", o.cell); // forme des jours ; « days » est déjà pris par la carte Objectif
     setData(node, "i42Edge", EDGES.has(o.edge) ? o.edge : "");
     for (const key of ["font", "bar", "ring"]) setData(node, `i42${key[0].toUpperCase()}${key.slice(1)}`, o[key]);
+    setData(node, "i42Still", STILL.filter((key) => o[`${key}Still`]).join(" "));
     setData(node, "i42Round", o.round !== undefined);
     setStyle(node, "--c-r", o.round === undefined ? "" : `${o.round}px`);
     setData(node, "i42Barh", o.barh !== undefined);
@@ -61,15 +64,18 @@
       setStyle(node, "--b-dim", o.dim === undefined ? "" : `${o.dim}%`);
       setStyle(node, "--b-blur", o.blur ? `${o.blur}px` : "");
       setData(node, "i42Position", o.position);
+      setData(node, "i42Shape", SHAPES.has(o.shape) ? o.shape : "");
+      setData(node, "i42Sized", o.shape || o.photoSize ? "own" : "");
+      setStyle(node, "--ph", o.photoSize === undefined ? "" : String(o.photoSize / 100));
     }
   }
-  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Tone", "i42Photo", "i42Hide", "i42Position", "i42Float", "i42Wait", "i42Off"];
+  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Still", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Tone", "i42Photo", "i42Hide", "i42Position", "i42Shape", "i42Sized", "i42Float", "i42Wait", "i42Off"];
   function strip(node) {
     for (const name of WORDS) delete node.dataset[name];
     node.classList.remove("i42-skin", "i42-light", "i42-plain");
     worn.delete(node);
     B.undecor(node);
-    for (const name of ["--i-seed", "--c-r", "--c-bar", "--b-dim", "--b-blur", "grid-area"]) node.style.removeProperty(name);
+    for (const name of ["--i-seed", "--c-r", "--c-bar", "--b-dim", "--b-blur", "--ph", "grid-area"]) node.style.removeProperty(name);
     const mount = $("[data-i42-view]", node) ?? node;
     delete mount.dataset.i42View;
     drawn.delete(mount);
@@ -125,7 +131,11 @@
     const banner = $(":scope > .profile-banner", node);
     if (banner) {
       const photo = $(":scope > .profile-mobile-image", node)?.offsetHeight ?? 0;
-      return Math.ceil((Math.max(node.offsetHeight, photo + banner.scrollHeight) + gap()) / ROW);
+      const view = $(":scope > .i42-view", banner)?.scrollHeight ?? 0; // elle défile dans la bannière : sa vraie hauteur est la sienne
+      // La photo du site, agrandie : centrée, elle déborde aussi vers le haut, ce que scrollHeight ne compte pas.
+      const own = node.dataset.i42Sized && !view ? $(".user-image", banner) : null;
+      const image = own?.offsetHeight ? own.offsetHeight + 2 * parseFloat(getComputedStyle(own).marginTop) : 0;
+      return Math.ceil((Math.max(node.offsetHeight, photo + Math.max(banner.scrollHeight, view, image)) + gap()) / ROW);
     }
     // Les poignées dépassent un peu de la carte : on mesure la liste qu'elle contient, pas la carte elle-même.
     const inside = $$(LISTS, node);

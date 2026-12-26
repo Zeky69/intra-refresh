@@ -48,16 +48,17 @@ html:where(:scope).i42.i42.i42.i42.i42.i42 {
   }
 
   &[data-i42-fx~="name-decale"] .i42-nameink {
-    --a: oklch(from var(--i-seed) max(l, .6) c h / .9); --b: oklch(from var(--i-seed) .62 max(c, .13) calc(h + 170) / .8);
+    --a: oklch(from var(--i-seed) max(l, .6) c h / .9); --b: oklch(from var(--i-seed) .62 max(c, min(.13, c * 8)) calc(h + 170) / .8);
     text-shadow: -.07em 0 var(--a), .07em .03em var(--b); animation: i42-n-shake 1.3s steps(1) calc(.2s + var(--n-at));
   }
   &[data-i42-fx~="name-neon"] .i42-nameink {
-    --g: oklch(from var(--i-seed) .75 max(c, .18) h); -webkit-text-stroke: .02em var(--g); -webkit-text-fill-color: #fff;
+    --g: oklch(from var(--i-seed) calc(.75 + .2 * (1 - min(1, c * 25))) max(c, min(.18, c * 8)) h); -webkit-text-stroke: .02em var(--g); -webkit-text-fill-color: #fff;
     text-shadow: 0 0 .12em var(--g), 0 0 .35em var(--g), 0 0 .9em oklch(from var(--g) l c h / .7); animation: i42-n-tube 6s linear infinite;
   }
   &[data-i42-fx~="name-degrade"] .i42-nameink {
-    --g: oklch(from var(--i-seed) .8 max(c, .13) h); -webkit-text-fill-color: transparent; text-shadow: none;
-    background: linear-gradient(90deg, var(--g), oklch(from var(--g) l c calc(h + 70)), oklch(from var(--g) l c calc(h - 70)), var(--g)) 0 0 / 300% 100%;
+    --g: oklch(from var(--i-seed) .8 max(c, min(.13, c * 8)) h); -webkit-text-fill-color: transparent; text-shadow: none;
+    /* un blanc ou un gris n'a pas de teinte à faire tourner : il s'assombrit et s'éclaircit */
+    background: linear-gradient(90deg, var(--g), oklch(from var(--g) calc(l - .3 * (1 - min(1, c * 25))) c calc(h + 70)), oklch(from var(--g) l c calc(h - 70)), var(--g)) 0 0 / 300% 100%;
     background-clip: text; -webkit-background-clip: text; animation: i42-n-flow 7s linear infinite;
   }
 

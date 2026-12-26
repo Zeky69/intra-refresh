@@ -103,7 +103,7 @@ essai("écran étroit : rien ne dépasse dans aucun panneau", async ({ ouvrir })
   const tient = async (nom) => assert.ok(await panneau(page).evaluate((n) => n.scrollWidth <= n.clientWidth), nom);
   for (const nom of ["Style", "Effects", "Stickers"]) { await bouton(page, nom).click(); await tient(nom); await choisir(page, "Close"); }
   await carte(page, "banner").locator(".i42-grip").press("Enter");
-  for (const nom of ["Picture", "Name", "Level", "Banner", "View", "Place"]) { await choisir(page, nom); await tient(nom); }
+  for (const nom of ["Picture", "Name", "Level", "Banner", "Style", "Layout"]) { await choisir(page, nom); await tient(nom); }
   assert.equal(await debord(page), 0);
 });
 

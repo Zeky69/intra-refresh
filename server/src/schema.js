@@ -16,4 +16,6 @@ export const SCHEMA = `
     user INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, base INTEGER NOT NULL, floor INTEGER NOT NULL, best INTEGER NOT NULL);
   CREATE TABLE IF NOT EXISTS returned (
     user INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, key TEXT NOT NULL, known INTEGER NOT NULL,
-    PRIMARY KEY (user, key));`;
+    PRIMARY KEY (user, key));
+  -- Les nombres affichés sur le site : voir compteur.js.
+  CREATE TABLE IF NOT EXISTS counts (name TEXT PRIMARY KEY, n INTEGER NOT NULL);`;

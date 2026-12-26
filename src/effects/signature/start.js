@@ -1,7 +1,7 @@
 // Signatures : les pose autour de la photo (cadre) et sur tout l'écran (arrivée). Une seule horloge : l'arrivée finit là où le cadre continue.
 (() => {
   const I42 = globalThis.I42;
-  const { $, el, calm } = I42.dom;
+  const { $, el } = I42.dom;
   const { all, tools: { clamp, seg } } = I42.signature;
   const root = document.documentElement;
   const clock = () => (performance.now() / 1000) % 1200;
@@ -54,7 +54,7 @@
       // Une machine lente reçoit une image un peu moins fine, puis moins d'images.
       item.slow = ms > 30 ? item.slow + 1 : Math.max(0, item.slow - 0.5);
       if (item.slow > 24 && item.scale > 0.5) { item.scale *= 0.8; item.slow = 0; checked = -1e9; }
-      const { mouse } = I42.fx, box = item.place, quiet = calm();
+      const { mouse } = I42.fx, box = item.place, quiet = I42.fx.still("frame");
       const want = mouse.inside && !quiet ? { x: clamp((mouse.x - box.x - box.width / 2) / 500, -1, 1), y: clamp((box.y + box.height / 2 - mouse.y) / 400, -1, 1) } : { x: 0, y: 0 };
       const ease = 1 - Math.exp(-ms / 140);
       s.look = { x: s.look.x + (want.x - s.look.x) * ease, y: s.look.y + (want.y - s.look.y) * ease };

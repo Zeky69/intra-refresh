@@ -55,7 +55,7 @@ Une fois acceptée, remplace dans `server/src/pages/` les étapes `stepsFirefox`
 >
 > If you turn on "Voir le style des autres" (see other people's style), the add-on downloads the list of shared profiles from https://42intra.codeky.fr. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
-> If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
+> If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. This data is hosted by Supabase in Ireland (European Union), with a working copy on our own server. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
 > If you turn on sharing, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
 >
@@ -65,7 +65,7 @@ Une fois acceptée, remplace dans `server/src/pages/` les étapes `stepsFirefox`
 >
 > The add-on keeps its own last 5 errors in your browser, without addresses or logins. They are never sent automatically. "Signaler un problème" (report a problem) first shows you a text (add-on version, browser, system, language, style, kind of page, last errors). If you choose to continue, it opens a pre-filled GitHub form with that text. GitHub receives the text when the form opens, and nothing is published until you confirm on GitHub.
 >
-> The server keeps a technical log of requests (IP address, date and address requested, which can include the login of a shared profile). It is used only for security and troubleshooting. Data is not sold or given to anyone, and there are no ads or trackers.
+> The server keeps a technical log of requests (IP address, date and address requested, which can include the login of a shared profile). It is used only for security and troubleshooting. Data is not sold, it is shared with no one except our hosting provider Supabase, and there are no ads or trackers.
 >
 > "Tout effacer" in the add-on deletes your account and everything saved on the server. Questions: https://github.com/Zeky69/intra-refresh/issues
 

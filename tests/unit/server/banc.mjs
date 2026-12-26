@@ -45,14 +45,14 @@ export const call = (port, method, path, { headers = {}, body } = {}) => new Pro
   request.end(text);
 });
 
-// Un serveur de test. t : le test en cours, tout est arrêté et effacé à sa fin.
-export async function bench(t) {
+// Un serveur de test. t : le test en cours, tout est arrêté et effacé à sa fin. more : d'autres réglages, comme ceux de Supabase.
+export async function bench(t, more = {}) {
   const folder = mkdtempSync(join(tmpdir(), "i42-serveur-"));
   const far = await fake42();
   const port = await freePort();
   const env = {
     PATH: process.env.PATH, NODE_NO_WARNINGS: "1", CLIENT_ID: "id", CLIENT_SECRET: "secret", GITHUB_REPO: "OWNER/REPO",
-    API_42: `http://${HOST}:${far.port}`, PORT: String(port), PUBLIC_URL: `http://localhost:${port}`, DATA: join(folder, "42beauty.db"),
+    API_42: `http://${HOST}:${far.port}`, PORT: String(port), PUBLIC_URL: `http://localhost:${port}`, DATA: join(folder, "42beauty.db"), ...more,
   };
   let child = null;
   const b = {
@@ -85,6 +85,13 @@ export async function bench(t) {
       const { status, stdout, stderr } = spawnSync(process.execPath, [join(SERVER, "outils", name), ...args], { env, encoding: "utf8" });
       return { status, out: stdout + stderr };
     },
+    // Sans bloquer : pour un outil qui parle à un faux service lancé ici.
+    toolLater: (name, ...args) => new Promise((done) => {
+      const own = spawn(process.execPath, [join(SERVER, "outils", name), ...args], { env });
+      let out = "";
+      for (const stream of [own.stdout, own.stderr]) stream.on("data", (text) => { out += text; });
+      own.on("close", (status) => done({ status, out }));
+    }),
 
     // Le parcours de connexion complet, comme l'extension. Rend un navigateur connecté.
     async signIn(id, login) {

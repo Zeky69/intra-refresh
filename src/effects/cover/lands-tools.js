@@ -10,9 +10,10 @@
   // ---------- Couleurs ----------
   // Une teinte naturelle [clarté, vivacité, angle], tirée vers la couleur de la personne sans changer sa clarté. part : de 0 à 100.
   // Le mélange tourne autour du cercle des teintes : même avec une couleur opposée, rien ne devient gris.
+  // Un gris ou un blanc n'a pas de teinte (elle vaut 0, donc rose) : la teinte naturelle reste alors la seule.
   const tone = (l, c, h, part = 30) => {
     const own = `oklch(${l.toFixed(3)} ${c.toFixed(3)} ${n1(h)})`;
-    return part ? `color-mix(in oklch, ${own}, oklch(from var(--cv-accent) ${l.toFixed(3)} min(c, ${(c * 1.1 + 0.03).toFixed(3)}) h) ${part}%)` : own;
+    return part ? `color-mix(in oklch, ${own}, oklch(from var(--cv-accent) ${l.toFixed(3)} min(c, ${(c * 1.1 + 0.03).toFixed(3)}) calc(h * min(1, c * 25) + ${n1(h)} * (1 - min(1, c * 25)))) ${part}%)` : own;
   };
   // La couleur de la personne, à une autre clarté.
   const own = (l, turn = 0, c = "c") => `oklch(from var(--cv-accent) ${l} ${c} calc(h + ${turn}))`;

@@ -215,5 +215,5 @@
     nebuleuse: backdrop({ fps: 24, setup: placeSky, draw: drawNebula }),
     orbites: backdrop({ fps: 24, setup: placeRocks, draw: drawOrbits }),
     soie: backdrop({ fps: 24, draw: silk }),
-  });
+  }, ["bgColor"]);
 })();

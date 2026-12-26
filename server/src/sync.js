@@ -1,6 +1,7 @@
 // Synchronisation des réglages entre les navigateurs d'une même personne.
 import { sql, together } from "./database.js";
 import { Refusal } from "./http.js";
+import { saved } from "./miroir.js";
 import { picturesOf } from "./pictures.js";
 import { isFresh, placeOf, PUT, takeCopy } from "./retour.js";
 
@@ -19,11 +20,11 @@ function check(values) {
 
 // Reçoit les changements d'un navigateur et rend ceux des autres depuis sa dernière visite.
 // copy : tout ce que ce navigateur a, envoyé seulement si la réponse précédente portait « again » (voir retour.js).
-export function sync(user, { since: seen, changes, copy = {} }) {
+export async function sync(user, { since: seen, changes, copy = {} }) {
   if (!Number.isInteger(seen) || seen < 0 || !isList(changes) || !isList(copy)) throw new Refusal(400, "Invalid changes.");
   check(changes);
   check(copy);
-  return together(() => {
+  const answer = together(() => {
     const { rev: before, since, floor, before: old, again } = placeOf(sql, user.id, seen);
     // Un navigateur d'avant la restauration ne reçoit pas les copies de plus anciens que lui.
     const others = sql(`SELECT s.key, s.value, s.rev, r.known FROM saved s
@@ -51,4 +52,6 @@ export function sync(user, { since: seen, changes, copy = {} }) {
       ...(again && !Object.keys(copy).length ? { again: true } : {}),
     };
   });
+  await saved();
+  return answer;
 }

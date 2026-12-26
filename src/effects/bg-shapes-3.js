@@ -229,5 +229,5 @@
     circuit: backdrop({ setup: placeCircuit, draw: drawCircuit }),
     grille: backdrop({ draw: drawGrid }),
     briques: backdrop({ fps: 24, setup: placeBricks, step: (s) => { s.heap.turn(s.dt); }, draw: drawBricks }),
-  });
+  }, ["bgColor"]);
 })();

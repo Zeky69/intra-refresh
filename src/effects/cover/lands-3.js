@@ -183,8 +183,8 @@
     const mirror = group(near.map((node) => node.cloneNode(true)), { transform: `translate(0 ${n1(street * 1.55)}) scale(1 -.55)`, opacity: 0.38 });
     const lights = w > h ? [0.05, 0.24, 0.41, 0.575, 0.735, 0.92] : [0.08, 0.52, 0.86];
     const signs = [
-      sign(w * 0.695, street - 74 * u, 15 * u, own(0.8, 0, "max(c, .06)"), "M1.500-6L-3.500 1H0L-1.500 6 3.500-1.500H0z", 1), sign(w * 0.965, street - 88 * u, 17 * u, tone(0.7, 0.21, 350, 4), "M0 5C-9-1-4-7 0-2 4-7 9-1 0 5z", 4),
-      sign(w * 0.525, street - 52 * u, 11 * u, tone(0.76, 0.17, 55, 4), "M-4-3H3V2Q3 5-.5 5T-4 2zM3-2Q6.500-2 5.500 1T3 2", 2.6), sign(w * 0.13, street - 60 * u, 13 * u, own(0.8, 60, "max(c, .1)"), "M-4 4L0-5 4 4zM-2 1H2", 5.4),
+      sign(w * 0.695, street - 74 * u, 15 * u, own(0.8, 0, "max(c, min(.06, c * 8))"), "M1.500-6L-3.500 1H0L-1.500 6 3.500-1.500H0z", 1), sign(w * 0.965, street - 88 * u, 17 * u, tone(0.7, 0.21, 350, 4), "M0 5C-9-1-4-7 0-2 4-7 9-1 0 5z", 4),
+      sign(w * 0.525, street - 52 * u, 11 * u, tone(0.76, 0.17, 55, 4), "M-4-3H3V2Q3 5-.5 5T-4 2zM3-2Q6.500-2 5.500 1T3 2", 2.6), sign(w * 0.13, street - 60 * u, 13 * u, own(0.8, 60, "max(c, min(.1, c * 8))"), "M-4 4L0-5 4 4zM-2 1H2", 5.4),
     ];
     const posts = lights.flatMap((x) => lamp(w * x));
     return [
@@ -243,7 +243,7 @@
     return [
       svg("defs", {}, [
         round("pn-space", [[0, space(0.34, 0.11)], [0.5, space(0.21, 0.08)], [1, space(0.12, 0.04)]], { cx: 0.68, cy: 0.4, r: 0.75 }),
-        round("pn-neb0", [[0, own(0.62, 40, "max(c, .1)"), 0.5], [1, own(0.5, 40, "max(c, .1)"), 0]]), round("pn-neb1", [[0, tone(0.6, 0.18, 340, 24), 0.45], [1, tone(0.5, 0.16, 330, 24), 0]]),
+        round("pn-neb0", [[0, own(0.62, 40, "max(c, min(.1, c * 8))"), 0.5], [1, own(0.5, 40, "max(c, min(.1, c * 8))"), 0]]), round("pn-neb1", [[0, tone(0.6, 0.18, 340, 24), 0.45], [1, tone(0.5, 0.16, 330, 24), 0]]),
         down("pn-giant", [[0, tone(0.84, 0.09, 65, 12)], [1, tone(0.66, 0.13, 25, 12)]]),
         round("pn-dusk", [[0, "#fff", 0.16], [0.45, space(0.2), 0], [0.78, space(0.14), 0.6], [1, space(0.08), 0.93]], { cx: 0.3, cy: 0.26, r: 0.86 }),
         round("pn-air-cold", [[0.5, own(0.78), 0.55], [1, own(0.7), 0]]), round("pn-air-warm", [[0.5, tone(0.75, 0.15, 45, 8), 0.45], [1, tone(0.7, 0.15, 45, 8), 0]]),

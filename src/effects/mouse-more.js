@@ -29,7 +29,7 @@
       W: from(".97", "calc(c * .2)"),
       // Le blanc ne se voit pas sur une page claire : à sa place, la couleur, plus foncée.
       snow: light ? from("min(l, .62)", "c") : from(".95", "calc(c * .3)"),
-      set: [0, -38, 34, 95, 190].map((turn) => from(light ? "clamp(.55, l, .7)" : "clamp(.68, l, .84)", "clamp(.13, c, .2)", `calc(h + ${turn})`)),
+      set: [0, -38, 34, 95, 190].map((turn) => from(light ? "clamp(.55, l, .7)" : "clamp(.68, l, .84)", "clamp(min(.13, c * 8), c, .2)", `calc(h + ${turn})`)),
       sky: [22, 55, 92, 150, 238, 305].map((h) => read(`oklch(${light ? .7 : .78} .165 ${h})`)),
     };
     return known;

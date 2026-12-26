@@ -46,5 +46,6 @@ try {
   const { accounts, aside } = restore(path);
   console.log(`Base remise (comptes : ${accounts}) depuis ${basename(path)}.`);
   if (aside) console.log(`L'ancienne est gardée ici : ${aside}`);
+  if (process.env.SUPABASE_URL) console.log("Puis envoie-la sur Supabase, sinon le serveur reprendra ce qui est là-bas : node server/outils/vers-supabase.mjs --remplacer");
   console.log("Relance le serveur : pm2 restart 42beauty");
 } catch (error) { stop(`Restauration ratée : ${error.message}`); }

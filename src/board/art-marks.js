@@ -25,7 +25,7 @@
     ],
     decale: () => [word("a", { transform: "translate(-2.4 .8)" }), word("", { transform: "translate(2.4 -.8)", style: "fill: #ff5f6d", opacity: .85 }), word()],
     neon: () => [word("A", { "stroke-width": 6, opacity: .3 }), word("A", { "stroke-width": 2.4 }), word("i")],
-    degrade: () => letters((letter, x, i) => T(x, 37, letter, "name", 21, { style: `fill: oklch(from var(--i-accent) l max(c, .13) calc(h + ${i * 30 - 70}))` })),
+    degrade: () => letters((letter, x, i) => T(x, 37, letter, "name", 21, { style: `fill: oklch(from var(--i-accent) l max(c, min(.13, c * 8)) calc(h + ${i * 30 - 70}))` })),
   };
 
   // ---------- Les barres ----------

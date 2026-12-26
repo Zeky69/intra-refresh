@@ -3,7 +3,7 @@
 // (flammes, stalactites, étoiles, poussière…) est dans une couche sans texte, .i42-namedeck, posée derrière ou devant.
 (() => {
   const I42 = globalThis.I42;
-  const { $, el, svg, calm } = I42.dom;
+  const { $, el, svg } = I42.dom;
   const { names, nameMatter: matter } = I42;
   const PAD = { x: 14, top: 26, bottom: 16 };
   const decks = new Map(); // nom -> { nodes, size, stop, laid }
@@ -68,7 +68,7 @@
       back.append(node);
       const burn = matter.fire(node, box, I42.fx.more("nameColor"));
       for (let i = 0; i < 46; i++) burn(); // déjà en feu à la première image
-      return calm() ? null : I42.fx.loop(burn, 24);
+      return I42.fx.still("name") ? null : I42.fx.loop(burn, 24);
     },
 
     // Un trait sous le nom, fait à la main, et la poussière qui tombe.

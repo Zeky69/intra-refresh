@@ -9,7 +9,7 @@ Tout se règle dans « Customize », morceau par morceau. Rien n'est allumé au 
 | Style d'une carte | ses options : `skin`, `light`, `edge`, `motif`, `round`, `font`, `bar`, `barh`, `ring`, `cell` | un clic sur la carte, onglet « Look » |
 | Carte d'origine | son option `skin: "plain"` | « 42's own », dans les styles de la carte |
 | Page d'origine | `plain = { clusters: true, … }` | la fenêtre de l'extension |
-| Effets | `fx = { frame: "neon", frameColor: "#d1579b", … }` | photo, nom et bannière : un clic dessus ; « Effects » : le fond, l'arrivée sur le profil, le pointeur |
+| Effets | `fx = { frame: "neon", frameColor: "#d1579b", … }` | photo, nom et bannière : la carte de profil, dans son onglet ; « Effects » : le fond, l'arrivée sur le profil, le pointeur |
 | Autocollants, dessin | `deco` | « Stickers », sur le profil |
 
 `src/core/settings.js` choisit l'apparence de la page, `src/core/live.js` démarre les effets choisis et arrête les autres. Les autres voient tout ce qui est sur un profil partagé.
@@ -55,3 +55,10 @@ Ce sont des options de carte, pas des effets de page.
 1. Ses valeurs dans `src/styles/looks/values-N.css`, sa vignette dans `mini-N.css`, ce qui lui est propre dans `details-N.css`.
 2. Son nom dans `src/shared/looks.js`, et dans les sept langues (`STYLES` de `langs.js`, `looks` de chaque fichier de `langs/`).
 3. `npm run styles` : écrit `src/styles/looks/skins.css`, la version « une seule carte » de tous les détails. Ne pas la modifier à la main.
+
+## Figer, choisir une couleur, recadrer
+
+- **Figer un effet :** `fx.nameStill`, `frameStill`, `coverStill` et `bgStill` pour le profil ; `edgeStill`, `motifStill`, `barStill` et `ringStill` pour une carte ; `tune.motion: "still"` pour un style qui bouge. En CSS, `styles/effects/still.css` coupe les animations : un effet doit donc rester beau sans elles, comme pour `prefers-reduced-motion`. En JavaScript, demander `I42.fx.still("name")`, jamais `calm()` seul.
+- **Couleurs grises et blanches :** elles n'ont pas de teinte. Une couleur dérivée ne doit jamais imposer sa dose de couleur, sinon le blanc devient rose : écrire `min(.15, c * 8)` au lieu de `.15`. `tests/unit/couleurs.test.mjs` le vérifie.
+- **Palette et curseurs :** la palette de Chrome partage le fil de la page. Tout champ qu'on fait glisser passe par `B.gentle` (`board/gentle.js`) : un aperçu léger pendant le geste, le vrai réglage à la pause.
+- **Recadrer une image :** `board/crop.js`. La position est dans `deco.crop` (millièmes) ; le zoom refait l'image à partir de l'originale, gardée seulement dans ce navigateur (`pictureSources`).

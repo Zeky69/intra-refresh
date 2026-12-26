@@ -55,7 +55,7 @@
     const run = () => {
       stop?.();
       stop = null;
-      if (!quiet.matches) stop = fx.loop(frame, fps);
+      if (!quiet.matches && !fx.still("bg")) stop = fx.loop(frame, fps);
       else { s.mouse.on = 0; render(); }
     };
     // Sans animation, l'image est refaite quand le style change et au retour sur l'onglet.
@@ -157,5 +157,5 @@
     courants: backdrop({ draw: currents }),
     niveaux: backdrop({ draw: contours }),
     ondes: backdrop({ setup: (s) => { s.drops ??= []; }, step: touchWater, draw: ripples }),
-  });
+  }, ["bgColor"]);
 })();

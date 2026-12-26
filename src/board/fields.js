@@ -4,13 +4,16 @@
   const B = I42?.board;
   if (!B) return;
   const { el: h } = I42.dom;
-  const { state, copy, defOf, optionsOf, button, icon, setOption } = B;
+  const { state, copy, defOf, optionsOf, button, icon, setOption, elementOf } = B;
 
   const input = (type, extra) => Object.assign(h("input", ""), { type, ...extra });
   const SWATCHES = [
-    ["", "Same as the page"], ["#3b82e0", "Blue"], ["#e0574f", "Red"], ["#e08a2e", "Orange"],
+    ["", "Same as the page"], ["#ffffff", "White"], ["#3b82e0", "Blue"], ["#e0574f", "Red"], ["#e08a2e", "Orange"],
     ["#3fa65a", "Green"], ["#d1579b", "Pink"], ["#8b6fe0", "Purple"],
   ];
+
+  // Où une couleur se pose sur la carte (card.js, card-decor.js) : l'aperçu pendant qu'on glisse écrit au même endroit.
+  const VARS = { color: "--i-seed", edgeColor: "--e-own", motifColor: "--m-own" };
 
   // Chaque fonction reçoit { id, f, o, key, value, set, label } :
   // f : la description du champ ; o : les options de la carte ; key : repère pour garder le focus ;
@@ -47,7 +50,9 @@
       const range = input("range", { min: f.min, max: f.max, value });
       const text = label(range);
       const shown = h("span", "", `${value} ${f.unit}`);
-      range.addEventListener("input", () => { shown.textContent = `${range.value} ${f.unit}`; set(Number(range.value), key + id, false); });
+      const push = B.gentle((next) => set(next, key + id, false));
+      range.addEventListener("input", () => { shown.textContent = `${range.value} ${f.unit}`; push(Number(range.value)); });
+      range.addEventListener("change", push.end);
       return h("div", "i42-field", [h("div", "i42-field row", [text, shown]), range]);
     },
 
@@ -65,15 +70,17 @@
     color({ id, f, o, key, set }) {
       const swatches = SWATCHES.map(([v, text]) => {
         const dot = button("", "", () => set(v), text);
-        dot.setAttribute("aria-pressed", String((o.color ?? "") === v));
+        dot.setAttribute("aria-pressed", String((o[f.key] ?? "") === v));
         dot.dataset.key = `${key}-${v}`;
         dot.style.setProperty("--c", v || "var(--i-seed)");
         return dot;
       });
-      const custom = input("color", { value: o.color || "#7c9cf0" });
+      const custom = input("color", { value: o[f.key] || "#7c9cf0" });
       custom.setAttribute("aria-label", "Another colour");
       custom.dataset.key = `${key}-custom`;
-      custom.addEventListener("input", () => set(custom.value, key + id, false));
+      const push = B.gentle((color) => set(color, key + id, false), VARS[f.key] && ((color) => { elementOf({ id })?.style.setProperty(VARS[f.key], color); }));
+      custom.addEventListener("input", () => push(custom.value));
+      custom.addEventListener("change", () => { push.end(); B.drawPanel(); });
       return h("div", "i42-field", [h("span", "", f.label), h("div", "i42-dots", [...swatches, custom])]);
     },
 

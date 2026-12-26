@@ -227,5 +227,5 @@
   });
 
   Object.assign(I42.nature, { paints, scene, sheet, put, circle, glow, wrap, many, count, mix, drops, fall, petalArt, leafArt, blossom, PINK, RUST });
-  fx.add("bg", { petales: petals, feuilles: leaves });
+  fx.add("bg", { petales: petals, feuilles: leaves }, ["bgColor"]);
 })();

@@ -11,6 +11,7 @@ export default {
   seedLegend: "Escolha a sua cor e o site inteiro acompanha. A extensão também.",
   cta: "Baixar a extensão",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Grátis e de código aberto",
+  people: ["{n} pessoa usa o Intra Refresh", "{n} pessoas usam o Intra Refresh"],
   ctaFirefox: "Baixar para Firefox",
   warnPhone: "Intra Refresh é uma extensão para computador: abra esta página no seu PC ou Mac para instalar.",
   warnOther: "O Safari não consegue instalar o Intra Refresh. Abra esta página no Chrome, Brave, Edge, Opera ou Firefox.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Sua conta, sua privacidade.",
   privacyLead: "Entrar com a 42 é totalmente opcional. Serve apenas para ter a sua página em todos os seus navegadores e, se você quiser, mostrar o seu estilo aos outros.",
   privacy: [
-    ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar."],
-    ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros."],
+    ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar. Fica guardado no Supabase, na Irlanda, com uma cópia no nosso servidor."],
+    ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros. O número de pessoas mostrado neste site é só um total."],
     ["Você decide compartilhar", "Os outros só veem o estilo e as imagens do seu perfil se você ativar a opção. Suas notas, tarefas e amigos nunca são compartilhados."],
     ["Apagar tudo com um clique", "Na extensão, “Apagar tudo” remove na hora a sua conta e todos os dados dela no servidor."],
   ],

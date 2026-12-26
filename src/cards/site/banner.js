@@ -1,4 +1,4 @@
-// Carte « Banner » : la photo, le nom, le niveau et les chiffres de la personne.
+// Carte « Profile card » : la photo, le nom, le niveau et les chiffres de la personne.
 (() => {
   const I42 = globalThis.I42;
   const { $, h, bar, link, image, proxy, BOTH } = I42.kit;
@@ -87,25 +87,26 @@
     return [h("div", "v-row", [p.photo, h("div", "", [p.name, p.title]), p.stats, p.coalition, p.place, p.actions]), p.level];
   }
 
+  // lacks : ce que cette disposition ne montre jamais, donc rien à régler.
   const onPhoto = (o) => !o.photo;
   I42.CARDS.banner = {
-    name: "Banner", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true,
+    name: "Profile card", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true,
     find: () => $(".container-item.profile-item"),
     mount: (root) => $(".profile-banner", root),
     read: readBanner,
     styles: {
       classic: { name: "Classic", tall: 27, min: [16, 19] },
-      cover: { name: "Cover", tall: 26, draw: cover },
+      cover: { name: "Cover", tall: 26, draw: cover, lacks: ["photo", "contact"] },
       center: { name: "Centered", tall: 44, draw: center },
       poster: { name: "Poster", tall: 28, draw: poster },
-      slim: { name: "Slim bar", tall: 12, draw: slim },
+      slim: { name: "Slim bar", tall: 12, draw: slim, lacks: ["contact"] },
     },
     fields: [
       { key: "photo", label: "Background", type: "choice", options: [["", "Photo"], ["color", "Colour"], ["plain", "Plain"]] },
-      { key: "dim", label: "Darken the photo", type: "range", min: 0, max: 90, base: 68, unit: "%", when: onPhoto },
-      { key: "blur", label: "Blur the photo", type: "range", min: 0, max: 20, base: 0, unit: "px", when: onPhoto },
+      { key: "dim", label: "Darken the banner", type: "range", min: 0, max: 90, base: 68, unit: "%", when: onPhoto },
+      { key: "blur", label: "Blur the banner", type: "range", min: 0, max: 20, base: 0, unit: "px", when: onPhoto },
       {
-        key: "position", label: "Photo position", type: "choice", when: onPhoto,
+        key: "position", label: "Position", type: "choice", when: onPhoto,
         options: [["top", "Top"], ["", "Middle"], ["bottom", "Bottom"]],
       },
       {

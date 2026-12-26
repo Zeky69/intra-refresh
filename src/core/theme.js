@@ -12,6 +12,7 @@
   function tuneOf(look) {
     const tune = (state.on && state.tunes?.[look || "base"]) || {};
     const words = TUNES.flatMap(({ key }) => (typeof tune[key] === "string" && tune[key] ? [`${key}-${tune[key]}`] : []));
+    if (tune.motion === "still") words.push("motion-still"); // le style ne bouge plus (styles/looks/tunes.css)
     const round = Boolean(look) && Number.isFinite(tune.r);
     if (round) words.push("r");
     const tint = tune.tint > 0 && !LOOKS[look]?.seeded;

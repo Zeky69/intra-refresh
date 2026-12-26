@@ -23,7 +23,7 @@
 
   let on = false;
   function sync() {
-    const next = (root.dataset.i42Look === "holo" || Boolean(document.querySelector('.i42-skin[data-i42-look="holo"]'))) && !fx.calm();
+    const next = (root.dataset.i42Look === "holo" || Boolean(document.querySelector('.i42-skin[data-i42-look="holo"]'))) && !fx.calm() && !/motion-still/.test(root.dataset.i42Tune);
     if (next === on) return;
     on = next;
     if (on) return addEventListener("pointermove", move, { passive: true });
@@ -33,7 +33,7 @@
     angle = START;
     for (const card of document.querySelectorAll(CARDS)) card.style.removeProperty("--l-turn");
   }
-  new MutationObserver(sync).observe(root, { attributeFilter: ["data-i42-look"] });
+  new MutationObserver(sync).observe(root, { attributeFilter: ["data-i42-look", "data-i42-tune"] });
   I42.onScan?.(sync); // une carte peut porter Holo toute seule
   sync();
 })();

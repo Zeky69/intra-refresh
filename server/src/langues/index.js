@@ -1,6 +1,7 @@
 // Les textes du site dans chaque langue, un fichier par langue. Les noms des styles et des langues viennent de src/shared/langs/, partagé avec l'extension.
 // Dans chaque fichier : seeds suit l'ordre turquoise, bleu, vert, rose, rouge, orange, neutre ;
 // tiles suit l'ordre milestones, amis, logtime, calendrier, agenda ; steps donne trois étapes [titre, texte].
+// people : le nombre de personnes, au singulier puis au pluriel.
 // style : la page d'un style partagé (pages/style.js).
 import { NAMES, TEXTS } from "../partage.js";
 import fr from "./fr.js";

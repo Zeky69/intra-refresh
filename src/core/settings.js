@@ -39,11 +39,14 @@
     const copy = { ...state, ...base, on: power, timeline: null, timelines: {}, failed: false };
     try { localStorage.setItem(CACHE, JSON.stringify(copy)); } catch {}
   }
-  function redraw() {
+  function redraw(sized = true) {
     I42.theme.apply();
     I42.scan();
-    dispatchEvent(new Event("resize"));
+    if (sized) dispatchEvent(new Event("resize"));
   }
+  // Une couleur d'effet ne change la taille de rien : inutile de tout remesurer.
+  const onlyColours = (change) => Object.keys(change).every((key) => key === "fx")
+    && [...new Set([...Object.keys(change.fx ?? {}), ...Object.keys(state.fx ?? {})])].every((key) => key.endsWith("Color") || change.fx?.[key] === state.fx?.[key]);
   function dressAs(skin, more = null) {
     Object.assign(visit, { guest: skin, more });
     dress();
@@ -51,8 +54,9 @@
   }
   // Essaie une apparence sans l'enregistrer (« Customize »).
   function wear(change) {
+    const sized = !onlyColours(change);
     Object.assign(state, change);
-    redraw();
+    redraw(sized);
   }
   // Ce qu'il faut enregistrer pour garder ce changement d'apparence sur cette page : sur un profil, seul ton profil change.
   // Redevenu pareil que l'intra : rien à garder, le profil suit de nouveau l'intra.
@@ -91,7 +95,7 @@
   // Rien à redessiner ici quand seules ces clés changent.
   const QUIET = [
     "palette", "paletteRecent", "projectIndex", "tried", "eventDates", "eventTitles", "friendInfos", "friends", "friendsCard", "photo", "campus", "stars",
-    "doneProjects", "account", "boardNotes", "publicProfiles", "errors", "styleBefore", "pictureFiles", "guestPictures",
+    "doneProjects", "account", "boardNotes", "publicProfiles", "errors", "styleBefore", "pictureFiles", "pictureSources", "guestPictures",
   ];
   chrome.storage.onChanged.addListener((changes) => {
     for (const key in changes) {

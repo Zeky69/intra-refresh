@@ -28,7 +28,9 @@
     skin: name, light: one("dark", "light"), edge: name, edgeColor: color, edgeSize: (v) => whole(v, 40, 250), motif: name, motifColor: color, motifForce: (v) => whole(v, 20, 200), round: (v) => whole(v, 0, 48), font: one(...FONT),
     bar: name, barh: (v) => whole(v, 2, 28), ring: name,
     cell: name,
+    edgeStill: one(true), motifStill: one(true), barStill: one(true), ringStill: one(true), // figé
     bg: one("tint", "line", "none"), size: one("s", "l"), color, title: one(false), grow: flag,
+    shape: name, photoSize: (v) => whole(v, 50, 200), // la photo de la personne
     photo: one("color", "plain"), dim: (v) => whole(v, 0, 90), blur: (v) => whole(v, 0, 20), position: one("top", "bottom"),
     hide: (v) => (Array.isArray(v) ? [...new Set(v.filter(like(/^[a-z]{1,12}$/)))].slice(0, 16) : undefined),
     label: words(60), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
@@ -69,7 +71,7 @@
     cards: one("flat", "line", "bold", "float", "clear"), page: one("plain", "gradient", "dots", "grid", "lines"), text: one(...FONT), titles: one(...FONT),
     head: one("small", "big", "huge"), weight: one("light", "medium", "bold"), bars: one("thin", "medium", "thick"), fill: one("solid", "segments", "dots", "stripes"),
     paint: one("accent", "ink", "gradient"), days: one("square", "soft", "round"),
-    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: color,
+    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: color, motion: one("still"),
   };
   const readTune = picked(TUNES);
   function cleanTune(tune) {
@@ -83,6 +85,7 @@
     ...Object.fromEntries(["bgColor", "coverColor", "frameColor", "nameColor", "arriveColor", "mouseColor", "cursorColor"].map((key) => [key, color])),
     bgSpeed: percent(20, 300), bgForce: percent(20, 200), seeCards: percent(5, 50), coverSpeed: percent(20, 300), arriveSpeed: percent(40, 200), frameSize: percent(40, 220), nameSize: percent(70, 170), nameFont: one(...FONT),
     cursorSize: one("s", "l"),
+    ...Object.fromEntries(["bgStill", "coverStill", "frameStill", "nameStill"].map((key) => [key, one(true)])), // figé
   };
   const readFx = picked(FX);
   function cleanFx(fx) {
@@ -113,11 +116,16 @@
   }
   const isPictureId = (id) => typeof id === "string" && /^[\da-f]{32}$/.test(id);
   const readPictures = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (id) => (isPictureId(id) ? id : undefined)])));
+  const readCrop = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (at) => {
+    const spot = Array.isArray(at) && at.length === 2 ? at.map((n) => whole(n, 0, 1000)) : [undefined];
+    return spot.includes(undefined) ? undefined : spot;
+  }])));
   // Places en millièmes de la largeur du profil (x) et en pixels depuis le haut (y) ; un trait du dessin : des couples x, y en millièmes de la bannière.
   const DECO = {
     stickers: listOf(40, group({ k: like(/^[a-z\d]{1,16}$/), x: (v) => whole(v, 0, 1000), y: (v) => whole(v, 0, 6000), s: (v) => whole(v, 24, 240), r: (v) => whole(v, -180, 180), m: name }, ["k", "x", "y"])),
     drawing: listOf(80, group({ c: color, w: (v) => whole(v, 1, 24), p: (v) => { const list = Array.isArray(v) ? v.slice(0, 400).map((n) => whole(n, 0, 1000)) : []; return list.length > 3 && list.length % 2 === 0 && !list.includes(undefined) ? list : undefined; } }, ["p"])),
     pictures: (v) => { const out = v && typeof v === "object" ? readPictures(v) : {}; return Object.keys(out).length ? out : undefined; },
+    crop: (v) => { const out = v && typeof v === "object" ? readCrop(v) : {}; return Object.keys(out).length ? out : undefined; }, // où l'image est placée : [x, y] en millièmes
   };
   const cleanDeco = (deco) => (deco && typeof deco === "object" ? picked(DECO)(deco) : {});
 

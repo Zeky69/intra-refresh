@@ -11,6 +11,7 @@ export default {
   seedLegend: "Prends ta couleur, tout le site suit. Dans l'extension aussi.",
   cta: "Télécharger l'extension",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Gratuit & open source",
+  people: ["{n} personne utilise Intra Refresh", "{n} personnes utilisent Intra Refresh"],
   ctaFirefox: "Télécharger pour Firefox",
   warnPhone: "Intra Refresh est une extension pour ordinateur : ouvre cette page sur ton PC ou Mac pour l'installer.",
   warnOther: "Safari ne peut pas installer Intra Refresh. Ouvre cette page dans Chrome, Brave, Edge, Opera ou Firefox.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Ton compte, ta vie privée.",
   privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert uniquement à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres.",
   privacy: [
-    ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes."],
-    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers."],
+    ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur."],
+    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
     ["Partage à la carte", "Les autres ne voient le style et les images de ton profil que si tu actives le partage. Tes notes, tâches et amis ne sont jamais partagés."],
     ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte et toutes les données associées sur le serveur."],
   ],

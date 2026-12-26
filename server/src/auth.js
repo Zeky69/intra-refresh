@@ -5,6 +5,8 @@ import { API_42, backTo, CLIENT_ID, SECURE } from "./config.js";
 import { db, sql, together } from "./database.js";
 import { finishErasures, noteErasure } from "./effacements.js";
 import { bodyOf, limit, page, Refusal } from "./http.js";
+import { saved, writable } from "./miroir.js";
+import { filesOf } from "./pictures.js";
 import { signedIn } from "./pages/connexion.js";
 import { problem } from "./pages/erreurs.js";
 
@@ -38,7 +40,7 @@ setInterval(() => { states.sweep(); codes.sweep(); }, 6e4).unref();
 
 const tidy = () => sql("DELETE FROM sessions WHERE seen < ?").run(Date.now() - SESSION);
 tidy();
-setInterval(tidy, DAY).unref();
+setInterval(tidy, DAY / 24).unref();
 
 export function userOf(request) {
   const token = request.headers.authorization?.match(/^Bearer ([\w-]{43})$/)?.[1];
@@ -100,6 +102,7 @@ export async function callback(request, url) {
     return page(502, problem("42 did not answer correctly."), forget);
   }
   const { id, login } = me;
+  writable();
   together(() => {
     // Login repris par quelqu'un d'autre : l'ancien compte le libère, et son profil n'est plus public.
     const old = sql("SELECT id FROM users WHERE login = ? AND id <> ?").get(login, id);
@@ -109,6 +112,7 @@ export async function callback(request, url) {
     }
     sql("INSERT INTO users (id, login) VALUES (?, ?) ON CONFLICT (id) DO UPDATE SET login = excluded.login").run(id, login);
   });
+  await saved();
   const pass = secret();
   codes.set(pass, { challenge, user: id, login });
   return page(200, signedIn(login, pass), forget);
@@ -116,28 +120,34 @@ export async function callback(request, url) {
 export async function claim(request) {
   const { code, verifier } = await bodyOf(request, 1000);
   if (!isKey(code) || !isKey(verifier)) throw new Refusal(400, "Invalid code.");
+  writable(); // avant de prendre le code : il ne sert qu'une fois
   const found = codes.take(code);
   if (!found || !same(hash(verifier), found.challenge)) throw new Refusal(400, "This sign-in has expired.");
   const token = secret();
   sql("INSERT INTO sessions (hash, user, seen) VALUES (?, ?, ?)").run(hash(token), found.user, Date.now());
+  await saved();
   return { token, login: found.login, saved: Boolean(sql("SELECT 1 FROM saved WHERE user = ? LIMIT 1").get(found.user)) };
 }
 
 // ---------- Fin ----------
-export function signOut(user) {
+export async function signOut(user) {
   sql("DELETE FROM sessions WHERE hash = ?").run(user.hash);
+  await saved();
   return { ok: true };
 }
 // Efface dans la base puis dans toutes les sauvegardes. what : « account » ou « profile ».
-export function eraseEverywhere(what, user, work) {
+export async function eraseEverywhere(what, user, work) {
   together(() => { noteErasure(what, user.id); work(); });
+  await saved();
   // La personne est déjà effacée de la base. Si une sauvegarde résiste, c'est noté et retenté : sa demande n'échoue pas pour ça.
   try {
     finishErasures();
     db.exec("PRAGMA wal_checkpoint(TRUNCATE)"); // et du journal d'écriture
   } catch (error) { console.error(`Effacement à terminer plus tard : ${error.message}`); }
 }
-export function eraseAccount(user) {
-  eraseEverywhere("account", user, () => sql("DELETE FROM users WHERE id = ?").run(user.id));
+export async function eraseAccount(user) {
+  const dropFiles = filesOf(user);
+  await eraseEverywhere("account", user, () => sql("DELETE FROM users WHERE id = ?").run(user.id));
+  dropFiles();
   return { ok: true };
 }

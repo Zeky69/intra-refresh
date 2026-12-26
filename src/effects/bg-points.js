@@ -113,5 +113,5 @@
     constellation: backdrop({ setup: placeStars, draw: stars }),
     neige: backdrop({ setup: placeFlakes, draw: snow }),
     voyage: backdrop({ setup: placeTrip, draw: travel }),
-  });
+  }, ["bgColor"]);
 })();

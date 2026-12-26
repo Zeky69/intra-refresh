@@ -54,10 +54,10 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="contour"] {
 html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="nuances"] {
   /* Clarté, saturation et décalage de teinte : un trio par carte. */
   & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget, .i42-fake):not(.i42-skin, .i42-skin *) {
-    --i-card: oklch(from var(--i-seed) var(--l, .245) var(--c, .03) calc(h + var(--turn, 0)));
+    --i-card: oklch(from var(--i-seed) var(--l, .245) min(var(--c, .03), c * 8) calc(h + var(--turn, 0)));
   }
   &.i42-light :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget, .i42-fake):not(.i42-skin, .i42-skin *) {
-    --i-card: oklch(from var(--i-seed) calc(1.165 - var(--l, .245)) var(--c, .03) calc(h + var(--turn, 0)));
+    --i-card: oklch(from var(--i-seed) calc(1.165 - var(--l, .245)) min(var(--c, .03), c * 8) calc(h + var(--turn, 0)));
   }
   & .i42-track:not(.i42-skin, .i42-skin *) { --l: .3; --c: .045; }
   & .i42-friends:not(.i42-skin, .i42-skin *) { --turn: -8; --l: .27; --c: .034; }

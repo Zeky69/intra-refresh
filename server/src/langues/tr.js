@@ -11,6 +11,7 @@ export default {
   seedLegend: "Rengini seç, tüm site sana uysun. Uzantı da.",
   cta: "Uzantıyı indir",
   fine: "Chrome, Brave, Edge, Opera, Firefox · Ücretsiz ve açık kaynak",
+  people: ["Intra Refresh’i {n} kişi kullanıyor", "Intra Refresh’i {n} kişi kullanıyor"],
   ctaFirefox: "Firefox için indir",
   warnPhone: "Intra Refresh bir bilgisayar uzantısıdır: yüklemek için bu sayfayı PC veya Mac’inde aç.",
   warnOther: "Safari, Intra Refresh’i yükleyemez. Bu sayfayı Chrome, Brave, Edge, Opera veya Firefox’ta aç.",
@@ -60,8 +61,8 @@ export default {
   privacyTitle: "Senin hesabın, senin gizliliğin.",
   privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Yalnızca sayfanı tüm tarayıcılarında bulmana ve istersen stilini başkalarına göstermene yarar.",
   privacy: [
-    ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin."],
-    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok."],
+    ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır."],
+    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
     ["Paylaşım sana bağlı", "Başkaları profilinin stilini ve görsellerini yalnızca paylaşımı açarsan görür. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
     ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını ve ona bağlı tüm verileri sunucudan hemen siler."],
   ],

@@ -2,18 +2,20 @@
 import { eraseEverywhere } from "./auth.js";
 import { sql } from "./database.js";
 import { Refusal } from "./http.js";
+import { saved } from "./miroir.js";
 import { cleanProfile } from "./partage.js";
 
-export function publish(user, body) {
+export async function publish(user, body) {
   const profile = cleanProfile(body);
   if (!profile) throw new Refusal(400, "Invalid profile.");
   sql(`INSERT INTO profiles (user, body, rev) VALUES (?, ?, ?)
     ON CONFLICT (user) DO UPDATE SET body = excluded.body, rev = excluded.rev WHERE body <> excluded.body`)
     .run(user.id, JSON.stringify(profile), Date.now());
+  await saved();
   return { public: true };
 }
-export function unpublish(user) {
-  eraseEverywhere("profile", user, () => sql("DELETE FROM profiles WHERE user = ?").run(user.id));
+export async function unpublish(user) {
+  await eraseEverywhere("profile", user, () => sql("DELETE FROM profiles WHERE user = ?").run(user.id));
   return { public: false };
 }
 

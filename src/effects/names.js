@@ -137,7 +137,7 @@
   }
   const wake = () => { turning ??= I42.fx.loop(swell); };
   function graisse() {
-    const still = calm();
+    const still = I42.fx.still("name");
     const play = (host, { letters }) => { for (const { node } of letters) node.style.fontWeight = REST; if (!still) wake(); };
     const move = (event) => {
       const banner = event.pointerType === "touch" ? null : event.target.closest?.(".profile-banner") ?? null;
