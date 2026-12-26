@@ -31,9 +31,20 @@
       light += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255. * step(.002, a + top);
       o = vec4(clamp(light, 0., 1.), a); }`;
 
+  // Sans carte graphique, certains navigateurs la remplacent par le processeur, même quand on le refuse : chaque image prendrait une demi-seconde.
+  const FAKE = /swiftshader|llvmpipe|softpipe|basic render|software/i;
+  let real = null; // la réponse ne change pas tant que la page est ouverte
+  function isReal(gl) {
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    return !FAKE.test(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? "");
+  }
+
   function open(canvas, { light = false } = {}) {
+    if (real === false) return null;
     const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", failIfMajorPerformanceCaveat: true });
     if (!gl || !gl.getExtension("EXT_color_buffer_float") && !gl.getExtension("EXT_color_buffer_half_float")) return null;
+    real ??= isReal(gl);
+    if (!real) { gl.getExtension("WEBGL_lose_context")?.loseContext(); return null; }
     const later = gl.getExtension("KHR_parallel_shader_compile");
     const flat = gl.createVertexArray();
     gl.bindVertexArray(flat);

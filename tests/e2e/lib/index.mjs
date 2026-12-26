@@ -19,6 +19,8 @@ export const LARGE = { width: 1440, height: 900 };
 export const ETROIT = { width: 390, height: 844 };
 
 // Aucune adresse n'est résolue : même une demande oubliée par le faux intra ne sort pas de l'ordinateur.
+// I42_SANS_GPU=1 : comme une machine sans carte graphique (celles de GitHub), où le navigateur dessine la 3D avec le processeur.
+const SANS_GPU = process.env.I42_SANS_GPU ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] : [];
 const SANS_RESEAU = "--host-resolver-rules=MAP * ~NOTFOUND";
 
 async function brancher(contexte, intra, serveur) {
@@ -36,6 +38,8 @@ async function brancher(contexte, intra, serveur) {
 // Les designs en 3D demandent une vraie carte graphique, comme l'extension : sans elle, une arrivée ne se joue pas et un cadre devient un anneau.
 export const carteGraphique = (page) => page.evaluate(() => {
   const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  const info = gl?.getExtension("WEBGL_debug_renderer_info");
+  if (/swiftshader|llvmpipe|software/i.test(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "")) return false; // le processeur fait semblant
   return Boolean(gl?.getExtension("EXT_color_buffer_float") || gl?.getExtension("EXT_color_buffer_half_float"));
 });
 
@@ -51,7 +55,7 @@ export function navigateur({ taille = LARGE } = {}) {
     for (const nom of PAQUET) cpSync(join(RACINE, nom), join(extension, nom), { recursive: true });
     contexte = await chromium.launchPersistentContext(join(dossier, "profil"), {
       channel: "chromium", headless: true, viewport: taille, reducedMotion: "reduce", colorScheme: "dark",
-      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`, SANS_RESEAU],
+      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`, SANS_RESEAU, ...SANS_GPU],
     });
     await brancher(contexte, intra, serveur);
     contexte.setDefaultTimeout(8000);

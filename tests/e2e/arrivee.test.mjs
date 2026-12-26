@@ -6,6 +6,13 @@ import { PROFIL, carteGraphique, jusqua, navigateur } from "./lib/index.mjs";
 const { essai: essayer } = navigateur();
 // Sans carte graphique, aucune arrivée ne se joue : il n'y a alors rien à vérifier ici.
 const essai = (nom, reglages, fn) => essayer(nom, reglages, async (outils) => { if (await carteGraphique(await outils.ouvrir("about:blank"))) await fn(outils); });
+essayer("sans carte graphique : la page s'affiche tout de suite, sans arrivée", { sync: { fx: { arrive: "reacteur" } } }, async ({ ouvrir }) => {
+  if (await carteGraphique(await ouvrir("about:blank"))) return;
+  const page = await ouvrirAnime(ouvrir, MIEN);
+  await page.waitForLoadState("load");
+  await page.waitForTimeout(700);
+  assert.deepEqual(await page.evaluate(() => [document.querySelectorAll(".i42-arrive").length, "i42Arriving" in document.documentElement.dataset, "i42Signature" in document.documentElement.dataset]), [0, false, false]);
+});
 const CHOIX = ["singularite", "mercure", "brasier", "cristal", "reacteur"];
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 const couche = (page) => page.locator(".i42-arrive");

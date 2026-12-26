@@ -51,7 +51,7 @@ essai("bannière : choisie, réduite, enregistrée, et toujours là après un re
   await page.getByRole("button", BARRE).click();
   await page.locator('[data-i42-card="banner"] .i42-grip').press("Enter");
   await page.getByRole("button", { name: "Remove: Banner picture" }).click();
-  assert.equal(await banniere(page), origine);
+  await jusqua(async () => (await banniere(page)) === origine, "la bannière du site revient");
   await finir(page);
   await jusqua(async () => !Object.keys((await stockage.lire("local")).pictureFiles).length, "le contenu est effacé");
 });
