@@ -23,8 +23,12 @@ export function fauxServeur() {
       if (serveur.retard) await new Promise((suite) => setTimeout(suite, serveur.retard));
       if (serveur.relais) {
         const { host, ...headers } = demande.headers();
-        const reponse = await fetch(`http://127.0.0.1:${serveur.relais}${url.pathname}${url.search}`, { method: demande.method(), headers, body: demande.postData() ?? undefined });
-        return route.fulfill({ status: reponse.status, headers: { "content-type": reponse.headers.get("content-type") ?? "", "access-control-allow-origin": "*" }, body: await reponse.text() }).catch(() => {});
+        // Le serveur d'essai s'arrête parfois avant le navigateur : pour l'extension, c'est un serveur éteint.
+        const reponse = await fetch(`http://127.0.0.1:${serveur.relais}${url.pathname}${url.search}`, { method: demande.method(), headers, body: demande.postData() ?? undefined })
+          .then(async (recue) => ({ status: recue.status, type: recue.headers.get("content-type") ?? "", body: await recue.text() }))
+          .catch(() => null);
+        if (!reponse) return route.abort("connectionrefused").catch(() => {});
+        return route.fulfill({ status: reponse.status, headers: { "content-type": reponse.type, "access-control-allow-origin": "*" }, body: reponse.body }).catch(() => {});
       }
       const prevue = ensemble[`${demande.method()} ${url.pathname}`];
       if (prevue) {
