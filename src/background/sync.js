@@ -37,7 +37,7 @@ export async function syncNow() {
     const next = { ...seen };
     for (const [key, value] of [...Object.entries(changes), ...Object.entries(answer.values)]) next[key] = text(value);
     // Noté avant d'écrire : ce qui vient du serveur n'y repart pas.
-    account = await keep({ login: answer.login, rev: answer.rev, seen: next, public: answer.public, at: Date.now(), error: "" });
+    account = await keep({ login: answer.login, rev: answer.rev, seen: next, public: answer.public, mark: answer.mark, at: Date.now(), error: "" });
     await write(answer.values);
     await syncPictures(account.token, answer.pictures).catch((error) => console.debug("Intra Refresh", error)); // réessayé à la prochaine synchronisation
     if (account.public) await publish(again ? { ...account, published: "" } : account);

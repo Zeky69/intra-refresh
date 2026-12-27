@@ -139,7 +139,7 @@
 
   // ---------- Démarrage ----------
   let { on } = I42.state;
-  const listed = () => on && !I42.state.plain?.projects; // la liste gardée d'origine : les liens du site ne bougent pas
+  let listed = false; // la liste gardée d'origine : les liens du site ne bougent pas
   function show() {
     root.classList.toggle("i42-listing", on && here());
     if (!here()) return;
@@ -163,8 +163,9 @@
   if (here()) root.classList.add("i42-listing"); // avant le premier affichage : l'accueil n'apparaît pas une fraction de seconde
   chrome.storage.sync.get({ on: true, plain: {} }, (saved) => {
     on = I42.settings.isOn(saved);
+    listed = I42.settings.isOn(saved, "list");
     I42.state.plain = saved.plain;
-    const start = () => { if (listed()) relink(); show(); };
+    const start = () => { if (listed) relink(); show(); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
   });
   chrome.storage.onChanged.addListener((changes) => {
@@ -172,5 +173,5 @@
     on = I42.state.on; // déjà relu par core/settings.js
     if (on || !here() || changes.plain) show(); // « page d'origine » : la liste du site s'ouvre à la place
   });
-  addEventListener("hashchange", show);
+  addEventListener("hashchange", () => { on = I42.state.on; show(); });
 })();

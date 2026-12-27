@@ -9,12 +9,13 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 | `src/shared/` | Utilisé par l'extension **et** le serveur : adresses, styles, textes traduits, filtre des profils publics, styles à partager et sauvegardes |
 | `src/core/` | Socle de toutes les pages de l'intra : outils DOM, réglages, thème, boucle de rendu, journal d'erreurs |
 | `src/intra/` | Ce qui est redessiné sur les pages communes : barre du haut, notifications, logtime, niveau, feedback… |
-| `src/profile/` | Accueil et profils : amis, compte, frise de la V3 |
+| `src/profile/` | Accueil et profils : amis, compte, frise de la V3, et la marque à côté du login de ceux qui ont un compte (`badge.js`) |
 | `src/cards/` | Les cartes et leurs styles |
 | `src/board/` | La page à la carte et le mode « Customize », avec ses panneaux : une carte, la photo, le nom, le niveau, le style, le fond, le pointeur |
 | `src/effects/` | Les effets : fonds vivants, dessins de bannière, cadres, nom, barres, survol, souris, pointeur (voir [effets.md](effets.md)) |
 | `src/deco/` | Ce qu'on pose sur son profil : autocollants, dessin sur la bannière (voir [effets.md](effets.md)) |
 | `src/deco/` | Ce que la personne pose sur son profil : autocollants, dessin, image de bannière et photo |
+| `src/coalitions/` | Les quatre pages de coalition : toutes, une seule, tous ses points, comparer. `read.js` lit la page du site, `pages.js` et `compare.js` la redessinent, `start.js` pose notre page et cache les blocs remplacés sans les modifier |
 | `src/clusters/`, `src/projects/`, `src/graph/` | Clusters, liste et page des projets, Holy Graph |
 | `src/palette/` | Recherche rapide (Cmd+K) |
 | `src/background/` | Seul endroit qui parle au serveur : compte, synchronisation, mises à jour |
@@ -49,6 +50,13 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 - CSS : l'ordre des feuilles dans `scripts/manifeste.mjs` compte.
 - **Vitesse, CSS** : pas de `:has()` sur la page entière ni sur ses grands blocs, et jamais de `[class*=…]` dans un `:has()`. Le navigateur recalcule sinon toute la page à chaque ajout. `src/core/flags.js` pose une classe à la place (`i42-charted`, `i42-of-logtime`…).
 - **Vitesse, scripts** : lire toutes les tailles d'abord, tout écrire ensuite. Alterner les deux recalcule la page à chaque fois.
+- **Vitesse, animations** : une page au repos doit dormir. Une animation CSS n'utilise que `transform` et `opacity`, que la carte graphique déplace seule. Dans un SVG, écrire `transform: translate(…)`, jamais `translate:`, `scale:` ou `rotate:` : ces trois-là repeignent tout le dessin à chaque image. Ne pas animer un élément placé dans un autre élément animé : mettre les deux mouvements sur le même. Deux `@keyframes` n'ont jamais le même nom. `tests/unit/animations.test.mjs` et `tests/e2e/vitesse.test.mjs` le vérifient.
+- **Vitesse, boucle commune** : tout dessin répété passe par `I42.fx.loop(fn, fps)` (`src/core/live.js`), qui espace les images quand la machine peine. Sans `fps`, la fonction suit l'écran : à garder pour ce qui suit la souris. Les animations CSS sans fin qui doivent être repeintes (`background-position`, `stroke-dashoffset`, masques) sont prises en main par `src/core/pace.js` : 30 fois par seconde au plus, rien hors de l'écran.
+- **Une seule copie par page** : `src/core/alone.js`, premier script de chaque page. Avec deux copies installées (.zip et Chrome Web Store), la première signe la page (`data-i42-copy`), l'autre s'arrête.
+- **Affichage du premier coup** : une photo se pose sans passer par les initiales (`kit.image`), et son adresse est gardée d'une visite à l'autre. Une image choisie pas encore lue laisse sa place vide (`I42.pictures.waiting`). Une bannière redessinée est habillée dans la même image (`I42.scanNow`). `tests/e2e/chargement.test.mjs` le vérifie.
+- **Une carte ne se refait pas sous le doigt** : la carte de profil (`keep` dans `cards/site/banner.js`) ne remplace que les morceaux qui changent quand la photo ou « depuis 1 h 24 » arrive (`board/card.js`). Un clic commencé aboutit et le clavier garde sa place.
+- **Invitation à se connecter** : `src/shared/join.js` dit si elle se montre en grand, sur une ligne ou pas ; la fenêtre (`popup/join.js`) et la pastille de l'icône (`background/badge.js`) le lisent toutes les deux. « Continuer sans compte » la réduit trois jours. Rien n'est jamais bloqué sans compte.
+- **Carte `whole: true`** : toujours montrée en entier, elle prend la hauteur de son contenu et ne défile pas (Milestones).
 - **Arrivée sur un profil** : 1,5 s, tout de suite ou pas du tout (`src/effects/arrive/`). Elle ne passe jamais par-dessus une page qu'on lit déjà.
 - **CSS : tout est dans `@scope (:root) to (.i42-plain) { … }`**, pour s'arrêter aux cartes gardées d'origine. La racine s'y écrit `html:where(:scope).i42`, jamais `html.i42`. Les `@keyframes` restent dehors. Seules la grille, l'édition et `board/plain.css` entrent dans ces cartes. C'est ce qui demande Firefox 146 (`scripts/release.mjs`).
 

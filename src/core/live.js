@@ -60,25 +60,68 @@
   const add = (key, starts, live = []) => watch(`fx ${key}`, () => (Object.hasOwn(starts, effectOf(key)) ? [effectOf(key), detailsOf(key, live)] : ""), ([value]) => starts[value]());
 
   // ---------- Une seule boucle ----------
-  const running = new Set();
-  let frame = 0;
+  // Une image coûte plus que le script qui la prépare : le navigateur recalcule les styles, repeint, et suit au passage toutes les
+  // animations de la page. « load » est ce prix entier, en ms. Sur une machine lente ou avec beaucoup d'effets, les dessins du décor
+  // espacent leurs images : ils ne prennent jamais plus d'un cinquième du temps. Ce qui suit la souris (sans « fps ») n'attend pas.
+  // Un dessin prévu à 60 images par seconde (cadre en 3D) en garde au moins 25 : moins, un feu paraît figé.
+  const [SHARE, SLOWEST, SMOOTH, TOGETHER] = [5, 200, 40, 14];
+  const running = new Set(); // { fn, least, before, last : sa dernière image, told : l'heure qu'on lui a donnée }
+  let [frame, nap, load, began, ready] = [0, 0, 0, 0, false];
+  const early = (wait) => Math.min(TOGETHER, wait * 0.4);
+  const waitOf = ({ least }) => (least ? Math.max(least, Math.min(least < 20 ? SMOOTH : SLOWEST, load * SHARE)) : 0);
+
+  // Appelle ceux dont c'est l'heure, ou presque : dessinés ensemble, ils ne réveillent pas la page une fois par effet.
+  function play(before, now) {
+    let drawn = false;
+    for (const item of running) {
+      const wait = waitOf(item);
+      if (item.before !== before || now - item.last < wait - early(wait)) continue;
+      const step = Math.min(SLOWEST, item.told ? now - item.told : 16);
+      item.last = item.told = now;
+      drawn = true;
+      try { if (item.fn(now, step, step - Math.max(16, wait)) === false) running.delete(item); } catch (error) { running.delete(item); console.debug("Intra Refresh", error); }
+    }
+    return drawn;
+  }
   function turn(now) {
     frame = 0;
-    for (const item of running) {
-      if (now - item.last < item.wait) continue;
-      const step = Math.min(100, item.last ? now - item.last : 16);
-      item.last = now;
-      try { if (item.fn(now, step) === false) running.delete(item); } catch (error) { running.delete(item); console.debug("Intra Refresh", error); }
-    }
-    ask();
+    const started = performance.now();
+    if (ready) for (const item of running) if (item.before && item.last > now - 14) item.last = now; // calé sur l'image, pas sur la minuterie
+    if (play(false, now) || ready) began = started;
+    ready = false;
+    after.port2.postMessage(0);
   }
-  const ask = () => { if (!frame && running.size && !document.hidden) frame = requestAnimationFrame(turn); };
-  document.addEventListener("visibilitychange", ask);
-  // fn(maintenant, durée) à chaque image, au plus « fps » par seconde ; rend de quoi arrêter. fn peut aussi rendre false. Rien ne tourne dans un onglet caché.
-  function loop(fn, fps = 60) {
-    const item = { fn, wait: fps >= 60 ? 0 : 1000 / fps - 2, last: 0 };
-    running.add(item);
+  const after = new MessageChannel(); // son message passe juste après le dessin de l'image
+  after.port1.onmessage = () => {
+    if (began) { const price = Math.min(100, performance.now() - began); load += (price - load) * (price > load ? 0.3 : 0.1); }
+    began = 0;
     ask();
+  };
+  // Avancer une animation CSS pendant l'image ferait recalculer les styles deux fois : « before » le fait juste avant.
+  function go() {
+    nap = 0;
+    ready = play(true, performance.now() + 8) || ready;
+    frame = requestAnimationFrame(turn);
+  }
+  // Entre deux dessins, la page dort : demander chaque image pour ne rien y faire la réveillerait 60 ou 120 fois par seconde.
+  function ask() {
+    clearTimeout(nap);
+    nap = 0;
+    if (frame || !running.size || document.hidden) return;
+    const now = performance.now();
+    let rest = Infinity;
+    for (const item of running) rest = Math.min(rest, item.last + waitOf(item) - now);
+    if (rest > TOGETHER) nap = setTimeout(go, rest - 8);
+    else go();
+  }
+  document.addEventListener("visibilitychange", ask);
+  // fn(maintenant, durée, retard) au plus « fps » fois par seconde, ou à chaque image de l'écran sans « fps » (ce qui suit la souris) ;
+  // rend de quoi arrêter. fn peut aussi rendre false. Rien ne tourne dans un onglet caché.
+  function loop(fn, fps = Infinity, before = false) {
+    const item = { fn, least: 1000 / fps, last: 0, told: 0, before };
+    running.add(item);
+    // Pas tout de suite : celui qui appelle n'a pas encore reçu de quoi arrêter.
+    queueMicrotask(ask);
     return () => running.delete(item);
   }
 

@@ -76,6 +76,19 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 - WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de moins de 1 Mo part tel quel.
 - Déploie le serveur avant l'extension. Devant un ancien serveur, les images restent dans le navigateur de la personne.
 
+## Marque à côté du login
+
+Elle dit, sur un profil, que la personne utilise Intra Refresh. Elle vaut pour tous les comptes, sans réglage pour la masquer. Chacun en est informé avant qu'elle s'affiche : avant et juste après la connexion, ou dans la fenêtre de l'extension pour les comptes plus anciens.
+
+| Adresse | Rôle |
+| --- | --- |
+| `PUT /api/mark` | La personne connectée vient d'être informée : elle entre dans la liste |
+| `GET /api/marks` | Les logins des personnes informées, sans compte |
+
+- C'est noté dans la table `saved`, sous le nom `mark` : rien à ajouter sur Supabase. La synchronisation ne le lit ni ne l'écrit comme un réglage ; elle rend `mark` à part (`false` : pas encore informée).
+- « Tout effacer » la retire, comme le reste du compte.
+- Déploie le serveur avant l'extension. Devant un ancien serveur, l'extension ne montre ni marque ni encart.
+
 ## Chiffres du site
 
 « N personnes utilisent Intra Refresh · N téléchargements » :

@@ -122,12 +122,10 @@
   else if (/Safari\//.test(agent) && !/Chrome\//.test(agent)) warn.textContent = warn.dataset.other;
   else if (/Firefox\//.test(agent)) {
     const get = $(".hero .get");
-    for (const other of document.querySelectorAll(".hero .second, .hero .wait")) other.remove(); // le Store ne concerne pas Firefox
-    get.href = "/download/firefox";
-    get.textContent = get.dataset.firefox;
+    for (const other of document.querySelectorAll(".hero .second, .hero .wait, .hero .ver")) other.remove(); // le Store et son numéro de version ne concernent pas Firefox
+    get.href = get.dataset.firefox;
+    get.textContent = get.dataset.label;
     $('.browsers [value="firefox"]').checked = true;
-    // Le téléchargement démarre, et la page montre la suite.
-    get.addEventListener("click", () => setTimeout(() => $("#install").scrollIntoView(), 300));
   }
   // « La dernière version » mène à ses étapes, déjà choisies.
   $(".hero .second")?.addEventListener("click", () => { $('.browsers [value="chrome"]').checked = true; $('.versions [value="latest"]').checked = true; });

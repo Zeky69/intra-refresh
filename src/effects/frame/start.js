@@ -34,6 +34,7 @@
 
   const layer = (className, nodes) => svg("svg", { class: className, viewBox: "0 0 120 120", "aria-hidden": "true" }, nodes);
   function photoOf(host) {
+    if (host.matches(".i42-picture-wait")) return { src: "", letters: "" };
     const src = $(":scope > img", host)?.src || host.style.backgroundImage.match(/url\("?(.+?)"?\)/)?.[1] || "";
     const letters = [...host.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE).map((node) => node.data).join("").trim();
     return { src, letters };
@@ -41,7 +42,7 @@
   function build(shape, data, { src, letters }) {
     const { back = [], spin = [], front = [], icon } = SHAPES[shape](data);
     const photo = el("span", "f-photo", src ? "" : letters);
-    if (src) { const picture = new Image(); picture.alt = ""; picture.src = src; photo.append(picture); }
+    if (src) { const picture = new Image(); picture.alt = ""; picture.decoding = "sync"; picture.src = src; photo.append(picture); }
     // L'écusson de la coalition, copié de la bannière du site.
     const badge = icon && $(".profile-banner .coalition-flag--icon")?.cloneNode(true);
     if (badge) for (const node of [badge, ...$$("[id]", badge)]) node.removeAttribute("id");

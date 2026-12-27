@@ -69,3 +69,14 @@ test("les sept langues ont tous les textes du choix", () => {
     assert.ok(html.includes("v2.9.2") && !html.includes("{v}") && !html.includes("undefined"), lang);
   }
 });
+
+test("Firefox : le bouton et les étapes mènent à la fiche de Mozilla, dans chaque langue", () => {
+  for (const lang of LANGS) {
+    const html = home(lang, "2.9.2", "", {}, "2.9.2");
+    const steps = html.slice(html.indexOf('class="for-firefox"'), html.indexOf('id="privacy"'));
+    assert.ok(html.includes('data-firefox="https://addons.mozilla.org/firefox/addon/intra-refresh/"'), lang);
+    assert.ok(steps.includes('href="https://addons.mozilla.org/firefox/addon/intra-refresh/"'), lang);
+    assert.equal(steps.match(/<li>/g).length, 3, lang);
+    assert.ok(!/about:debugging|\/download\/firefox|undefined/.test(html), lang);
+  }
+});

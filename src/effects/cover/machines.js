@@ -4,7 +4,7 @@
   const I42 = globalThis.I42;
   const { $, $$, svg } = I42.dom;
   const { clamp, randomOf, roomFor, hits } = I42.coverMath;
-  const { draw } = I42.covers;
+  const { draw, lift } = I42.covers;
   const { INK, BASE, GOLD, n1, times, hue, deep, linear, radial, url, moves, at, spot, dots } = I42.coverKit;
   const rect = (x, y, width, height, fill, more) => svg("rect", { x: n1(x), y: n1(y), width: n1(Math.max(0, width)), height: n1(Math.max(0, height)), fill, ...more });
   const line = (d, stroke, width, more) => svg("path", { d, stroke, "stroke-width": width, ...more });
@@ -48,9 +48,9 @@
     const part = (x, y, a, b) => at(x, y, [rect(-a / 2 - 3, -b / 2 + 2, a + 6, b - 4, GOLD, { "fill-opacity": 0.6, rx: 1 }), rect(-a / 2, -b / 2, a, b, deep(20, ".14"), { rx: 2, stroke: hue(0), "stroke-opacity": 0.5 }), line(`M${-a / 2 + 4} ${-b / 2 + 4}h${a - 8}`, INK, 1, { "stroke-opacity": 0.35 })]);
     const pulse = ({ d: path, length }, i) => {
       const long = 26 + (i % 4) * 14;
-      return svg("g", moves(`cm-pulse${i % 3 ? "" : " cm-back"}`, 2.6 + length / 210, random() * 9, `--long:${long};--far:${n1(-length - 10)};stroke-dasharray:${long} ${n1(length + 400)}`), [
-        line(path, hue(i % 2 ? 30 : 0, ".75"), 7, { "stroke-opacity": 0.28, "stroke-linecap": "round" }), line(path, hue(i % 2 ? 40 : 10, ".93"), 2.4, { "stroke-linecap": "round" }),
-      ]);
+      // Le mouvement est sur chaque trait, pas sur leur groupe : le navigateur garde alors leurs couleurs calculées d'une image à l'autre.
+      const { class: name, style } = moves(`cm-pulse${i % 3 ? "" : " cm-back"}`, 2.6 + length / 210, random() * 9, `--long:${long};--far:${n1(-length - 10)};stroke-dasharray:${long} ${n1(length + 400)}`);
+      return [[i % 2 ? 30 : 0, ".75", 7, { "stroke-opacity": 0.28 }], [i % 2 ? 40 : 10, ".93", 2.4]].map(([turn, light, wide, more]) => line(path, hue(turn, light), wide, { "stroke-linecap": "round", class: name, style, ...more }));
     };
     return [
       svg("defs", {}, [
@@ -60,7 +60,7 @@
       rect(0, 0, w, h, url("board")), dots(times((w / 26) * (h / 26), (i) => [13 + (i % Math.round(w / 26)) * 26, 13 + Math.floor(i / Math.round(w / 26)) * 26]), 2, hue(0, ".6"), { "stroke-opacity": 0.22 }),
       line(tracks.map((t) => t.d).join(""), BASE, 6, { "stroke-opacity": 0.35 }), line(tracks.map((t) => t.d).join(""), hue(0, ".55"), 2.6, { "stroke-linejoin": "round" }),
       ...[[11, hue(8, ".68")], [5, deep(20, ".16")]].map(([wide, color]) => dots(tracks.flatMap(({ end }) => (end ? [end] : [])), wide, color)),
-      ...tracks.map(pulse),
+      ...tracks.flatMap(pulse),
       ...[[w * 0.965, h * 0.12, 34, 18], [w * 0.955, h * 0.9, 24, 12], [w * 0.03, h * 0.1, 30, 16], [w * 0.05, h * 0.93, 26, 12], [w * 0.74, h * 0.955, 24, 10]].map((spec) => part(...spec)),
       at(cx, cy, [
         svg("circle", { r: n1(size * 1.7), fill: url("chip-glow"), ...moves("cl-breath", 2.6) }),
@@ -87,16 +87,19 @@
       const end = y + letters.length * size;
       return [svg("ellipse", { cx: n1(x), cy: n1(end - size * 0.35), rx: size * 1.3, ry: size * 1.5, fill: url("code-head") }), write(letters, y, url(paint)), write([head], end, INK)];
     };
-    // Un groupe tient dans sa tranche de largeur : peu de surface à faire glisser.
+    // Un groupe tient dans sa tranche de largeur, sur sa propre feuille : elle glisse sans que les lettres soient redessinées.
     const layer = ({ size, groups, each, seconds, paint, opacity }) => {
-      const columns = Math.ceil(w / (size * 1.15));
+      const step = size * 1.15;
+      const columns = Math.ceil(w / step);
       const loop = h + size * 24;
       const order = times(groups, (g) => times(columns / groups, (i) => Math.floor((g / groups) * columns) + i).sort(() => random() - 0.5));
-      return svg("g", { opacity }, times(groups, (g) => {
-        const drops = times(each, (i) => stream((order[g][i % order[g].length] + 0.5) * size * 1.15, ((i + random() * 0.6) / each) * loop, size, paint)).flat();
+      return times(groups, (g) => {
+        const drops = times(each, (i) => stream((order[g][i % order[g].length] + 0.5) * step, ((i + random() * 0.6) / each) * loop, size, paint)).flat();
         const id = `i42-cv-drops${size}-${g}`;
-        return svg("g", moves("cm-fall", seconds * (0.75 + random() * 0.6), random() * 30, `--dy:${n1(loop)}px`), [svg("g", { id }, drops), svg("use", { href: `#${id}`, y: n1(-loop) })]);
-      }));
+        const kids = svg("g", { class: "i42-cover-code", "font-weight": 700, opacity }, [svg("g", { id }, drops), svg("use", { href: `#${id}`, y: n1(-loop) })]);
+        const [from, to] = [Math.min(...order[g]) * step - size, (Math.max(...order[g]) + 1) * step + size];
+        return lift(svg("g", moves("cm-fall", seconds * (0.75 + random() * 0.6), random() * 30, `--dy:${n1(loop)}px`), [kids]), { x: from, y: -loop, w: to - from, h: loop + h });
+      });
     };
     return [
       svg("defs", {}, [
@@ -104,11 +107,9 @@
         linear("code-far", [[0, hue(20, ".55"), 0], [1, hue(20, ".62")]]), linear("code-mid", [[0, hue(0, ".62"), 0.05], [0.4, hue(0, ".72"), 0.9], [1, hue(0, ".9")]]), linear("code-near", [[0, hue(-10, ".7"), 0], [1, hue(0, ".9")]]),
       ]),
       rect(0, 0, w, h, url("code-sky")),
-      svg("g", { class: "i42-cover-code", "font-weight": 700 }, [
-        layer({ size: 10, groups: 8, each: 9, seconds: 24, paint: "code-far", opacity: 0.8 }),
-        layer({ size: 16, groups: clamp(Math.round(w / 90), 5, 18), each: 6, seconds: 13, paint: "code-mid", opacity: 1 }),
-        layer({ size: 25, groups: clamp(Math.round(w / 190), 3, 9), each: 2, seconds: 8, paint: "code-near", opacity: 0.9 }),
-      ]),
+      ...layer({ size: 10, groups: 8, each: 9, seconds: 24, paint: "code-far", opacity: 0.8 }),
+      ...layer({ size: 16, groups: clamp(Math.round(w / 90), 5, 18), each: 6, seconds: 13, paint: "code-mid", opacity: 1 }),
+      ...layer({ size: 25, groups: clamp(Math.round(w / 190), 3, 9), each: 2, seconds: 8, paint: "code-near", opacity: 0.9 }),
     ];
   };
 

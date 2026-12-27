@@ -89,7 +89,7 @@
       // Le premier plan : un pré, des sapins et des roseaux.
       path(meadow.d, url("hr-near")),
       path(times(6, (i) => pine(random, w * [0.005, 0.035, 0.7, 0.955, 0.985, 1.01][i], meadow.at(w * 0.5) + 14, [120, 86, 56, 74, 128, 96][i] * u)).join(""), c("near", 22, -0.02)),
-      ...times(w / 46, (i) => { const x = i * 46 + random() * 34; const y = meadow.at(x) + 3; return line(times(4, (k) => `M${n1(x + k * 4)} ${n1(y)}q${n1(random() * 3)} ${n1(-10 * u)} ${n1((k - 1.5) * 4)} ${n1((-13 - random() * 12) * u)}`).join(""), c("near", 25, 0.06), 1.6, { class: "cl-sway", style: sway(x + 6, y, 4, 2.5 + random() * 2, random() * 4) }); }),
+      ...times(w / 46, (i) => { const x = i * 46 + random() * 34; const y = meadow.at(x) + 3; return line(times(4, (k) => `M${n1(x + k * 4)} ${n1(y)}q${n1(random() * 3)} ${n1(-10 * u)} ${n1((k - 1.5) * 4)} ${n1((-13 - random() * 12) * u)}`).join(""), c("near", 25, 0.06), 1.6, { class: "cl-lean", style: sway(x + 6, y, 4, 2.5 + random() * 2, random() * 4) }); }),
     ];
   };
 
@@ -108,7 +108,7 @@
     return group([
       ...levels.map((level, i) => line(level, bark, n1(wide(i)))),
       ...masses.map(([dx, dy, k], i) => path(tips.filter((_, j) => i < 2 || j % 2).map(([tx, ty, level]) => L.ball(tx + size * dx, ty + size * dy, size * (0.05 + random() * 0.035) * k * full * (level === 2 ? 0.8 : 1))).join(""), leaves[i])),
-    ], { class: "cl-sway", style: sway(x, y, 0.7, 4 + random() * 2, random() * 4) });
+    ], { class: "cl-lean", style: sway(x, y, 0.7, 4 + random() * 2, random() * 4) });
   }
   // Une feuille ou un pétale qui tombe en tournant.
   const leaf = (random, x0, x1, y0, fall, s, color) => {
@@ -160,7 +160,7 @@
         path(`M${n1(x)} ${n1(y + s * 1.7)}q${n1(s)} ${n1(-s * 0.9)} ${n1(s * 1.5)} ${n1(-s * 0.1)}q${n1(-s * 0.8)} ${n1(s * 0.5)} ${n1(-s * 1.5)} ${n1(s * 0.1)}z`, tone(0.5, 0.13, 140, 10)),
         ...times(14, (k) => oval(x, y - s * 0.72, s * 0.2, s * 0.42, k % 2 ? tone(0.86, 0.17, 90, 0) : tone(0.77, 0.17, 72, 0), { transform: `rotate(${n1((k * 360) / 14)} ${n1(x)} ${n1(y)})` })),
         disc(x, y, s * 0.5, tone(0.33, 0.07, 50, 0)), disc(x - s * 0.08, y - s * 0.08, s * 0.3, tone(0.44, 0.08, 55, 0)),
-      ], { class: "cl-sway", style: sway(x, y + 46, 2.4, 2.8 + (i % 4) * 0.5, i * 0.7) });
+      ], { class: "cl-lean", style: sway(x, y + 46, 2.4, 2.8 + (i % 4) * 0.5, i * 0.7) });
       const bale = (x, s) => { const y = floor(x) + 3; return [oval(x, y - s * 0.5, s * 0.62, s * 0.55, tone(0.72, 0.13, 78, 8)), oval(x + s * 0.3, y - s * 0.5, s * 0.36, s * 0.54, tone(0.84, 0.12, 88, 8)), ...[0.36, 0.2].map((k) => oval(x + s * 0.3, y - s * 0.5, s * k * 0.66, s * k, "none", { stroke: tone(0.66, 0.12, 72, 8), "stroke-width": 1.2 }))]; };
       const butterfly = (x, y, s, color, late) => group([-1, 1].map((side) => path(`M${n1(x)} ${n1(y)}q${n1(side * s)} ${n1(-s * 1.5)} ${n1(side * s * 1.35)} ${n1(-s * 0.3)}q${n1(-side * s * 0.1)} ${n1(s * 0.5)} ${n1(-side * s * 0.6)} ${n1(s * 0.4)}q${n1(side * s * 0.1)} ${n1(s * 0.9)} ${n1(-side * s * 0.75)} ${n1(-s * 0.1)}z`, color)), { class: "cl-wander", style: `--t:${9 + late}s;--late:-${late}s;--dx:${n1(90 + late * 9)}px;--dy:${n1(-22 + late * 5)}px` });
       return {
@@ -168,7 +168,7 @@
         front: [
           tree(random, { x: hero.x, y: floor(hero.x) + 14 * u, size: 200 * u, leaves, bark, full: 1.25 }),
           // Les blés : trois rangs d'épis.
-          ...times(3, (row) => line(times(w / 9, (i) => { const x = i * 9 + random() * 7, y = floor(x) + (16 + row * 17) * u; return `M${n1(x)} ${n1(y + 26 * u)}q${n1(random() * 4 - 1)} ${n1(-16 * u)} ${n1(2 + random() * 4)} ${n1((-24 - random() * 10) * u)}`; }).join(""), tone([0.68, 0.76, 0.85][row], 0.14, 84, 10), 2, { class: "cl-sway", style: sway(w / 2, h * 3, 0.25, 3 + row * 0.6, row) })),
+          ...times(3, (row) => line(times(w / 9, (i) => { const x = i * 9 + random() * 7, y = floor(x) + (16 + row * 17) * u; return `M${n1(x)} ${n1(y + 26 * u)}q${n1(random() * 4 - 1)} ${n1(-16 * u)} ${n1(2 + random() * 4)} ${n1((-24 - random() * 10) * u)}`; }).join(""), tone([0.68, 0.76, 0.85][row], 0.14, 84, 10), 2, { class: "cl-lean", style: sway(w / 2, h * 3, 0.25, 3 + row * 0.6, row) })),
           ...times(9, (i) => sunflower([0.02, 0.06, 0.105, 0.86, 0.905, 0.945, 0.985, 0.69, 0.725][i] * w, h - (34 + random() * 30) * u, (11 + random() * 5) * u, i)),
         ],
         falling: times(5, (i) => butterfly(w * [0.5, 0.66, 0.9, 0.36, 0.2][i], h * (0.35 + random() * 0.35), (7 + random() * 3) * u, [own(0.78), "#fff", own(0.7, 60)][i % 3], i * 2)),

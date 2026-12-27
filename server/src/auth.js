@@ -126,7 +126,7 @@ export async function claim(request) {
   const token = secret();
   sql("INSERT INTO sessions (hash, user, seen) VALUES (?, ?, ?)").run(hash(token), found.user, Date.now());
   await saved();
-  return { token, login: found.login, saved: Boolean(sql("SELECT 1 FROM saved WHERE user = ? LIMIT 1").get(found.user)) };
+  return { token, login: found.login, saved: Boolean(sql("SELECT 1 FROM saved WHERE user = ? AND key <> 'mark' LIMIT 1").get(found.user)) };
 }
 
 // ---------- Fin ----------

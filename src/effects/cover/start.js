@@ -9,6 +9,7 @@
     cretes: ["days"], spectre: ["days"], ville: ["projects"], astres: ["projects"], billet: ["trip"], code: ["projects", "trip"],
     heure: ["hour"], saisons: ["month"],
   };
+  const SETTLE = 2000;
   const PATIENCE = 2500; // au-delà, on dessine sans les données qui manquent
   let active = null; // { name, box, key, since, watcher, timer, last }
 
@@ -48,16 +49,34 @@
   const shade = (zones) => svg("g", { class: "i42-cover-shade" }, I42.coverMath.blocksOf(zones, 26, 22)
     .map(({ x, y, w, h }) => svg("rect", { x, y, width: w, height: h, rx: 24 })));
 
+  // Le dessin est découpé en feuilles empilées, une couche chacune : ce qui ne bouge pas (décor, ombre floutée des textes) n'est peint
+  // qu'une fois, et une feuille qui bouge en entier (coverMath.lift) glisse sans être repeinte.
+  const lives = (node) => /\bc[lmv]-/.test(node.getAttribute("class") ?? "") || [...node.querySelectorAll("[class]")].some((kid) => /\bc[lmv]-/.test(kid.getAttribute("class")));
+  function sheets(nodes, w, h) {
+    const sheet = (kids) => svg("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h }, kids);
+    const list = [[]];
+    for (const node of nodes) if (node.tagName === "DIV") list.push(node, []); else list.at(-1).push(node);
+    return list.flatMap((part) => {
+      if (!Array.isArray(part)) return [part];
+      const first = part.findIndex(lives), end = part.findLastIndex(lives) + 1;
+      return (first < 0 ? [part] : [part.slice(0, first), part.slice(first, end), part.slice(end)]).filter((kids) => kids.length).map(sheet);
+    });
+  }
   function paint(banner, d) {
     const [w, h] = [banner.clientWidth, banner.clientHeight];
     if (!w || !h) return;
     const zones = zonesOf(banner);
     const nodes = covers.draw[active.name](d, { w, h, zones });
-    const drawing = svg("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, class: "i42-cover-art" }, [defs(), ...nodes.filter((node) => !node.above), shade([...zones, ...nodes.flatMap((node) => node.area ?? [])]), ...nodes.filter((node) => node.above)]);
-    const old = $("svg", active.box);
-    active.box.replaceChildren(...(old && !calm() ? [old] : []), drawing);
+    const [kits, shapes] = [nodes.filter((node) => node.tagName === "defs"), nodes.filter((node) => node.tagName !== "defs")];
+    const shadow = shade([...zones, ...nodes.flatMap((node) => node.area ?? [])]);
+    const drawing = el("div", "i42-cover-art");
+    drawing.append(...sheets([defs(), ...kits, ...shapes.filter((node) => !node.above), shadow, ...shapes.filter((node) => node.above)], w, h));
+    if (drawing.children.length > 1) drawing.classList.add("i42-cover-sheets");
+    const old = $(".i42-cover-art", active.box);
+    const fade = old && !calm() && !settling();
+    active.box.replaceChildren(...(fade ? [old] : []), drawing);
     for (const node of nodes) node.fit?.();
-    if (old && !calm()) {
+    if (fade) {
       drawing.classList.add("i42-cover-in");
       setTimeout(() => old.remove(), 420);
     }
@@ -95,10 +114,16 @@
     queued = setTimeout(() => { queued = 0; check(); }, 250);
   }
 
+  // Pendant que la page se pose, la bannière change de taille : redessinée dans la même image, sans fondu. Ensuite, sans se presser.
+  const settling = () => performance.now() - active.since < SETTLE;
+  function resized() {
+    if (active?.key && settling()) check(); else later();
+  }
+
   function start(name) {
     const root = document.documentElement;
     root.style.setProperty("--cv-pace", I42.fx.more("coverSpeed", 100) / 100);
-    active = { name, box: el("div", "i42-cover", "", { "aria-hidden": "true" }), key: "", since: performance.now(), timer: null, watcher: new ResizeObserver(later) };
+    active = { name, box: el("div", "i42-cover", "", { "aria-hidden": "true" }), key: "", since: performance.now(), timer: null, watcher: new ResizeObserver(resized) };
     const mine = active;
     const clock = ["heure", "saisons"].includes(name) && setInterval(later, 300000); // la page peut rester ouverte longtemps
     later();

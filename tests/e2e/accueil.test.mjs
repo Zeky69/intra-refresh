@@ -55,6 +55,48 @@ essai("frise : lue sur la V3, elle montre l'échéance et le milestone en cours"
   await jusqua(async () => !(await page.locator("iframe").count()), "le cadre invisible est retiré");
 });
 
+const rouge = (cible) => cible.evaluate((noeud) => {
+  const sonde = document.createElement("i");
+  sonde.style.color = "var(--i-alert, #ff2b2b)";
+  noeud.append(sonde);
+  const voulu = getComputedStyle(sonde).color;
+  sonde.remove();
+  return getComputedStyle(noeud).color === voulu;
+});
+const CHEZ = `${PROFIL}/users/${AUTRE.login}`;
+const PACE_22 = ECHEANCE + 670 - 148; // au milestone 2 du pace 22, il reste 522 jours après la deadline
+
+essai("pace : déduit chez les autres, que la V3 ne donne pas, et rien en rouge hors du dernier", { intra: { arrivee: PACE_22 } }, async ({ ouvrir }) => {
+  const page = await ouvrir(CHEZ);
+  const frise = page.locator(".i42-track:not(.i42-wait)");
+  await frise.waitFor();
+  assert.match(await texte(frise), /Pace 22/);
+  assert.equal(await rouge(frise.locator(".i42-ring strong")), false);
+  // Le site remplit sa bannière après coup : la frise suit.
+  await page.evaluate(() => { document.querySelector("#milestones-tab .milestone .coalition-span").innerHTML = "Milestone Ultimate Deadline"; });
+  await frise.locator(".i42-ring.critical").waitFor();
+  assert.match(await texte(frise), /Pace 24/);
+});
+
+essai("dernier pace : le nombre et « days left » en rouge, dans chaque style de la carte", { intra: { arrivee: PACE_22, dernierPace: true } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(CHEZ);
+  const anneau = page.locator(".i42-track:not(.i42-wait) .i42-ring");
+  await anneau.waitFor();
+  assert.match(await texte(page.locator(".i42-track")), /Pace 24/);
+  for (const mot of ["strong", "span"]) assert.ok(await rouge(anneau.locator(mot)), mot);
+  const accueil = await ouvrir(PROFIL);
+  await accueil.locator(".i42-track:not(.i42-wait)").waitFor(); // rechargée avant la lecture de la V3, la page n'y retournerait que dix minutes plus tard
+  const ROUGES = { path: ".v-head .v-critical", list: ".current .v-critical", dial: ".v-ring strong", days: ".v-big", count: ".v-big" };
+  for (const [style, cible] of Object.entries(ROUGES)) {
+    await stockage.regler("sync", { "board-home": [{ id: "milestone", x: 0, y: 0, w: 12, h: 40, s: style }] });
+    const vue = accueil.locator(`.i42-view.s-${style}`);
+    await accueil.reload();
+    await vue.waitFor();
+    assert.match(await texte(vue), /Pace 18/, style);
+    assert.ok(await rouge(vue.locator(cible)), style);
+  }
+});
+
 essai("compétences : une liste triée à la place du radar", async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   const lignes = page.locator(".i42-skills li");

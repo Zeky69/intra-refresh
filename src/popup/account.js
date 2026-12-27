@@ -1,7 +1,7 @@
-// Onglet Compte : connexion, partage du style, déconnexion.
-import { DATA, FIREFOX } from "../background/consent.js";
+// Onglet Compte : partage du style, déconnexion.
 import { ask } from "./ask.js";
 import { $ } from "./dom.js";
+import { signIn } from "./join.js";
 import { T } from "./language.js";
 import { openTab } from "./tabs.js";
 
@@ -14,7 +14,7 @@ function drawAccount(account) {
   $("in").hidden = !signed;
   $("out").hidden = signed;
   $("leave").hidden = !signed;
-  $("tab-account").classList.toggle("wait", Boolean(account?.pending || account?.expired));
+  $("tab-account").classList.toggle("wait", !signed || Boolean(account.pending));
   if (account?.expired) $("out-text").textContent = T.expired;
   $("who").textContent = signed ? account.login : "";
   if (!signed) return;
@@ -34,18 +34,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && changes.account) drawAccount(changes.account.newValue);
 });
 
-$("signin").addEventListener("click", async () => {
-  try {
-    if (FIREFOX) {
-      // La demande doit partir directement du clic, avant toute attente.
-      const asked = chrome.permissions.request({ data_collection: DATA });
-      chrome.storage.local.set({ wantSignin: Date.now() });
-      if (!await asked) { $("out-text").textContent = T.refused; return; }
-      await ask({ i42: "consented" });
-    } else await ask({ i42: "signin" });
-    window.close();
-  } catch { $("out-text").textContent = T.retry; }
-});
+$("signin").addEventListener("click", () => signIn($("out-text")));
 $("share").addEventListener("change", async ({ target }) => {
   target.disabled = true;
   try { await ask({ i42: "share", on: target.checked }); } catch { $("when").textContent = T.offline; }

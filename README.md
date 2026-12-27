@@ -19,7 +19,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl"><img src="docs/assets/btn-chrome-web-store.svg" alt="Ajouter à Chrome, Brave, Edge ou Opera depuis le Chrome Web Store" height="68"></a>
   &nbsp;
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip"><img src="docs/assets/btn-download-firefox.svg" alt="Télécharger pour Firefox (.zip)" height="68"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/intra-refresh/"><img src="docs/assets/btn-download-firefox.svg" alt="Ajouter à Firefox depuis le site de Mozilla" height="68"></a>
 </p>
 <p>
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.crx"><img src="docs/assets/btn-download-crx.svg" alt="Télécharger le paquet auto-MAJ (.crx)" height="60"></a>
@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Depuis le Chrome Web Store, les mises à jour se font toutes seules.</td>
+    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et, si tu le souhaites, montrer ton style aux autres. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Depuis le Chrome Web Store ou le site de Firefox, les mises à jour se font toutes seules.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
@@ -130,11 +130,22 @@ Dès qu'une nouvelle version est publiée, un badge `MAJ` apparaît sur l'icône
 
 Il faut Firefox 146 ou plus récent, sur ordinateur.
 
-1. Clique sur **Télécharger pour Firefox** en haut de cette page et garde le fichier tel quel, sans le dézipper.
+1. Ouvre [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/).
+2. Clique sur **Ajouter à Firefox** et confirme.
+3. Recharge l'intra.
+
+Les mises à jour se font toutes seules.
+
+<details>
+<summary>Essayer la dernière version avant sa validation par Mozilla (.zip)</summary>
+
+1. Télécharge [intra-refresh-firefox.zip](https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip) et garde le fichier tel quel, sans le dézipper.
 2. Copie `about:debugging#/runtime/this-firefox` dans la barre d'adresse de Firefox.
 3. Clique sur **Charger un module complémentaire temporaire…**, choisis le fichier, puis recharge l'intra.
 
-> **À savoir :** Firefox retire l'extension quand tu le fermes, car Mozilla ne l'a pas encore signée. Il faut alors refaire les étapes 2 et 3. Connecte-toi avec 42 dans l'extension pour retrouver tes réglages.
+Firefox retire cette version quand tu le fermes : il faut alors refaire les étapes 2 et 3.
+
+</details>
 
 ### Chromium sur Linux (mises à jour automatiques)
 

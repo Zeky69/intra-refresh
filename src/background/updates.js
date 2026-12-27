@@ -1,11 +1,11 @@
-// Mises à jour de l'extension (Chrome Web Store, auto-MAJ ou GitHub Releases) et badge sur son icône.
+// Mises à jour de l'extension (Chrome Web Store, auto-MAJ ou GitHub Releases).
 import "../shared/config.js";
-import "../shared/langs/index.js";
 import { SERVER } from "./api.js";
+import { paintBadge } from "./badge.js";
 import { FIREFOX } from "./consent.js";
-import { cleanVersion, newer } from "./version.js";
+import { cleanVersion } from "./version.js";
 
-const { sync, local } = chrome.storage;
+const { local } = chrome.storage;
 const REPO = globalThis.I42_REPO ?? "";
 // Installée par une boutique ou un .crx avec update_url : le navigateur gère les MAJ lui-même.
 export const MANAGED_UPDATE = FIREFOX || Boolean(chrome.runtime.getManifest().update_url);
@@ -19,22 +19,6 @@ const safeLink = (value) => {
     return url.protocol === "https:" && /(^|\.)(github\.com|githubusercontent\.com|42intra\.codeky\.fr)$/.test(url.hostname) ? url.href : "";
   } catch { return ""; }
 };
-
-async function paintBadge(update) {
-  const current = chrome.runtime.getManifest().version;
-  const available = Boolean(update?.version && newer(update.version, current) && update.dismissed !== update.version);
-  const { lang } = await sync.get({ lang: "" });
-  const { TEXTS, pick } = globalThis.I42_LANGS;
-  const words = TEXTS[pick(lang, chrome.i18n.getUILanguage())];
-  await chrome.action.setBadgeText({ text: available ? words.badge : "" });
-  if (available) {
-    await chrome.action.setBadgeBackgroundColor({ color: "#007a80" });
-    await chrome.action.setBadgeTextColor?.({ color: "#ffffff" });
-    await chrome.action.setTitle({ title: `Intra Refresh — ${words.update(update.version)}` });
-  } else {
-    await chrome.action.setTitle({ title: "Intra Refresh" });
-  }
-}
 
 function normalizeRelease(raw, fallbackUrl) {
   const version = cleanVersion(raw?.version || raw?.tag_name || raw?.tag);
@@ -89,7 +73,7 @@ let checkingUpdate = null;
 
 export async function checkUpdate(force = false) {
   if (MANAGED_UPDATE) {
-    await chrome.action.setBadgeText({ text: "" });
+    await paintBadge();
     if (!force || !chrome.runtime.requestUpdateCheck) return { managed: true, status: "no_update" };
     const result = await chrome.runtime.requestUpdateCheck();
     return { managed: true, status: result?.status ?? "no_update", version: result?.version ?? "" };
@@ -98,13 +82,13 @@ export async function checkUpdate(force = false) {
   const run = (async () => {
     const { update: prev } = await local.get({ update: null });
     if (!force && prev?.checkedAt && Date.now() - prev.checkedAt < UPDATE_FRESH) {
-      await paintBadge(prev);
+      await paintBadge();
       return prev;
     }
     try {
       const result = await fetchLatestRelease(force ? "" : prev?.etag);
       if (result.status === "unconfigured") {
-        await paintBadge(null);
+        await paintBadge();
         if (force) throw new Error("unconfigured");
         return prev;
       }
@@ -118,10 +102,10 @@ export async function checkUpdate(force = false) {
           dismissed: force ? "" : prev?.dismissed === result.release.version ? prev.dismissed : "",
         };
       await local.set({ update: next });
-      await paintBadge(next);
+      await paintBadge();
       return next;
     } catch (error) {
-      await paintBadge(prev);
+      await paintBadge();
       if (force) throw error;
       return prev;
     }
@@ -142,7 +126,7 @@ export async function dismissUpdate(version) {
   if (!update) return null;
   const next = { ...update, dismissed: version || update.version };
   await local.set({ update: next });
-  await paintBadge(next);
+  await paintBadge();
   return next;
 }
 

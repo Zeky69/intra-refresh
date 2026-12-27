@@ -9,14 +9,16 @@
 
   // ---------- Quelle page ? ----------
   // Un genre de page, jamais son adresse : elle peut contenir un login.
-  function pageType({ protocol = "", hostname = "", pathname = "" } = {}) {
+  function pageType({ protocol = "", hostname = "", pathname = "", hash = "" } = {}) {
     if (/-extension:$/.test(protocol)) return "extension";
     const path = pathname.replace(/\/+$/, "") || "/";
     const site = hostname.match(/^([\w-]+)\.intra\.42\.fr$/)?.[1];
-    if (site === "profile") return path === "/" ? "home" : /^\/users\/[^/]+$/.test(path) ? "profile" : path === "/slots" ? "slots" : "intra";
+    if (site === "profile") return path === "/" ? "home" : /^\/users\/[^/]+$/.test(path) ? "profile" : path === "/slots" ? "slots" : /^\/blocs\/[^/]+\/(coalitions|scores)(\/|$)/.test(path) ? "coalitions" : "intra";
     if (site === "projects") {
       if (path === "/projects/graph") return "graph";
-      if (path === "/" || path === "/projects" || path === "/projects/list") return "projects";
+      // Notre liste de projets est posée sur l'accueil du site (« /#projects ») : deux pages différentes à la même adresse.
+      if (path === "/projects/list" || (path === "/" && hash === "#projects")) return "list";
+      if (path === "/" || path === "/projects") return "projects";
       return /^\/projects\/[^/]+$/.test(path) ? "project" : "intra";
     }
     if (site === "meta") return /^(\/campus\/[^/]+)?\/clusters$/.test(path) ? "clusters" : path.startsWith("/articles") ? "articles" : "intra";
@@ -52,7 +54,7 @@
   ].slice(0, KEEP);
 
   // Les pages que l'extension redessine, donc celles qu'on peut garder d'origine. « intra » : toutes les autres.
-  const PAGES = ["home", "profile", "clusters", "graph", "projects", "project", "slots", "articles", "shop", "elearning", "companies", "intra"];
+  const PAGES = ["home", "profile", "clusters", "graph", "projects", "list", "project", "slots", "coalitions", "articles", "shop", "elearning", "companies", "intra"];
   Object.assign(I42, { errors: { pageType, PAGES, scrub, describe, merge } });
   const runtime = globalThis.chrome?.runtime;
   if (!runtime?.id) return; // tests
@@ -64,7 +66,7 @@
   let line = Promise.resolve();
 
   async function known() {
-    const near = await chrome.storage.local.get({ friendInfos: {}, account: null, publicProfiles: null, doneProjects: null });
+    const near = await chrome.storage.local.get({ friendInfos: {}, account: null, publicProfiles: null, marks: null, doneProjects: null });
     const { friends } = await chrome.storage.sync.get({ friends: [] });
     const here = [
       globalThis.document?.querySelector(".main-navbar-user-nav .dropdown > a > span")?.textContent.trim(),
@@ -72,7 +74,7 @@
     ];
     return [
       ...here, near.account?.login, near.doneProjects?.login, ...(Array.isArray(friends) ? friends : []),
-      ...Object.keys(near.friendInfos ?? {}), ...Object.keys(near.publicProfiles?.list ?? {}),
+      ...Object.keys(near.friendInfos ?? {}), ...Object.keys(near.publicProfiles?.list ?? {}), ...(near.marks?.list ?? []),
     ];
   }
   function note(error) {
@@ -94,6 +96,6 @@
 
   // Le popup demande le genre de la page ouverte : il n'a pas le droit de lire son adresse.
   if (globalThis.document && page !== "extension" && globalThis.top === globalThis) {
-    runtime.onMessage.addListener((message, sender, reply) => { if (message === "page") reply(page); });
+    runtime.onMessage.addListener((message, sender, reply) => { if (message === "page") reply(pageType(location)); });
   }
 })();

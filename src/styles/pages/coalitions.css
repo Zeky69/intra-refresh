@@ -1,0 +1,118 @@
+/* Pages de coalition : en-tête, fanions, classement et page d'une coalition. Les tableaux et la courbe sont dans coalitions-tables.css. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  &.i42-co-wait .page-content > .row { visibility: hidden; }
+  & .i42-co-gone { display: none !important; }
+
+  & .i42-co {
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--i-gap); max-width: 1320px; margin: 0 auto; padding: 24px 24px 8px; color: var(--i-ink); font: 14px/20px var(--i-font);
+    & :is(h1, h2, p, ol, ul, dl, dt, dd, small) { margin: 0; padding: 0; list-style: none; }
+    & :is(h1, h2, strong, .i42-co-top b) { font-family: var(--l-font, var(--i-font)) !important; letter-spacing: var(--l-space, -.015em); }
+    & a { text-decoration: none; }
+    & a:focus-visible { border-radius: var(--i-r-s); }
+    & .boxed { width: auto; height: auto; min-height: 0; max-height: none; margin: 0; padding: var(--i-pad); overflow: visible; }
+  }
+  /* « .i42-co » deux fois : parts/agenda.css donne aux titres des cartes une taille et un gris qui passeraient devant. */
+  & .i42-co.i42-co {
+    & :is(h1, h2) { color: var(--i-ink) !important; }
+    & h1 { font-size: 28px; font-weight: var(--l-head-w, 700); line-height: 34px; text-transform: none; }
+    & h2 { font-size: 17px; font-weight: var(--l-head-w, 700); line-height: 24px; text-transform: none; }
+  }
+  & .i42-co-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+  & .i42-co-head p { margin-top: 2px; color: var(--i-ink); opacity: .8; } /* posé sur le fond de la page, qui a parfois un motif */
+
+  /* Les pages de coalition, d'un clic à l'autre. */
+  & .i42-co-nav { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: var(--i-r); background: var(--i-raise); }
+  & .i42-co-nav a { padding: 6px 13px; border-radius: calc(var(--i-r) * .75); color: var(--i-soft) !important; font-size: 13.5px; font-weight: 600; line-height: 20px; }
+  & .i42-co-nav a:hover { color: var(--i-ink) !important; }
+  & .i42-co-nav a[aria-current] { background: var(--i-card); color: var(--i-ink) !important; }
+
+  /* ---------- Image et fanion ---------- */
+  /* L'image occupe toute la grille, le fanion et le nom sont posés dessus. Rien n'est « absolute » : le lien du nom peut couvrir toute la carte. */
+  & .i42-co-banner { --side: 24px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 20px; min-height: 152px; }
+  & .i42-co-banner > * { grid-row: 1; }
+  & .i42-co-banner > .i42-co-flag { grid-column: 1; z-index: 1; align-self: start; margin-left: var(--side); }
+  & .i42-co-banner > .i42-co-name { grid-column: 2; z-index: 1; padding-right: var(--side); }
+  & .i42-co-cover { position: relative; grid-column: 1 / -1; align-self: stretch; overflow: hidden; border-radius: var(--i-r); background: color-mix(in oklab, var(--i-seed) 55%, #101014) center / cover; }
+  & .i42-co-cover.tint { background-color: var(--i-seed); background-blend-mode: luminosity; }
+  & .i42-co-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 8 12 / .58), rgb(8 8 12 / .22)); }
+  & .i42-co-flag { position: relative; flex: none; display: block; width: 76px; }
+  & .i42-co-flag > svg { display: block; width: 100%; fill: var(--i-seed); }
+  & .i42-co-flag > :nth-child(2) { position: absolute; top: 19%; left: 14%; width: 72%; height: auto; fill: #fff; }
+  & .i42-co-flag.small { width: 52px; }
+  & .i42-co-name { display: grid; justify-items: start; min-width: 0; padding-block: 16px; color: #fff; overflow-wrap: anywhere; }
+  & .i42-co .i42-co-name.i42-co-name :is(h1, h2, h2 a) { color: #fff !important; }
+  & .i42-co .i42-co-name h2 { font-size: 24px; line-height: 30px; }
+  & .i42-co-name small { color: rgb(255 255 255 / .82) !important; font-size: 14px; font-weight: 600; line-height: 20px; }
+  & .i42-co-mine { margin-top: 8px; padding: 2px 9px; border-radius: 99px; background: rgb(255 255 255 / .18); font-size: 12px; font-weight: 600; line-height: 18px; }
+
+  /* ---------- Classement ---------- */
+  & .i42-co .i42-co-list { display: grid; gap: var(--i-gap); }
+  & .i42-co .i42-co-row {
+    position: relative; display: grid; grid-template-columns: minmax(280px, 34%) minmax(200px, 1fr) auto; align-items: center; gap: 32px; padding: 8px 28px 8px 8px;
+  }
+  /* Toute la carte mène à la coalition ; les personnes gardent leur propre lien. */
+  & .i42-co-row h2 a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+  & .i42-co-row:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  & .i42-co-score > strong { display: block; margin: 2px 0 12px; font-size: 34px; font-weight: var(--l-num-w, 650); line-height: 40px; font-variant-numeric: tabular-nums; }
+  & .i42-co-score > p { color: var(--i-soft); }
+  & .i42-co-score > p:first-child span { margin-left: 10px; color: var(--i-accent); font-weight: 600; }
+  & .i42-co-score > .i42-co-bar + p { min-height: 20px; margin-top: 9px; }
+  & .i42-co-bar {
+    box-sizing: border-box; height: var(--l-bar-h, 8px); padding: var(--l-bar-pad, 0); border-radius: var(--l-bar-r, 8px); background: var(--l-track, var(--i-raise));
+    box-shadow: var(--l-bar-shadow, none); -webkit-mask: var(--l-bar-mask, none); mask: var(--l-bar-mask, none);
+  }
+  & .i42-co-bar i { display: block; height: 100%; border-radius: var(--l-fill-r, var(--l-bar-r, 8px)); background: oklch(from var(--i-seed) max(l, .66) c h); }
+  &.i42-light .i42-co-bar i { background: oklch(from var(--i-seed) min(l, .74) c h); }
+
+  /* ---------- Personnes et chiffres ---------- */
+  & .i42-co-facts { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; gap: 16px 32px; }
+  & .i42-co-fact { display: grid; align-content: center; min-width: 0; }
+  & .i42-co-fact.who { grid-template-columns: 44px auto; column-gap: 12px; }
+  & .i42-co-fact.who > .i42-co-face { grid-row: 1 / 3; }
+  & .i42-co-fact dt { color: var(--i-soft); font-size: 13px; font-weight: 400; line-height: 18px; white-space: nowrap; }
+  & .i42-co-fact dd { font-size: 16px; font-weight: 650; line-height: 22px; font-variant-numeric: tabular-nums; }
+  & .i42-co-fact a { position: relative; z-index: 2; color: var(--i-ink) !important; }
+  & .i42-co-fact a:hover { color: var(--i-accent) !important; }
+  & .i42-co-face { display: block; width: 44px; height: 44px; border-radius: 50%; background: var(--i-raise) center / cover; }
+
+  /* ---------- Une coalition ---------- */
+  & .i42-co .i42-co-hero { padding: 8px; }
+  & .i42-co-hero .i42-co-banner { --side: 32px; column-gap: 28px; min-height: 168px; }
+  & .i42-co-hero .i42-co-flag { width: 128px; margin-bottom: -40px; } /* il dépasse sous l'image, comme sur l'intra */
+  & .i42-co .i42-co-hero h1 { font-size: 40px; line-height: 46px; }
+  & .i42-co-hero .i42-co-facts { display: flex; flex-wrap: wrap; gap: 16px 64px; min-height: 92px; padding: 20px 24px 20px 188px; }
+  & .i42-co-hero .i42-co-facts dd { font-size: 24px; line-height: 28px; }
+  & .i42-co-hero .i42-co-fact:not(.who) dd { color: var(--i-accent); }
+
+  /* Colonnes communes à toutes les cartes : les personnes tombent au même endroit, quelle que soit la longueur des logins. */
+  @media (min-width: 1181px) {
+    & .i42-co .i42-co-list { grid-template-columns: minmax(280px, 34%) minmax(200px, 1fr) auto; gap: var(--i-gap) 32px; }
+    & .i42-co .i42-co-row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+    & .i42-co-row .i42-co-facts { justify-content: start; grid-auto-columns: minmax(136px, auto); }
+  }
+  @media (max-width: 1180px) {
+    & .i42-co .i42-co-row { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 0 26px; padding-right: 22px; }
+    & .i42-co-row .i42-co-banner { grid-row: 1 / 3; align-self: stretch; }
+    & .i42-co-row .i42-co-score { padding-top: 12px; }
+    & .i42-co-row .i42-co-facts { display: flex; flex-wrap: wrap; gap: 12px 26px; padding: 14px 0 12px; }
+  }
+  @media (max-width: 700px) {
+    & .i42-co { padding: 14px 12px 8px; }
+    & .i42-co.i42-co h1 { font-size: 24px; line-height: 30px; }
+    & .i42-co-nav { flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    & .i42-co-nav a { flex: none; padding-inline: 9px; font-size: 13px; }
+    & .i42-co .i42-co-row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 8px 8px 18px; }
+    & .i42-co-row .i42-co-banner { grid-row: auto; min-height: 128px; }
+    & .i42-co-row .i42-co-flag { width: 64px; }
+    & .i42-co-row .i42-co-score { padding: 0 12px; }
+    & .i42-co-row .i42-co-facts { padding: 0 12px; }
+    & .i42-co-facts { gap: 14px 24px; }
+    & .i42-co-hero .i42-co-banner { --side: 18px; column-gap: 18px; min-height: 128px; }
+    & .i42-co-hero .i42-co-flag { width: 88px; margin-bottom: -14px; }
+    & .i42-co .i42-co-hero h1 { font-size: 26px; line-height: 32px; }
+    & .i42-co-hero .i42-co-facts { gap: 16px 32px; padding: 26px 16px 14px; }
+    & .i42-co-hero .i42-co-facts dd { font-size: 20px; line-height: 24px; }
+  }
+}
+}

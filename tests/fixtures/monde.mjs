@@ -24,6 +24,15 @@ export const CONNECTES = [
   { login: "pgalet", host: "z1r2p3", begin_at: ilYa(42) },
   { login: "sfougere", host: "z2r1p1", begin_at: ilYa(8) },
 ].map((p) => ({ ...p, end_at: null, cdn_uri: null, campus_id: Number(CAMPUS) }));
+// Les personnes que la barre de recherche du site peut trouver. « photo » : une image du faux intra.
+export const ANNUAIRE = [
+  { login: "marivage", nom: "Marius Rivage", photo: true },
+  { login: "mcorail", nom: "Marine Corail", photo: true },
+  { login: "tmarelle", nom: "Théo Marelle" },
+  { login: "lbrisant", nom: "Loïs Brisant", photo: true },
+  { login: "abruine", nom: "Agathe Bruine" },
+  MOI,
+];
 export const AMIS = ["abruine", "vtalus", "yfalaise"]; // une personne là, une partie hier, une absente depuis longtemps
 
 const vide = { [cle(jour())]: "00:00:00" };

@@ -1,6 +1,6 @@
 // Relit la V3 dans un cadre invisible, avec ta session : profile/v3.js y capte la frise, puis le cadre est retiré.
 (() => {
-  const { MINUTE, HOUR } = I42.format;
+  const { MINUTE, HOUR, parseDate } = I42.format;
   const { goalDate, otherLogin } = I42.page;
   const { state, onMyProfile } = I42;
   const M = I42.milestones;
@@ -32,7 +32,7 @@
     if (!mine && !otherLogin()) return;
     const t = M.shownTimeline();
     const eta = goalDate("eta")?.trim();
-    const moved = t && /^\d/.test(eta || "") && eta !== t.eta; // l'ETA du profil a changé : frise périmée
+    const moved = t && parseDate(eta) !== null && eta !== t.eta; // l'ETA du profil a changé : frise périmée. Dans le dernier pace, le site écrit une phrase à la place
     if (t && !moved && Date.now() - t.at < REFRESH) return;
     if (mine ? Date.now() - state.tried < RETRY : triedOther) return;
     if (mine) {

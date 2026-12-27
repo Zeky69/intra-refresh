@@ -10,9 +10,11 @@
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      for (const step of steps) step();
+      scanNow();
     });
   }
+  // Tout de suite : ce qui vient d'être redessiné est habillé (cadre, nom, bannière) avant d'être vu.
+  function scanNow() { for (const step of steps) step(); }
   // fn doit être rapide et ne rien refaire si son travail est déjà fait.
   function onScan(fn) {
     steps.push(fn);
@@ -20,5 +22,5 @@
   }
 
   new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
-  Object.assign(I42, { scan, onScan });
+  Object.assign(I42, { scan, scanNow, onScan });
 })();

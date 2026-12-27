@@ -44,7 +44,7 @@
   const sway = (x, y, angle, t, late = 0) => `--t:${n1(t)}s;--late:${n1(-late)}s;--a:${angle}deg;transform-origin:${n1(x)}px ${n1(y)}px`;
   const beat = (t, late = 0, low = 0.35) => `--t:${n1(t)}s;--late:${n1(-late)}s;--low:${low}`;
   // Une nappe de points ou de traits qui défile sans couture. Un seul tracé : presque rien à dessiner.
-  function sheet(random, { w, h, count, size, color, dx = 0, t, long = 0, opacity = 1, up = false }) {
+  function sheet(random, { w, h, count, size, color, dx = 0, t, long = 0, opacity = 1, up = false, alone = false }) {
     const tall = h + 40;
     const lean = dx / tall;
     let d = "";
@@ -53,7 +53,9 @@
       const mark = long ? `l${n1(lean * long)} ${n1(long)}` : "h.01";
       d += `M${n1(x)} ${n1(y)}${mark}M${n1(x - (up ? -dx : dx))} ${n1(y + (up ? tall : -tall))}${mark}`;
     });
-    return line(d, color, n1(size), { "stroke-opacity": opacity, class: "cl-go", style: go({ dx: up ? -dx : dx, dy: up ? -tall : tall, t }) });
+    const node = line(d, color, n1(size), { "stroke-opacity": opacity, class: "cl-go", style: go({ dx: up ? -dx : dx, dy: up ? -tall : tall, t }) });
+    // alone : posée directement dans le dessin, la nappe a sa propre feuille et glisse sans être repeinte.
+    return alone ? I42.covers.lift(node, { x: -Math.max(0, dx), y: up ? 0 : -tall, w: w + Math.abs(dx), h: h + tall }) : node;
   }
 
   // ---------- Relief ----------

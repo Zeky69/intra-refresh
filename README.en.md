@@ -19,7 +19,7 @@
 <p>
   <a href="https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl"><img src="docs/assets/btn-chrome-web-store-en.svg" alt="Add to Chrome, Brave, Edge or Opera from the Chrome Web Store" height="68"></a>
   &nbsp;
-  <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip"><img src="docs/assets/btn-download-firefox-en.svg" alt="Download for Firefox (.zip)" height="68"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/intra-refresh/"><img src="docs/assets/btn-download-firefox-en.svg" alt="Add to Firefox from the Mozilla add-ons site" height="68"></a>
 </p>
 <p>
   <a href="https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh.crx"><img src="docs/assets/btn-download-crx-en.svg" alt="Download the auto-updating package (.crx)" height="60"></a>
@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and, if you like, show your style to others. Your notes, tasks and friends always stay private. From the Chrome Web Store, updates install by themselves.</td>
+    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and, if you like, show your style to others. Your notes, tasks and friends always stay private. From the Chrome Web Store or the Firefox add-ons site, updates install by themselves.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>
@@ -132,11 +132,22 @@ As soon as a new version is published, a `NEW` badge appears on the extension's 
 
 You need Firefox 146 or newer, on a computer.
 
-1. Click **Download for Firefox** at the top of this page and keep the file as it is, without unzipping it.
+1. Open [Intra Refresh on the Firefox add-ons site](https://addons.mozilla.org/firefox/addon/intra-refresh/).
+2. Click **Add to Firefox** and confirm.
+3. Reload the intra.
+
+Updates install by themselves.
+
+<details>
+<summary>Try the latest version before Mozilla approves it (.zip)</summary>
+
+1. Download [intra-refresh-firefox.zip](https://github.com/Zeky69/intra-refresh/releases/latest/download/intra-refresh-firefox.zip) and keep the file as it is, without unzipping it.
 2. Paste `about:debugging#/runtime/this-firefox` into the Firefox address bar.
 3. Click **Load Temporary Add-on…**, pick the file, then reload the intra.
 
-> **Good to know:** Firefox removes the extension when you close it, because Mozilla has not signed it yet. You then need to do steps 2 and 3 again. Sign in with 42 in the extension to get your settings back.
+Firefox removes this version when you close it: you then need to do steps 2 and 3 again.
+
+</details>
 
 ### Chromium on Linux (automatic updates)
 

@@ -183,5 +183,17 @@
   };
   const daysOf = (d, count) => (d.days ? lastDays(d.days, count) : calmDays(d.login, count));
 
-  I42.covers = { draw: {}, read, weeksOf, daysOf };
+  // Un groupe qui ne fait que glisser, posé sur sa propre feuille : la carte graphique la déplace, rien n'est repeint.
+  // La feuille est coupée au plus juste (x, y, w, h) : tout ce qui se verra pendant le trajet, rien de plus.
+  // Un <div>, pas un <svg> : Chrome ne confie pas à la carte graphique un « translate » posé sur du SVG, et remet son texte en page à chaque image.
+  function lift(node, { x, y, w, h }) {
+    const [name, style] = ["class", "style"].map((key) => { const value = node.getAttribute(key) ?? ""; node.removeAttribute(key); return value; });
+    const [left, top, wide, high] = [Math.floor(x), Math.floor(y), Math.ceil(w), Math.ceil(h)];
+    const sheet = I42.dom.el("div", name);
+    sheet.style.cssText = `left:${left}px;top:${top}px;width:${wide}px;height:${high}px;${style}`;
+    sheet.append(I42.dom.svg("svg", { viewBox: `${left} ${top} ${wide} ${high}`, width: wide, height: high }, [node]));
+    return sheet;
+  }
+
+  I42.covers = { draw: {}, read, weeksOf, daysOf, lift };
 })();

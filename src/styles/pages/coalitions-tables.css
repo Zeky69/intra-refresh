@@ -1,0 +1,112 @@
+/* Pages de coalition : meilleurs scores, tableau des points, recherche, et la courbe de « Compare ». */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  /* ---------- Meilleurs scores ---------- */
+  & .i42-co-tops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--i-gap); }
+  & .i42-co-top > ol { margin-top: 10px; }
+  & .i42-co-top li {
+    display: grid; grid-template-columns: 16px 40px minmax(0, 1fr) minmax(40px, 22%) minmax(62px, auto); align-items: center; gap: 14px; margin: 0 -10px; padding: 8px 10px; border-radius: var(--i-r);
+  }
+  & .i42-co-top li.me, & .i42-co-table tr.me > td { background: color-mix(in oklab, var(--i-accent) 11%, transparent) !important; }
+  & .i42-co-rank { color: var(--i-soft); font-variant-numeric: tabular-nums; text-align: center; }
+  & .i42-co-top li:first-child .i42-co-rank { color: var(--i-accent); font-weight: 700; }
+  & .i42-co-top .i42-co-face { width: 40px; height: 40px; }
+  & .i42-co-top :is(li a, small) { display: block; line-height: 20px; }
+  & .i42-co-top li a { color: var(--i-ink) !important; font-size: 14.5px; font-weight: 600; overflow-wrap: anywhere; }
+  & .i42-co-top li a:hover { color: var(--i-accent) !important; }
+  & .i42-co-top small { font-size: 13px; }
+  & .i42-co-top b { font-size: 16px; font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+  & .i42-co-none { padding: 14px 0 4px !important; color: var(--i-soft); }
+
+  /* ---------- Tableau des points ---------- */
+  & .i42-co-points-card > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+  & .i42-co-points-card > header > a { font-weight: 600; }
+  & .i42-co .i42-co-points-card:has(> .i42-co-title) { padding-top: 0; }
+  & .i42-co-title { min-height: 98px; }
+  & .i42-co-title > .i42-co-flag { align-self: flex-start; }
+  & .i42-co-title > div { flex: 1 1 220px; }
+  & .i42-co .i42-co-title h1 { font-size: 22px; line-height: 28px; }
+  & .i42-co-title p { color: var(--i-soft); }
+  & .i42-co .i42-co-title h1 a { color: var(--i-accent) !important; }
+  & .i42-co-title h1 a:hover { text-decoration: underline; }
+  & .i42-co-search { display: flex; flex: 0 1 340px; gap: 8px; margin: 0; }
+  & .i42-co-search .form-control { flex: 1; min-width: 0; height: 38px; margin: 0; padding: 0 12px; font: 14px/20px var(--i-font); }
+  & .i42-co :is(.i42-co-search, .i42-co-pager) .btn { height: 38px; padding: 0 16px; border: 0; font-size: 14px; line-height: 38px; }
+  & .i42-co-table { width: 100%; margin: 6px 0 0; border-collapse: collapse; background: none; font-variant-numeric: tabular-nums; }
+  & .i42-co-table :is(th, td) { padding: 9px 12px 9px 0; border: 0; text-align: left; vertical-align: baseline; }
+  & .i42-co-table :is(th, td):last-child:not([colspan]) { padding-right: 10px; text-align: right; }
+  & .i42-co-table :is(th, td):first-child { width: 64px; padding-left: 10px; }
+  & .i42-co-table thead th { color: var(--i-soft); font-size: 13px; font-weight: 500; }
+  & .i42-co-table tbody tr:not(.i42-co-day) { border-top: 1px solid var(--i-line); }
+  & .i42-co-table .i42-co-day + tr { border-top: 0 !important; }
+  & .i42-co-table .i42-co-day th { padding-top: 18px; padding-bottom: 6px; font-size: 14px; font-weight: 650; }
+  & .i42-co-table tr:not(.i42-co-day):hover > td { background: color-mix(in oklab, var(--i-raise) 55%, transparent); }
+  & .i42-co-table td:first-child { border-radius: var(--i-r-s) 0 0 var(--i-r-s); }
+  & .i42-co-table td:last-child { border-radius: 0 var(--i-r-s) var(--i-r-s) 0; }
+  & .i42-co-when { color: var(--i-soft); }
+  & .i42-co-who { width: 160px; font-weight: 600; }
+  & .i42-co-who a { color: var(--i-ink) !important; }
+  & .i42-co-who a:hover { color: var(--i-accent) !important; }
+  & .i42-co-who span { color: var(--i-soft); font-weight: 400; }
+  & .i42-co-why { color: var(--i-soft); }
+  & .i42-co-points { width: 100px; font-weight: 650; white-space: nowrap; }
+  & .i42-co-points.good { color: var(--i-good); }
+  & .i42-co-points.bad { color: var(--i-bad); }
+  & .i42-co-pager { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--i-line); }
+  & .i42-co-pager p { flex: 1; color: var(--i-soft); }
+  & .i42-co-pager b { color: var(--i-ink); font-weight: 650; }
+  & .i42-co-pager .off { opacity: .4; pointer-events: none; }
+
+  /* ---------- Compare ---------- */
+  & .i42-co-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: var(--i-gap); }
+  & .i42-co .i42-co-tiles > li { display: flex; gap: 18px; padding: 0 20px; }
+  & .i42-co-tiles li > div { flex: 1; min-width: 0; padding: 16px 0 18px; }
+  & .i42-co-tiles small { display: block; min-height: 18px; font-size: 13px; line-height: 18px; }
+  & .i42-co-tiles h2 { min-height: 24px; overflow-wrap: anywhere; }
+  & .i42-co-tiles strong { display: block; min-height: 34px; margin-top: 6px; font-size: 26px; font-weight: var(--l-num-w, 650); line-height: 34px; font-variant-numeric: tabular-nums; }
+  & .i42-co-tiles p { min-height: 20px; color: var(--i-soft); }
+  & .i42-co-tiles p b { color: var(--i-ink); font-weight: 600; }
+  & .i42-co-tiles .wait strong { width: 60%; border-radius: var(--i-r-s); background: var(--i-raise); }
+  & .i42-co-chart { position: relative; height: 400px; margin-top: 14px; touch-action: pan-y; }
+  & .i42-co-chart.wait { border-radius: var(--i-r); background: var(--i-raise); }
+  & .i42-co-chart svg { position: absolute; inset: 0; overflow: visible; }
+  & .i42-co-chart text { fill: var(--i-soft); font-size: 12px; font-variant-numeric: tabular-nums; }
+  & .i42-co-chart text.name { fill: var(--i-ink); font-size: 13px; font-weight: 600; }
+  & .i42-co-chart .grid { stroke: var(--i-line); }
+  & .i42-co-chart path { fill: none; stroke: oklch(from var(--c) max(l, .66) c h); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  & .i42-co-chart circle { fill: oklch(from var(--c) max(l, .66) c h); stroke: var(--i-card); stroke-width: 2; }
+  &.i42-light .i42-co-chart path { stroke: oklch(from var(--c) min(l, .74) c h); }
+  &.i42-light .i42-co-chart circle { fill: oklch(from var(--c) min(l, .74) c h); }
+  & .i42-co-chart .cursor { stroke: var(--i-soft); stroke-opacity: .6; }
+  & .i42-co-chart:not(.on) :is(.hover, .i42-co-tip) { visibility: hidden; }
+  & .i42-co-tip {
+    position: absolute; top: 0; left: 0; width: max-content; padding: 10px 14px; border: 1px solid var(--i-line); border-radius: var(--i-r); background: var(--l-pop, var(--i-card));
+    box-shadow: 0 8px 24px rgb(0 0 0 / .2); pointer-events: none;
+  }
+  & .i42-co-tip p { margin-bottom: 4px; color: var(--i-soft); font-size: 13px; }
+  & .i42-co-tip div { display: grid; grid-template-columns: 12px auto 1fr; align-items: center; gap: 8px; line-height: 22px; }
+  & .i42-co-tip i { height: 3px; border-radius: 2px; }
+  & .i42-co-tip b { font-weight: 650; font-variant-numeric: tabular-nums; text-align: right; }
+  & .i42-co-tip span { color: var(--i-soft); }
+
+  @media (max-width: 700px) {
+    & .i42-co-top li { grid-template-columns: 14px 40px minmax(0, 1fr) auto; gap: 12px; }
+    & .i42-co-top li .i42-co-bar { display: none; }
+    & .i42-co .boxed:not(.i42-co-row, .i42-co-hero, .i42-co-tiles > *) { padding-inline: 16px; }
+    & .i42-co-title { padding-bottom: 6px; }
+    & .i42-co .i42-co-title h1 { font-size: 20px; line-height: 26px; }
+    & .i42-co-search { flex: 1 1 100%; }
+    /* Une ligne du tableau en tient deux : la personne et ses points, puis la raison. */
+    & .i42-co-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & .i42-co-table, & .i42-co-table tbody { display: block; }
+    & .i42-co-table .i42-co-day { display: block; }
+    & .i42-co-table .i42-co-day th { display: block; width: auto; padding-inline: 0; }
+    & .i42-co-table tbody tr:not(.i42-co-day) { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; padding: 9px 0; }
+    & .i42-co-table tbody td { width: auto !important; padding: 0 !important; }
+    & .i42-co-table tr:not(.i42-co-day) > td { background: none !important; }
+    & .i42-co-table tr.me { margin: 0 -8px; padding-inline: 8px !important; border-radius: var(--i-r-s); background: color-mix(in oklab, var(--i-accent) 11%, transparent); }
+    & .i42-co-why { grid-column: 2 / 4; grid-row: 2; font-size: 13px; }
+    & .i42-co-chart { height: 280px; }
+  }
+}
+}

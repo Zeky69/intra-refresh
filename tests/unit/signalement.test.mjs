@@ -14,7 +14,8 @@ const typeOf = (address) => pageType(new URL(address));
 test("le genre de la page, jamais son adresse", () => {
   const pages = {
     "https://profile.intra.42.fr/": "home", "https://profile.intra.42.fr/users/abruine/": "profile", "https://profile.intra.42.fr/slots": "slots",
-    "https://profile.intra.42.fr/users/abruine/edit": "intra", "https://projects.intra.42.fr/#projects": "projects",
+    "https://profile.intra.42.fr/blocs/66/coalitions": "coalitions", "https://profile.intra.42.fr/blocs/66/coalitions/335/scores": "coalitions", "https://profile.intra.42.fr/blocs/66/scores": "coalitions",
+    "https://profile.intra.42.fr/users/abruine/edit": "intra", "https://projects.intra.42.fr/#projects": "list", "https://projects.intra.42.fr/projects/list?page=1": "list", "https://projects.intra.42.fr/": "projects",
     "https://projects.intra.42.fr/projects/graph": "graph", "https://projects.intra.42.fr/projects/libft": "project",
     "https://projects.intra.42.fr/projects/libft/projects_users/4": "intra", "https://meta.intra.42.fr/clusters": "clusters",
     "https://meta.intra.42.fr/campus/paris/clusters": "clusters", "https://meta.intra.42.fr/articles/4": "articles", "https://shop.intra.42.fr/products": "shop",

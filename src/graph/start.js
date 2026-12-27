@@ -55,6 +55,14 @@
     if (e.key === "/" || e.key === "s") { e.preventDefault(); e.stopImmediatePropagation(); S.ui.search.focus(); }
   }
 
+  // Une autre copie de l'extension, plus ancienne, pose aussi son graphe (core/alone.js ne peut pas la voir venir) : un seul reste.
+  I42.onScan(() => {
+    if (!S.ui || ![...document.querySelectorAll(".i42-graph")].some((node) => node !== S.ui.box)) return;
+    hideCard();
+    S.ui.box.remove();
+    S.ui = S.plan = null; // sans plan, un dessin déjà demandé pour l'image suivante s'arrête de lui-même
+  });
+
   start();
   new MutationObserver(() => {
     start();

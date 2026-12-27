@@ -28,7 +28,7 @@
     const design = all[name], item = { name, canvas, G, scale: 1, slow: 0, last: 0, box: null, seen: true, still: false, from: 0 };
     let run = null;
     try { run = design.make(G, "frame"); } catch (error) { console.debug("Intra Refresh", name, error); return null; }
-    const watch = new IntersectionObserver(([entry]) => { item.seen = entry.isIntersecting; });
+    const watch = new IntersectionObserver((entries) => { item.seen = entries.at(-1).isIntersecting; }); // la dernière nouvelle : une page occupée en reçoit plusieurs d'un coup, et la première fige le cadre
     watch.observe(canvas);
     item.close = () => { live.delete(item); watch.disconnect(); unloop(); G.close(); canvas.remove(); };
     canvas.addEventListener("webglcontextlost", () => { const { box } = item; item.close(); box?.classList.add("f-flat"); });
@@ -46,13 +46,13 @@
       G.size(px, px);
       s = scene(G, tint("frameColor"), { kind: "frame", w: px, h: px, far: px, spot: { x: px / 2, y: px / 2, r: (wide / size) * px / 2 }, look: s?.look ?? { x: 0, y: 0 }, force: force() });
     }
-    function draw(now, ms) {
+    function draw(now, ms, late) {
       if (!canvas.isConnected) return;
       if (!item.seen || item.still || !G.settled()) return;
       measure(now);
       if (!s) return;
       // Une machine lente reçoit une image un peu moins fine, puis moins d'images.
-      item.slow = ms > 30 ? item.slow + 1 : Math.max(0, item.slow - 0.5);
+      item.slow = late > 14 ? item.slow + 1 : Math.max(0, item.slow - 0.5);
       if (item.slow > 24 && item.scale > 0.5) { item.scale *= 0.8; item.slow = 0; checked = -1e9; }
       const { mouse } = I42.fx, box = item.place, quiet = I42.fx.still("frame");
       const want = mouse.inside && !quiet ? { x: clamp((mouse.x - box.x - box.width / 2) / 500, -1, 1), y: clamp((box.y + box.height / 2 - mouse.y) / 400, -1, 1) } : { x: 0, y: 0 };
@@ -60,7 +60,7 @@
       s.look = { x: s.look.x + (want.x - s.look.x) * ease, y: s.look.y + (want.y - s.look.y) * ease };
       const steps = !item.from && design.warm ? 60 : 1; // un feu ne démarre pas éteint
       item.from ||= now;
-      for (let i = steps; i > 0; i--) { s.t = quiet ? 3 : clock() - (i - 1) / 30; s.dt = steps > 1 ? 1 / 30 : ms / 1000; run(s); }
+      for (let i = steps; i > 0; i--) { s.t = quiet ? 3 : clock() - (i - 1) / 30; s.dt = steps > 1 ? 1 / 30 : Math.min(ms, 50) / 1000; run(s); }
       canvas.classList.add("on");
       item.still = quiet;
     }

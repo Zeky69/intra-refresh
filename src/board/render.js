@@ -62,6 +62,13 @@
     if (!measured.length) return;
     for (const item of measured) needs.set(item.id, measureNeed(nodes.get(item.id)));
     apply();
+    // Un contenu qui suit la hauteur de sa carte (anneau, grand chiffre) a grandi avec elle : on regarde encore, deux fois au plus.
+    const whole = measured.filter((item) => defOf(item.id).whole);
+    for (let turn = 0; turn < 2; turn++) {
+      const short = whole.filter((item) => { const need = measureNeed(nodes.get(item.id)); return need > state.boxes.get(item.id).h && needs.set(item.id, need); });
+      if (!short.length) break;
+      apply();
+    }
   }
 
   // Le reste de la page (menu du haut, mentions légales) se met au-dessus ou en dessous des cartes.
@@ -100,8 +107,10 @@
     const nodes = new Map(list.map((item) => [item.id, elementOf(item)]));
     hideMissing(list);
     I42.theme.setApart(list.some(B.isApart));
-    for (const item of list) { const node = nodes.get(item.id); if (node) paint(node, item); }
+    let banner = false;
+    for (const item of list) { const node = nodes.get(item.id); if (node && paint(node, item)) banner = true; }
     arrange(root, list, nodes);
+    if (banner) I42.scanNow();
     showToday(root);
     for (const item of list) {
       const node = nodes.get(item.id);

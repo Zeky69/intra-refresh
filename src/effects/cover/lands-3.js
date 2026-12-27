@@ -13,7 +13,7 @@
   const CAMEL = "M-27-35C-31-46-23-51-15-50-11-63 2-65 7-52 14-50 20-49 24-45 30-43 33-50 35-58 36-65 40-69 46-69L55-67C58-65 57-61 53-60L45-59C43-48 39-36 28-31 14-27-10-27-22-30z";
   function camel(random, x, y, s, dark, cloth, rider) {
     const at = (px, py) => [x + px * s, y + py * s];
-    const leg = (px, late) => { const [lx, ly] = at(px, -34); return path(`M${n1(lx - 3 * s)} ${n1(ly)}h${n1(6 * s)}l${n1(-1.6 * s)} ${n1(34 * s)}h${n1(-3 * s)}z`, dark, { class: "cl-sway", style: sway(lx, ly, 11, 0.95, late) }); };
+    const leg = (px, late) => { const [lx, ly] = at(px, -34); return path(`M${n1(lx - 3 * s)} ${n1(ly)}h${n1(6 * s)}l${n1(-1.6 * s)} ${n1(34 * s)}h${n1(-3 * s)}z`, dark, { class: "cl-lean", style: sway(lx, ly, 11, 0.95, late) }); };
     const scale = { transform: `translate(${n1(x)} ${n1(y)}) scale(${s.toFixed(2)})` };
     return [
       leg(-19, 0), leg(-13, 0.95), leg(20, 0.5), leg(26, 1.45),
@@ -25,7 +25,7 @@
     const [tx, ty] = [x + s * 0.2, y - s];
     return [
       path(`M${n1(x - s * 0.045)} ${n1(y + 3)}Q${n1(x)} ${n1(y - s * 0.6)} ${n1(tx - s * 0.02)} ${n1(ty)}h${n1(s * 0.045)}Q${n1(x + s * 0.09)} ${n1(y - s * 0.55)} ${n1(x + s * 0.05)} ${n1(y + 3)}z`, bark),
-      ...times(9, (i) => { const a = -200 + i * 27.5 + random() * 8; const [ex, ey] = [tx + Math.cos((a * Math.PI) / 180) * s * 0.5, ty + Math.sin((a * Math.PI) / 180) * s * 0.3 + s * 0.13]; return path(`M${n1(tx)} ${n1(ty)}Q${n1((tx + ex) / 2)} ${n1(Math.min(ty, ey) - s * 0.2)} ${n1(ex)} ${n1(ey)}Q${n1((tx + ex) / 2)} ${n1(Math.min(ty, ey) - s * 0.05)} ${n1(tx)} ${n1(ty)}z`, leaves[i % 2], { class: "cl-sway", style: sway(tx, ty, 3.5, 2 + random() * 1.4, random() * 3) }); }),
+      ...times(9, (i) => { const a = -200 + i * 27.5 + random() * 8; const [ex, ey] = [tx + Math.cos((a * Math.PI) / 180) * s * 0.5, ty + Math.sin((a * Math.PI) / 180) * s * 0.3 + s * 0.13]; return path(`M${n1(tx)} ${n1(ty)}Q${n1((tx + ex) / 2)} ${n1(Math.min(ty, ey) - s * 0.2)} ${n1(ex)} ${n1(ey)}Q${n1((tx + ex) / 2)} ${n1(Math.min(ty, ey) - s * 0.05)} ${n1(tx)} ${n1(ty)}z`, leaves[i % 2], { class: "cl-lean", style: sway(tx, ty, 3.5, 2 + random() * 1.4, random() * 3) }); }),
       disc(tx, ty + s * 0.03, s * 0.035, bark),
     ];
   }
@@ -95,13 +95,14 @@
     const [left, right] = [flank(-1), flank(1)];
     const cone = `${sharp([...[...left].reverse(), [x - rim * 0.4, top + 7 * u], [x + rim * 0.35, top + 5 * u], ...right])}z`;
     // Une coulée : quatre épaisseurs, la plus chaude au milieu, et des plaques qui descendent.
-    const river = (points, wide, t) => { const way = soft(points); return [line(way, deep, n1(wide * 1.9), { "stroke-opacity": 0.5 }), line(way, deep, n1(wide * 1.2)), line(way, warm, n1(wide * 0.8)), line(way, hot, n1(wide * 0.34), { "stroke-dasharray": "26 11 9 14", class: "cl-run", style: `--t:${t}s;--late:0s;--dash:-60` })]; };
+    // La lave coule : quatre séries de traits s'allument l'une après l'autre. Faire courir un seul trait obligerait à tout repeindre.
+    const river = (points, wide, t) => { const way = soft(points); return [line(way, deep, n1(wide * 1.9), { "stroke-opacity": 0.5 }), line(way, deep, n1(wide * 1.2)), line(way, warm, n1(wide * 0.8)), ...times(4, (i) => line(way, hot, n1(wide * 0.34), { "stroke-dasharray": "13 47", "stroke-dashoffset": -15 * i, class: "cl-glow", style: `${beat(t / 2, ((4 - i) * t) / 4, 0.1)};opacity:${i % 2 ? 0.35 : 1}` }))]; };
     const flow = (offset, spread, end) => times(9, (i) => { const k = i / 8; return [x + offset * u + spread * u * k ** 1.5 + Math.sin(k * 11 + offset) * 7 * u * k, top + 4 * u + (end - top) * k]; });
     const mountains = (y, high, color) => path(`${sharp(crumble(random, times(w / (90 * u) + 2, (i) => [i * 90 * u, y - (i % 2 ? high : high * 0.35) * (0.6 + random() * 0.6)]), 0.22, 3))}V${h}H0z`, color);
     const lake = h > w ? h * 0.85 : h * 0.9;
     const crag = (cx, s, high) => path(`${sharp(crumble(random, [[cx - s, h + 6], [cx - s * 0.72, h - high * 0.5], [cx - s * 0.3, h - high], [cx + s * 0.05, h - high * 0.62], [cx + s * 0.38, h - high * 0.82], [cx + s, h + 6]], 0.2, 3))}z`, url("vo-rock"));
     const puff = (i) => { const s = (24 + random() * 24) * u; const go0 = go({ dx: (30 + random() * 130) * u, dy: -(70 + random() * 90) * u, t: 11 + random() * 6, s: random() }); return group([disc(x + (random() - 0.5) * 34 * u, top - 6 * u, s, url(i % 3 ? "vo-smoke" : "vo-ash"))], { class: "cl-grow", style: go0 }); };
-    const bolt = (bx, by, t, late) => line(sharp(crumble(random, [[bx, by], [bx + (random() - 0.5) * 50 * u, by + 34 * u], [bx + (random() - 0.5) * 60 * u, by + 74 * u]], 0.5, 3)), own(0.92, 0, "min(c, .1)"), 1.8, { class: "cl-flash", style: `--t:${t}s;--late:-${late}s` });
+    const bolt = (bx, by, t, late) => line(sharp(crumble(random, [[bx, by], [bx + (random() - 0.5) * 50 * u, by + 34 * u], [bx + (random() - 0.5) * 60 * u, by + 74 * u]], 0.5, 3)), own(0.92, 0, "min(c, .1)"), 1.8, { class: "cl-lightning", style: `--t:${t}s;--late:-${late}s` });
     return [
       svg("defs", {}, [
         down("vo-sky", [[0, tone(0.16, 0.06, 290, 55)], [0.5, tone(0.33, 0.1, 310, 48)], [1, tone(0.55, 0.16, 25, 16)]], { y2: 0.85 }),
@@ -201,12 +202,12 @@
       rect(0, street, w, h - street + 2, night(0.13, 0.04)), mirror, rect(0, street, w, h - street + 2, url("pl-road"), { "fill-opacity": 0.5 }),
       ...lamps.map(([x, wide], i) => rect(x - wide * 0.3, street + 3 * u, wide, (h - street) * 0.95, url(`pl-wet${i}`), { rx: n1(wide * 0.4), class: "cl-glow", style: beat(0.9 + random(), random() * 2, 0.6) })),
       line(`M0 ${n1(street + 1)}H${w}`, night(0.45, 0.05), 2),
-      sheet(random, { w, h, count: (w * h) / 2600, size: 1, color: night(0.86, 0.04, 26), dx: -46, t: 1.5, long: 13 * u, opacity: 0.35 }),
+      sheet(random, { w, h, count: (w * h) / 2600, size: 1, color: night(0.86, 0.04, 26), dx: -46, t: 1.5, long: 13 * u, opacity: 0.35, alone: true }),
       ...posts, person(walker.x, street + 9 * u, u * 0.92),
       car(street + 17 * u, 1.1 * u, 1, own(0.5), 15, 0.62), car(street + 36 * u, 1.35 * u, -1, tone(0.42, 0.13, 25, 10), 21, 0.13),
       // Les gouttes qui éclatent sur la chaussée.
       ...times(w / 22, () => { const k = random(); return oval(random() * w, street + 8 * u + k * (h - street - 10 * u), (5 + k * 8) * u, (1.6 + k * 2.2) * u, "none", { stroke: "#fff", "stroke-opacity": 0.6, "stroke-width": 1, class: "cl-ripple", style: beat(1 + random() * 0.9, random() * 2) }); }),
-      sheet(random, { w, h, count: (w * h) / 5600, size: 1.4, color: "#fff", dx: -64, t: 1, long: 21 * u, opacity: 0.38 }), sheet(random, { w, h, count: (w * h) / 17000, size: 2.1, color: "#fff", dx: -84, t: 0.72, long: 34 * u, opacity: 0.32 }),
+      sheet(random, { w, h, count: (w * h) / 5600, size: 1.4, color: "#fff", dx: -64, t: 1, long: 21 * u, opacity: 0.38, alone: true }), sheet(random, { w, h, count: (w * h) / 17000, size: 2.1, color: "#fff", dx: -84, t: 0.72, long: 34 * u, opacity: 0.32, alone: true }),
     ];
   };
 

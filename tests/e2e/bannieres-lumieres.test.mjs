@@ -7,19 +7,19 @@ const { essai } = navigateur();
 const TOUS = ["nebuleuse", "feux", "lave", "encre", "rubans", "circuit", "matrice", "egaliseur", "mosaique", "arcade", "drapeau"];
 const poser = async (page, stockage, fx) => {
   await stockage.regler("sync", { fx });
-  await page.waitForFunction((nom) => (document.documentElement.dataset.i42Fx ?? "").includes(`cover-${nom}`) && document.querySelectorAll(".i42-cover > svg").length === 1, fx.cover);
+  await page.waitForFunction((nom) => (document.documentElement.dataset.i42Fx ?? "").includes(`cover-${nom}`) && document.querySelectorAll(".i42-cover > .i42-cover-art").length === 1, fx.cover);
 };
 
 essai("chaque dessin se pose, reste léger, laisse passer la souris et s'enlève", { sync: { fx: { cover: TOUS[0] } } }, async ({ ouvrir, stockage }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
-  await page.locator(".i42-cover > svg").waitFor({ state: "attached" });
+  await page.locator(".i42-cover > .i42-cover-art").waitFor({ state: "attached" });
   const vus = new Set();
   for (const taille of [null, ETROIT]) {
     if (taille) await page.setViewportSize(taille);
     for (const cover of TOUS) {
       await poser(page, stockage, { cover });
       const vu = await page.evaluate(() => {
-        const dessin = document.querySelector(".i42-cover > svg");
+        const dessin = document.querySelector(".i42-cover > .i42-cover-art");
         const { left, top, width, height } = dessin.closest(".profile-banner").getBoundingClientRect();
         const ids = [...dessin.querySelectorAll("[id]")].map((node) => node.id);
         return {
@@ -46,16 +46,16 @@ essai("chaque dessin se pose, reste léger, laisse passer la souris et s'enlève
 
 essai("un dessin fait de lettres n'est pas refait sans fin", { sync: { fx: { cover: "matrice" } } }, async ({ ouvrir }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
-  await page.locator(".i42-cover > svg").waitFor({ state: "attached" });
+  await page.locator(".i42-cover > .i42-cover-art").waitFor({ state: "attached" });
   await page.waitForTimeout(1500);
-  await page.evaluate(() => { window.dessin = document.querySelector(".i42-cover > svg"); });
+  await page.evaluate(() => { window.dessin = document.querySelector(".i42-cover > .i42-cover-art"); });
   await page.waitForTimeout(1200);
-  assert.ok(await page.evaluate(() => window.dessin.isConnected && document.querySelectorAll(".i42-cover > svg").length === 1));
+  assert.ok(await page.evaluate(() => window.dessin.isConnected && document.querySelectorAll(".i42-cover > .i42-cover-art").length === 1));
 });
 
 essai("le drapeau prend la couleur et l'écusson de la coalition, la couleur choisie passe devant", { sync: { fx: { cover: "aurore" } } }, async ({ ouvrir, stockage }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
-  await page.locator(".i42-cover > svg").waitFor({ state: "attached" });
+  await page.locator(".i42-cover > .i42-cover-art").waitFor({ state: "attached" });
   await poser(page, stockage, { cover: "drapeau" });
   const tissu = () => page.evaluate(() => document.querySelector("#i42-cv-cloth stop").getAttribute("stop-color"));
   assert.ok((await tissu()).includes(MOI.couleur));

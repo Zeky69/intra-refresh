@@ -2,9 +2,10 @@
 // Tous les écouteurs sont posés ici, tout de suite : un service worker réveillé par un événement perd ceux posés plus tard.
 import "../core/errors.js"; // en premier : il note aussi les erreurs des fichiers suivants
 import { consented, erase, finish, refused, settle, signIn, signOut } from "./account.js";
+import { paintBadge } from "./badge.js";
 import { FIREFOX } from "./consent.js";
 import { pictureOf } from "./pictures.js";
-import { profileOf, share } from "./profiles.js";
+import { informed, profileOf, share } from "./profiles.js";
 import { BOARDS, KEYS, NEAR, accountOf, inLine } from "./store.js";
 import { readStyle, restore, styleBack, wearStyle } from "./style.js";
 import { syncNow } from "./sync.js";
@@ -16,6 +17,13 @@ const wake = () => { ensureUpdateAlarm(); lookForUpdate(); };
 chrome.runtime.onInstalled.addListener(wake);
 chrome.runtime.onStartup.addListener(wake);
 chrome.alarms?.onAlarm.addListener((alarm) => { if (alarm.name === UPDATE_ALARM) lookForUpdate(); });
+
+// ---------- Pastille de l'icône ----------
+const badge = () => { paintBadge().catch(() => {}); };
+badge(); // à chaque réveil : l'invitation à se connecter revient d'elle-même après sa pause
+chrome.storage.onChanged.addListener((changes) => {
+  if (changes.account || changes.joinLater || changes.lang) badge();
+});
 
 // ---------- Accord donné ou retiré (Firefox) ----------
 if (FIREFOX) {
@@ -48,12 +56,14 @@ const TASKS = {
   checkUpdate: ({ force } = {}) => checkUpdate(Boolean(force)),
   dismissUpdate: ({ version } = {}) => dismissUpdate(version),
   storeLater,
+  badge: paintBadge,
   now: () => inLine(syncNow),
   signin: signIn,
   consented: () => inLine(consented),
   finish: ({ code }) => inLine(() => finish(code)),
   settle: ({ choice }) => inLine(() => settle(choice)),
   share: ({ on }) => inLine(() => share(on)),
+  mark: () => inLine(informed),
   signout: () => inLine(signOut),
   erase: () => inLine(erase),
   readStyle,

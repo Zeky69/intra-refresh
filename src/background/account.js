@@ -26,7 +26,7 @@ export async function consented() {
 // Accord retiré : ce navigateur oublie le compte.
 export async function refused() {
   if ((await accountOf())?.token) await forget(true);
-  await local.remove(["publicProfiles", "guestPictures"]);
+  await local.remove(["publicProfiles", "guestPictures", "marks"]);
 }
 
 // Appelé par src/site/connect.js, sur la page affichée après la connexion avec 42.

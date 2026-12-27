@@ -10,6 +10,8 @@
   const urls = new Map(); // contenu -> adresse courte (blob:), la même tant que la page est ouverte
   const sources = new Map(); // empreinte -> { data : l'image entière, zoom }
   const asked = new Set(); // images d'une autre personne déjà demandées
+  const missing = new Set(); // celles qui ne sont pas venues
+  let looked = false; // les images de ce navigateur ont été lues
   const worn = new Map(); // élément -> { before : ce que le site y avait mis, now : ce que nous y avons mis, url }
 
   const mine = () => (state.on && state.deco?.pictures) || {};
@@ -31,7 +33,13 @@
     I42.scan();
     I42.refresh?.(); // les cartes redessinées reprennent la photo
   }
-  const load = () => chrome.storage.local.get({ pictureFiles: {} }, ({ pictureFiles }) => add(pictureFiles));
+  const load = () => chrome.storage.local.get({ pictureFiles: {} }, ({ pictureFiles }) => { looked = true; add(pictureFiles); });
+  // Une image choisie pour cette page, pas encore là : sa place reste vide, plutôt que de montrer celle du site puis de la changer.
+  function waiting(kind) {
+    const id = shown()[kind];
+    if (!id || files.has(id) || missing.has(id)) return false;
+    return Object.values(mine()).includes(id) ? !looked : true;
+  }
   // Les originales ne servent qu'à recadrer : elles ne sont lues qu'à ce moment-là, jamais au chargement d'une page.
   let read = null, ready = false;
   const readSources = () => (read ??= chrome.storage.local.get({ pictureSources: {} }).catch(() => ({})).then(({ pictureSources }) => {
@@ -43,7 +51,9 @@
     if (asked.has(id)) return;
     asked.add(id);
     const answer = await chrome.runtime.sendMessage({ i42: "picture", login: visited(), id }).catch(() => null);
-    if (answer?.value) add({ [id]: answer.value });
+    if (answer?.value) return add({ [id]: answer.value });
+    missing.add(id);
+    add();
   }
 
   // ---------- Dans la page ----------
@@ -75,6 +85,7 @@
     worn.set(node, { before, now: worth(node), url, at });
     node.classList.add("i42-pictured");
   }
+  const [BANNERS, PHOTOS] = [".profile-item > .profile-banner", ".profile-on-users .user-image, .profile-item > .profile-mobile-image"];
   const spot = (crop, kind) => (crop?.[kind] ? crop[kind].map((n) => `${n / 10}%`).join(" ") : "");
   function apply() {
     const [own, here] = [mine(), shown()];
@@ -86,13 +97,14 @@
     for (const id of [here.banner, here.photo]) if (id && !files.has(id) && id !== own.banner && id !== own.photo) ask(id);
     for (const node of worn.keys()) if (!node.isConnected) worn.delete(node);
     const kept = (node) => node.closest(".i42-plain"); // bannière gardée d'origine
-    for (const node of $$(".profile-item > .profile-banner")) dress(node, kept(node) ? "" : urlOf(here.banner), spot(crop, "banner"));
-    for (const node of $$(".profile-on-users .user-image, .profile-item > .profile-mobile-image")) dress(node, kept(node) ? "" : urlOf(here.photo), face);
+    for (const [kind, where] of [["banner", BANNERS], ["photo", PHOTOS]]) for (const node of $$(where)) node.classList.toggle("i42-picture-wait", waiting(kind) && !kept(node));
+    for (const node of $$(BANNERS)) dress(node, kept(node) ? "" : urlOf(here.banner), spot(crop, "banner"));
+    for (const node of $$(PHOTOS)) dress(node, kept(node) ? "" : urlOf(here.photo), face);
     for (const node of $$(".main-navbar .user-profile-picture")) dress(node, urlOf(own.photo), spot(state.deco?.crop, "photo")); // la barre du haut : toujours toi
   }
 
   I42.pictures = {
-    add, urlOf, urlOfData, blobOf, readSources,
+    add, waiting, urlOf, urlOfData, blobOf, readSources,
     dataOf: (id) => files.get(id) ?? "",
     sourcesRead: () => ready,
     sourceOf: (id) => sources.get(id),

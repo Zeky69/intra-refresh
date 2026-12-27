@@ -5,9 +5,9 @@ import { ETROIT, PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 const { essai } = navigateur();
 const PAYSAGES = ["heure", "saisons", "montagnes", "ocean", "foret", "desert", "volcan", "pluie", "planetes"];
 const ici = `${PROFIL}/users/mlunaire`;
-const pose = (page, nom) => jusqua(() => page.evaluate((n) => document.documentElement.dataset.i42Fx === `cover-${n}` && document.querySelectorAll(".profile-banner > .i42-cover svg").length === 1, nom), `${nom} est posé`);
+const pose = (page, nom) => jusqua(() => page.evaluate((n) => document.documentElement.dataset.i42Fx === `cover-${n}` && document.querySelectorAll(".profile-banner > .i42-cover > .i42-cover-art").length === 1, nom), `${nom} est posé`);
 const etat = (page) => page.evaluate(() => {
-  const banner = document.querySelector(".profile-banner"), drawing = banner.querySelector(".i42-cover svg"), box = banner.getBoundingClientRect();
+  const banner = document.querySelector(".profile-banner"), drawing = banner.querySelector(".i42-cover > .i42-cover-art"), box = banner.getBoundingClientRect();
   const ids = [...drawing.querySelectorAll("[id]")].map(({ id }) => id);
   const html = drawing.outerHTML;
   return {

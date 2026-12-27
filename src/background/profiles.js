@@ -26,13 +26,32 @@ export async function share(on) {
   }
 }
 
+// La marque à côté du login : la personne vient d'en être informée, le serveur peut la montrer.
+export async function informed() {
+  const account = await accountOf();
+  if (!account?.token || !await allowed()) throw new Error("Signed out");
+  const { mark } = await ask("PUT", "/api/mark", { token: account.token });
+  await keep({ mark });
+}
+// La liste entière aussi, redemandée toutes les dix minutes au plus. Serveur absent ou plus ancien : on garde ce qu'on connaît.
+const MARKS_LIFE = 10 * 6e4;
+async function marked(login) {
+  const { marks } = await local.get({ marks: { list: [], at: 0 } });
+  if (Date.now() - marks.at < MARKS_LIFE) return marks.list.includes(login);
+  const list = await ask("GET", "/api/marks").catch(() => null);
+  if (!Array.isArray(list)) return marks.list.includes(login);
+  await local.set({ marks: { list, at: Date.now() } });
+  return list.includes(login);
+}
+
 // La liste des profils partagés est demandée en entier : le serveur ne sait pas quel profil est regardé, sauf s'il est partagé.
 // Elle est redemandée à chaque profil ouvert : un style changé se voit dès le rechargement de la page.
-// Réponse : null si la personne ne veut pas voir le style des autres, sinon { profile }, où profile vaut null pour quelqu'un
+// Réponse : null si la personne ne veut pas voir le style des autres, sinon { profile, mark }, où profile vaut null pour quelqu'un
 // qui ne partage rien.
 export async function profileOf(login) {
   const { seeOthers, on } = await sync.get({ seeOthers: true, on: true });
   if (!seeOthers || !on || !await allowed(["browsingActivity"])) return null; // le profil demandé dit quelle page est ouverte
+  const mark = marked(login);
   const { publicProfiles: kept } = await local.get({ publicProfiles: { list: {}, bodies: {} } });
   // Serveur absent : on garde ce qu'on connaît déjà.
   const list = await ask("GET", "/api/profiles").catch(() => kept.list);
@@ -48,5 +67,5 @@ export async function profileOf(login) {
   }
   const next = { list, bodies };
   if (text(next) !== text(kept)) await local.set({ publicProfiles: next });
-  return { profile: bodies[login] ?? null };
+  return { profile: bodies[login] ?? null, mark: await mark };
 }

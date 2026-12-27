@@ -6,6 +6,7 @@ import { sql } from "./database.js";
 import { downloads, people } from "./compteur.js";
 import { bodyOf, json, limit, page, Refusal } from "./http.js";
 import { LANGS, preferred } from "./langues/index.js";
+import { informed, markList } from "./marques.js";
 import { isUp, writable } from "./miroir.js";
 import { home } from "./pages/accueil.js";
 import { stylePage } from "./pages/style.js";
@@ -40,6 +41,7 @@ const ROUTES = {
   "GET /auth/callback": (request, { url }) => callback(request, url),
   "POST /api/claim": async (request) => json(await claim(request)),
   "GET /api/profiles": () => json(profileList(), { "cache-control": "public, max-age=60" }),
+  "GET /api/marks": () => json(markList(), { "cache-control": "public, max-age=60" }),
 };
 const SIGN_IN = new Set(["GET /auth/start", "GET /auth/callback", "POST /api/claim"]);
 // Celles-ci demandent d'être connecté.
@@ -47,6 +49,7 @@ const MINE = {
   "POST /api/sync": async (user, request) => sync(user, await bodyOf(request, 1e6)),
   "PUT /api/profile": async (user, request) => publish(user, await bodyOf(request, 1e5)),
   "DELETE /api/profile": unpublish,
+  "PUT /api/mark": informed,
   "POST /api/logout": signOut,
   "DELETE /api/account": eraseAccount,
   ...Object.fromEntries(PICTURES.flatMap((kind) => [

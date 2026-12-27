@@ -24,7 +24,7 @@
   // Entrée et Maj sont dessinées : leurs signes manquent dans beaucoup de polices.
   const key = (text) => el("kbd", "k-key", ICONS[text] ? [icon(text)] : text, { "aria-hidden": "true" });
 
-  let ui = null; // la fenêtre ouverte : { box, input, list, foot, data, rows, at, looks }
+  let ui = null; // la fenêtre ouverte : { box, input, list, foot, data, groups, rows, at, moved, looks }
 
   // ---------- Dessin ----------
   function face(item) {
@@ -39,15 +39,16 @@
   }
 
   // Un vrai lien quand il y a une adresse : le clic du milieu et le menu du navigateur marchent.
-  function row(item, n) {
+  let count = 0;
+  function row(item) {
     const label = el("span", "k-label", [el("span", "k-name", item.name)]);
     if (item.hint) label.append(el("span", "k-hint", item.hint));
     const side = el("span", `k-side ${item.tone ?? ""}`, item.side ?? "");
     if (Number.isFinite(item.mark)) side.append(el("b", "", String(item.mark)));
-    const node = el(item.url ? "a" : "div", "k-row", [face(item), label], { role: "option", id: `i42-palette-${n}`, "aria-selected": "false", tabindex: "-1" });
+    const node = el(item.url ? "a" : "div", "k-row", [face(item), label], { role: "option", id: `i42-palette-${++count}`, "aria-selected": "false", tabindex: "-1" });
     if (item.url) Object.assign(node, { href: item.url, draggable: false });
     if (item.second) node.append(el("span", "k-seat", item.second.label, { title: item.second.name }));
-    if (side.textContent) node.append(side);
+    if (side.textContent || item.kind === "person") node.append(side); // le nom d'une personne arrive après son login
     node.append(key("enter"));
     return node;
   }
@@ -57,22 +58,56 @@
     const looks = ui.looks;
     const groups = !ui.data ? [] : looks ? [["", text.trim() ? P.rank(looks.items, text) : looks.items]]
       : text.trim() ? P.results(ui.data, text) : P.start(ui.data);
-    ui.rows = [];
-    ui.list.replaceChildren(...groups.map(([title, items], g) => {
-      const head = title ? [el("div", "k-title", title, { id: `i42-palette-group-${g}`, role: "presentation" })] : [];
-      const group = el("div", "k-group", [...head, ...items.map((item) => {
-        const node = row(item, ui.rows.length);
-        ui.rows.push({ item, node });
-        return node;
-      })], { role: "group" });
-      if (title) group.setAttribute("aria-labelledby", `i42-palette-group-${g}`);
-      return group;
-    }));
+    ui.groups = groups.map(([title, items], g) => {
+      const head = title ? el("div", "k-title", title, { id: `i42-palette-group-${g}`, role: "presentation" }) : null;
+      const node = el("div", "k-group", null, { role: "group", ...(title ? { "aria-labelledby": `i42-palette-group-${g}` } : {}) });
+      return fill({ node, head, rows: [] }, items);
+    });
+    ui.rows = ui.groups.flatMap(({ rows }) => rows);
+    ui.list.replaceChildren(...ui.groups.map(({ node }) => node));
     if (looks && !ui.rows.length) ui.list.append(el("p", "k-none", "No style with this name."));
     ui.list.scrollTop = 0;
     ui.at = -1;
+    ui.moved = false;
     // Dans les styles, on part de celui qui est porté.
     select(looks && !text.trim() ? Math.max(0, ui.rows.findIndex(({ item }) => item.side === "Current")) : 0);
+  }
+
+  // Pose les lignes d'un groupe. Celles qui y sont déjà restent en place : un clic commencé dessus aboutit, leur photo ne clignote pas.
+  function fill(group, items) {
+    const { node, head } = group;
+    const before = group.rows;
+    group.rows = items.map((item) => {
+      const old = before.find((other) => other.item.id === item.id);
+      if (old && old.item.side !== item.side) old.node.querySelector(".k-side").textContent = item.side;
+      return { item, node: old?.node ?? row(item) };
+    });
+    for (const old of before) if (!group.rows.some((now) => now.node === old.node)) old.node.remove();
+    let next = node.firstChild;
+    for (const child of items.length && head ? [head, ...group.rows.map((now) => now.node)] : group.rows.map((now) => now.node)) {
+      if (child === next) next = next.nextSibling; else node.insertBefore(child, next);
+    }
+    if (!items.length) head?.remove();
+    return group;
+  }
+
+  // Des personnes sont arrivées pour le texte affiché. La ligne qu'on a choisie le reste, à la même hauteur de l'écran si la liste peut défiler.
+  function arrive() {
+    if (!ui?.data || ui.looks || !ui.input.value.trim()) return;
+    const held = ui.rows[ui.at];
+    const heightOf = () => held.node.getBoundingClientRect().top;
+    const was = ui.moved && held ? heightOf() : 0;
+    P.results(ui.data, ui.input.value).forEach(([, items], g) => fill(ui.groups[g], items));
+    ui.rows = ui.groups.flatMap(({ rows }) => rows);
+    const same = ui.rows.findIndex(({ node }) => node === held?.node);
+    const at = !ui.moved || !held ? 0 : same >= 0 ? same : Math.max(0, ui.rows.findIndex(({ item }) => item.id === held.item.id));
+    if (at === same) ui.at = at;
+    else { held?.node.setAttribute("aria-selected", "false"); ui.at = -1; select(at, false); }
+    if (ui.moved && same >= 0) ui.list.scrollTop += heightOf() - was;
+  }
+  function typed() {
+    draw();
+    P.people.search(ui.looks ? "" : ui.input.value, arrive);
   }
 
   function select(at, scroll = true) {
@@ -118,7 +153,7 @@
     ui.box.classList.add("looks");
     ui.input.value = "";
     ui.input.placeholder = "Pick a style";
-    draw();
+    typed();
     ui.input.focus();
   }
   // Un cran en arrière : des styles vers la recherche, puis fermer.
@@ -129,11 +164,11 @@
     ui.box.classList.remove("looks");
     ui.input.value = "";
     ui.input.placeholder = HINT;
-    draw();
+    typed();
     ui.input.focus();
   }
 
-  const HINT = "Page, project or login";
+  const HINT = "Page, project or person";
   function show() {
     if (!document.body) return;
     const before = document.activeElement;
@@ -145,10 +180,10 @@
     const foot = el("div", "k-foot");
     const esc = button("k-esc", [key("esc")], back, "Close");
     const box = el("dialog", "i42-palette", [el("div", "k-top", [icon("search"), input, esc]), list, foot], { "aria-label": "Quick search" });
-    ui = { box, input, list, foot, before, data: null, rows: [], at: -1, looks: null };
+    ui = { box, input, list, foot, before, data: null, groups: [], rows: [], at: -1, moved: false, looks: null };
 
-    input.addEventListener("input", draw);
-    list.addEventListener("pointermove", (e) => { const at = rowOf(e); if (at >= 0) select(at, false); });
+    input.addEventListener("input", typed);
+    list.addEventListener("pointermove", (e) => { const at = rowOf(e); if (at >= 0) { ui.moved = true; select(at, false); } });
     list.addEventListener("click", (e) => {
       const at = rowOf(e);
       if (at < 0) return;
@@ -179,6 +214,7 @@
     if (!ui) return;
     const { box, before, looks } = ui;
     ui = null; // d'abord : fermer la fenêtre rappelle cette fonction
+    P.people.search("");
     looks?.restore();
     box.close();
     box.remove();
@@ -202,7 +238,7 @@
       e.preventDefault();
       const count = ui.rows.length;
       ui.input.focus();
-      if (count) select((ui.at + move + count) % count);
+      if (count) { ui.moved = true; select((ui.at + move + count) % count); }
     } else if (e.key === "Enter" && e.target === ui.input) {
       e.preventDefault();
       const item = ui.rows[ui.at]?.item;

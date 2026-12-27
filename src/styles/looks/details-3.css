@@ -77,6 +77,7 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="vinyle"] {
   }
   & .i42-ring strong:not(.i42-skin, .i42-skin *) { font-size: min(var(--l-ring), 29px); } /* reste dans l'étiquette, même avec de grands titres */
   & .i42-ring.late:not(.i42-skin, .i42-skin *)::before { background: var(--i-bad); }
+  & .i42-ring.critical:not(.i42-skin, .i42-skin *)::before { background: var(--i-card); } /* le texte est rouge : illisible sur une étiquette de couleur */
   & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 2px !important; }
   & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 3px; background: color-mix(in oklab, var(--i-raise) 55%, var(--i-card)); }
   & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; }

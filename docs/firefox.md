@@ -1,6 +1,6 @@
 # Publier Intra Refresh pour Firefox
 
-> Envoyée à Mozilla le 24 décembre 2026 (version 2.7.1, en attente de vérification). Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
+> En ligne : [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/), en version 2.7.1 au 27 décembre 2026. Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
 
 Firefox n'installe durablement que les extensions signées par Mozilla. La signature est gratuite, mais il faut un compte Mozilla.
 
@@ -9,7 +9,7 @@ Firefox n'installe durablement que les extensions signées par Mozilla. La signa
 3. Envoie `intra-refresh-firefox.zip`, généré à chaque release ou avec `node scripts/release.mjs`.
 4. Renseigne la fiche avec les textes de [chrome-web-store.md](chrome-web-store.md), puis envoie.
 
-Une fois acceptée, remplace dans `server/src/pages/` les étapes `stepsFirefox` et le bouton par le lien de la fiche.
+Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues/liens.js`). Firefox met à jour l'extension depuis Mozilla : une version qui n'y est pas envoyée n'arrive à personne.
 
 ## Fiche à copier
 
@@ -53,11 +53,13 @@ Une fois acceptée, remplace dans `server/src/pages/` les étapes `stepsFirefox`
 
 > Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
 >
-> If you turn on "Voir le style des autres" (see other people's style), the add-on downloads the list of shared profiles from https://42intra.codeky.fr. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
+> If you turn on "Voir le style des autres" (see other people's style), the add-on downloads two lists from https://42intra.codeky.fr: the shared profiles, and the logins of the people who are signed in to the add-on. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
 > If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. This data is hosted by Supabase in Ireland (European Union), with a working copy on our own server. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
 > If you turn on sharing, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
+>
+> If you sign in, a small mark next to your login tells other users of the add-on that you use it too. The add-on says so before and after you sign in, and nothing is shown before that. Your login is then in a list that anyone can request from the server. Deleting your account ("Tout effacer") removes it.
 >
 > "Partager mon style" (share my style) makes a link. The style is written after the "#" of that link, a part browsers do not send to servers, so our server does not receive it. It never contains your login or anything you wrote in your cards. Opening such a link loads one page of 42intra.codeky.fr, like any web page.
 >

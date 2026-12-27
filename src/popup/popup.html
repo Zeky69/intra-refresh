@@ -23,6 +23,15 @@
 </head>
 <body>
   <label class="row top"><h1><img src="/icons/icon.svg" alt="" width="30" height="30">Intra Refresh</h1><input type="checkbox" id="on"></label>
+  <!-- L'invitation à se connecter, en grand ou sur une ligne : voir join.js. -->
+  <section class="join" id="join" hidden>
+    <strong id="join-title"></strong>
+    <ul id="join-points"></ul>
+    <p id="join-mark" data-t="markJoin"></p>
+    <button type="button" id="join-go" class="main" data-t="signin"></button>
+    <button type="button" id="join-later" class="link-btn" data-t="joinLater"></button>
+    <p id="join-status" role="status"></p>
+  </section>
   <section class="update" id="move-card" hidden>
     <div class="update-head">
       <strong data-t="moveTitle"></strong>
@@ -44,6 +53,14 @@
       <button type="button" id="update-notes-btn" class="secondary" data-t="notes"></button>
     </div>
     <p class="update-hint" data-t="hint"></p>
+  </section>
+  <!-- Informe avant que la marque se voie : voir mark.js. -->
+  <section class="update" id="mark-card" hidden>
+    <div class="update-head"><strong data-t="markTitle"></strong></div>
+    <p data-t="markText"></p>
+    <div class="update-actions">
+      <button type="button" id="mark-ok" class="primary" data-t="markOk"></button>
+    </div>
   </section>
   <button type="button" id="customize" class="main" data-t="customize"></button>
   <!-- Seulement quand une page de l'intra est ouverte : voir plain.js. -->
@@ -81,13 +98,17 @@
   </section>
   <section role="tabpanel" id="account" aria-labelledby="tab-account" hidden>
     <div id="out">
-      <p id="out-text" data-t="out"></p>
-      <button type="button" id="signin" data-t="signin"></button>
+      <div id="out-ask">
+        <p id="out-text" data-t="out"></p>
+        <p data-t="markJoin"></p>
+        <button type="button" id="signin" class="main" data-t="signin"></button>
+      </div>
     </div>
     <div id="in" hidden>
       <p class="who"><b id="who"></b><span id="when" role="status"></span></p>
       <label class="row"><i data-t="share"></i><input type="checkbox" id="share"></label>
       <p id="share-text" data-t="shareText"></p>
+      <p id="mark-text" data-t="markText" hidden></p>
     </div>
     <label class="row"><i data-t="others"></i><input type="checkbox" id="seeOthers"></label>
     <div class="part" id="give">

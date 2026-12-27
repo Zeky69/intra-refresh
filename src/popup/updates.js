@@ -3,6 +3,7 @@ import { FIREFOX } from "../background/consent.js";
 import { newer } from "../background/version.js";
 import { ask } from "./ask.js";
 import { $ } from "./dom.js";
+import { makeRoom } from "./join.js";
 import { T } from "./language.js";
 import { canMove } from "./move.js";
 
@@ -20,6 +21,7 @@ function drawUpdate(update) {
   $("move-card").hidden = !move;
   const show = !move && !MANAGED_UPDATE && Boolean(update?.version && newer(update.version, VERSION) && update.dismissed !== update.version);
   $("update").hidden = !show;
+  makeRoom(move || show);
   if (!show) return;
   $("update-title").textContent = T.update(update.version);
   const summary = (update.notes ?? "")
@@ -44,6 +46,7 @@ $("update-notes-btn").addEventListener("click", () => {
 $("update-dismiss").addEventListener("click", () => {
   if (!latestUpdate?.version) return;
   $("update").hidden = true;
+  makeRoom(false);
   ask({ i42: "dismissUpdate", version: latestUpdate.version }).catch(() => {});
 });
 

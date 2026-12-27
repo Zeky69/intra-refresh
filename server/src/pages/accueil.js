@@ -1,7 +1,7 @@
 // La page d'accueil du site : présentation, téléchargement, vie privée. Ses textes sont dans src/langues/.
 import { flow, graph, lip, mark, signature, tile } from "../../marque.js";
 import { LANGS, NAMES, textsOf } from "../langues/index.js";
-import { STORE } from "../langues/liens.js";
+import { MOZILLA, STORE } from "../langues/liens.js";
 import { older } from "../store.js";
 import { safe } from "./gabarit.js";
 
@@ -42,7 +42,7 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
   // Le Store est en retard sur GitHub : la page propose les deux versions. Sinon, seulement le Store.
   const late = older(store, version);
   const latest = (text) => safe(text.replace("{v}", version));
-  const ver = version && !late ? ` · v${safe(version)}` : "";
+  const ver = version && !late ? `<span class="ver"> · v${safe(version)}</span>` : "";
   const picks = LOOKS.map((id, i) => `<label>${radio("look", id, i === 0)}<span>${safe(t.looks[id === "origine" ? "" : id])}</span></label>`).join("");
   const seeds = SEEDS.map((color, i) => {
     const name = safe(t.seeds[i]);
@@ -54,7 +54,7 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
   const steps = stepsOf(t.steps, [get(STORE, t.cta)]);
   const stepsLatest = late && stepsOf(t.latest.steps, [get("/download", t.latest.download), address("chrome://extensions")]);
   const choice = (value, name, number, text, checked) => `<label>${radio("version", value, checked)}<span><b>${safe(name)}</b><strong>v${safe(number)}</strong><small>${safe(text)}</small></span></label>`;
-  const stepsFirefox = stepsOf(t.stepsFirefox, [get("/download/firefox", t.ctaFirefox), address("about:debugging#/runtime/this-firefox")]);
+  const stepsFirefox = stepsOf([...t.stepsFirefox, t.steps[2]], [get(MOZILLA, t.ctaFirefox)]);
   const more = t.more.map(([title, text], i) => point(["sync", "projects", "play", "update"][i], title, text)).join("");
   const privacy = t.privacy.map(([dt, dd]) => `<div><dt>${safe(dt)}</dt><dd>${safe(dd)}</dd></div>`).join("");
   const footerLinks = FOOTER.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
@@ -100,7 +100,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
       <h1>${safe(t.heroTitle)}</h1>
       <p class="lead">${safe(t.lead)}</p>
       <div class="gets">
-        <a class="get" href="${STORE}" data-firefox="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
+        <a class="get" href="${STORE}" data-firefox="${MOZILLA}" data-label="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
         ${late ? `<a class="get second" href="#install">${latest(t.latest.get)}</a>` : ""}
       </div>
       ${late ? `<p class="fine wait">${latest(t.latest.wait)}</p>` : ""}
@@ -192,7 +192,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
       </div>
       <div class="for-firefox">
         <ol class="steps">${stepsFirefox}</ol>
-        <p class="note">${safe(t.installNoteFirefox)}</p>
+        <p class="note">${safe(t.installNote)}</p>
       </div>
     </div>
     ${flow(1, "var(--n0)")}

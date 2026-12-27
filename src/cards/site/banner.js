@@ -2,23 +2,34 @@
 (() => {
   const I42 = globalThis.I42;
   const { $, h, bar, link, image, proxy, BOTH } = I42.kit;
-  const { readBanner } = I42.cardData;
+  const { pickTitle, readBanner } = I42.cardData;
   const STAT_KEYS = { Wallet: "wallet", "Evaluation points": "points", Cursus: "cursus", Grade: "grade" };
 
   // data-part : ce que le réglage « Show » peut masquer.
   const tag = (node, name) => { node.dataset.part = name; return node; };
 
   // Le choix du cursus est une copie : changer la copie change la liste du site.
+  // Elle perd la classe du site, dont le script donnerait à la copie la largeur d'un texte caché : 30 px, le nom serait coupé.
   function cursusSelect(item) {
     const copy = item.select.cloneNode(true);
     copy.removeAttribute("style");
+    copy.removeAttribute("class");
     copy.value = item.select.value;
+    copy.i42From = item.select;
     copy.setAttribute("aria-label", item.label);
     copy.addEventListener("change", () => {
       item.select.value = copy.value;
       item.select.dispatchEvent(new Event("change", { bubbles: true }));
     });
     return copy;
+  }
+  // Le login, ou un menu quand la personne a plusieurs titres à elle.
+  function titleNode(d) {
+    if (d.titles.length < 2 || !d.titles.includes(d.title)) return d.title || d.login;
+    const list = h("select", "", d.titles.map((title) => h("option", "", title, { value: title })), { "aria-label": "Login and title" });
+    list.value = d.title;
+    list.addEventListener("change", () => pickTitle(list.value));
+    return list;
   }
   function statNode(item) {
     const value = item.select ? cursusSelect(item) : h("strong", "", item.value);
@@ -52,9 +63,9 @@
 
   // Tous les morceaux de la bannière ; chaque style les range à sa façon.
   const parts = (d) => ({
-    photo: tag(image(d.photo, "", d.login), "photo"),
+    photo: tag(image(d.photo, "", d.photo === null ? "" : d.login), "photo"),
     name: h("h2", "v-name", d.name),
-    title: tag(h("p", "v-title", d.title || d.login), "title"),
+    title: tag(h("p", "v-title", [titleNode(d), ...(d.badge ? [I42.badge.build()] : [])]), "title"),
     coalition: d.coalition ? coalitionNode(d.coalition) : "",
     stats: h("div", "v-stats", d.stats.map(statNode)),
     place: placeNode(d),
@@ -92,7 +103,7 @@
   // lacks : ce que cette disposition ne montre jamais, donc rien à régler.
   const onPhoto = (o) => !o.photo;
   I42.CARDS.banner = {
-    name: "Profile card", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true,
+    name: "Profile card", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true, keep: true,
     find: () => $(".container-item.profile-item"),
     mount: (root) => $(".profile-banner", root),
     read: readBanner,

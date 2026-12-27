@@ -1,7 +1,7 @@
 // Carte de profil dans « Customize » : la disposition d'abord, la photo réglable partout où elle se voit.
 import assert from "node:assert/strict";
 import { MOI } from "../fixtures/monde.mjs";
-import { PROFIL, jusqua, navigateur } from "./lib/index.mjs";
+import { ETROIT, LARGE, PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 import "../../src/shared/looks.js";
 
 const { essai } = navigateur();
@@ -123,5 +123,117 @@ for (const s of ["classic", "cover", "center", "poster", "slim"]) {
     const ouverte = page.waitForRequest((demande) => demande.isNavigationRequest() && demande.url().endsWith("/blocs/66/coalitions/335"));
     await carte.locator(coalition).first().click({ noWaitAfter: true });
     await ouverte;
+  });
+}
+
+// La photo arrive après le premier dessin, à n'importe quel moment : la carte ne se refait pas sous le doigt.
+for (const s of ["cover", "center", "poster", "slim"]) {
+  essai(`${s} : la photo arrive pendant un clic, le clic aboutit et le clavier garde sa place`, { sync: { "board-home": avec(s).sync["board-profile"] } }, async ({ ouvrir }) => {
+    let arriver;
+    const attente = new Promise((suite) => { arriver = suite; });
+    const page = await ouvrir();
+    await page.route(/ams=true/, async (route) => { await attente; await route.fulfill({ json: { login: MOI.login, image: { versions: { medium: "https://cdn.intra.42.fr/faux/photo.svg" } } } }); });
+    await page.goto(PROFIL);
+    const lien = page.locator("a.v-coalition");
+    await lien.focus();
+    await lien.locator("b").hover();
+    await page.mouse.down();
+    arriver();
+    await jusqua(() => page.evaluate(() => localStorage.getItem("intra-refresh-photo")?.includes("photo.svg")), "la photo est connue");
+    if (s !== "cover") await page.locator(".v-photo img").waitFor({ state: "attached" }); // cette disposition n'a pas de photo
+    await page.evaluate(() => new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(suite))));
+    assert.ok(await lien.evaluate((n) => n === document.activeElement), "le lien a toujours le clavier");
+    const ouverte = page.waitForRequest((demande) => demande.isNavigationRequest() && demande.url().endsWith("/blocs/66/coalitions/335"));
+    await page.mouse.up();
+    await ouverte;
+  });
+}
+
+// Le site donne à son menu la largeur d'un texte témoin placé à côté, plus 30 px. Dans nos dispositions ce texte est caché : il mesure 0.
+const mesurer = (page) => page.evaluate(() => {
+  const menus = [...document.querySelectorAll(".cursus-user-select")];
+  const temoin = document.createElement("span");
+  temoin.textContent = "42cursus";
+  menus.find((n) => !n.closest(".i42-view")).after(temoin);
+  const { width } = temoin.getBoundingClientRect();
+  temoin.remove();
+  for (const menu of menus) menu.style.width = `${width + 30}px`;
+});
+// Place que prend le menu à l'écran, et celle qu'il lui faut pour montrer son texte en entier.
+const placeDuMenu = (page, lequel) => page.evaluate((selecteur) => {
+  const menu = [...document.querySelectorAll(`[data-i42-card="banner"] ${selecteur}`)].find((n) => n.getBoundingClientRect().width);
+  const libre = menu.cloneNode(true);
+  libre.style.cssText = "width: max-content !important; min-width: 0 !important; max-width: none !important; position: absolute;";
+  menu.after(libre);
+  const [a, b] = [menu, libre].map((n) => n.getBoundingClientRect().width);
+  libre.remove();
+  return { place: Math.round(a), besoin: Math.round(b) };
+}, lequel);
+
+for (const [nom, adresse, reglage] of [["le profil", MIEN, "board-profile"], ["l'accueil", PROFIL, "board-home"]]) {
+  essai(`le cursus se lit en entier dans chaque disposition, sur ${nom}`, async ({ ouvrir, stockage }) => {
+    const page = await ouvrir(adresse);
+    for (const taille of [LARGE, { width: 1024, height: 800 }, ETROIT]) {
+      await page.setViewportSize(taille);
+      for (const s of [...Object.keys(HAUTEURS), "classic"]) { // « classic » en dernier : le menu du site garde la largeur reçue pendant qu'il était caché
+        await stockage.regler("sync", { [reglage]: avec(s).sync["board-profile"].map((c) => ({ ...c, h: HAUTEURS[s] ?? 27 })) });
+        await (s === "classic" ? page.locator(".i42-view.w-banner").waitFor({ state: "detached" }) : page.locator(`.i42-view.s-${s}`).waitFor());
+        if (s !== "classic") await mesurer(page);
+        const { place, besoin } = await placeDuMenu(page, ":is(.v-stat, .user-inline-stat) select");
+        assert.ok(place >= besoin, `${s}, ${taille.width} px : ${place} px pour un texte de ${besoin} px`);
+      }
+    }
+  });
+}
+
+for (const s of Object.keys(HAUTEURS)) {
+  essai(`${s} : on choisit comment son login s'écrit, comme sur l'intra`, { sync: { "board-home": avec(s).sync["board-profile"] }, intra: { titres: [`Sorcerer ${MOI.login}`, MOI.login] } }, async ({ ouvrir }) => {
+    const page = await ouvrir(PROFIL);
+    const menu = page.getByRole("combobox", { name: "Login and title" });
+    await menu.waitFor();
+    assert.equal(await menu.inputValue(), `Sorcerer ${MOI.login}`);
+    assert.deepEqual(await menu.locator("option").allTextContents(), [`Sorcerer ${MOI.login}`, MOI.login]);
+    await menu.selectOption(MOI.login);
+    await jusqua(() => page.evaluate(() => document.documentElement.dataset.titre === "/titles_users/1"), "le site reçoit le choix");
+    assert.equal(await menu.inputValue(), MOI.login);
+    await menu.selectOption(`Sorcerer ${MOI.login}`);
+    await jusqua(() => page.evaluate(() => document.documentElement.dataset.titre === "/titles_users/0"), "et le choix suivant aussi");
+  });
+}
+
+essai("sans titre gagné, ou chez quelqu'un d'autre, le login reste un simple texte", { sync: { "board-home": avec("cover").sync["board-profile"] } }, async ({ ouvrir }) => {
+  const page = await ouvrir(PROFIL);
+  await page.locator(".i42-view.s-cover .v-title").waitFor();
+  assert.equal(await page.locator(".v-title select").count(), 0);
+  assert.match(await page.locator(".v-title").innerText(), new RegExp(MOI.login));
+});
+
+// Improved Intra 42, souvent installée à côté, habille tous les menus sauf celui du site.
+const AUTRE_THEME = "select:not(.cursus-user-select) { background-color: #123 !important; color: #f0f !important; border-color: #f0f !important; } select { border-radius: 3px !important; }";
+for (const s of Object.keys(HAUTEURS)) {
+  essai(`${s} : les menus s'écrivent comme le texte voisin, sans fond, même avec le thème d'une autre extension`, { sync: { "board-home": avec(s).sync["board-profile"] }, intra: { titres: [`Sorcerer ${MOI.login}`, MOI.login] } }, async ({ ouvrir }) => {
+    const page = await ouvrir(PROFIL);
+    await page.addStyleTag({ content: AUTRE_THEME });
+    const vus = await page.locator(`.i42-view.s-${s}`).evaluate((vue) => {
+      const ecriture = (n) => { const c = getComputedStyle(n); return [c.color, c.fontFamily, c.fontSize, c.fontWeight, c.letterSpacing].join(" | "); };
+      const nu = (n) => { const c = getComputedStyle(n); return `${c.backgroundColor} ${c.backgroundImage} ${c.borderTopWidth} ${c.boxShadow}`; };
+      const [cursus, titre] = [".v-stat select", ".v-title select"].map((q) => vue.querySelector(q));
+      return { cursus: ecriture(cursus), chiffre: ecriture(vue.querySelector(".v-stat strong")), titre: ecriture(titre), ligne: ecriture(vue.querySelector(".v-title")), fonds: [nu(cursus), nu(titre)],
+        hauteurs: [cursus, vue.querySelector(".v-stat strong")].map((n) => n.closest(".v-stat").getBoundingClientRect().height) };
+    });
+    assert.equal(vus.cursus, vus.chiffre);
+    assert.equal(vus.titre, vus.ligne);
+    assert.equal(vus.hauteurs[0], vus.hauteurs[1], "sur la même ligne");
+    for (const taille of [ETROIT, LARGE]) {
+      await page.setViewportSize(taille);
+      const { place, besoin } = await placeDuMenu(page, ".v-title select");
+      assert.ok(place >= besoin, `titre, ${taille.width} px : ${place} px pour un texte de ${besoin} px`);
+    }
+    assert.deepEqual(vus.fonds, Array(2).fill("rgba(0, 0, 0, 0) none 0px none"));
+    if (process.env.I42_PHOTOS) for (const [nom, taille] of [["large", LARGE], ["etroit", ETROIT]]) {
+      await page.setViewportSize(taille);
+      await page.waitForTimeout(300);
+      await page.locator('[data-i42-card="banner"]').screenshot({ path: `${process.env.I42_PHOTOS}/${s}-${nom}.png` });
+    }
   });
 }

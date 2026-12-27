@@ -87,10 +87,46 @@
     def.tick?.(view, optionsOf(item), item.id);
     return view;
   }
+
+  // ---------- Redessiner sans jeter ----------
+  // La photo ou « depuis 1 h 24 » arrivent après le premier dessin. Refaire toute la carte à ce moment-là perdait le clic en cours et la place du clavier :
+  // avec « keep », seuls les morceaux qui changent sont remplacés, et un lien garde son élément même si son contenu change.
+  const kept = new WeakMap(); // vue dans la page -> { model, live } ; model : le dessin sans les effets ajoutés ensuite ; live : morceau du modèle -> élément de la page
+  function pair(model, node, live) {
+    live.set(model, node);
+    model.childNodes.forEach((child, i) => pair(child, node.childNodes[i], live));
+  }
+  function remember(view) {
+    const model = view.cloneNode(true), live = new Map();
+    pair(model, view, live);
+    kept.set(view, { model, live });
+  }
+  function renew(was, model, fresh, before, live) {
+    const here = before.get(was);
+    const alike = was.nodeType === model.nodeType && (was.nodeType === Node.TEXT_NODE || was.cloneNode(false).isEqualNode(model.cloneNode(false)));
+    if (!alike || here.i42From !== fresh.i42From) { pair(model, fresh, live); here.replaceWith(fresh); return; }
+    live.set(model, here);
+    if (was.nodeType === Node.TEXT_NODE) { if (was.data !== model.data) here.data = model.data; return; }
+    const [olds, models, news] = [was, model, fresh].map((node) => [...node.childNodes]);
+    if (olds.length === models.length) models.forEach((child, i) => renew(olds[i], child, news[i], before, live));
+    else { models.forEach((child, i) => pair(child, news[i], live)); here.replaceChildren(...news); }
+    if (here.localName === "select") here.value = fresh.value;
+  }
+  // Rend « false » si la vue en place ne peut pas être gardée : elle est alors remplacée en entier.
+  function update(old, view) {
+    const last = kept.get(old);
+    if (!last || last.model.className !== view.className || [...last.live.values()].some((node) => !old.contains(node))) return false;
+    const model = view.cloneNode(true), live = new Map();
+    renew(last.model, model, view, last.live, live);
+    kept.set(old, { model, live });
+    return true;
+  }
+
   function read(def, node, item) {
     try { return isWidget(item.id) ? def.read(optionsOf(item), item.id) : def.read(node); } catch { return null; }
   }
 
+  // Rend « true » quand la bannière vient d'être redessinée.
   function paint(node, item) {
     const def = defOf(item.id);
     const type = typeOf(item.id);
@@ -119,10 +155,14 @@
     try { view = buildView(def, type, style, data, item); } catch (error) { console.debug("Intra Refresh", type, style, error); return; }
     const scroll = old?.scrollTop ?? 0;
     setData(mount, "i42View", def.own ? "own" : "on");
-    if (old) old.replaceWith(view);
-    else mount.append(view);
-    view.scrollTop = scroll;
+    if (!old || !def.keep || !update(old, view)) {
+      if (def.keep) remember(view);
+      if (old) old.replaceWith(view);
+      else mount.append(view);
+      view.scrollTop = scroll;
+    }
     drawn.set(mount, key);
+    return type === "banner";
   }
 
   // Rangées nécessaires pour que rien ne défile dans la carte.

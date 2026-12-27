@@ -20,6 +20,10 @@ html:where(:scope).i42.i42.i42 {
   & .profile-banner .profile-name { color: var(--i-ink) !important; letter-spacing: 0; }
   & .profile-banner .profile-name .name { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; white-space: nowrap; }
   & #coalition-score, & #coalition-rank { font-size: 14px; font-variant-numeric: tabular-nums; }
+  /* La marque d'Intra Refresh, après le login (profile/badge.js). */
+  & .i42-uses { display: inline-block; margin-left: .5em; color: var(--i-soft); line-height: 1; vertical-align: -.15em; opacity: .6; transition: opacity .15s; }
+  & .i42-uses:hover { opacity: 1; }
+  & .i42-uses svg { display: block; width: min(1em, 15px); height: min(1em, 15px); }
   & #title-selector .btn { background: transparent !important; border: 0 !important; color: var(--i-soft) !important; font-size: 14px; }
   & #title-selector .btn:hover { color: var(--i-ink) !important; }
   & .button-actions { background: none !important; }
@@ -30,7 +34,8 @@ html:where(:scope).i42.i42.i42 {
   }
   & .user-inline-stat, & .cursus-user-select { font-family: var(--i-font); color: var(--i-ink) !important; }
   & .user-inline-stat > span:last-child { font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--i-ink) !important; }
-  & .cursus-user-select { font-size: 15px; font-weight: 600; }
+  /* Au moins la largeur du texte : le site la mesure parfois pendant que la bannière est cachée, et n'en laisse que 30 px. */
+  & .cursus-user-select { min-width: max-content; font-size: 15px; font-weight: 600; }
   & .cursus-user-select option { background: #191a1c !important; color: #eeeeef !important; }
   & .end-goal { font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -.01em; }
   /* Le milestone et l'ETA sont déjà dans la frise : on ne les garde dans la bannière que si elle est absente. */

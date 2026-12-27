@@ -1,4 +1,4 @@
-// Recherche rapide : ce qu'on peut ouvrir. Tout vient du navigateur (réglages, amis, projets déjà vus) : aucune demande au site.
+// Recherche rapide : ce qu'on peut ouvrir. Tout vient du navigateur (réglages, amis, projets déjà vus), sauf les personnes (people.js).
 (() => {
   const { palette: P } = I42;
   const PROFILE = "https://profile.intra.42.fr";
@@ -129,18 +129,28 @@
     const rest = (list) => list.filter((item) => !shown.has(item.id));
     return [["Recent", recent], ["Pages", rest(data.pages)], ["Actions", rest(data.actions).map((item) => ({ ...item, side: "" }))]].filter(([, list]) => list.length);
   }
-  // Avec un texte : les noms trouvés, puis le profil de ce login et la recherche du site.
+  // Une personne proposée par le site. Un ami garde sa ligne d'ami, et toi, ta page.
+  function person(data, { login, photo, name }) {
+    if (login === data.me) return data.pages.find(({ id }) => id === "page:me");
+    return data.items.find(({ id }) => id === `user:${login}`)
+      ?? { id: `user:${login}`, kind: "person", name: login, url: userUrl(login), icon: "user", photo: isWeb(photo) ? photo : "", side: name };
+  }
+  // Avec un texte : les noms trouvés, les personnes, ce qui ressemble de loin, puis le profil de ce login et la recherche du site.
+  // Toujours les mêmes groupes, même vides. Les personnes arrivent après les autres : la première ligne, choisie d'office, reste au-dessus d'elles.
   function results(data, text) {
     const typed = text.trim();
     const login = typed.toLowerCase();
     const found = P.rank([...data.items, ...data.actions], typed, data.recent.map((item) => item.id)).slice(0, 40);
-    const known = login === data.me || found.some((item) => item.id === `user:${login}`);
+    const far = found.findIndex((item) => !P.sure(item, typed));
+    const top = far < 0 ? found.length : Math.max(1, far);
+    const people = P.people.list(typed).map((one) => person(data, one)).filter((item) => !found.some(({ id }) => id === item.id));
+    const known = login === data.me || [...found, ...people].some((item) => item.id === `user:${login}`);
     const more = [
       ...(P.isLogin(login) && !known ? [{ id: `user:${login}`, kind: "profile", name: `Open ${login}'s profile`, url: userUrl(login), icon: "user" }] : []),
       { id: "search", kind: "search", name: `Search “${typed}” on the intra`, url: `${PROFILE}/searches/search?query=${encodeURIComponent(typed)}`, icon: "search" },
       ...(data.full ? [] : [{ id: "page:projects", kind: "page", name: "Open the project list once to search every project", url: `${PROJECTS}/#projects`, icon: "list" }]),
     ];
-    return [["", found], ["", more]].filter(([, list]) => list.length);
+    return [["", found.slice(0, top)], ["People", people], ["", found.slice(top)], ["", more]];
   }
 
   Object.assign(P, { load, remember, start, results, more: [] });

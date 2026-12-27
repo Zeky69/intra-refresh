@@ -45,3 +45,14 @@ essai("chez quelqu'un qui partage : son style, ses effets, son curseur et le sty
   assert.match(await page.evaluate(() => getComputedStyle(document.body).cursor), /data:image\/svg/);
   assert.deepEqual(await page.locator('[data-i42-card="skills"]').evaluate(({ dataset: d }) => [d.i42Look, d.i42Edge, d.i42Bar]), ["dessin", "glow", "vu"]);
 });
+
+essai("la marque à côté du login : de l'encart de la fenêtre jusqu'au profil vu par les autres, avec le vrai serveur", async ({ ouvrir, popup, serveur, stockage }) => {
+  const { b, autre } = await lancer(serveur, stockage, {});
+  assert.equal((await autre.ask("PUT", "/api/mark")).status, 200);
+  const page = await ouvrir(SIEN);
+  await page.locator(".i42-uses").waitFor();
+  const fenetre = await ouvrir(popup);
+  await fenetre.locator("#mark-ok").click(); // le serveur a dit, à la synchronisation, que la personne n'est pas encore informée
+  await jusqua(async () => (await b.call("GET", "/api/marks")).body.includes(MOI.login), "elle est dans la liste");
+  await (await ouvrir(MIEN)).locator(".i42-uses").waitFor();
+});

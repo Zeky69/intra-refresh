@@ -9,7 +9,7 @@
   const INITIALS = 2;
   const INSIDE = 1.5;
   const LOOSE = 1;
-  const KINDS = ["page", "shortcut", "action", "friend", "project"];
+  const KINDS = ["page", "shortcut", "action", "friend", "person", "project"];
 
   // « ft_printf » → ft, printf ; « NetPractice » → net, practice. Sans accents, majuscules ni ponctuation.
   function fold(text) {
@@ -66,14 +66,19 @@
     if (!folded.has(item)) folded.set(item, { name: fold(item.name), words: (item.words ?? []).map(fold) });
     return folded.get(item);
   }
+  function pointsOf(item, typed) {
+    const { name, words } = namesOf(item);
+    const nick = Math.max(0, ...words.map((word) => score(typed, word)));
+    return Math.max(score(typed, name), nick >= WORD ? nick - 0.5 : 0);
+  }
+  // Le texte commence un mot du nom ou d'un surnom : ce n'est pas une ressemblance.
+  const sure = (item, text) => pointsOf(item, fold(text)) >= WORD - 0.5;
   function rank(items, text, recent = []) {
     const typed = fold(text);
     const age = (id) => { const at = recent.indexOf(id); return at < 0 ? recent.length : at; };
     return items.flatMap((item) => {
-      const { name, words } = namesOf(item);
-      const nick = Math.max(0, ...words.map((word) => score(typed, word)));
-      const points = Math.max(score(typed, name), nick >= WORD ? nick - 0.5 : 0);
-      return points ? [{ item, points, age: age(item.id), size: name.joined.length }] : [];
+      const points = pointsOf(item, typed);
+      return points ? [{ item, points, age: age(item.id), size: namesOf(item).name.joined.length }] : [];
     }).sort((a, b) => b.points - a.points
       || Number(Boolean(b.item.running)) - Number(Boolean(a.item.running))
       || a.age - b.age
@@ -84,5 +89,5 @@
 
   const isLogin = (text) => /^[a-z][a-z0-9_-]+$/.test(text);
 
-  I42.palette = { fold, score: (text, name) => score(fold(text), fold(name)), rank, isLogin };
+  I42.palette = { fold, score: (text, name) => score(fold(text), fold(name)), rank, sure, isLogin };
 })();

@@ -1,6 +1,7 @@
 // Synchronisation des réglages entre les navigateurs d'une même personne.
 import { sql, together } from "./database.js";
 import { Refusal } from "./http.js";
+import { isInformed } from "./marques.js";
 import { saved } from "./miroir.js";
 import { picturesOf } from "./pictures.js";
 import { isFresh, placeOf, PUT, takeCopy } from "./retour.js";
@@ -28,7 +29,7 @@ export async function sync(user, { since: seen, changes, copy = {} }) {
     const { rev: before, since, floor, before: old, again } = placeOf(sql, user.id, seen);
     // Un navigateur d'avant la restauration ne reçoit pas les copies de plus anciens que lui.
     const others = sql(`SELECT s.key, s.value, s.rev, r.known FROM saved s
-      LEFT JOIN returned r ON r.user = s.user AND r.key = s.key WHERE s.user = ?`).all(user.id)
+      LEFT JOIN returned r ON r.user = s.user AND r.key = s.key WHERE s.user = ? AND s.key <> 'mark'`).all(user.id)
       .filter((item) => (old ? item.known ?? item.rev : item.rev) > since && !Object.hasOwn(changes, item.key));
     const next = before + 1;
     let moved = false;
@@ -49,6 +50,7 @@ export async function sync(user, { since: seen, changes, copy = {} }) {
       values: Object.fromEntries(others.map(({ key, value }) => [key, JSON.parse(value)])),
       pictures: picturesOf(user), // l'extension envoie celles qui manquent, et prend celles qu'elle n'a pas
       public: Boolean(sql("SELECT 1 FROM profiles WHERE user = ?").get(user.id)),
+      mark: isInformed(user), // sinon l'extension informe la personne
       ...(again && !Object.keys(copy).length ? { again: true } : {}),
     };
   });

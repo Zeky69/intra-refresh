@@ -1,7 +1,7 @@
 // Recherche rapide, objectif de logtime, style à partager, sauvegarde dans un fichier, signalement.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { PROFIL, jusqua, navigateur, texte } from "./lib/index.mjs";
+import { PROFIL, adresseDemandee, jusqua, navigateur, texte } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const RACCOURCI = process.platform === "darwin" ? "Meta+k" : "Control+k";
@@ -128,8 +128,7 @@ essai("signaler un problème : montré avant, prérempli sur GitHub, sans aucun 
   await jusqua(async () => /Chrom/.test(await texte(page.locator("#report-sent"))), "le contenu est montré");
   assert.doesNotMatch(await texte(page.locator("#report-sent")), /ocomete/);
   const [onglet] = await Promise.all([contexte.waitForEvent("page"), page.locator("#report-go").click()]);
-  await onglet.waitForURL(/github\.com/);
-  const adresse = decodeURIComponent(onglet.url());
+  const adresse = decodeURIComponent(await adresseDemandee(onglet, /github\.com/, "la page de GitHub est demandée"));
   assert.match(adresse, /^https:\/\/github\.com\/Zeky69\/intra-refresh\/issues\/new\?/);
   assert.doesNotMatch(adresse, /ocomete/);
 });

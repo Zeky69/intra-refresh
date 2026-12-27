@@ -24,7 +24,7 @@ Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur
 - **`declarativeNetRequestWithHostAccess`** :
   > Adjusts headers required for reading project details on `https://projects.intra.42.fr/*`.
 - **Host permissions (`https://projects.intra.42.fr/*`, `https://42intra.codeky.fr/*`)** :
-  > Reads project information on the 42 Intra and communicates with the optional 42beauty sync/public-profile server when the user chooses to sign in or view public styles. On `https://42intra.codeky.fr/style`, a content script reads a shared style from the address fragment (never sent to the server) and applies it only after the user clicks.
+  > Reads project information on the 42 Intra and communicates with the optional 42beauty sync/public-profile server when the user chooses to sign in or view public styles. A mark next to the login tells other users of the extension that a signed-in person uses it too; the user is told before it appears. On `https://42intra.codeky.fr/style`, a content script reads a shared style from the address fragment (never sent to the server) and applies it only after the user clicks.
 - **Remote code** : **Non** *(tous les scripts sont inclus dans le paquet)*.
 
 4. Clique sur **Soumettre pour examen**. Note ton **ID d'élément** (`CWS_ITEM_ID`, les 32 lettres dans l'URL du dashboard) et ton **Publisher ID** (`CWS_PUBLISHER_ID`, dans *Compte* sur le dashboard).
@@ -91,7 +91,8 @@ Sign in with 42 to find your page in all your browsers and, if you like, show yo
 PRIVACY
 • No ads, no third-party tracking
 • Your password and 42 access token are never stored
-• Sharing is off until you turn it on. Notes, tasks and friends are never shared
+• Your style is shared only if you turn it on. Notes, tasks and friends are never shared
+• Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
 • "Erase everything" deletes your account and its data from the server
 
 Free and open source: https://github.com/Zeky69/intra-refresh

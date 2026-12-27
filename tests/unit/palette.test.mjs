@@ -63,3 +63,10 @@ test("ce qui peut être un login", () => {
   for (const text of ["jdupont", "ab", "a-b_9"]) assert.ok(isLogin(text), text);
   for (const text of ["a", "9abc", "j dupont", "Jdupont", "a.b", "a/b", "../x", ""]) assert.ok(!isLogin(text), text);
 });
+
+test("un début de mot est sûr, une ressemblance ne l'est pas", () => {
+  const sure = (name, text) => globalThis.I42.palette.sure(project(name), text);
+  for (const text of ["get", "next", "get_next_line"]) assert.ok(sure("get_next_line", text), text);
+  for (const text of ["gnl", "gtnxt", "extl"]) assert.ok(!sure("get_next_line", text), text);
+  assert.ok(globalThis.I42.palette.sure(page("Clusters", ["map"]), "map"));
+});

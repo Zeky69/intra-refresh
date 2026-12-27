@@ -24,12 +24,20 @@ html:where(:scope).i42.i42.i42 {
     color: var(--i-ink) !important;
   }
   & .i42-ring span { position: relative; margin-top: 4px; font-size: 13px; line-height: 1.2; color: var(--i-soft) !important; }
+  /* Dernier pace : le nombre et « days left » en rouge, comme la date du site. Aussi pour les autres vues de la carte ; passe devant les couleurs de chaque style. */
+  & :is(.i42-ring, .v-ring).critical :is(strong, span):not(#i42), & :is(.v-big.critical, .v-critical):not(#i42) { color: var(--i-alert, #ff2b2b) !important; }
+  /* Rouge vif, plus profond sur fond clair. Certains styles ont un fond à part : cadran jaune, blocs de couleur, écran noir, violet ou bordeaux. */
+  & .i42-skin { --i-alert: #ff2b2b; }
+  &.i42-light, & .i42-skin.i42-light { --i-alert: #e60017; }
+  &[data-i42-look="bd"], & .i42-skin[data-i42-look="bd"], &[data-i42-look="blocs"], & .i42-skin[data-i42-look="blocs"] { --i-alert: #d00014; }
+  &[data-i42-look="appareil"], & .i42-skin[data-i42-look="appareil"] { --i-alert: #ff2b2b; }
+  &[data-i42-look="crepuscule"], & .i42-skin[data-i42-look="crepuscule"], &[data-i42-look="velours"], & .i42-skin[data-i42-look="velours"] { &:not(.i42-light) { --i-alert: #ff5a50; } }
   & .i42-track-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 40px; }
   & .i42-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; }
   & .i42-facts span { display: block; font-size: 13px; color: var(--i-soft) !important; }
   & .i42-facts strong { color: var(--i-ink) !important; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  & .i42-scroll { overflow-x: auto; }
-  & .i42-chart { min-width: 560px; padding-top: 20px; }
+  & .i42-scroll { container: frise / inline-size; }
+  & .i42-chart { padding-top: 20px; }
   & .i42-steps { display: flex; }
   & .i42-step { flex: none; padding-right: 4px; container-type: inline-size; }
   & .i42-step:last-child { padding-right: 0; }
@@ -45,6 +53,9 @@ html:where(:scope).i42.i42.i42 {
   }
   @container (max-width: 16px) { & .i42-step > b { visibility: hidden; } }
   & .i42-months { display: flex; margin-top: 8px; }
+  /* Peu de place : un mois sur deux, puis un sur trois. */
+  @container frise (max-width: 520px) { & .i42-months span:nth-child(even) { visibility: hidden; } }
+  @container frise (max-width: 300px) { & .i42-months span:not(:nth-child(4n + 1)) { visibility: hidden; } }
   & .i42-months span { flex: 0 1 0; min-width: 0; font-size: 12px; line-height: 16px; color: var(--i-soft) !important; white-space: nowrap; }
 }
 }

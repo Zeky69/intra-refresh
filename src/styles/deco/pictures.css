@@ -2,6 +2,9 @@
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42 {
   & .i42-pictured { background-size: cover; background-position: center; }
+  /* L'image choisie arrive : celle du site ne se montre pas entre-temps. */
+  & .i42-picture-wait { background-image: none !important; }
+  & img.i42-picture-wait { visibility: hidden; }
   /* La bannière d'Improved Intra 42 est posée par-dessus : celle choisie ici passe devant. */
   & .profile-banner.i42-pictured > .improved-intra-banner { display: none !important; }
 

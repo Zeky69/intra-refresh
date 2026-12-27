@@ -35,9 +35,9 @@ html:where(:scope).i42.i42.i42 {
   & .i42-board [data-i42-bg="tint"] .i42-month > div:first-child { background: color-mix(in oklab, var(--i-accent) 13%, var(--i-card)); }
   & .i42-board :is([data-i42-bg="line"], [data-i42-bg="none"]) .i42-month > div:first-child { background: var(--i-bg); }
   & .i42-board .i42-friends > ul { flex: 1 1 0; min-height: 0; max-height: none; }
-  & .i42-board .i42-track { width: auto; overflow: hidden auto; align-content: safe center; grid-auto-rows: max-content; }
+  & .i42-board .i42-track { width: auto; overflow: hidden; align-content: safe center; grid-auto-rows: max-content; }
   & .i42-track[data-i42-view] { display: flex; flex-direction: column; padding: var(--i-pad) 24px; overflow: hidden; }
   & .i42-board [data-i42-wait] > * { visibility: hidden; }
-  & .i42-board :is(.overflowable-item, .i42-skills, .i42-track, .i42-view, .i42-logtime) { scrollbar-width: thin; scrollbar-color: var(--i-line) transparent; }
+  & .i42-board :is(.overflowable-item, .i42-skills, .i42-view, .i42-logtime) { scrollbar-width: thin; scrollbar-color: var(--i-line) transparent; }
 }
 }

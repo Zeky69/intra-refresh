@@ -5,10 +5,10 @@ import { META, PROFIL, PROJETS, aspect, jusqua, navigateur, sansExtension } from
 
 const { essai } = navigateur();
 const PAGES = {
-  home: PROFIL, profile: `${PROFIL}/users/mlunaire`, slots: `${PROFIL}/slots`, clusters: `${META}/clusters`, graph: `${PROJETS}/projects/graph`,
+  home: PROFIL, profile: `${PROFIL}/users/mlunaire`, slots: `${PROFIL}/slots`, coalitions: `${PROFIL}/blocs/66/coalitions`, clusters: `${META}/clusters`, graph: `${PROJETS}/projects/graph`,
   project: `${PROJETS}/projects/libft`, shop: "https://shop.intra.42.fr/", elearning: "https://elearning.intra.42.fr/", intra: `${PROJETS}/scale_teams/1/feedbacks/new`,
 };
-const TOUTES = Object.fromEntries([...Object.keys(PAGES), "projects"].map((page) => [page, true]));
+const TOUTES = Object.fromEntries([...Object.keys(PAGES), "projects", "list"].map((page) => [page, true]));
 const EFFETS = { look: "neon", fx: { bg: "courants", frame: "flammes", name: "neon", cover: "synthwave" } };
 
 essai("page d'origine : la même que sans l'extension, partout", { sync: { ...EFFETS, plain: TOUTES }, timeout: 90000 }, async ({ ouvrir }) => {
@@ -37,6 +37,28 @@ essai("une page d'origine ne change rien aux autres, et l'interrupteur général
   await clusters.locator(".i42-map").waitFor({ state: "hidden" });
   await accueil.locator("html:not(.i42)").waitFor({ state: "attached" });
   assert.notEqual((await stockage.lire("sync")).on, false);
+});
+
+essai("My Projects d'origine : la liste des projets et le Holy Graph gardent notre version", { sync: { plain: { projects: true } } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(`${PROJETS}/`);
+  await page.waitForTimeout(400);
+  assert.equal(await page.locator("html.i42").count(), 0, "My Projects est celle du site");
+  // Sans recharger : la liste est une autre page, à la même adresse.
+  await page.evaluate(() => { location.hash = "projects"; });
+  await page.locator("html.i42 .i42-projects").waitFor();
+  assert.match(page.url(), /#projects$/);
+  await page.goBack();
+  await page.locator("html:not(.i42)").waitFor({ state: "attached" });
+  await page.locator("#project-show h2", { hasText: "My projects" }).waitFor();
+  await page.locator(".i42-projects").waitFor({ state: "hidden" });
+  const [liste, graphe] = [await ouvrir(`${PROJETS}/#projects`), await ouvrir(PAGES.graph)];
+  await liste.locator("html.i42 .i42-projects").waitFor();
+  await graphe.locator("html.i42 .i42-graph").waitFor();
+  // Et l'inverse : la liste d'origine ne touche pas My Projects.
+  await stockage.regler("sync", { plain: { list: true } });
+  await page.reload();
+  await page.locator("html.i42").waitFor({ state: "attached" });
+  await liste.waitForURL(/\/projects\/list\?page=1$/);
 });
 
 essai("Holy Graph et page d'un projet : reviennent sans recharger", { sync: { plain: { graph: true, project: true } } }, async ({ ouvrir, stockage }) => {

@@ -44,7 +44,8 @@ export const carteGraphique = (page) => page.evaluate(() => {
 });
 
 // À appeler une fois en haut d'un fichier : const { essai } = navigateur();
-export function navigateur({ taille = LARGE } = {}) {
+// seconde(dossier) : prépare une deuxième copie de l'extension, installée en même temps que la première.
+export function navigateur({ taille = LARGE, seconde } = {}) {
   const intra = fauxIntra();
   const serveur = fauxServeur();
   const dossier = mkdtempSync(join(tmpdir(), "i42-test-"));
@@ -53,9 +54,15 @@ export function navigateur({ taille = LARGE } = {}) {
   before(async () => {
     const extension = join(dossier, "extension");
     for (const nom of PAQUET) cpSync(join(RACINE, nom), join(extension, nom), { recursive: true });
+    const copies = [extension];
+    if (seconde) {
+      copies.push(join(dossier, "seconde"));
+      cpSync(extension, copies[1], { recursive: true });
+      seconde(copies[1]);
+    }
     contexte = await chromium.launchPersistentContext(join(dossier, "profil"), {
       channel: "chromium", headless: true, viewport: taille, reducedMotion: "reduce", colorScheme: "dark",
-      args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`, SANS_RESEAU, ...SANS_GPU],
+      args: [`--disable-extensions-except=${copies}`, `--load-extension=${copies}`, SANS_RESEAU, ...SANS_GPU],
     });
     await brancher(contexte, intra, serveur);
     contexte.setDefaultTimeout(8000);
@@ -178,6 +185,15 @@ export const aspect = (page) => page.evaluate(() => [...document.body.querySelec
 }));
 // Pixels qui dépassent à droite de la fenêtre.
 export const debord = (page) => page.evaluate(() => Math.max(document.documentElement.scrollWidth, document.body.scrollWidth) - document.documentElement.clientWidth);
+// L'adresse demandée par un onglet que l'extension vient d'ouvrir. Sa première demande part avant que le test puisse y répondre : l'onglet
+// montre alors une page d'erreur, et « url() » ne dit la vraie adresse que si Chrome la recharge de lui-même. L'historique la donne toujours.
+export async function adresseDemandee(onglet, attendue, quoi) {
+  const cdp = await onglet.context().newCDPSession(onglet);
+  return jusqua(async () => {
+    const { entries, currentIndex } = await cdp.send("Page.getNavigationHistory");
+    return attendue.test(entries[currentIndex]?.url) && entries[currentIndex].url;
+  }, quoi);
+}
 // Attend qu'une condition devienne vraie, et dit laquelle n'est jamais arrivée.
 export async function jusqua(condition, quoi, delai = 6000) {
   const fin = Date.now() + delai;

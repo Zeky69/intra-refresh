@@ -3,7 +3,7 @@ import { ARRIVEE, AUTRE, CAMPUS, ECHEANCE, MOI, francaise, ilYa, jour, longue } 
 
 const lien = (adresse, icone, nom) => `<li><a class="inactive" href="${adresse}"><span class="${icone}"></span><span class="visible-overlay">${nom}</span></a></li>`;
 
-function coque(contenu, { titre = "Faux intra", script = "" } = {}) {
+export function coque(contenu, { titre = "Faux intra", script = "" } = {}) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${titre}</title><link rel="stylesheet" href="/faux/site.css"></head><body>
 <div class="main-navbar">
   <div class="main-navbar-left"><div class="main-navbar-logo"><a href="/">42</a></div>
@@ -40,18 +40,22 @@ export const evenement = () => {
 const teinte = (qui, texte) => `<span class="coalition-span" style="color: ${qui.couleur}">${texte}</span>`;
 const nombre = (qui, nom, valeur) => `<div class="user-inline-stat">${teinte(qui, nom)}<span>${valeur}</span></div>`;
 
-const titre = (qui) => `<h2 class="profile-name"><span class="coalition-name"><a href="/blocs/66/coalitions/335">${teinte(qui, qui.coalition)}</a>
+// Chez soi, avec un titre gagné : un menu. Comme sur le site, un clic change le login affiché ; l'adresse demandée est notée, jamais ouverte.
+const choixTitre = (qui, titres) => `<div class="btn-group" id="title-selector"><button class="btn dropdown-toggle"><span class="login" data-login="${qui.login}">${titres[0]}</span></button>
+  <ul class="dropdown-menu">${titres.map((nom, i) => `<li class="${i ? "" : "active"}"><a href="/titles_users/${i}">${nom}</a></li>`).join("")}</ul></div>
+  <script>document.querySelector("#title-selector ul").onclick = (e) => { e.preventDefault(); document.documentElement.dataset.titre = e.target.getAttribute("href"); document.querySelector(".login").textContent = e.target.textContent; };</script>`;
+const titre = (qui, titres) => `<h2 class="profile-name"><span class="coalition-name"><a href="/blocs/66/coalitions/335">${teinte(qui, qui.coalition)}</a>
   <span id="coalition-score"><span class="value">120</span></span><span id="coalition-rank"><span class="value">7</span></span></span>
-  <span class="name">${qui.nom}</span><span class="login" data-login="${qui.login}">${qui.login}</span>
+  <span class="name">${qui.nom}</span>${titres ? choixTitre(qui, titres) : `<span class="login" data-login="${qui.login}">${qui.login}</span>`}
   <div class="pull-right button-actions"><a href="#"><span class="iconf-globe"></span></a></div></h2>`;
 const chiffres = (qui) => `<div class="user-infos-sub">${nombre(qui, "Wallet", "88 ₳")}${nombre(qui, "Evaluation points", "4")}
   <div class="user-inline-stat">${teinte(qui, "Cursus")}<span class="user-cursus"><select class="cursus-user-select"><option>C Piscine</option><option selected>42cursus</option></select></span></div>
   ${nombre(qui, "Grade", "Cadet")}</div>`;
 const objectif = (qui, sorte, nom, date) => `<div class="${sorte}"><div class="title">${teinte(qui, nom)}</div><div class="container-end-goal"><div class="end-goal">${date}</div></div></div>`;
-const etat = (qui, { place = "", niveau = "level 6 - 40%" } = {}) => `<div class="user-data">
+const etat = (qui, { place = "", niveau = "level 6 - 40%", dernierPace = false } = {}) => `<div class="user-data">
   <div class="user-header-box location"><div class="user-poste-status"><span class="icon-circle"></span> ${place ? "Available" : "Unavailable"}</div><div class="user-poste-infos">${place || "-"}</div></div>
   <div id="goals-container" class="user-header-box"><div class="tab-content"><div id="milestones-tab" class="tab-pane active">
-    ${objectif(qui, "milestone", "Milestone Deadline", francaise(jour(ECHEANCE)))}${objectif(qui, "eta", "Common Core ETA", francaise(jour(ARRIVEE)))}</div></div></div></div>
+    ${objectif(qui, "milestone", dernierPace ? "Milestone Ultimate Deadline" : "Milestone Deadline", francaise(jour(ECHEANCE)))}${objectif(qui, "eta", "Common Core ETA", dernierPace ? `${ECHEANCE} days left until blackhole absorption` : francaise(jour(ARRIVEE)))}</div></div></div></div>
   <div class="user-progress"><a class="progress-container" href="https://profile.intra.42.fr/users/${qui.login}/experiences/cursus_id/21"><div class="progress"><div class="progress-bar" style="width:40%;background-color:${qui.couleur}"></div><div class="on-progress">${niveau}</div></div></a></div>`;
 
 const bloc = (colonne, nom, contenu, plus = "") => `<div class="${colonne} fixed-height"><div class="container-inner-item boxed"><h4 class="profile-title">${nom} ${plus}</h4>${contenu}</div></div>`;
@@ -76,7 +80,7 @@ const succes = '<div class="achievement-item"><div class="achievement-item--cont
 export function accueil(reglages = {}) {
   const trois = "col-lg-4 col-md-6 col-xs-12";
   return coque(`<div class="container-item profile-item full-width"><div class="container-inner-item profile-item-top profile-banner home-banner">
-    <div class="user-column"><div class="user-infos">${titre(MOI)}</div><div class="profile-infos profile-right-box">${chiffres(MOI)}</div><div class="profile-left-box">${etat(MOI, reglages)}</div></div></div></div>
+    <div class="user-column"><div class="user-infos">${titre(MOI, reglages.titres)}</div><div class="profile-infos profile-right-box">${chiffres(MOI)}</div><div class="profile-left-box">${etat(MOI, reglages)}</div></div></div></div>
   <div class="container-fullsize full-width fixed-height"><div class="row">
     ${bloc(trois, "Agenda", agenda())}${bloc(trois, "Evaluations", evaluation())}${bloc(trois, "Logtime", calendrier(MOI.login))}
     ${bloc(trois, "Expertises", '<div class="overflowable-item"><h3 class="note-title">No expertise yet</h3></div>')}${bloc(trois, "Projects", enCours(MOI.login))}
@@ -88,7 +92,7 @@ const note = (n, nom, adresse, valeur) => `<div class="project-item block-item m
 export function profil(qui = AUTRE, reglages = {}) {
   const deux = "col-lg-6 col-md-12";
   return coque(`<div class="container-item full-width profile-item profile-on-users"><div class="container-inner-item profile-item-top profile-banner">
-    <div class="profile-left-box"><div class="bg-image-item profile-image user-image"></div><div class="user-primary"><div class="user-infos">${titre(qui)}${chiffres(qui)}${etat(qui, reglages)}</div></div></div>
+    <div class="profile-left-box"><div class="bg-image-item profile-image user-image"></div><div class="user-primary"><div class="user-infos">${titre(qui, qui === MOI && reglages.titres)}${chiffres(qui)}${etat(qui, reglages)}</div></div></div>
     <div class="profile-right-box profile-infos"><div class="profile-infos-bottom"><div class="profile-infos-item"><span class="icon-envelope-o"></span> <a href="#">${qui.login}@exemple.invalid</a></div><div class="profile-infos-item"><span class="icon-location"></span> ${qui.campus}</div></div></div></div></div>
   <div class="container-fullsize full-width fixed-height">
     <div class="${deux} fixed-height"><div class="container-inner-item boxed"><div class="tab-content"><div id="locations" class="tab-pane active">${calendrier(qui.login)}</div></div></div></div>
@@ -99,12 +103,13 @@ export function profil(qui = AUTRE, reglages = {}) {
 }
 
 // La V3, telle que la lit v3.js : des libellés, des largeurs et un repère.
+// Le pace n'y est que pour soi. arrivee : jours avant la fin du tronc commun.
 export const ETAPES = 5;
-export function v3() {
+export function v3({ pace = "18", arrivee = ARRIVEE } = {}) {
   const etapes = ["✓ M.0", "✓ M.1", "Milestone 2", "M.3", "M.4"].map((nom) => `<div data-state="closed" style="width: 20%">${nom}</div>`).join("");
   const mois = Array.from({ length: 10 }, (_, i) => `<div style="width: 10%">${jour(-90 + i * 30).toLocaleDateString("en-US", { month: "short" })}</div>`).join("");
-  return `<!doctype html><meta charset="utf-8"><body><div><div><span>Common Core ETA:</span><span>${francaise(jour(ARRIVEE))}</span></div><div>${mois}</div><div>${etapes}</div><div style="padding-left: 45%"></div></div>
-    <div><span>Pace</span><span>18</span></div><div><p>Elapsed time</p><svg><text>30 days</text><text>54 days</text></svg></div></body>`;
+  return `<!doctype html><meta charset="utf-8"><body><div><div><span>Common Core ETA:</span><span>${francaise(jour(arrivee))}</span></div><div>${mois}</div><div>${etapes}</div><div style="padding-left: 45%"></div></div>
+    ${pace ? `<div><span>Pace</span><span>${pace}</span></div>` : ""}<div><p>Elapsed time</p><svg><text>30 days</text><text>54 days</text></svg></div></body>`;
 }
 
 // ---------- Clusters ----------

@@ -1,6 +1,7 @@
 /* Vues : milestones. */
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42 {
+  & .w-milestone { overflow: hidden; }
   & .v-path { display: flex; align-items: flex-start; margin: auto 0; padding: 4px 0; }
   & .v-path > div { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; min-width: 40px; }
   & .v-path > div + div::before {

@@ -108,9 +108,9 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
   & .e-feu { --jaune: oklch(from var(--ink) max(l, .86) calc(c * .85) calc(h + 38)); --vif: oklch(from var(--ink) max(l, .7) c calc(h + 14)); --rouge: oklch(from var(--ink) max(calc(l * .74), .54) c calc(h - 10)); }
   &.i42-light :not(.profile-banner) > .e-feu, & .i42-skin.i42-light .e-feu { --rouge: oklch(from var(--ink) .8 calc(c * .75) h); --jaune: oklch(from var(--ink) max(l, .78) c calc(h + 38)); }
   &.i42-light .i42-skin:not(.i42-light) .e-feu.e-feu { --rouge: oklch(from var(--ink) .54 c calc(h - 10)); --jaune: oklch(from var(--ink) max(l, .86) calc(c * .85) calc(h + 38)); }
-  & .e-feu > i:nth-child(-n + 3) { inset: auto 0 0; height: 26px; border-radius: 0; transform-origin: 50% 100%; }
+  & .e-feu > i:nth-child(-n + 3) { inset: auto 0 0; height: 26px; border-radius: 0; }
   & .e-feu > i:nth-child(1) { background: linear-gradient(to top, var(--glow), transparent); }
-  & .e-feu > i:nth-child(-n + 3)::before { content: ""; inset: 0 -260px 0 0; border-radius: 0; }
+  & .e-feu > i:nth-child(-n + 3)::before { content: ""; inset: 0 -260px 0 0; border-radius: 0; transform-origin: 50% 100%; }
   & .e-feu > i:nth-child(1)::before { background: linear-gradient(to top, var(--rouge) 20%, oklch(from var(--rouge) l c h / .5)); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V23.5H260V26ZM-2 26C-7.5 17.4 1.1 14 11.4 2C8 10.2 16 15 10.1 26ZM258 26C252.5 17.4 261.1 14 271.4 2C268 10.2 276 15 270.1 26ZM10.2 26C5.2 18.9 12 16.2 11.1 6.4C13.7 13 26.9 17 21.5 26ZM270.2 26C265.2 18.9 272 16.2 271.1 6.4C273.7 13 286.9 17 281.5 26ZM20.2 26C16 19.3 22.7 16.7 30.6 7.3C28 13.7 34.2 17.4 29.6 26ZM33 26C27.9 17.1 36.1 13.7 46.3 1.4C42.8 9.8 50 14.7 44.5 26ZM43 26C38.7 20.5 45.2 18.4 51.3 10.8C49.7 16 56.9 19 52.4 26ZM56.7 26C52.8 20.9 58 19 57.1 12C59.2 16.7 69.6 19.5 65.4 26ZM64.9 26C59.5 17.3 68 14 78.6 1.9C74.9 10.1 82.3 14.9 76.7 26ZM80 26C75.9 18.5 82.3 15.6 88.9 5.3C86.9 12.3 93.6 16.5 89.2 26ZM87.9 26C84.1 21.1 90 19.1 95.8 12.3C94.2 16.9 100.5 19.7 96.4 26ZM97 26C91.9 17.3 99 13.9 99.9 1.7C101.5 10 113.9 14.8 108.4 26ZM110.1 26C105.7 19.3 112.6 16.7 119.7 7.3C117.6 13.7 124.7 17.4 120 26ZM124.5 26C120.8 21.2 126.6 19.3 133.2 12.6C131.1 17.1 136.8 19.8 132.8 26ZM130 26C124.8 17.3 133 14 142.5 1.9C139.4 10.1 147.1 14.9 141.6 26ZM140.8 26C136.2 19.2 142.3 16.5 139.5 7C143 13.5 156.2 17.3 151.2 26ZM154.3 26C150.5 21.1 156.3 19.2 162.2 12.4C160.5 17.1 166.7 19.8 162.7 26ZM163.6 26C159.4 17.4 166.1 14.1 174.5 2.1C171.6 10.2 177.5 15 173 26ZM176.8 26C172.8 20.9 179 18.9 185.3 11.8C183.4 16.6 189.8 19.5 185.6 26ZM188.6 26C184.9 21.2 189.9 19.4 189.1 12.7C191.1 17.2 200.8 19.9 196.9 26ZM197.9 26C193.5 17.7 200.4 14.5 208 2.9C205.6 10.8 212.4 15.4 207.7 26ZM207.6 26C202.1 19 210.5 16.2 218.9 6.4C216.5 13.1 225.5 17 219.7 26ZM217.9 26C212.7 19.3 220.6 16.7 228.1 7.5C226.1 13.8 234.9 17.5 229.4 26ZM229.6 26C224.8 17.5 231 14.2 228.3 2.4C231.8 10.4 245.2 15.1 240.2 26ZM-14.3 26C-18.4 19.7 -12.3 17.2 -7.4 8.5C-8.4 14.4 -1 17.9 -5.3 26ZM245.7 26C241.6 19.7 247.7 17.2 252.6 8.5C251.6 14.4 259 17.9 254.7 26ZM-4.9 26C-8.3 21.6 -2.8 19.9 3.9 13.8C1.6 17.9 6.3 20.4 2.7 26ZM255.1 26C251.7 21.6 257.2 19.9 263.9 13.8C261.6 17.9 266.3 20.4 262.7 26Z'/%3E%3C/svg%3E") 0 100% / 260px 26px repeat-x; opacity: .8; }
   & .e-feu > i:nth-child(2)::before { background: linear-gradient(to top, var(--jaune), var(--ink) 34%, var(--vif) 75%); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 190 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V23.5H190V26ZM-0.7 26C-4.4 20.1 1.4 17.8 8.9 9.5C6.3 15.1 11.3 18.4 7.4 26ZM189.3 26C185.6 20.1 191.4 17.8 198.9 9.5C196.3 15.1 201.3 18.4 197.4 26ZM10.5 26C6.8 21.3 11.5 19.5 9 13C11.9 17.4 22.3 20 18.5 26ZM200.5 26C196.8 21.3 201.5 19.5 199 13C201.9 17.4 212.3 20 208.5 26ZM20 26C17.4 22.7 21.3 21.4 24.8 16.7C24 19.9 28.5 21.7 25.7 26ZM26.3 26C21.8 19.6 28.6 17.1 34.7 8.3C33.1 14.3 40.8 17.8 36.1 26ZM38.8 26C35.5 21.7 40.7 20.1 46.7 14.2C44.7 18.2 49.6 20.6 46.1 26ZM44.6 26C42 22.7 45.4 21.4 43.9 16.7C45.8 19.9 53.1 21.7 50.4 26ZM55.7 26C51.4 19.3 58.2 16.8 66.2 7.5C63.6 13.8 70 17.5 65.4 26ZM66.5 26C63.9 22.6 67.9 21.3 71.6 16.5C70.6 19.7 75.2 21.6 72.4 26ZM71.3 26C68.4 22.2 72.8 20.8 76.2 15.5C75.6 19.1 81 21.2 77.9 26ZM81.5 26C78 19.4 82.6 16.8 80.8 7.6C83.2 13.9 92.9 17.6 89.2 26ZM89.4 26C86.6 22.3 91 20.8 95 15.7C93.9 19.2 98.9 21.2 95.8 26ZM102.3 26C99.5 22.4 103.8 21 107.9 16C106.8 19.4 111.5 21.4 108.5 26ZM108.6 26C104.4 19.8 110.7 17.3 115.8 8.6C114.7 14.5 122.4 18 118 26ZM116.4 26C112.6 21.1 117.5 19.2 115.1 12.4C118 17 128.8 19.7 124.8 26ZM124.5 26C120.6 20.4 126.7 18.2 133.6 10.5C131.4 15.7 137.4 18.8 133.2 26ZM134.9 26C131.5 19.8 136.9 17.4 143.1 8.7C141.1 14.6 146.3 18.1 142.6 26ZM142.8 26C139.4 21.5 144.7 19.7 150.6 13.5C148.7 17.7 153.9 20.2 150.3 26ZM153.3 26C149.9 21.6 154.3 19.9 151.8 13.7C154.6 17.9 164.6 20.4 160.9 26ZM160.3 26C156.3 19.5 162.6 17 169 8C167.1 14.1 173.7 17.7 169.4 26ZM173.2 26C170.5 22.4 174.7 21.1 179.3 16.1C177.9 19.5 182.3 21.5 179.3 26ZM-6.4 26C-9.2 22.5 -4.9 21.1 -0.6 16.1C-1.9 19.5 2.6 21.5 -0.3 26ZM183.6 26C180.8 22.5 185.1 21.1 189.4 16.1C188.1 19.5 192.6 21.5 189.7 26Z'/%3E%3C/svg%3E") 0 100% / 190px 26px repeat-x; }
   & .e-feu > i:nth-child(3)::before { background: linear-gradient(to top, #fff, var(--jaune) 24%, var(--jaune)); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 26' preserveAspectRatio='none'%3E%3Cpath d='M0 26V23.5H130V26ZM-0.7 26C-3.7 22.2 0.8 20.7 4.8 15.3C3.8 18.9 9.1 21.1 5.9 26ZM129.3 26C126.3 22.2 130.8 20.7 134.8 15.3C133.8 18.9 139.1 21.1 135.9 26ZM9.6 26C8.1 24.1 10.1 23.3 9.7 20.6C10.6 22.5 14.5 23.5 12.9 26ZM15.9 26C14.1 23.6 16.9 22.7 19.6 19.4C18.8 21.6 22 23 20 26ZM20.7 26C18 22.4 22.1 21 25.4 15.9C24.7 19.3 29.7 21.4 26.8 26ZM30.5 26C28.5 23.4 31.5 22.4 34 18.8C33.4 21.3 37.1 22.7 35 26ZM35.4 26C33.5 23.6 36 22.6 35.9 19.2C36.8 21.5 41.6 22.9 39.5 26ZM42.8 26C39.9 22.2 44.4 20.7 48.7 15.5C47.5 19.1 52.4 21.2 49.3 26ZM51 26C48.7 23 52.2 21.9 55.2 17.8C54.5 20.6 58.5 22.2 56.1 26ZM58.1 26C55.7 22.9 59.4 21.7 63.4 17.4C62.2 20.3 66 22 63.4 26ZM63.5 26C60.4 22.1 64.5 20.5 63.3 15.1C65.2 18.8 73.5 21 70.2 26ZM71.2 26C69.2 23.4 72.3 22.4 75.8 18.7C74.7 21.2 77.8 22.7 75.7 26ZM78.9 26C77.3 24 79.8 23.2 82.8 20.4C81.8 22.3 84.1 23.4 82.4 26ZM84.1 26C81.2 22.2 85.6 20.7 89.6 15.4C88.6 19 93.8 21.1 90.6 26ZM92.8 26C91 23.6 93.5 22.7 93.2 19.4C94.1 21.6 98.9 22.9 96.9 26ZM101 26C99.1 23.6 102 22.7 105 19.4C104.1 21.6 107 23 105.1 26ZM104.5 26C101.9 22.1 106.1 20.5 110.7 15.1C109.2 18.8 113.4 21 110.5 26ZM111.6 26C109.7 23.5 112.6 22.5 114.9 19C114.4 21.4 118.1 22.8 116 26ZM118.7 26C116.7 23.4 119.5 22.4 119.6 18.8C120.4 21.3 125.3 22.7 123.2 26ZM-4.4 26C-7.1 22.1 -2.8 20.6 2.4 15.2C0.7 18.9 4.6 21 1.7 26ZM125.6 26C122.9 22.1 127.2 20.6 132.4 15.2C130.7 18.9 134.6 21 131.7 26Z'/%3E%3C/svg%3E") 0 100% / 130px 26px repeat-x; opacity: .92; }
@@ -118,12 +118,10 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
   & .e-feu > i:nth-child(4)::before, & .e-feu > i:nth-child(4)::after { content: ""; inset: 0 auto -120px 0; width: 11px; border-radius: 0; background: linear-gradient(90deg, var(--vif), var(--rouge)); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1.500V120H0ZM0 15C10.2 11.9 6.1 2.1 8.2 -10.8C2.4 -3.6 1.6 -0.5 0 2.1ZM0 135C10.2 131.9 6.1 122.1 8.2 109.2C2.4 116.4 1.6 119.5 0 122.1ZM0 30C11 26.9 6.6 17.1 8.8 4.1C2.6 11.4 1.8 14.5 0 17.1ZM0 45C7.9 41 4.7 28.3 6.3 11.5C1.9 20.9 1.3 24.9 0 28.3ZM0 60C7 56.4 4.2 45 5.6 30C1.7 38.4 1.1 42 0 45ZM0 75C11.1 72.3 6.6 63.6 8.8 52.2C2.7 58.6 1.8 61.3 0 63.6ZM0 90C6.6 87.2 4 78.5 5.3 67C1.6 73.4 1.1 76.2 0 78.5ZM0 105C9.7 101.4 5.8 90 7.7 75C2.3 83.4 1.5 87 0 90ZM0 120C10.9 117.1 6.5 107.8 8.7 95.6C2.6 102.5 1.7 105.4 0 107.8Z'/%3E%3C/svg%3E") 0 0 / 11px 120px repeat-y; }
   & .e-feu > i:nth-child(4)::after { inset: 0 0 -120px auto; background: linear-gradient(270deg, var(--vif), var(--rouge)); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 120' preserveAspectRatio='none'%3E%3Cpath d='M0 0H1.500V120H0ZM0 15C6.2 11.9 3.7 2 5 -11C1.5 -3.7 1 -0.6 0 2ZM0 135C6.2 131.9 3.7 122 5 109C1.5 116.3 1 119.4 0 122ZM0 30C10.7 27.3 6.4 18.6 8.6 7.3C2.6 13.6 1.7 16.4 0 18.6ZM0 45C10.6 42.3 6.4 33.6 8.5 22.3C2.6 28.6 1.7 31.4 0 33.6ZM0 60C5.9 56 3.5 43.4 4.7 26.7C1.4 36 0.9 40 0 43.4ZM0 75C7.9 71.8 4.7 61.8 6.3 48.6C1.9 56 1.3 59.1 0 61.8ZM0 90C11.7 85.7 7 72.1 9.3 54.2C2.8 64.2 1.9 68.5 0 72.1ZM0 105C8.1 100.6 4.8 86.8 6.5 68.7C1.9 78.8 1.3 83.2 0 86.8ZM0 120C11.6 117.2 7 108.3 9.3 96.6C2.8 103.2 1.9 106 0 108.3Z' transform='matrix(-1 0 0 1 11 0)'/%3E%3C/svg%3E"); }
   @media (prefers-reduced-motion: no-preference) {
-    & .e-feu > i:nth-child(1)::before { animation: i42-e-flamme-1 7s linear infinite; }
-    & .e-feu > i:nth-child(2)::before { animation: i42-e-flamme-2 4.200s linear infinite reverse; }
-    & .e-feu > i:nth-child(3)::before { animation: i42-e-flamme-3 3.200s linear infinite; }
-    & .e-feu > i:nth-child(1) { animation: i42-e-souffle 1.300s ease-in-out infinite alternate; }
-    & .e-feu > i:nth-child(2) { animation: i42-e-souffle .9s -.4s ease-in-out infinite alternate; }
-    & .e-feu > i:nth-child(3) { animation: i42-e-souffle .6s -.2s ease-in-out infinite alternate; }
+    /* Courir et souffler sont sur le même élément : une animation dans une autre réveille la page à chaque image. */
+    & .e-feu > i:nth-child(1)::before { animation: i42-e-flamme-1 7s linear infinite, i42-e-souffle 1.300s ease-in-out infinite alternate; }
+    & .e-feu > i:nth-child(2)::before { animation: i42-e-flamme-2 4.200s linear infinite reverse, i42-e-souffle .9s -.4s ease-in-out infinite alternate; }
+    & .e-feu > i:nth-child(3)::before { animation: i42-e-flamme-3 3.200s linear infinite, i42-e-souffle .6s -.2s ease-in-out infinite alternate; }
     & .e-feu > i:nth-child(4)::before { animation: i42-e-monte 2.400s linear infinite; }
     & .e-feu > i:nth-child(4)::after { animation: i42-e-monte 3s linear infinite; }
   }
@@ -184,12 +182,21 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
   & .e-etoiles > i:nth-child(2) { opacity: .8; }
   & .e-etoiles > i:nth-child(3) { opacity: .55; }
   & .e-etoiles > i:nth-child(4) { inset: 6px; border-radius: max(2px, var(--r) - 6px); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 24%, transparent); }
-  & .e-etoiles > i:nth-child(4)::before { content: ""; inset: auto; top: 0; left: 0; width: 64px; height: 7px; border-radius: 0; background: radial-gradient(circle at calc(100% - 3.5px) 50%, var(--pic) 1.6px, var(--glow) 2.5px, transparent 3.5px), linear-gradient(90deg, transparent, var(--ink)) 0 50% / calc(100% - 4px) 1.500px no-repeat; offset-path: border-box; offset-rotate: auto; offset-anchor: 100% 50%; offset-distance: 20%; }
+  /* L'étoile filante : une bande le long du haut, une autre le long de la droite. Elle les parcourt l'une après l'autre, par glissement seulement. */
+  & .e-etoiles > i:nth-child(4)::before {
+    content: ""; inset: -3.5px 0 auto; height: 7px; border-radius: 0; translate: 40% 0;
+    background: radial-gradient(circle at calc(100% - 3.5px) 50%, var(--pic) 1.6px, var(--glow) 2.5px, transparent 3.5px) 0 0 / 64px 100% no-repeat, linear-gradient(90deg, transparent, var(--ink)) 0 50% / 60px 1.500px no-repeat;
+  }
+  & .e-etoiles > i:nth-child(4)::after {
+    content: ""; inset: 0 -3.5px 0 auto; width: 7px; border-radius: 0; opacity: 0;
+    background: radial-gradient(circle at 50% calc(100% - 3.5px), var(--pic) 1.6px, var(--glow) 2.5px, transparent 3.5px) 0 0 / 100% 64px no-repeat, linear-gradient(transparent, var(--ink)) 50% 0 / 1.500px 60px no-repeat;
+  }
   @media (prefers-reduced-motion: no-preference) {
     & .e-etoiles > i:nth-child(1) { animation: i42-e-scintille 3.200s ease-in-out infinite; }
     & .e-etoiles > i:nth-child(2) { animation: i42-e-scintille 2.300s -.8s ease-in-out infinite; }
     & .e-etoiles > i:nth-child(3) { animation: i42-e-scintille 4.100s -2s ease-in-out infinite; }
-    & .e-etoiles > i:nth-child(4)::before { will-change: transform; animation: i42-e-file 7s linear infinite; }
+    & .e-etoiles > i:nth-child(4)::before { animation: i42-e-file 7s linear infinite; }
+    & .e-etoiles > i:nth-child(4)::after { animation: i42-e-file-2 7s linear infinite; }
   }
 }
 }
@@ -206,10 +213,10 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
 @keyframes i42-e-eclair-3 { 0%, 34%, 64% { opacity: .35; } 18%, 46%, 70%, 92% { opacity: .95; } 24%, 78% { opacity: .15; } 58% { opacity: .5; } }
 @keyframes i42-e-eclair-4 { 0%, 100% { opacity: .75; } 8% { opacity: 1; } 22% { opacity: .45; } 46% { opacity: 1; } 60% { opacity: .5; } 78% { opacity: 1; } }
 @keyframes i42-e-lampe { 0%, 100% { opacity: .1; } 8%, 38% { opacity: 1; } 56% { opacity: .1; } }
-@keyframes i42-e-flamme-1 { to { transform: translateX(-260px); } }
-@keyframes i42-e-flamme-2 { to { transform: translateX(-190px); } }
-@keyframes i42-e-flamme-3 { to { transform: translateX(-130px); } }
-@keyframes i42-e-souffle { from { transform: scaleY(.72); } 40% { transform: scaleY(.95); } 60% { transform: scaleY(.82); } to { transform: scaleY(1.04); } }
+@keyframes i42-e-flamme-1 { to { translate: -260px 0; } }
+@keyframes i42-e-flamme-2 { to { translate: -190px 0; } }
+@keyframes i42-e-flamme-3 { to { translate: -130px 0; } }
+@keyframes i42-e-souffle { from { scale: 1 .72; } 40% { scale: 1 .95; } 60% { scale: 1 .82; } to { scale: 1 1.04; } }
 @keyframes i42-e-monte { to { transform: translateY(-120px); } }
 @keyframes i42-e-pousse { from { mask-size: 6px 6px; opacity: 0; } }
 @keyframes i42-e-givre { 0%, 100% { opacity: .08; } 45%, 65% { opacity: .85; } }
@@ -218,4 +225,5 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42.i42 {
 @keyframes i42-e-brise { from { transform: translate(-.9px, -.7px); } 45% { transform: translate(.6px, .1px); } 60% { transform: translate(.2px, .5px); } to { transform: translate(1.100px, .8px); } }
 @keyframes i42-e-fleurit { 0%, 100% { opacity: .25; } 35%, 75% { opacity: 1; } }
 @keyframes i42-e-scintille { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
-@keyframes i42-e-file { 0% { offset-distance: 2%; opacity: 0; } 4% { opacity: 1; } 34% { opacity: 1; } 42%, 100% { offset-distance: 62%; opacity: 0; } }
+@keyframes i42-e-file { 0% { translate: 0 0; opacity: 0; } 4%, 23% { opacity: 1; } 25%, 100% { translate: calc(100% - 64px) 0; opacity: 0; } }
+@keyframes i42-e-file-2 { 0%, 24% { translate: 0 0; opacity: 0; } 26%, 34% { opacity: 1; } 42%, 100% { translate: 0 60%; opacity: 0; } }

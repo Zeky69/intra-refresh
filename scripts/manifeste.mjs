@@ -11,12 +11,12 @@ const MANIFEST = fileURLToPath(new URL("../manifest.json", import.meta.url));
 // Partout sur l'intra. js : chemins dans src/ ; css : chemins dans src/styles/.
 const COMMON = {
   js: [
-    "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
+    "core/alone", "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
     "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/settings",
-    "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "intra/agenda", "intra/navigation", "intra/coalition",
+    "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/navigation", "intra/coalition",
     "intra/place", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback",
     "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
-    "palette/match", "palette/sources", "palette/looks", "palette/window",
+    "palette/match", "palette/people", "palette/sources", "palette/looks", "palette/window",
     "effects/bg-math", "effects/bg-lines", "effects/bg-points", "effects/bg-scenes", "effects/bg-nature-1", "effects/bg-nature-2", "effects/bg-nature-3",
     "effects/bg-shapes-math", "effects/bg-shapes-1", "effects/bg-shapes-2", "effects/bg-shapes-3", "effects/bars", "effects/hover", "effects/hover-more",
     "effects/mouse", "effects/mouse-more", "effects/mouse-ribbons", "effects/clicks", "effects/clicks-more", "effects/cursor", "effects/looks-live", "deco/pictures",
@@ -39,7 +39,8 @@ const COMMON = {
 const SITES = {
   profile: {
     js: [
-      "shared/clean", "profile/friends/texts", "profile/friends/data", "profile/friends/card",
+      "coalitions/calc", "coalitions/read", "coalitions/parts", "coalitions/pages", "coalitions/chart", "coalitions/compare", "coalitions/start",
+      "shared/clean", "profile/badge", "profile/friends/texts", "profile/friends/data", "profile/friends/card",
       "profile/friends/button", "profile/friends/start", "cards/calc", "cards/goal-math", "cards/kit", "cards/marks",
       "cards/goal-view", "cards/kept", "cards/read/agenda", "cards/read/projects", "cards/read/done",
       "cards/read/banner", "cards/read/live", "cards/photo", "cards/site/banner", "cards/site/milestone",
@@ -72,7 +73,7 @@ const SITES = {
       "effects/names", "effects/names-more", "effects/arrive",
       "deco/deco", "looks/skins", "board/card-look",
       "effects/edges-1", "effects/edges-2", "effects/motifs-1", "effects/motifs-2", "effects/rings", "effects/still",
-      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api",
+      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api", "pages/coalitions", "pages/coalitions-tables",
     ],
   },
   meta: {

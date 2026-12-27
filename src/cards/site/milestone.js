@@ -11,6 +11,11 @@
     ? ""
     : `${d.late ? "Was due" : "Due"} ${day(d.due, { weekday: "long", day: "numeric", month: "long" })}`);
   const daysText = (d) => (d.late ? `day${d.left === -1 ? "" : "s"} late` : `day${d.left === 1 ? "" : "s"} left`);
+  // Dans le dernier pace, le compte à rebours est en rouge, comme sur le site.
+  const mood = (d) => `${d.late ? " late" : ""}${d.critical ? " critical" : ""}`;
+  const red = (d) => (d.critical ? "v-critical" : "");
+  const paceText = (d) => (d.pace && !over(d) ? `Pace ${d.pace}` : "");
+  const line = (...parts) => parts.filter(Boolean).join(" · ");
   const daysCount = (d) => String(Math.abs(d.left));
   const stepClass = (s) => (s.done ? "done" : s.current ? "current" : "");
   const dots = (d) => h("div", "v-dots", d.steps.map((s) => {
@@ -24,24 +29,24 @@
     return [
       h("div", "v-head", [
         h("strong", "", milestoneName(d)),
-        h("span", "", over(d) || d.left === null ? "" : `${daysCount(d)} ${daysText(d)}`),
+        h("span", red(d), over(d) || d.left === null ? "" : `${daysCount(d)} ${daysText(d)}`),
       ]),
       h("div", "v-path", d.steps.map((s) => {
         const step = h("div", stepClass(s), [h("i", "", s.done ? "✓" : s.n), h("span", "", `M${s.n}`)]);
         step.title = `Milestone ${s.n}: ${s.done ? "validated" : s.current ? "in progress" : "to do"}`;
         return step;
       })),
-      h("p", "v-foot", [h("span", "", dueText(d)), h("span", "", eta)]),
+      h("p", "v-foot", [h("span", "", dueText(d)), h("span", "", line(paceText(d), eta))]),
     ];
   }
   function list(d) {
     const now = d.left === null ? "In progress" : `${daysCount(d)} ${daysText(d)}`;
     return [
-      head("Milestones", `${d.done} of ${d.steps.length}`),
+      head("Milestones", line(paceText(d), `${d.done} of ${d.steps.length}`)),
       h("ol", "v-steps", d.steps.map((s) => h("li", stepClass(s), [
         h("i", "", s.done ? "✓" : s.n),
         h("strong", "", `Milestone ${s.n}`),
-        h("span", "", s.done ? "Validated" : s.current ? now : "To do"),
+        h("span", s.current ? red(d) : "", s.done ? "Validated" : s.current ? now : "To do"),
       ]))),
     ];
   }
@@ -49,30 +54,33 @@
     const big = over(d) ? `${d.done}` : d.left === null ? `M${d.steps[d.at].n}` : daysCount(d);
     const small = over(d) ? "validated" : d.left === null ? "" : daysText(d);
     return [h("div", "v-center", [
-      ring(d.part, big, small, d.late ? "late" : ""),
+      ring(d.part, big, small, mood(d).trim()),
       h("strong", "v-title", milestoneName(d)),
-      h("p", "v-sub", dueText(d)),
+      h("p", "v-sub", line(dueText(d), paceText(d))),
       dots(d),
     ])];
   }
-  const big = (d, none) => h("div", d.late ? "v-big late" : "v-big", over(d) ? "Done" : d.left === null ? none : daysCount(d));
+  const big = (d, none) => h("div", `v-big${mood(d)}`, over(d) ? "Done" : d.left === null ? none : daysCount(d));
   const days = (d) => [h("div", "v-center", [
     big(d, "–"),
-    h("p", "v-sub", over(d) ? "Common Core" : d.left === null ? "No deadline" : daysText(d)),
+    h("p", "v-sub", [
+      h("span", red(d), over(d) ? "Common Core" : d.left === null ? "No deadline" : daysText(d)),
+      ...(paceText(d) ? [` · ${paceText(d)}`] : []),
+    ]),
   ])];
   function count(d) {
     const title = over(d) || d.left === null ? milestoneName(d) : `${daysText(d)} for M${d.steps[d.at].n}`;
     return [
       h("div", "v-count", [
         over(d) ? big(d) : big(d, `M${d.steps[d.at].n}`),
-        h("div", "", [h("strong", "v-title", title), h("p", "v-sub", dueText(d))]),
+        h("div", "", [h("strong", `v-title ${red(d)}`.trim(), title), h("p", "v-sub", line(dueText(d), paceText(d)))]),
       ]),
       bar(d.part),
     ];
   }
 
   I42.CARDS.milestone = {
-    name: "Milestones", pages: BOTH, min: [5, 12], own: true, ours: true, wide: true, setting: "track",
+    name: "Milestones", pages: BOTH, min: [5, 12], own: true, ours: true, wide: true, whole: true, setting: "track",
     find: () => $(".i42-track"),
     read: () => I42.track(),
     styles: {

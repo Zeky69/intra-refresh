@@ -39,7 +39,7 @@ essai("le calendrier se cache quand on le coupe", { sync: { calendar: false } },
 });
 ```
 
-- `sync` et `local` : les réglages enregistrés avant d'ouvrir la page. `intra` : ce que le faux intra doit montrer (`place`, `niveau`, `cursus`).
+- `sync` et `local` : les réglages enregistrés avant d'ouvrir la page. `intra` : ce que le faux intra doit montrer (`place`, `niveau`, `cursus`, `titres`).
 - Le test reçoit aussi `intra` (`casser("/skills")`, `repondre("/skills", { status: 500 })`), `serveur` (`partager(login, profil)`, `enPanne`), `stockage` et `popup` (son adresse).
 - Chaque test part d'un navigateur vide. Il échoue tout seul si l'extension produit une erreur, écrit sur l'intra ou demande une adresse inconnue.
 - Vérifie ce que la personne voit : un texte, un bouton, une place. Pas le nom d'un fichier ou d'une fonction, qui peut changer.

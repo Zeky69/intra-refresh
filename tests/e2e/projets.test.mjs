@@ -87,3 +87,16 @@ essai("Holy Graph : un réglage est gardé après un rechargement", async ({ ouv
   await page.reload();
   await page.locator(".i42-names-out").waitFor();
 });
+
+essai("Holy Graph : un zoom en cours quand une autre copie pose son graphe ne provoque pas d'erreur", async ({ ouvrir }) => {
+  const page = await ouvrir(`${PROJETS}/projects/graph`);
+  await page.locator(".i42-graph svg a").first().waitFor();
+  await page.evaluate(async () => {
+    const cadre = document.querySelector(".i42-graph .i42-frame");
+    document.body.append(Object.assign(document.createElement("section"), { className: "i42-graph", id: "autre" }));
+    await Promise.resolve(); // notre graphe va se retirer à la prochaine image, puis le zoom sera dessiné
+    cadre.dispatchEvent(new WheelEvent("wheel", { deltaY: -120, bubbles: true, cancelable: true, clientX: 400, clientY: 400 }));
+  });
+  await jusqua(() => page.evaluate(() => document.querySelectorAll(".i42-graph").length === 1), "le nôtre s'est retiré");
+  await page.evaluate(() => new Promise((suite) => requestAnimationFrame(() => requestAnimationFrame(suite))));
+});

@@ -19,6 +19,9 @@
   // Dates de la bannière : « milestone » (la deadline) ou « eta » (fin du tronc commun).
   const goalDate = (kind) => $(`#milestones-tab .${kind} .end-goal`)?.textContent;
 
+  // Dernier pace : le site écrit « Milestone Ultimate Deadline » et passe la date en rouge. Une deadline ratée de plus, et c'est le blackhole.
+  const lastPace = () => /ultimate/i.test($("#milestones-tab .milestone .title")?.textContent ?? "");
+
   // Login de la personne affichée, si c'est quelqu'un d'autre et que le site lui donne une date de milestone.
   function otherLogin() {
     if (location.hostname !== "profile.intra.42.fr" || !myLogin() || onMyProfile()) return "";
@@ -28,6 +31,6 @@
 
   const bannerColor = () => $$(".profile-banner .coalition-span").map((e) => e.style.color).find(Boolean);
 
-  I42.page = { CLUSTERS, loginInPath, goalDate, otherLogin, bannerColor };
+  I42.page = { CLUSTERS, loginInPath, goalDate, lastPace, otherLogin, bannerColor };
   Object.assign(I42, { myLogin, onMyProfile });
 })();

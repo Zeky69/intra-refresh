@@ -20,8 +20,9 @@
   // « state.on » dit si cette page-ci est redessinée : l'extension est allumée, et la page n'est pas gardée d'origine (réglage « plain »).
   // L'interrupteur général, tel qu'il est enregistré, reste dans « power ».
   let power = state.on;
-  const kind = I42.errors.pageType(location);
-  const isOn = ({ on, plain }) => Boolean(on) && !plain?.[kind];
+  const kindNow = () => I42.errors.pageType(location);
+  let kind = kindNow();
+  const isOn = ({ on, plain }, page = kind) => Boolean(on) && !plain?.[page];
   const switchOn = () => { state.on = isOn({ on: power, plain: state.plain }); };
   switchOn();
 
@@ -95,7 +96,7 @@
   // Rien à redessiner ici quand seules ces clés changent.
   const QUIET = [
     "palette", "paletteRecent", "projectIndex", "tried", "eventDates", "eventTitles", "friendInfos", "friends", "friendsCard", "photo", "campus", "stars",
-    "doneProjects", "account", "boardNotes", "publicProfiles", "errors", "styleBefore", "pictureFiles", "pictureSources", "guestPictures",
+    "doneProjects", "account", "boardNotes", "publicProfiles", "marks", "errors", "styleBefore", "pictureFiles", "pictureSources", "guestPictures",
   ];
   chrome.storage.onChanged.addListener((changes) => {
     for (const key in changes) {
@@ -112,6 +113,18 @@
     for (const fn of changed) fn(changes);
     // Les graphiques du site recalculent leur taille sur cet événement.
     if (["on", "plain", "calendar", "skills", "density", "look", "shade", "profileStyle"].some((key) => key in changes)) dispatchEvent(new Event("resize"));
+  });
+
+  // « My Projects » et la liste des projets se suivent sans recharger : chacune garde son réglage.
+  addEventListener("hashchange", () => {
+    const [before, was] = [kind, state.on];
+    kind = kindNow();
+    if (kind === before) return;
+    switchOn();
+    if (state.on === was) return;
+    I42.theme.apply();
+    for (const fn of changed) fn({ plain: { newValue: state.plain } });
+    dispatchEvent(new Event("resize"));
   });
 
   I42.settings = { visit, remember, onLoaded, onChanged, onProfile, isOn, apart, ownLook, toKeep, intraLook: () => ({ ...base }) };

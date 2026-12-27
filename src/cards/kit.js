@@ -48,13 +48,12 @@
     }
     return node;
   }
+  // Une photo se pose directement : les initiales ne servent que s'il n'y en a pas, ou si elle manque.
   function image(src, className, letters = "") {
-    const box = h("span", `v-photo ${className}`, letters.slice(0, 2));
-    if (!src) return box;
+    if (!src) return h("span", `v-photo ${className}`, letters.slice(0, 2));
     const picture = new Image();
-    picture.alt = "";
-    picture.onload = () => box.replaceChildren(picture);
-    picture.src = src;
+    const box = h("span", `v-photo ${className}`, [picture]);
+    Object.assign(picture, { alt: "", decoding: "sync", src, onerror: () => picture.replaceWith(letters.slice(0, 2)) });
     return box;
   }
   const head = (title, extra = "") => h("div", "v-head", [h("strong", "", title), ...(extra ? [h("span", "", extra)] : [])]);
@@ -64,6 +63,7 @@
   function proxy(original) {
     const copy = original.cloneNode(true);
     for (const node of [copy, ...$$("[id]", copy)]) node.removeAttribute("id");
+    copy.i42From = original; // une copie n'est gardée d'un dessin à l'autre que si elle agit encore sur le même élément (board/card.js)
     copy.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();

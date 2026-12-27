@@ -11,6 +11,7 @@
   if (!login || !I42.setGuest) return;
   const CACHE = "intra-refresh-guests"; // copie lue avant le premier affichage, pour ne pas voir la page changer de style
   const SEEING = "intra-refresh-seeing"; // dernière réponse : le style des autres est-il affiché ?
+  const MARKED = "intra-refresh-marked"; // les derniers profils vus avec la marque
   const read = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
   const PLAIN = { login, items: null, skin: I42.SKIN, plain: true }; // personne sans style partagé : la vue par défaut, pas la tienne
@@ -50,16 +51,26 @@
     profile = next;
     if (!same) show(Boolean(profile)); else chip();
   }
+  // La marque à côté du login. Gardée d'une visite à l'autre, pour être là dès le premier affichage.
+  function mark(on) {
+    I42.badge.theirs(on);
+    const rest = (read(MARKED) ?? []).filter((name) => name !== login).slice(-39);
+    write(MARKED, on ? [...rest, login] : rest);
+  }
   const isMe = I42.mine;
   async function start() {
     if (ended || isMe()) return;
     // Avant la réponse : la dernière version connue, pour ne pas voir la page changer de style.
-    if (I42.state.seeOthers !== false && I42.state.on !== false && read(SEEING)) learn(clean(read(CACHE)?.[login]));
+    if (I42.state.seeOthers !== false && I42.state.on !== false && read(SEEING)) {
+      learn(clean(read(CACHE)?.[login]));
+      I42.badge.theirs(Boolean(read(MARKED)?.includes(login)));
+    }
     // Le réglage est relu par background.js : la copie locale peut être en retard.
     const answer = await chrome.runtime.sendMessage({ i42: "profile", login }).catch(() => null);
     if (!answer || answer.error || ended || isMe()) return; // pas de réponse : on garde ce qui est affiché
     const seeing = Boolean(answer.value);
     write(SEEING, seeing);
+    mark(Boolean(answer.value?.mark));
     if (!seeing) return learn(null);
     const found = answer.value.profile;
     const rest = Object.entries(read(CACHE) ?? {}).filter(([name]) => name !== login).slice(-19);
@@ -68,7 +79,7 @@
   }
   start();
   document.addEventListener("DOMContentLoaded", () => { if (isMe() && profile) { ended = true; learn(null); } else chip(); });
-  chrome.storage.onChanged.addListener((changes, area) => { if (area === "sync" && changes.seeOthers) { if (changes.seeOthers.newValue === false) learn(null); else start(); } });
+  chrome.storage.onChanged.addListener((changes, area) => { if (area === "sync" && changes.seeOthers) { if (changes.seeOthers.newValue === false) { learn(null); mark(false); } else start(); } });
   // « Customize » revient toujours à ta propre vue.
   I42.guestLeft = () => { shown = false; chip(); };
 })();

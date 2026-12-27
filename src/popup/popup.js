@@ -3,6 +3,7 @@ import "../core/errors.js"; // en premier : il note les erreurs des fichiers sui
 import "./language.js";
 import "./tabs.js";
 import "./account.js";
+import "./mark.js";
 import "./updates.js";
 import { buildAppearance, showWorn } from "./appearance.js";
 import { buildGive } from "./give.js";

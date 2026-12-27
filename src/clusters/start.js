@@ -112,6 +112,8 @@
     if (!ready()) {
       const wait = new MutationObserver(() => { if (ready()) wait.disconnect(); });
       wait.observe(root, { childList: true, subtree: true });
+      // Rien ne change forcément après la dernière ligne de la page : sa fin est un signal à part, sinon la carte peut ne jamais venir.
+      document.addEventListener("DOMContentLoaded", () => { if (!state.ui && ready()) wait.disconnect(); });
       addEventListener("load", () => setTimeout(() => wait.disconnect(), 5000));
     }
     const refresh = (age) => {

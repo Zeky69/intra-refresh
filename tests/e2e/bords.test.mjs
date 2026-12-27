@@ -28,7 +28,8 @@ essai("chaque bord se pose, laisse passer la souris et s'enlève", { sync: { "bo
   const page = await ouvrir(PROFIL);
   await page.locator('[data-i42-card="clock-a1"]').waitFor();
   await page.locator(".i42-step").first().waitFor();
-  const avant = await etat(page);
+  // Les étapes sont écrites avant que leur carte soit posée : tant qu'elle manque, les trois autres ne sont pas à leur place.
+  const avant = await jusqua(async () => { const e = await etat(page); return e.places.length === 4 && e; }, "les quatre cartes sont posées");
   assert.deepEqual([avant.noms.length, avant.restes], [0, 0]);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   for (const bord of [...FIXES, ...ANIMES]) {

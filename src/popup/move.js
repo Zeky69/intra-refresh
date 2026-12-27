@@ -2,6 +2,7 @@
 // Connecté : tout est déjà sur le compte, il n'y a rien à sauvegarder. Sans compte, les réglages ne sont que dans ce navigateur :
 // le bouton qui retire cette version attend qu'ils soient gardés, sur un compte ou dans un fichier.
 import "../shared/config.js";
+import { MARK } from "../background/badge.js"; // sur l'icône de cette version pendant le guide : les deux se ressemblent
 import { FIREFOX } from "../background/consent.js";
 import { newer } from "../background/version.js";
 import { ask } from "./ask.js";
@@ -11,7 +12,6 @@ import { T } from "./language.js";
 
 const { version: VERSION, update_url: MANAGED } = chrome.runtime.getManifest();
 const STORE = `https://chromewebstore.google.com/detail/intra-refresh/${globalThis.I42_STORE}`;
-const MARK = "✕"; // sur l'icône de cette version pendant le guide : les deux se ressemblent
 
 // Jamais vers une version plus ancienne que celle-ci : elle ne saurait pas relire tous les réglages.
 export const canMove = (update) => !FIREFOX && !MANAGED && Boolean(update?.store) && !newer(VERSION, update.store) && update.storeLater !== update.store;
@@ -75,7 +75,10 @@ export async function buildMove() {
   document.title = `${T.moveTitle} · Intra Refresh`;
   $("move").hidden = false;
   chrome.action.setBadgeText({ text: MARK });
-  addEventListener("pagehide", () => { chrome.action.setBadgeText({ text: "" }); });
+  addEventListener("pagehide", () => {
+    chrome.action.setBadgeText({ text: "" });
+    ask({ i42: "badge" }).catch(() => {});
+  });
   // Les derniers changements partent maintenant. Si le serveur ne répond pas, on fait comme sans compte.
   $("move-status").textContent = T.syncing;
   let account = await ask({ i42: "now" }).catch(() => null);

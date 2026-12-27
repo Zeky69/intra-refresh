@@ -157,6 +157,7 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="cuivre"] {
     background: repeating-conic-gradient(from -.7deg, var(--l-face-ink) 0 1.4deg, transparent 1.4deg 6deg); -webkit-mask: radial-gradient(closest-side, transparent 82.5%, #000 83% 88%, transparent 88.5%);
     mask: radial-gradient(closest-side, transparent 82.5%, #000 83% 88%, transparent 88.5%);
   }
+  & :is(.i42-ring, .v-ring).critical:not(.i42-skin, .i42-skin *) { --i-alert: #d90015; } /* le cadran est clair, même en sombre */
   & .i42-ring strong:not(.i42-skin, .i42-skin *) { font-size: min(var(--l-ring), 38px); }
   & .i42-ring span:not(.i42-skin, .i42-skin *) { margin-top: 2px; font-size: 11.5px; }
   & .i42-days .on:not(.i42-skin, .i42-skin *) {

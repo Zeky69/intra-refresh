@@ -5,9 +5,9 @@ import { ETROIT, PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const TOUS = ["cretes", "signature", "ville", "astres", "billet", "spectre", "code", "trame", "pochoir"];
-const dessin = (page) => page.locator(".profile-banner > .i42-cover svg");
+const dessin = (page) => page.locator(".profile-banner > .i42-cover > .i42-cover-art");
 const trait = (page) => page.evaluate(() => {
-  const copie = document.querySelector(".i42-cover svg").cloneNode(true);
+  const copie = document.querySelector(".i42-cover > .i42-cover-art").cloneNode(true);
   copie.querySelector(".i42-cover-shade").remove();
   return copie.outerHTML;
 });

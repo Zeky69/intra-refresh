@@ -12,21 +12,30 @@
   // La personne dont la page est ouverte.
   const loginHere = () => (location.pathname === "/" ? I42.myLogin() : location.pathname.split("/")[2]);
 
-  const photos = {}; // login -> grande photo, lue une fois
+  // login -> grande photo, lue une fois ; « » s'il n'y en a pas, null tant qu'on ne sait pas : la carte laisse alors sa place vide.
+  const photos = {};
+  // Sur l'accueil, le site ne donne pas ta photo : son adresse est gardée d'une visite à l'autre, pour l'afficher tout de suite.
+  const KEPT = "intra-refresh-photo";
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(KEPT)); } catch {}
+  if (location.pathname === "/" && kept?.url && !I42.pictures.photo()) new Image().src = kept.url; // demandée avant même que la page soit lue
   function photoOf(login) {
     const chosen = I42.pictures.photo(); // celle que la personne a mise à la place
     if (chosen) return chosen;
+    if (I42.pictures.waiting("photo")) return null;
     const shown = $(".profile-on-users .user-image")?.style.backgroundImage.match(/url\("?(.+?)"?\)/)?.[1];
     if (shown) return shown;
     if (!login) return "";
     if (photos[login] === undefined) {
-      photos[login] = "";
+      const known = (url) => { if (url !== photos[login]) { photos[login] = url; I42.refresh?.(); } };
+      photos[login] = kept?.login === login ? kept.url : null;
       userOf(login)
         .then((user) => {
-          photos[login] = user?.image?.versions?.medium ?? user?.image?.link ?? "";
-          I42.refresh?.();
+          const url = user?.image?.versions?.medium ?? user?.image?.link ?? "";
+          known(url);
+          if (location.pathname === "/") try { localStorage.setItem(KEPT, JSON.stringify({ login, url })); } catch {}
         })
-        .catch(() => {});
+        .catch(() => known(photos[login] ?? ""));
     }
     return photos[login];
   }
@@ -49,6 +58,10 @@
       .filter((item) => text(item) && getComputedStyle(item).display !== "none")
       .map((item) => ({ text: text(item), href: $("a", item)?.getAttribute("href") ?? "" }));
 
+  // Les façons d'écrire son login (« Sorcerer login » ou « login »), au choix chez soi quand on a gagné un titre.
+  const titleLinks = () => $$(".profile-banner #title-selector li a");
+  const pickTitle = (title) => titleLinks().find((node) => text(node) === title)?.click(); // le site enregistre le choix, comme depuis son menu
+
   function readBanner() {
     const banner = $(".profile-banner");
     if (!banner || !$(".name", banner)) return null;
@@ -57,7 +70,7 @@
     const source = $(".progress-container:not(.hidden) .on-progress", banner) ?? $(".on-progress", banner);
     const seat = $(".location.i42-here .user-poste-infos", banner);
     return {
-      name: text($(".name", banner)), login, title: text(title),
+      name: text($(".name", banner)), login, title: text(title), titles: titleLinks().map(text), badge: I42.badge.on(),
       level: source ? I42.level(text(source)) : null, experience: source?.closest("a")?.href ?? "", photo: photoOf(login),
       left: text($(".i42-level .i42-left", source?.closest(".progress") ?? banner)),
       place: seat ? text(seat) : "", map: $(".location .i42-seat-link", banner)?.href ?? "", since: $(".location .user-poste-status", banner)?.dataset.i42Since ?? "",
@@ -66,5 +79,5 @@
     };
   }
 
-  Object.assign(D, { userOf, loginHere, readBanner });
+  Object.assign(D, { userOf, loginHere, pickTitle, readBanner });
 })();

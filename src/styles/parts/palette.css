@@ -27,7 +27,7 @@ html:where(:scope).i42.i42.i42 {
 
   & .k-list { flex: 0 1 auto; max-height: min(400px, 62vh); padding: 8px; overflow: hidden auto; overscroll-behavior: contain; }
   & .k-list:empty { display: none; }
-  & .k-group + .k-group { margin-top: 6px; }
+  & .k-group:not(:empty) ~ .k-group:not(:empty) { margin-top: 6px; }
   & .k-title { padding: 8px 12px 6px; color: var(--i-soft); font-size: 13px; line-height: 18px; font-weight: 500; }
   & .k-none { margin: 0; padding: 14px 12px; color: var(--i-soft); }
 
