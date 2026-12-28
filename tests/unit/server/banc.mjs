@@ -11,12 +11,19 @@ const SERVER = resolve(import.meta.dirname, "../../../server");
 const HOST = "127.0.0.1";
 export const DAY = 864e5;
 
-const listening = (server, port = 0) => new Promise((done) => { server.listen(port, HOST, () => done(server.address().port)); });
+const listening = (server, port = 0) => new Promise((done, fail) => { server.on("error", fail).listen(port, HOST, () => done(server.address().port)); });
+// Un port à soi, de 10000 à 29999 : le système n'y prend jamais ceux qu'il donne au hasard, et chaque fichier de tests, lancé en parallèle, a sa centaine.
+// Un port donné par le système, puis rendu, pouvait être repris par un autre test avant le départ du serveur.
+let turn = 0;
 export async function freePort() {
-  const probe = createServer();
-  const port = await listening(probe);
-  await new Promise((done) => { probe.close(done); });
-  return port;
+  for (let left = 100; left > 0; left -= 1) {
+    const probe = createServer();
+    const port = 10000 + (process.pid % 200) * 100 + (turn++ % 100);
+    try { await listening(probe, port); } catch { continue; } // déjà pris
+    await new Promise((done) => { probe.close(done); });
+    return port;
+  }
+  throw new Error("aucun port libre");
 }
 
 // Le faux 42 : le « code » de connexion porte directement le compte, par exemple « 7.alice ».
@@ -60,8 +67,8 @@ export async function bench(t, more = {}) {
     data: join(folder, "42beauty.db"), backups: join(folder, "sauvegardes"), aside: join(folder, "mises-de-cote"), note: join(folder, "effacements.json"),
     call: (...args) => call(port, ...args),
 
-    // Rend true si le serveur répond, false s'il s'est arrêté tout seul.
-    async start() {
+    // Attend que le serveur réponde. S'il s'arrête tout seul, le test échoue avec son journal ; mayFail : c'est ce que le test attend, rend false.
+    async start({ mayFail = false } = {}) {
       b.log = "";
       const own = spawn(process.execPath, ["server.js"], { cwd: SERVER, env });
       child = own;
@@ -72,6 +79,7 @@ export async function bench(t, more = {}) {
         if (b.log.includes("42beauty : http") && await call(port, "GET", "/health").catch(() => null)) return true;
         await new Promise((done) => { setTimeout(done, 20); });
       }
+      if (!mayFail) throw new Error(`le serveur d'essai n'a pas démarré :\n${b.log}`);
       return false;
     },
     async stop(signal = "SIGTERM") {

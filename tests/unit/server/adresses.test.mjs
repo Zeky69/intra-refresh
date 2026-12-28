@@ -76,7 +76,7 @@ test("une erreur imprévue est écrite au journal et le serveur sort, pour que p
   const other = createServer();
   await new Promise((done) => { other.listen(b.port, "127.0.0.1", done); });
   t.after(() => other.close());
-  assert.equal(await b.start(), false);
+  assert.equal(await b.start({ mayFail: true }), false);
   assert.match(b.log, /Erreur imprévue \(uncaughtException\)[^]*EADDRINUSE/);
   assert.equal(await b.stop(), 1);
 });

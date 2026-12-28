@@ -79,7 +79,7 @@ test("arrêt brutal : les dernières écritures sont là, rien n'est restauré",
 test("base inaccessible (droits) : le serveur s'arrête sans toucher à rien", { skip: process.getuid?.() === 0 }, async (t) => {
   const b = await stopped(t);
   chmodSync(b.data, 0);
-  assert.equal(await b.start(), false);
+  assert.equal(await b.start({ mayFail: true }), false);
   chmodSync(b.data, 0o600);
   assert.deepEqual(loginsIn(b.data), ["alice", "bob"]);
   assert.deepEqual(asideOf(b), []);
