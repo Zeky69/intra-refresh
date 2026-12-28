@@ -38,9 +38,9 @@
   const isPlain = (item) => optionsOf(item).skin === "plain" && canBePlain(item);
   const styleOf = (item) => (defOf(item.id).styles[item.s] && !isPlain(item) ? item.s : firstStyle(item.id));
   const floats = (item) => Boolean(defOf(item.id).styles[styleOf(item)].floats);
-  // La bannière du site ne défile pas : elle prend toujours la hauteur de son contenu. Pareil quand on y agrandit sa photo.
+  // La bannière ne défile jamais : elle prend toujours la hauteur de son contenu, quelle que soit la hauteur choisie.
   // « whole » : une carte toujours montrée en entier, qui ne défile jamais.
-  const grows = (item) => Boolean(defOf(item.id).whole) || (item.id === "banner" && (isPlain(item) || Boolean(optionsOf(item).shape || optionsOf(item).photoSize))) || (optionsOf(item).grow ?? defOf(item.id).grow ?? false);
+  const grows = (item) => Boolean(defOf(item.id).whole) || item.id === "banner" || (optionsOf(item).grow ?? defOf(item.id).grow ?? false);
   const nameOf = (item) => optionsOf(item).label || defOf(item.id).name;
   function minOf(item) {
     const def = defOf(item.id);

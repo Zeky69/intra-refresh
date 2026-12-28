@@ -1,7 +1,8 @@
 /* Vues : les autres styles de la bannière. */
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42 {
-  & .profile-banner > .i42-view { height: 100%; margin: 0; padding: 26px 32px; gap: 16px; }
+  /* Rien ne défile ici : la carte prend la hauteur de son contenu (grows, dans board/state.js). */
+  & .profile-banner > .i42-view { height: 100%; margin: 0; padding: 26px 32px; gap: 16px; overflow: hidden; }
   & .w-banner .v-name { color: var(--i-ink) !important; font-size: 28px; font-weight: 700; line-height: 34px; letter-spacing: -.02em; }
   & .w-banner .v-title { color: var(--i-soft); font-size: 15px; }
   & .v-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
@@ -49,7 +50,7 @@ html:where(:scope).i42.i42.i42 {
   & .s-center .v-level { width: min(460px, 100%); text-align: left; }
   & .w-banner.s-poster { flex-direction: row; align-items: stretch; gap: 32px; padding: 0 32px 0 0; }
   & .s-poster .v-photo { width: calc(clamp(130px, 21cqw, 250px) * var(--ph, 1)); max-width: 46%; height: 100%; border-radius: 0; }
-  & .v-side { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; padding: 22px 0; }
+  & .v-side { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; min-height: max-content; padding: 22px 0; }
   & .s-poster:has(.v-photo[data-part="photo"]):not(:has(.v-photo)) { padding-left: 32px; }
   & [data-i42-hide~="photo"] .s-poster { padding-left: 32px; }
   & .w-banner.s-slim { justify-content: safe center; gap: 10px; padding: 10px 24px 14px; }
