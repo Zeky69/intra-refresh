@@ -76,7 +76,7 @@ export default {
   privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres. Dès que tu es connecté, une petite marque à côté de ton login dit aux autres que tu utilises l'extension.",
   privacy: [
     ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur."],
-    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total. Pour afficher les étoiles de tes projets, l'extension envoie ton login, et rien d'autre, au service public d'Improved Intra 42 (iintra.freekb.es)."],
+    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
     ["Partage à la carte", "Les autres ne voient le style et les images de ton profil que si tu actives le partage. Tes notes, tâches et amis ne sont jamais partagés."],
     ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur."],
   ],

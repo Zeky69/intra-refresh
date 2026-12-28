@@ -62,7 +62,6 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 > - Your password and 42 access token are never stored
 > - Your style is shared only if you turn it on. Notes, tasks and friends are never shared
 > - Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
-> - To show your projects' stars, your login is sent to the public service of Improved Intra 42 (iintra.freekb.es), and nothing else
 > - "Erase everything" deletes your account and its data from the server
 >
 > Website: https://42intra.codeky.fr
@@ -85,8 +84,6 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 **Privacy policy** : cocher la case et coller ceci.
 
 > Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
->
-> On your own profile and home page, the add-on asks a public service run by another student (https://iintra.freekb.es, made for the extension Improved Intra 42) how many "outstanding" stars your projects received. The request contains your 42 login, no cookie and no page address, and is made at most twice a day. It is never made for other people's profiles, and not before you grant the "personally identifying information" permission.
 >
 > If you turn on "Voir le style des autres" (see other people's style), the add-on downloads two lists from https://42intra.codeky.fr: the shared profiles, and the logins of the people who are signed in to the add-on. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
@@ -112,7 +109,7 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 >
 > Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42intra.codeky.fr is for the optional account and shared styles. A content script on 42intra.codeky.fr/style reads a style from the address fragment and shows it; it is applied only after a real click by the user.
 >
-> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in src/background/consent.js. Removing one of the account permissions signs the add-on out. The request to iintra.freekb.es (src/cards/read/stars.js) is checked the same way, for personallyIdentifyingInfo.
+> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in src/background/consent.js. Removing one of the account permissions signs the add-on out.
 
 ## Ce qui change par rapport à Chrome
 

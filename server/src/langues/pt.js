@@ -76,7 +76,7 @@ export default {
   privacyLead: "Entrar com a 42 é totalmente opcional. Serve para ter a sua página em todos os seus navegadores e, se você quiser, mostrar o seu estilo aos outros. Assim que você entra, uma pequena marca ao lado do seu login diz aos outros que você usa a extensão.",
   privacy: [
     ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar. Fica guardado no Supabase, na Irlanda, com uma cópia no nosso servidor."],
-    ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros. O número de pessoas mostrado neste site é só um total. Para mostrar as estrelas dos seus projetos, a extensão envia o seu login, e nada mais, ao serviço público do Improved Intra 42 (iintra.freekb.es)."],
+    ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros. O número de pessoas mostrado neste site é só um total."],
     ["Você decide compartilhar", "Os outros só veem o estilo e as imagens do seu perfil se você ativar a opção. Suas notas, tarefas e amigos nunca são compartilhados."],
     ["Apagar tudo com um clique", "Na extensão, “Apagar tudo” remove na hora a sua conta, a marca ao lado do seu login e todos os dados dela no servidor."],
   ],

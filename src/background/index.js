@@ -3,7 +3,7 @@
 import "../core/errors.js"; // en premier : il note aussi les erreurs des fichiers suivants
 import { consented, erase, finish, refused, settle, signIn, signOut } from "./account.js";
 import { paintBadge } from "./badge.js";
-import { FIREFOX, allowed } from "./consent.js";
+import { FIREFOX } from "./consent.js";
 import { pictureOf } from "./pictures.js";
 import { informed, profileOf, share } from "./profiles.js";
 import { BOARDS, KEYS, NEAR, accountOf, inLine } from "./store.js";
@@ -56,7 +56,6 @@ const TASKS = {
   checkUpdate: ({ force } = {}) => checkUpdate(Boolean(force)),
   dismissUpdate: ({ version } = {}) => dismissUpdate(version),
   storeLater,
-  mayAskStars: () => allowed(["personallyIdentifyingInfo"]), // la demande porte ton login : cards/read/stars.js
   badge: paintBadge,
   now: () => inLine(syncNow),
   signin: signIn,

@@ -76,7 +76,7 @@ export default {
   privacyLead: "Signing in with 42 is completely optional. It keeps your Intra Refresh page the same in every browser, and, if you want, lets others see your profile the way you styled it. Once you are signed in, a small mark next to your login tells others that you use the extension.",
   privacy: [
     ["What is kept", "Your 42 login and its numeric ID, plus your settings, layouts, pictures (chosen banner and photo), friends list, notes, and tasks if you sign in. It is kept with Supabase, in Ireland, with a copy on our server."],
-    ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total. To show your projects' stars, the extension sends your login, and nothing else, to the public service of Improved Intra 42 (iintra.freekb.es)."],
+    ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total."],
     ["Opt-in sharing", "Your profile's style and pictures are shown to others only if you turn on sharing. Notes, tasks, and friends are never part of it."],
     ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once."],
   ],

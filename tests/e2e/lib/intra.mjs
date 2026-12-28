@@ -53,6 +53,12 @@ function adresses(reglages) {
     ["projects", /^\/projects\/graph$/, (_, url) => html(pages.graphe(reglages.cursus ?? "42next", url.searchParams.get("login") ?? ""))],
     ["projects", /^\/project_data\.json$/, (_, url) => json(url.searchParams.get("cursus_id") === "9" ? monde.COULOIR : url.searchParams.has("login") ? monde.projetsAutre() : monde.projets())],
     ["projects", /^\/projects\/[\w-]+\/stats\.json$/, () => json(monde.STATS)],
+    // Les corrections reçues. reglages.etoiles : { « numéro du projet » : [étoiles de chaque essai] }. L'équipe du projet 2, essai 1 : 2001.
+    ["projects", /^\/projects\/([\w-]+)\/projects_users\/(\d+)$/, ([, , id]) => html(pages.essais((reglages.etoiles?.[id] ?? [0]).map((_, n) => id * 1000 + n)))],
+    ["projects", /^\/([\w-]+)\/scale_teams$/, (_, url) => {
+      const equipe = Number(url.searchParams.get("team_id"));
+      return html(pages.corrections(reglages.etoiles?.[Math.floor(equipe / 1000)]?.[equipe % 1000] ?? 0));
+    }],
     ["projects", /^\/projects\/([\w-]+)$/, ([, projet]) => html(pages.projet(monde.EQUIPES[projet]))],
     ["shop", /^\/$/, () => html(pages.boutique())],
     ["elearning", /^\/$/, () => html(pages.cours())],
@@ -67,7 +73,6 @@ export function fauxIntra() {
     demandes: [], // « GET https://… »
     inconnues: [], // demandes que rien n'attendait : le test échoue
     envois: [], // tout ce qui n'est pas une lecture : l'extension n'en fait jamais sur l'intra
-    etoiles: [], // demandes au service des étoiles : [chemin, avec quelque chose qui dit qui demande]
     reglages,
     // intra.repondre("/skills", { status: 500 }) : vaut jusqu'à la fin du test.
     repondre(morceau, reponse) { autres.unshift([morceau, reponse]); },
@@ -76,17 +81,7 @@ export function fauxIntra() {
     remettre() {
       autres = [];
       for (const cle of Object.keys(reglages)) delete reglages[cle];
-      for (const liste of [intra.demandes, intra.inconnues, intra.envois, intra.etoiles]) liste.length = 0;
-    },
-    // Le service public des étoiles. reglages.etoiles : { « numéro » : nombre }, ou « panne ». Sans rien : une personne qu'il ne connaît pas.
-    async donnerEtoiles(route) {
-      const demande = route.request();
-      const { cookie, referer, authorization } = await demande.allHeaders();
-      intra.etoiles.push([new URL(demande.url()).pathname, Boolean(cookie || referer || authorization)]);
-      if (reglages.etoiles === "panne") return route.fulfill({ status: 500, body: "panne" });
-      const data = Object.entries(reglages.etoiles ?? {}).map(([id, best]) => [id, { all: [best], best, current: best }]);
-      const corps = json({ data: data.length ? Object.fromEntries(data) : [], message: "", type: "success" });
-      return route.fulfill({ ...corps, headers: { "access-control-allow-origin": demande.headers().origin ?? "" } });
+      for (const liste of [intra.demandes, intra.inconnues, intra.envois]) liste.length = 0;
     },
     async traiter(route) {
       const demande = route.request();

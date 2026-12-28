@@ -1,6 +1,6 @@
 // Cartes : les projets terminés de la personne.
 // Lus dans la page sur un profil, demandés au site sur l'accueil (gardés pour la visite suivante).
-// Les étoiles viennent de stars.js. Celles qu'Improved Intra 42 ajoute sur son propre profil sont retenues aussi, en passant.
+// Les étoiles viennent de stars.js, qui les lit sur l'intra. Celles qu'Improved Intra 42 ajoute sur son propre profil sont retenues aussi, en passant.
 (() => {
   const I42 = globalThis.I42;
   const { $, $$ } = I42.kit;
@@ -47,7 +47,7 @@
   function doneProjects(o) {
     const home = location.pathname === "/";
     let list;
-    if (home) { askDone(); D.askStars(); list = own.list; } else if ($("#marks") || document.readyState !== "loading") list = readDone(document);
+    if (home) { askDone(); D.askStars(own.list); list = own.list; } else if ($("#marks") || document.readyState !== "loading") list = readDone(document);
     if (!list) return { wait: true };
     if (home || I42.onMyProfile()) list = list.map((p) => ({ ...p, stars: Math.max(p.stars, own.stars[p.id] ?? 0) }));
     return pickDone(list, o);
@@ -56,7 +56,7 @@
   function keepStars(found) {
     if (!Object.entries(found).some(([id, count]) => own.stars[id] !== count)) return;
     own.stars = { ...own.stars, ...found };
-    chrome.storage.local.set({ stars: own.stars });
+    chrome.storage.local.get({ stars: {} }, ({ stars }) => chrome.storage.local.set({ stars: { ...stars, ...found } })); // un autre onglet a pu en ajouter
     I42.refresh?.();
     I42.scan();
   }
@@ -70,5 +70,5 @@
   }
   for (const wait of [2500, 6000, 12000]) setTimeout(noteStars, wait);
 
-  Object.assign(D, { doneProjects, keepStars });
+  Object.assign(D, { doneProjects, keepStars, readDone });
 })();

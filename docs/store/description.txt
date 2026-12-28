@@ -29,7 +29,6 @@ PRIVACY
 • Your password and 42 access token are never stored
 • Your style is shared only if you turn it on. Notes, tasks and friends are never shared
 • Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
-• To show your projects' stars, your login is sent to the public service of Improved Intra 42 (iintra.freekb.es), and nothing else
 • "Erase everything" deletes your account and its data from the server
 
 Free and open source: https://github.com/Zeky69/intra-refresh

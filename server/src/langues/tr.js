@@ -76,7 +76,7 @@ export default {
   privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Sayfanı tüm tarayıcılarında bulmana ve istersen stilini başkalarına göstermene yarar. Giriş yaptığında, login’inin yanındaki küçük bir işaret başkalarına uzantıyı kullandığını gösterir.",
   privacy: [
     ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır."],
-    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır. Projelerinin yıldızlarını göstermek için eklenti yalnızca login’ini Improved Intra 42’nin herkese açık servisine (iintra.freekb.es) gönderir."],
+    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
     ["Paylaşım sana bağlı", "Başkaları profilinin stilini ve görsellerini yalnızca paylaşımı açarsan görür. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
     ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler."],
   ],

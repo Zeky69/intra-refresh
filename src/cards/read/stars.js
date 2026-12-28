@@ -1,44 +1,90 @@
-// Cartes : les étoiles (« outstandings ») de ses propres projets. L'intra ne les montre nulle part ; le service public d'Improved Intra 42 les donne.
-// Demandées seulement pour soi, jamais pour la personne dont on regarde le profil, sans cookie ni adresse de page, et deux fois par jour au plus.
-// La demande part de la page : ce service refuse celles du fond de l'extension.
+// Cartes : les étoiles (« outstandings ») de ses propres projets, lues sur l'intra lui-même, sans aucun autre service.
+// La page d'un projet donne le numéro de ses équipes ; « /<projet>/scale_teams?team_id=<équipe> » donne le statut de chaque correction reçue.
+// Un projet noté ne change plus : il est lu une fois, puis gardé. Seulement pour soi, jamais pour la personne dont on regarde le profil.
 (() => {
   const I42 = globalThis.I42;
-  const { $ } = I42.kit;
+  const { $, $$, text } = I42.kit;
   const D = I42.cardData;
-  const SERVICE = "https://iintra.freekb.es/v2/outstandings/";
+  const SITE = "https://projects.intra.42.fr";
+  const OUTSTANDING = "outstanding_project";
+  const PAUSE = 800; // entre deux demandes : l'intra refuse celles qui se suivent de trop près
   const HOUR = 36e5;
+  const pause = () => new Promise((done) => setTimeout(done, PAUSE));
   let ready = false; // réglages lus : avant, une extension coupée paraît allumée
   let busy = false;
+  let settled = null; // la liste dont tout est déjà lu
+  let wanted = null; // la dernière liste demandée, reprise au retour sur la page
+  let mine = null; // les projets de la page de profil
 
-  // { data: { « numéro du projet » : { best: 2 } } } -> { numéro: 2 }. Sans étoile, le service rend une liste vide.
-  function starsIn(answer) {
-    if (answer?.type !== "success" || !answer.data || typeof answer.data !== "object") throw new Error("stars");
-    return Object.fromEntries(Object.entries(answer.data)
-      .filter(([id, project]) => /^\d+$/.test(id) && Number.isInteger(project?.best) && project.best > 0)
-      .map(([id, { best }]) => [id, Math.min(3, best)]));
+  const awake = () => I42.state.on && !document.hidden;
+  const slugOf = (p) => p.href.match(/\/projects\/([\w.-]+)\/projects_users\/\d+/)?.[1];
+  const stateOf = (p) => `${p.mark}@${p.at}`; // un projet refait change de note ou de date : il est relu
+  // Les examens n'ont pas de correction. Le cursus avant la piscine, et le plus récent d'abord.
+  const worth = (p) => p.good && p.id && slugOf(p) && !/exam/i.test(slugOf(p));
+  const inOrder = (a, b) => (a.pool - b.pool) || (b.at ?? 0) - (a.at ?? 0);
+
+  // La page demandée, ou null si le site ne la donne pas (projet retiré).
+  async function pageOf(path) {
+    const answer = await fetch(SITE + path, { credentials: "include", headers: { Accept: "text/html" }, signal: AbortSignal.timeout(15000) });
+    if (answer.status === 429 || answer.status >= 500) throw answer.status;
+    return answer.ok ? new DOMParser().parseFromString(await answer.text(), "text/html") : null;
   }
-  async function ask(login) {
-    const { starsAsked: last } = await chrome.storage.local.get({ starsAsked: null });
-    if (last?.login === login && Date.now() < last.next) return;
-    // Firefox : rien ne part sans l'accord donné dans sa propre fenêtre.
-    if (!(await chrome.runtime.sendMessage({ i42: "mayAskStars" }))?.value) return;
-    const later = (hours) => chrome.storage.local.set({ starsAsked: { login, next: Date.now() + hours * HOUR } });
-    await later(1); // une panne, ou deux onglets ouverts ensemble : pas de nouvelle demande avant une heure
-    const answer = await fetch(SERVICE + encodeURIComponent(login), { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(15000) });
-    if (!answer.ok) return;
-    D.keepStars(starsIn(await answer.json()));
-    await later(12);
+  const teamsIn = (page) => $$(".team-item [id^='team-']", page).map((team) => team.id.match(/^team-(\d+)$/)?.[1]).filter(Boolean);
+  const starsIn = (page) => $$(".scaleteam-list-item .header .rating", page).filter((status) => text(status) === OUTSTANDING).length;
+
+  // Plusieurs essais : le meilleur compte.
+  async function starsOf(p) {
+    const page = await pageOf(`/projects/${slugOf(p)}/projects_users/${p.id}`);
+    let best = 0;
+    for (const team of page ? teamsIn(page) : []) {
+      await pause();
+      const list = await pageOf(`/${slugOf(p)}/scale_teams?team_id=${team}`);
+      if (list) best = Math.max(best, starsIn(list));
+    }
+    return Math.min(3, best);
   }
-  // Appelé quand une carte a besoin des étoiles. Une seule fois par page ouverte.
-  function askStars() {
-    const login = I42.myLogin();
-    if (!ready || busy || !login || !I42.state.on || document.hidden || !I42.onMyProfile()) return;
+
+  async function readAll(list) {
+    const { stars, starsRead } = await chrome.storage.local.get({ stars: {}, starsRead: null });
+    D.keepStars(stars); // celles qu'un autre onglet vient de lire
+    const { done = {}, next = 0 } = starsRead ?? {};
+    if (Date.now() < next) { settled = list; return; }
+    const keep = (later = 0) => chrome.storage.local.set({ starsRead: { done, next: later } });
+    let failed = 0; // de suite
+    let missed = false;
+    for (const p of list.filter((one) => worth(one) && done[one.id] !== stateOf(one)).sort(inOrder)) {
+      if (!awake()) return; // la suite au retour sur la page
+      try {
+        const stars = await starsOf(p);
+        if (stars || D.own.stars[p.id]) D.keepStars({ [p.id]: stars });
+        done[p.id] = stateOf(p);
+        await keep();
+        failed = 0;
+      } catch (error) {
+        missed = true;
+        if (error === 429 || ++failed === 3) break; // l'intra demande d'attendre, ou ne répond plus
+      }
+      await pause();
+    }
+    settled = list;
+    if (missed) await keep(Date.now() + HOUR);
+  }
+  // Appelé quand une carte a besoin des étoiles. Un seul onglet lit à la fois.
+  function askStars(list) {
+    wanted = list;
+    if (!list?.length || list === settled || !ready || busy || !awake() || !I42.myLogin() || !I42.onMyProfile()) return;
     busy = true;
-    ask(login).catch(() => {}); // service absent : on garde celles qu'on connaît
+    navigator.locks.request("i42-stars", { ifAvailable: true }, (lock) => (lock ? readAll(list) : null))
+      .catch(() => {}) // on garde celles qu'on connaît
+      .finally(() => { busy = false; });
   }
 
   I42.settings.onLoaded(() => { ready = true; I42.scan(); I42.refresh?.(); });
-  I42.onScan(() => { if ($("#marks .main-project-item")) askStars(); });
-  document.addEventListener("visibilitychange", () => I42.scan());
-  Object.assign(D, { askStars, starsIn });
+  I42.onScan(() => {
+    if (!ready || busy || (mine && mine === settled) || !I42.onMyProfile() || !$("#marks .main-project-item")) return;
+    mine ??= D.readDone(document);
+    askStars(mine);
+  });
+  document.addEventListener("visibilitychange", () => askStars(wanted));
+  Object.assign(D, { askStars });
 })();

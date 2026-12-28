@@ -163,35 +163,48 @@ essai("profil : chaque carte montre ou cache ses étoiles", { local: { stars: { 
   const items = await jusqua(async () => (await stockage.lire("sync"))["board-profile"], "le profil est enregistré");
   assert.deepEqual(items.filter(({ o }) => o?.stars === false).map(({ id }) => id.split("-")[0]), ["done"]);
 });
-const SEUL = `/v2/outstandings/${MOI.login}`;
-essai("étoiles : trouvées toutes seules pour soi, sans rien dire d'autre, et pas redemandées", { intra: { etoiles: { 1: 3, 2: 1, 3: 2, 99: 0 } } }, async ({ ouvrir, intra, stockage }) => {
+// Ce que l'extension a lu pour les étoiles : les pages des projets rendus et leurs corrections.
+const lues = (intra) => intra.demandes.filter((ligne) => /projects_users|scale_teams/.test(ligne)).map((ligne) => ligne.replace(`GET ${PROJETS}`, ""));
+const [BATEAU, RIVIERE] = [["42cursus-libft", 1], ["42cursus-get_next_line", 2]].map(([slug, id]) => [`/projects/${slug}/projects_users/${id}`, `/${slug}/scale_teams?team_id=${id}000`]);
+essai("étoiles : lues sur l'intra pour soi, et pas redemandées", { intra: { etoiles: { 1: [3], 2: [0, 1], 3: [2] } } }, async ({ ouvrir, intra, stockage }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
   await jusqua(async () => String(await etoiles(page)) === "3,1,0", "elles arrivent sans recharger la page");
-  assert.deepEqual(intra.etoiles, [[SEUL, false]], "une demande, sans cookie ni page d'origine");
-  assert.deepEqual((await stockage.lire("local")).stars, { 1: 3, 2: 1, 3: 2 });
+  assert.deepEqual(lues(intra), [...BATEAU, ...RIVIERE, "/42cursus-get_next_line/scale_teams?team_id=2001"], "le meilleur essai compte, et rien pour un projet raté");
+  await jusqua(async () => Object.keys((await stockage.lire("local")).starsRead?.done ?? {}).length === 2, "les deux projets sont notés comme lus");
+  assert.deepEqual((await stockage.lire("local")).stars, { 1: 3, 2: 1 });
   const encore = await ouvrir(`${PROFIL}/users/${MOI.login}`);
   await jusqua(async () => String(await etoiles(encore)) === "3,1,0", "gardées pour la visite suivante");
-  assert.equal(intra.etoiles.length, 1);
+  await encore.waitForTimeout(1200);
+  assert.equal(lues(intra).length, 5);
 });
-essai("étoiles : rien n'est demandé chez quelqu'un d'autre", { intra: { etoiles: { 1: 3 } } }, async ({ ouvrir, intra }) => {
+essai("étoiles : la lecture reprend où elle s'était arrêtée", { intra: { etoiles: { 1: [3], 2: [2] } } }, async ({ ouvrir, intra, stockage }) => {
+  const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
+  await jusqua(async () => (await stockage.lire("local")).starsRead?.done?.[1], "le premier projet est lu");
+  await page.close();
+  const encore = await ouvrir(`${PROFIL}/users/${MOI.login}`);
+  await jusqua(async () => String(await etoiles(encore)) === "3,2,0", "le second arrive à la visite suivante");
+  assert.equal(lues(intra).filter((ligne) => ligne === BATEAU[0]).length, 1, "le premier n'est pas relu");
+});
+essai("étoiles : rien n'est demandé chez quelqu'un d'autre", { intra: { etoiles: { 1: [3] } } }, async ({ ouvrir, intra }) => {
   const page = await ouvrir(`${PROFIL}/users/${AUTRE.login}`);
   await page.locator(".i42-skills").waitFor();
   await page.waitForTimeout(500);
-  assert.deepEqual(intra.etoiles, []);
+  assert.deepEqual(lues(intra), []);
 });
-essai("étoiles : rien n'est demandé quand l'extension est coupée", { sync: { on: false }, intra: { etoiles: { 1: 3 } } }, async ({ ouvrir, intra }) => {
+essai("étoiles : rien n'est demandé quand l'extension est coupée", { sync: { on: false }, intra: { etoiles: { 1: [3] } } }, async ({ ouvrir, intra }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
   await page.waitForTimeout(800);
-  assert.deepEqual(intra.etoiles, []);
+  assert.deepEqual(lues(intra), []);
 });
-essai("étoiles : service en panne, celles déjà connues restent", { local: { stars: { 1: 2 } }, intra: { etoiles: "panne" } }, async ({ ouvrir, intra, stockage }) => {
+essai("étoiles : quand l'intra demande d'attendre, celles déjà connues restent", { local: { stars: { 1: 2 } } }, async ({ ouvrir, intra, stockage }) => {
+  intra.repondre("/projects_users/", { status: 429 });
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
-  await jusqua(() => intra.etoiles.length === 1, "la demande est partie");
-  await jusqua(async () => String(await etoiles(page)) === "2,0,0", "celles d'avant");
-  const { starsAsked } = await stockage.lire("local");
-  assert.ok(starsAsked.next - Date.now() < 36e5 + 1000, "nouvel essai dans une heure, pas dans une demi-journée");
+  const { next } = await jusqua(async () => { const { starsRead } = await stockage.lire("local"); return starsRead?.next && starsRead; }, "la pause est notée");
+  assert.ok(next > Date.now() + 30 * 6e4, "pas de nouvel essai tout de suite");
+  assert.equal(String(await etoiles(page)), "2,0,0", "celles d'avant");
+  assert.equal(lues(intra).length, 1, "on s'arrête au premier refus");
 });
-essai("étoiles : la carte « Finished projects » les a aussi à l'accueil", { sync: { "board-home": [{ id: "banner", x: 0, y: 0, w: 24, h: 20 }, { id: "done-a", x: 0, y: 20, w: 12, h: 30 }] }, intra: { etoiles: { 1: 3, 2: 1 } } }, async ({ ouvrir }) => {
+essai("étoiles : la carte « Finished projects » les a aussi à l'accueil", { sync: { "board-home": [{ id: "banner", x: 0, y: 0, w: 24, h: 20 }, { id: "done-a", x: 0, y: 20, w: 12, h: 30 }] }, intra: { etoiles: { 1: [3], 2: [1] } } }, async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   await jusqua(async () => (await page.locator(".v-done .v-stars").allInnerTexts()).join() === "★★★,★", "les deux projets étoilés");
 });

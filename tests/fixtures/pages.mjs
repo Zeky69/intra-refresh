@@ -91,6 +91,10 @@ export function accueil(reglages = {}) {
   </div></div>`);
 }
 
+// La page d'un projet déjà rendu, avec ses équipes, et la liste des corrections d'une équipe : trois, dont « etoiles » remarquables.
+export const essais = (equipes) => coque(equipes.map((id) => `<div class="team-item list-group-item"><a class="team-header" href="#team-${id}"><span class="team-name">${MOI.login}'s group</span></a><div class="collapse in team-content" id="team-${id}"></div></div>`).join(""));
+export const corrections = (etoiles) => coque(`<div id="scales-list-container"><ul>${[0, 1, 2].map((n) => `<li class="table-item scaleteam-list-item"><div class="header"><b>abruine</b> corrected <b>${MOI.login}'s group</b> <code class="rating pull-right" data-positive>${n < etoiles ? "outstanding_project" : "ok"}</code></div><div class="final-mark"><div class="rating" data-positive>100 %</div><div class="comment">outstanding_project</div></div></li>`).join("")}</ul></div>`);
+
 const note = (n, nom, adresse, valeur) => `<div class="project-item block-item main-project-item" data-cursus="42cursus"><span class="marked-title"><a href="https://projects.intra.42.fr/projects/${adresse}/projects_users/${n}">${nom}</a></span> <span class="project-item-lighteable">2 months ago</span><div class="pull-right ${valeur >= 80 ? "icon-check-1 text-success" : "icon-cross-1 text-danger"}">${valeur}</div></div>`;
 export function profil(qui = AUTRE, reglages = {}) {
   const deux = "col-lg-6 col-md-12";
