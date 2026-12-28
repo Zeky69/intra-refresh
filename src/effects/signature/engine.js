@@ -1,4 +1,4 @@
-// Signatures : le moteur. Cinq designs en 3D (WebGL), chacun avec une arrivée et un cadre dans la même matière.
+// Signatures : le moteur. Des designs en 3D (WebGL), chacun avec une arrivée et un cadre dans la même matière, et parfois une bannière.
 //   const G = I42.gl.open(canvas)          null si la carte graphique ne suit pas
 //   const run = G.shader(code)             un dessin : code écrit « vec4 render(vec2 p) », p en rayons de photo depuis le centre de la photo
 //   run(uniforms, cible)                   cible : G.target(w, h), ou rien pour la scène
@@ -84,6 +84,17 @@
       return { tex, fbo, w, h };
     }
     const free = (one) => { if (one) { gl.deleteTexture(one.tex); gl.deleteFramebuffer(one.fbo); } };
+    // Un dessin fait sur place (canvas 2D), avec ses versions réduites : net de loin comme de près.
+    function picture(drawing) {
+      const tex = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, drawing);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      for (const [key, value] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, key, value);
+      return { tex };
+    }
     // Une image de l'extension, avec ses versions floues (reflets sur une matière mate).
     function image(name, src, done = () => {}) {
       const tex = gl.createTexture();
@@ -129,43 +140,57 @@
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
     // De vrais objets faits de triangles, aux bords lissés (4 mesures par pixel) : arrays() rend { nom: [nombres par sommet, Float32Array] }, au premier dessin.
-    function mesh(vertex, body, arrays) {
+    // « index » dans arrays() : les sommets sont partagés entre triangles. solid : le plus proche cache les autres, vu des deux côtés.
+    // cut : l'opacité découpe la forme (une aile), sans avoir à trier.
+    function mesh(vertex, body, arrays, { solid = false, cut = false } = {}) {
       const item = program(`${I42.gl.common}\n${body}`, `#version 300 es\nprecision highp float;\n${vertex}`), vao = gl.createVertexArray();
-      let smooth = null, ready_ = false, count = 0;
+      let smooth = null, ready_ = false, count = 0, indexed = false, buffers = [];
+      const store = (kind, data) => { const buffer = gl.createBuffer(); buffers.push(buffer); gl.bindBuffer(kind, buffer); gl.bufferData(kind, data, gl.STATIC_DRAW); };
       function fill() {
+        for (const buffer of buffers.splice(0)) gl.deleteBuffer(buffer);
         gl.bindVertexArray(vao);
         for (const [name, [n, data]] of Object.entries(arrays())) {
+          if (name === "index") { store(gl.ELEMENT_ARRAY_BUFFER, data); count = data.length; indexed = true; continue; }
           const at = gl.getAttribLocation(item.id, name);
-          count = data.length / n;
+          if (!indexed) count = data.length / n;
           if (at < 0) continue;
-          gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-          gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+          store(gl.ARRAY_BUFFER, data);
           gl.enableVertexAttribArray(at);
           gl.vertexAttribPointer(at, n, gl.FLOAT, false, 0, 0);
         }
         ready_ = true;
       }
-      return (uniforms, to) => {
+      const draw = (uniforms, to) => {
         setup(item, uniforms, [to.w, to.h]);
         if (!ready_) fill();
         if (smooth?.w !== to.w || smooth.h !== to.h) {
-          if (smooth) { gl.deleteRenderbuffer(smooth.color); gl.deleteFramebuffer(smooth.fbo); }
+          if (smooth) { gl.deleteRenderbuffer(smooth.color); if (smooth.deep) gl.deleteRenderbuffer(smooth.deep); gl.deleteFramebuffer(smooth.fbo); }
           smooth = { w: to.w, h: to.h, fbo: gl.createFramebuffer(), color: gl.createRenderbuffer() };
           gl.bindRenderbuffer(gl.RENDERBUFFER, smooth.color);
           gl.renderbufferStorageMultisample(gl.RENDERBUFFER, Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), gl.RGBA16F, to.w, to.h);
           gl.bindFramebuffer(gl.FRAMEBUFFER, smooth.fbo);
           gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, smooth.color);
+          if (solid) {
+            gl.bindRenderbuffer(gl.RENDERBUFFER, smooth.deep = gl.createRenderbuffer());
+            gl.renderbufferStorageMultisample(gl.RENDERBUFFER, Math.min(4, gl.getParameter(gl.MAX_SAMPLES)), gl.DEPTH_COMPONENT24, to.w, to.h);
+            gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, smooth.deep);
+          }
         }
         gl.bindVertexArray(vao);
         gl.bindFramebuffer(gl.FRAMEBUFFER, smooth.fbo);
-        gl.clear(gl.COLOR_BUFFER_BIT);
-        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.enable(gl.CULL_FACE);
-        gl.drawArrays(gl.TRIANGLES, 0, count);
-        gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE); gl.bindVertexArray(flat);
+        gl.clear(gl.COLOR_BUFFER_BIT | (solid ? gl.DEPTH_BUFFER_BIT : 0));
+        const modes = solid ? [gl.DEPTH_TEST, ...(cut ? [gl.SAMPLE_ALPHA_TO_COVERAGE] : [])] : [gl.BLEND, gl.CULL_FACE];
+        gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        for (const mode of modes) gl.enable(mode);
+        if (indexed) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, 0); else gl.drawArrays(gl.TRIANGLES, 0, count);
+        for (const mode of modes) gl.disable(mode);
+        gl.bindVertexArray(flat);
         gl.bindFramebuffer(gl.READ_FRAMEBUFFER, smooth.fbo);
         gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to.fbo);
         gl.blitFramebuffer(0, 0, to.w, to.h, 0, 0, to.w, to.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
       };
+      draw.refill = () => { ready_ = false; }; // les objets ont changé : relus au prochain dessin
+      return draw;
     }
 
     const [down, up, last] = [program(DOWN), program(UP), program(LAST)];
@@ -178,6 +203,7 @@
       for (let [x, y] = [w >> 1, h >> 1]; chain.length < 6 && Math.min(x, y) > 5; [x, y] = [x >> 1, y >> 1]) chain.push({ a: target(x, y), b: target(x, y) });
     }
     function finish({ bloom = 0.6, gain = 1, spread = 0.62, soft = !!canvas.dataset.soft } = {}) {
+      if (!bloom) return pass(last, { uTex: scene, uGlow: scene, uBloom: 0, uGain: gain, uLight: light ? 0.75 : 0, uSoft: soft ? 1 : 0 }, null);
       let from = scene;
       chain.forEach(({ a }, i) => { pass(down, { uTex: from, uPix: [1 / from.w, 1 / from.h], uFirst: i ? 0 : 1 }, a); from = a; });
       for (let i = chain.length - 2; i >= 0; i--) { pass(up, { uTex: from, uSharp: chain[i].a, uPix: [1 / from.w, 1 / from.h], uMix: spread }, chain[i].b); from = chain[i].b; }
@@ -189,7 +215,7 @@
     };
     const raw = (body, common = I42.gl.common) => { const item = program(`${common}\n${body}`); return (uniforms, to = scene) => pass(item, uniforms, to); };
     const close = () => gl.getExtension("WEBGL_lose_context")?.loseContext();
-    return { gl, canvas, shader, raw, mesh, target, free, image, images, size, finish, ready, close, get scene() { return scene; }, settled: () => ready() && Object.values(images).every(({ ok }) => ok) };
+    return { gl, canvas, shader, raw, mesh, target, free, image, picture, images, size, finish, ready, close, get scene() { return scene; }, settled: () => ready() && Object.values(images).every(({ ok }) => ok) };
   }
 
   I42.gl = { open, common: "" };

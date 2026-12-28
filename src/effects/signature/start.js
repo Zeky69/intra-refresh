@@ -134,5 +134,5 @@
   }
   for (const [name, { time }] of Object.entries(all)) I42.arrive.add(name, { time, prepare: (layer) => prepare(name, layer) });
 
-  Object.assign(I42.signature, { dress, undress });
+  Object.assign(I42.signature, { dress, undress, scene, tint });
 })();

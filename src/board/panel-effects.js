@@ -36,14 +36,14 @@
   const MATTERS = ["or", "glace", "feu", "liquide", "arcenciel", "craie"];
   const SHOWS = {
     nameColor: () => (MATTERS.includes(valueOf("name")) ? undefined : B.paintOn(".profile-name .name, .i42-view.w-banner .v-name", "--n-color")),
-    coverColor: () => (valueOf("cover") === "drapeau" ? undefined : B.paintOn(".profile-banner", "--cv-seed")),
+    coverColor: () => (valueOf("cover") === "drapeau" || I42.signature.all[valueOf("cover")] ? undefined : B.paintOn(".profile-banner", "--cv-seed")),
     frameColor: () => (I42.signature.all[valueOf("frame")] ? undefined : (color) => { for (const node of I42.dom.$$(".i42-portrait")) node.style.setProperty("--i-accent", color); }),
   };
   // Un effet qui bouge peut rester figé. Rien à proposer pour ceux qui ne bougent pas.
   const motion = (key) => (calm() ? [] : [B.pick(`fx-${key}Still`, "Animation", [["", "Moving"], [true, "Still"]], valueOf(`${key}Still`), (value) => put(`${key}Still`, value))]);
-  // La couleur d'un cadre ou d'une arrivée. Un design en 3D garde sa matière tant qu'aucune couleur n'est choisie.
+  // La couleur d'un cadre, d'une arrivée ou d'une bannière. Un design en 3D garde sa matière tant qu'aucune couleur n'est choisie.
   function matter(family) {
-    const own = I42.signature?.all[valueOf(family)]?.colour, field = colour(`${family}Color`, "Colour", own ? "Its own colour" : undefined);
+    const design = I42.signature?.all[valueOf(family)], own = family === "cover" ? design?.cover : design?.colour, field = colour(`${family}Color`, "Colour", own ? "Its own colour" : undefined);
     if (own) field.querySelector("button").style.setProperty("--c", own);
     return field;
   }

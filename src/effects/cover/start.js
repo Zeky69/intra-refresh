@@ -73,7 +73,7 @@
     drawing.append(...sheets([defs(), ...kits, ...shapes.filter((node) => !node.above), shadow, ...shapes.filter((node) => node.above)], w, h));
     if (drawing.children.length > 1) drawing.classList.add("i42-cover-sheets");
     const old = $(".i42-cover-art", active.box);
-    const fade = old && !calm() && !settling();
+    const fade = old && !calm() && !settling() && !$(".i42-cover-3d", old); // une toile en 3D passe d'un dessin à l'autre sans se cacher
     active.box.replaceChildren(...(fade ? [old] : []), drawing);
     for (const node of nodes) node.fit?.();
     if (fade) {
@@ -135,19 +135,23 @@
       clearInterval(clock);
       clearTimeout(queued);
       queued = 0;
+      covers.close();
       mine.box.remove();
       root.style.removeProperty("--cv-pace");
       if (active === mine) active = null;
     };
   }
 
+  covers.again = () => { if (active) { active.key = "again"; later(); } };
   I42.onScan(later);
   I42.fx.add("cover", Object.fromEntries(Object.keys(covers.draw).map((name) => [name, () => start(name)])), ["coverColor", "coverStill"]);
   // La couleur seule : le dessin garde sa place et son mouvement. Le drapeau, lui, prend sa couleur dans son dessin.
-  I42.fx.detail("cover colour", () => (I42.fx.of("cover") && I42.fx.more("coverColor")) || "", (color) => {
+  I42.fx.detail("cover colour", () => (I42.fx.of("cover") && (I42.fx.more("coverColor") || I42.signature.all[I42.fx.of("cover")]?.cover)) || "", (color) => {
     const root = document.documentElement;
     root.style.setProperty("--cv-seed", color);
     if (active?.name === "drapeau") { active.key = "again"; later(); }
     return () => { root.style.removeProperty("--cv-seed"); if (active?.name === "drapeau") { active.key = "again"; later(); } };
   });
+  // Une bannière en 3D suit sa couleur et « figée » toute seule.
+  I42.fx.detail("cover matter", () => (I42.signature.all[I42.fx.of("cover")] ? [I42.fx.more("coverColor"), I42.fx.still("cover")] : ""), () => { covers.wake(); });
 })();

@@ -6,7 +6,7 @@
   if (!B) return;
   const { $$, el: h } = I42.dom;
   const { state, button, section } = B;
-  const { valueOf, put, choices, colour, motion, slider, still } = B.fxTools;
+  const { valueOf, put, choices, colour, matter, motion, slider, still } = B.fxTools;
   const PARTS = [["photo", "Picture"], ["name", "Name"], ["level", "Level"]];
   const FONTS = [["", "Page's own"], ["grotesk", "Grotesk"], ["system", "System"], ["round", "Rounded"], ["serif", "Serif"], ["mono", "Mono"], ["hand", "Handwritten"], ["narrow", "Narrow"]];
 
@@ -58,7 +58,7 @@
     section("Behind the text", B.cardParts.fieldsOf(item, (key) => key !== "hide" && !(key === "position" && I42.pictures?.ids().banner))),
     section("Drawing", [
       ...still(), choices("cover"),
-      ...(valueOf("cover") ? [colour("coverColor"), ...(moving(valueOf("cover")) ? [...motion("cover"), ...(valueOf("coverStill") ? [] : [slider("coverSpeed", "Speed", 20, 300)])] : [])] : []),
+      ...(valueOf("cover") ? [matter("cover"), ...(moving(valueOf("cover")) ? [...motion("cover"), ...(valueOf("coverStill") ? [] : [slider("coverSpeed", "Speed", 20, 300)])] : [])] : []),
     ]),
   ];
   // Ce qu'on voit en premier en cliquant sur la carte : comment elle est rangée, ce qu'elle montre et sa place.

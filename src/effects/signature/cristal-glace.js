@@ -65,16 +65,24 @@ void main() {
     }
     return shape;
   }
-  function shatter(w, h, x, y) {
+  // Une cassure de céramique n'est pas droite : chaque côté est coupé en petits bouts, déplacés selon leur place. Deux voisins bougent donc pareil.
+  function jagged(shape, rough) {
+    const wave = (a, b) => Math.sin(a * 0.021 + b * 0.013) + 0.7 * Math.sin(b * 0.034 - a * 0.017 + 1.3) + 0.45 * Math.sin(a * 0.083 + b * 0.061 + 2) + 0.3 * Math.sin(b * 0.19 - a * 0.14);
+    return shape.flatMap((a, k) => {
+      const b = shape[(k + 1) % shape.length], cuts = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 16));
+      return Array.from({ length: cuts }, (_, i) => { const px = a[0] + ((b[0] - a[0]) * i) / cuts, py = a[1] + ((b[1] - a[1]) * i) / cuts; return [px + wave(px, py) * rough, py + wave(py + 500, px) * rough]; });
+    });
+  }
+  function shatter(w, h, x, y, { first = 26, step = 1.5, many: most = 8, rough = 0 } = {}) {
     let n = 1;
     const dice = () => { n = (n * 16807) % 2147483647; return n / 2147483647; };
     const far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y)), points = [];
-    for (let r = 26, ring = 0; r < far + 60; r *= 1.5, ring++) for (let k = 0, many = 8 + ring * 2; k < many; k++) {
+    for (let r = first, ring = 0; r < far + 60; r *= step, ring++) for (let k = 0, many = most + ring * 2; k < many; k++) {
       const a = ((k + (ring % 2) / 2 + (dice() - 0.5) * 0.95) / many) * Math.PI * 2, d = r * (0.72 + dice() * 0.6), at = [x + Math.cos(a) * d, y + Math.sin(a) * d];
       if (at[0] > -90 && at[1] > -90 && at[0] < w + 90 && at[1] < h + 90) points.push(at);
     }
     const box = [[-20, -20], [w + 20, -20], [w + 20, h + 20], [-20, h + 20]], pieces = [];
-    points.forEach((_, i) => { const shape = cell(points, i, box); if (shape.length > 2) pieces.push({ shape, lift: dice(), kick: dice(), spin: [dice() - 0.5, dice() - 0.5, (dice() - 0.5) * 0.5, 2.5 + dice() * 5] }); });
+    points.forEach((_, i) => { const shape = cell(points, i, box); if (shape.length > 2) pieces.push({ shape: rough ? jagged(shape, rough) : shape, lift: dice(), kick: dice(), spin: [dice() - 0.5, dice() - 0.5, (dice() - 0.5) * 0.5, 2.5 + dice() * 5] }); });
     pieces.sort((a, b) => a.lift - b.lift); // ceux qui viennent vers toi sont dessinés en dernier
     const out = { aSpot: [], aNormal: [], aPiece: [], aSpin: [], aEdge: [] };
     for (const { shape, lift, kick, spin } of pieces) {
@@ -91,6 +99,7 @@ void main() {
     return Object.fromEntries(Object.entries(out).map(([name, list]) => [name, [sizes[name], new Float32Array(list)]]));
   }
 
+  I42.signature.shatter = shatter; // le kintsugi casse sa plaque de la même façon
   I42.signature.ice = (G) => {
     let draw = null, sheet = null, key = "";
     draw = G.mesh(VERTEX, FRAGMENT, () => shatter(G.plan.w, G.plan.h, G.plan.spot.x, G.plan.h - G.plan.spot.y));

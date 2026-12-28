@@ -6,7 +6,7 @@ globalThis.I42 = { dom: { svg: (tag, attributes = {}, children = []) => ({ tag, 
 await import("../../src/effects/frame/shapes.js");
 await import("../../src/effects/frame/moving.js");
 await import("../../src/effects/signature/engine.js");
-for (const nom of ["common", "singularite", "mercure", "brasier", "cristal-glace", "cristal", "reacteur"]) await import(`../../src/effects/signature/${nom}.js`);
+for (const nom of ["common", "singularite", "mercure", "brasier", "cristal-glace", "cristal", "reacteur", "feuille", "papier-banniere", "papier", "kintsugi-matiere", "kintsugi-banniere", "kintsugi", "papillons-aile", "papillons-banniere", "papillons"]) await import(`../../src/effects/signature/${nom}.js`);
 await import("../../src/shared/effects.js");
 const { SHAPES, math } = globalThis.I42.frames;
 const RIEN = { level: null, projects: null, done: null, total: null, login: "", campus: "", color: "" };
@@ -17,7 +17,9 @@ test("chaque cadre proposé a son dessin", () => {
   const proposes = (famille) => globalThis.I42_FX.find(({ key }) => key === famille).options.map(([nom]) => nom).filter(Boolean).sort();
   const en3d = Object.keys(globalThis.I42.signature.all);
   assert.deepEqual([...Object.keys(SHAPES), ...en3d].sort(), proposes("frame"));
-  assert.deepEqual(en3d.sort(), proposes("arrive"), "les cinq designs sont aussi les cinq arrivées");
+  assert.deepEqual(en3d.sort(), proposes("arrive"), "chaque design est aussi une arrivée");
+  const bannieres = globalThis.I42_FX.find(({ key }) => key === "cover").options.filter(([, , groupe]) => groupe === "In 3D").map(([nom]) => nom);
+  assert.deepEqual(en3d.filter((nom) => globalThis.I42.signature.all[nom].cover), [...bannieres].sort(), "chaque design qui a une bannière la propose");
 });
 
 test("sans donnée, aucun cadre n'écrit « null » ni un nombre impossible", () => {

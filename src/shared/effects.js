@@ -6,8 +6,9 @@
   // { Groupe: "nom:Name, nom:Name" } ; le choix vide vient toujours en premier.
   const list = (none, groups) => [["", none], ...Object.entries(groups).flatMap(([group, words]) => words.split(", ").map((word) => [...word.split(":"), group]))];
 
-  // Cinq designs en 3D (effects/signature/), chacun en cadre et en arrivée.
-  const SIGNATURES = "singularite:Black hole, mercure:Liquid metal, brasier:Blaze, cristal:Crystal, reacteur:Reactor";
+  // Les designs en 3D (effects/signature/), chacun en cadre et en arrivée. Les trois premiers ont aussi leur bannière.
+  const THEMES = "papier:Crumpled paper, kintsugi:Golden repair, papillons:Morpho";
+  const SIGNATURES = `${THEMES}, singularite:Black hole, mercure:Liquid metal, brasier:Blaze, cristal:Crystal, reacteur:Reactor`;
   globalThis.I42_FX = [
     { key: "bg", en: "Living background", hint: "Moves behind your cards and takes your colour", options: list("None", {
       Nature: "ciel:Sky of the day, saisons:Season, neige:Snow, averse:Rain, orage:Storm, brume:Mist, aurore:Northern lights, lucioles:Fireflies, petales:Petals, feuilles:Falling leaves, poissons:Koi pond, ondes:Ripples",
@@ -16,6 +17,7 @@
       Code: "pluie:Code rain, vie:Game of life, circuit:Circuit, grille:Neon grid, briques:Falling bricks",
     }) },
     { key: "cover", en: "Banner", hint: "Drawn from your login, projects or logtime, or simply alive", options: list("None", {
+      "In 3D": THEMES,
       Landscapes: "heure:Your hour, saisons:Season, montagnes:Mountains, ocean:Under the sea, foret:Night forest, desert:Desert, volcan:Volcano, pluie:Rainy city, planetes:Planets, vagues:Waves, synthwave:Sunset drive",
       Lights: "aurore:Aurora, etoiles:Night sky, nebuleuse:Nebula, feux:Fireworks, lave:Lava lamp, encre:Ink in water, rubans:Ribbons",
       Machines: "circuit:Circuit, matrice:Code rain, egaliseur:Equalizer, mosaique:Mosaic, arcade:Arcade, drapeau:Coalition flag",
