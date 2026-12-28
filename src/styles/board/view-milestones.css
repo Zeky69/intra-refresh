@@ -24,10 +24,12 @@ html:where(:scope).i42.i42.i42 {
   & .v-path .current span { color: var(--i-ink); font-weight: 650; }
   & .v-steps li { display: flex; align-items: center; gap: 12px; padding: 5px 0; }
   & .v-steps i { width: 28px; height: 28px; font-size: 13px; }
+  & .v-steps strong { white-space: nowrap; }
   & .v-steps li:not(.current) strong { font-weight: 500; }
   & .v-steps li:not(.current, .done) strong { color: var(--i-soft); }
   & .v-steps span { margin-left: auto; color: var(--i-soft); text-align: right; }
   & .v-steps .current span { color: var(--i-accent); font-weight: 600; }
+  & .v-steps .i42-after:not(#i42) { margin: 0; padding: 0; &::before { display: none; } } /* dans la liste, sous les jours de freeze, sans trait */
   & .v-dots { display: flex; gap: 7px; margin-top: 8px; }
   & .v-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--i-raise); }
   & .v-dots .done { background: var(--i-accent); }

@@ -52,10 +52,11 @@ const chiffres = (qui) => `<div class="user-infos-sub">${nombre(qui, "Wallet", "
   <div class="user-inline-stat">${teinte(qui, "Cursus")}<span class="user-cursus"><select class="cursus-user-select"><option>C Piscine</option><option selected>42cursus</option></select></span></div>
   ${nombre(qui, "Grade", "Cadet")}</div>`;
 const objectif = (qui, sorte, nom, date) => `<div class="${sorte}"><div class="title">${teinte(qui, nom)}</div><div class="container-end-goal"><div class="end-goal">${date}</div></div></div>`;
-const etat = (qui, { place = "", niveau = "level 6 - 40%", dernierPace = false } = {}) => `<div class="user-data">
+const etat = (qui, { place = "", niveau = "level 6 - 40%", dernierPace = false, gel = 0 } = {}) => `<div class="user-data">
   <div class="user-header-box location"><div class="user-poste-status"><span class="icon-circle"></span> ${place ? "Available" : "Unavailable"}</div><div class="user-poste-infos">${place || "-"}</div></div>
   <div id="goals-container" class="user-header-box"><div class="tab-content"><div id="milestones-tab" class="tab-pane active">
-    ${objectif(qui, "milestone", dernierPace ? "Milestone Ultimate Deadline" : "Milestone Deadline", francaise(jour(ECHEANCE)))}${objectif(qui, "eta", "Common Core ETA", dernierPace ? `${ECHEANCE} days left until blackhole absorption` : francaise(jour(ARRIVEE)))}</div></div></div></div>
+    ${objectif(qui, "milestone", dernierPace ? "Milestone Ultimate Deadline" : "Milestone Deadline", francaise(jour(ECHEANCE)))}${objectif(qui, "eta", "Common Core ETA", dernierPace ? `${ECHEANCE} days left until blackhole absorption` : francaise(jour(ARRIVEE)))}</div>
+    <div id="freeze-tab" class="tab-pane ${gel ? "active" : "hidden"}"><div class="title">${teinte(qui, "Freeze deactivation")}</div><div class="container-end-goal"><div class="end-goal"${gel ? ` data-original-title="${francaise(jour(gel))}">${gel} days left` : ">"}</div></div></div></div></div></div>
   <div class="user-progress"><a class="progress-container" href="https://profile.intra.42.fr/users/${qui.login}/experiences/cursus_id/21"><div class="progress"><div class="progress-bar" style="width:40%;background-color:${qui.couleur}"></div><div class="on-progress">${niveau}</div></div></a></div>`;
 
 const bloc = (colonne, nom, contenu, plus = "") => `<div class="${colonne} fixed-height"><div class="container-inner-item boxed"><h4 class="profile-title">${nom} ${plus}</h4>${contenu}</div></div>`;

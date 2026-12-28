@@ -32,6 +32,24 @@ html:where(:scope).i42.i42.i42 {
   &[data-i42-look="bd"], & .i42-skin[data-i42-look="bd"], &[data-i42-look="blocs"], & .i42-skin[data-i42-look="blocs"] { --i-alert: #d00014; }
   &[data-i42-look="appareil"], & .i42-skin[data-i42-look="appareil"] { --i-alert: #ff2b2b; }
   &[data-i42-look="crepuscule"], & .i42-skin[data-i42-look="crepuscule"], &[data-i42-look="velours"], & .i42-skin[data-i42-look="velours"] { &:not(.i42-light) { --i-alert: #ff5a50; } }
+  /* Freeze : même force que le rouge, en bleu glace, et l'anneau aussi. Le bleu suit le fond de chaque style, comme le rouge. */
+  & :is(.i42-ring, .v-ring).frozen :is(strong, span):not(#i42#i42), & :is(.v-big.frozen, .v-frozen):not(#i42#i42) { color: var(--i-ice, #35dcff) !important; }
+  & :is(.i42-ring, .v-ring).frozen circle.on:not(#i42) { stroke: var(--i-ice, #35dcff) !important; }
+  /* Deux étages dans l'anneau : le freeze, un trait, puis ce qui restera du milestone. */
+  & :is(.i42-ring, .v-ring).frozen strong:not(#i42) { font-size: 28px; line-height: 1; }
+  & :is(.i42-ring, .v-ring).frozen span:not(#i42) { margin-top: 2px; font-size: 12px; line-height: 14px; }
+  & .i42-after:not(#i42) {
+    position: relative; display: block; margin-top: 5px; padding-top: 5px; color: var(--i-ink) !important; font-size: 12px; font-style: normal; font-weight: 600;
+    line-height: 14px; letter-spacing: 0; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  & .i42-after::before { content: ""; position: absolute; top: 0; left: 50%; width: 28px; height: 1px; translate: -50%; background: currentColor; opacity: .4; }
+  & .i42-after.critical:not(#i42) { color: var(--i-alert, #ff2b2b) !important; }
+  & .i42-skin { --i-ice: #35dcff; }
+  &.i42-light, & .i42-skin.i42-light { --i-ice: #007fc4; }
+  &[data-i42-look="bd"], & .i42-skin[data-i42-look="bd"] { --i-ice: #0060b8; }
+  &[data-i42-look="blocs"], & .i42-skin[data-i42-look="blocs"] { --i-ice: #003f8a; }
+  &[data-i42-look="cuivre"], & .i42-skin[data-i42-look="cuivre"] { & :is(.i42-ring, .v-ring) { --i-ice: #006fb0; } }
+  &[data-i42-look="appareil"], & .i42-skin[data-i42-look="appareil"] { --i-ice: #35dcff; }
   & .i42-track-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px 40px; }
   & .i42-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; }
   & .i42-facts span { display: block; font-size: 13px; color: var(--i-soft) !important; }

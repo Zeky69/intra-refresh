@@ -2,14 +2,14 @@
 (() => {
   const { $, $$, el, svg } = I42.dom;
   const { showDate, parseDate, plural } = I42.format;
-  const { goalDate, lastPace, otherLogin } = I42.page;
+  const { goalDate, lastPace, freeze, otherLogin } = I42.page;
   const { state, onMyProfile } = I42;
   const M = I42.milestones;
 
   // La frise à montrer : la tienne, ou celle de la personne affichée.
   const shownTimeline = () => (onMyProfile() ? state.timeline : state.timelines[otherLogin()] ?? null);
-  // La deadline et le dernier pace viennent de la bannière du site.
-  const infoOf = (t) => M.trackInfo(t, parseDate(goalDate("milestone")), lastPace());
+  // La deadline, le dernier pace et le freeze viennent de la bannière du site.
+  const infoOf = (t) => M.trackInfo(t, parseDate(goalDate("milestone")), lastPace(), freeze());
 
   function buildRing(percent, value, unit, label) {
     const circle = { cx: 60, cy: 60, r: 54, pathLength: 100 };
@@ -42,7 +42,22 @@
     return el("section", "i42-track i42-track-empty", [el("p", "", text), link]);
   }
 
-  function buildDial(t, { at, done, left, late, critical }) {
+  // Pendant un freeze, l'anneau a deux étages : les jours de freeze en bleu glace, un trait, puis les jours de milestone qui resteront après.
+  // Rend une liste, vide s'il n'y a pas d'échéance. Sert aussi à la vue « Dial » (cards/site/milestone.js).
+  function afterFreeze({ frozen, critical }) {
+    if (!frozen || frozen.after === null) return [];
+    const { after } = frozen;
+    return [el("em", `i42-after${critical ? " critical" : ""}`, `${plural(Math.abs(after), "day")} ${after < 0 ? "late" : "left"}`)];
+  }
+  function buildDial(t, info) {
+    const { at, done, left, late, critical, frozen } = info;
+    if (frozen) {
+      const rest = afterFreeze(info);
+      const dial = buildRing(100, String(frozen.days), `day${frozen.days === 1 ? "" : "s"} frozen`, `Frozen until ${showDate(frozen.until)}${rest.length ? `, then ${rest[0].textContent} for the milestone` : ""}`);
+      dial.append(...rest);
+      dial.classList.add("critical", "frozen");
+      return dial;
+    }
     if (at < 0) return buildRing(100, `${done}/${t.steps.length}`, "milestones", "Every milestone is validated");
     if (left === null) return null;
     const count = Math.abs(left);
@@ -59,10 +74,10 @@
 
   function buildCard(t) {
     const info = infoOf(t);
-    const { at, done, due, late, eta, pace } = info;
+    const { at, done, due, late, eta, pace, frozen } = info;
     const dial = buildDial(t, info);
 
-    const facts = [["Common Core ETA", eta && showDate(eta)], ["Pace", pace], ["Validated", `${done} of ${t.steps.length}`]]
+    const facts = [["Frozen until", frozen && showDate(frozen.until)], ["Common Core ETA", eta && showDate(eta)], ["Pace", pace], ["Validated", `${done} of ${t.steps.length}`]]
       .filter(([, value]) => value)
       .map(([label, value]) => el("div", "", [el("span", "", label), el("strong", "", value)]));
 
@@ -95,9 +110,9 @@
   // Le site remplit sa bannière après coup : la frise suit, seulement si ce qu'elle montre change.
   let said = "";
   let drawn = "";
-  const summary = (t) => { const { due, critical, pace } = infoOf(t); return `${due} ${critical} ${pace}`; };
+  const summary = (t) => { const { due, critical, pace, frozen } = infoOf(t); return `${due} ${critical} ${pace} ${frozen?.days} ${frozen?.until}`; };
   function bannerMoved(t) {
-    const now = `${goalDate("milestone")} ${lastPace()}`;
+    const now = `${goalDate("milestone")} ${lastPace()} ${freeze()?.days}`;
     if (now === said) return false;
     said = now;
     return Boolean(t) && summary(t) !== drawn;
@@ -117,7 +132,7 @@
     banner.after(card);
   }
 
-  Object.assign(M, { shownTimeline, renderTrack });
+  Object.assign(M, { shownTimeline, renderTrack, afterFreeze });
   // Pour les autres styles de la carte (src/cards/).
   I42.track = () => { const t = shownTimeline(); return t && state.track ? infoOf(t) : null; };
 

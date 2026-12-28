@@ -22,6 +22,13 @@
   // Dernier pace : le site écrit « Milestone Ultimate Deadline » et passe la date en rouge. Une deadline ratée de plus, et c'est le blackhole.
   const lastPace = () => /ultimate/i.test($("#milestones-tab .milestone .title")?.textContent ?? "");
 
+  // Freeze en cours : le site le range dans un onglet à part, « 43 days left », avec la date de fin en infobulle. Rend null hors freeze.
+  function freeze() {
+    const goal = $("#freeze-tab .end-goal");
+    const days = Number(goal?.textContent.match(/\d+/)?.[0] ?? 0);
+    return days ? { days, until: parseDate(goal.dataset.originalTitle || goal.title) } : null;
+  }
+
   // Login de la personne affichée, si c'est quelqu'un d'autre et que le site lui donne une date de milestone.
   function otherLogin() {
     if (location.hostname !== "profile.intra.42.fr" || !myLogin() || onMyProfile()) return "";
@@ -31,6 +38,6 @@
 
   const bannerColor = () => $$(".profile-banner .coalition-span").map((e) => e.style.color).find(Boolean);
 
-  I42.page = { CLUSTERS, loginInPath, goalDate, lastPace, otherLogin, bannerColor };
+  I42.page = { CLUSTERS, loginInPath, goalDate, lastPace, freeze, otherLogin, bannerColor };
   Object.assign(I42, { myLogin, onMyProfile });
 })();

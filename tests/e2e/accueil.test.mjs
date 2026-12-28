@@ -97,6 +97,36 @@ essai("dernier pace : le nombre et « days left » en rouge, dans chaque style d
   }
 });
 
+essai("freeze : l'anneau compte les jours de freeze en bleu glace, même quand le site l'écrit après coup, et devant le rouge", { intra: { dernierPace: true, arrivee: PACE_22 } }, async ({ ouvrir }) => {
+  const page = await ouvrir(CHEZ);
+  const frise = page.locator(".i42-track:not(.i42-wait)");
+  await frise.waitFor();
+  assert.equal(await page.locator(".frozen").count(), 0);
+  const avant = await frise.locator(".i42-ring strong").evaluate((n) => getComputedStyle(n).color);
+  await page.evaluate((jours) => { document.querySelector("#freeze-tab .end-goal").innerHTML = `${jours} days left`; }, ECHEANCE - 3);
+  await frise.locator(".i42-ring.frozen").waitFor();
+  assert.match(await texte(frise.locator(".i42-ring")), new RegExp(`^${ECHEANCE - 3} ?days frozen ?3 days left$`));
+  assert.ok(await rouge(frise.locator(".i42-after")), "dernier pace : ce qui restera reste en rouge");
+  assert.notEqual(await frise.locator(".i42-ring strong").evaluate((n) => getComputedStyle(n).color), avant);
+});
+
+essai("freeze : le grand chiffre dans chaque style de la carte, et la date de fin", { intra: { gel: ECHEANCE - 3 } }, async ({ ouvrir, stockage }) => {
+  const accueil = await ouvrir(PROFIL);
+  const frise = accueil.locator(".i42-track:not(.i42-wait)");
+  await frise.waitFor();
+  assert.match(await texte(frise), new RegExp(`Frozen until ${jour(ECHEANCE - 3).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}`));
+  const CIBLES = { path: ".v-head .v-frozen", list: ".current .v-frozen", dial: ".v-ring.frozen strong", days: ".v-big.frozen", count: ".v-big.frozen" };
+  for (const [style, cible] of Object.entries(CIBLES)) {
+    await stockage.regler("sync", { "board-home": [{ id: "milestone", x: 0, y: 0, w: 12, h: 40, s: style }] });
+    await accueil.reload();
+    const vue = accueil.locator(`.i42-view.s-${style}`);
+    await vue.waitFor();
+    assert.match(await texte(vue), new RegExp(`${ECHEANCE - 3} ?days frozen`), style);
+    assert.match(await texte(vue), /\b3 days left/, style);
+    assert.equal(await vue.locator(cible).first().evaluate((n) => getComputedStyle(n).color), "rgb(53, 220, 255)", style);
+  }
+});
+
 essai("compétences : une liste triée à la place du radar", async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   const lignes = page.locator(".i42-skills li");

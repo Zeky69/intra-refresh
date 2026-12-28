@@ -22,6 +22,22 @@ test("pace : rien plutôt qu'un faux", () => {
   assert.equal(pace(4, "03/01/2027", ""), "");
 });
 
+test("frise : le freeze garde ses jours, et sa fin est calculée si le site ne la donne pas", () => {
+  const steps = [{ label: "M.0", w: 100, done: false }];
+  const t = { at: Date.now(), eta: "", pace: "", elapsed: 1, total: 9, steps, months: [{ label: "Jan", w: 6 }], now: 50 };
+  const until = parseDate("09/02/2027");
+  assert.equal(trackInfo(t).frozen, null);
+  assert.deepEqual(trackInfo(t, null, false, { days: 43, until }).frozen, { days: 43, until, after: 8 });
+  const apres = (left, jours) => trackInfo(t, new Date().setHours(0, 0, 0, 0) + left * 864e5, false, { days: jours, until }).frozen.after;
+  assert.equal(apres(46, 43), 3, "la deadline compte déjà le freeze");
+  assert.equal(apres(43, 43), 0);
+  assert.equal(apres(24, 43), 24, "deadline avant la fin du freeze : pas encore repoussée");
+  assert.equal(apres(-2, 43), -2);
+  const { days, until: fin } = trackInfo(t, null, false, { days: 43, until: null }).frozen;
+  assert.equal(days, 43);
+  assert.equal(Math.round((fin - new Date().setHours(0, 0, 0, 0)) / 864e5), 43);
+});
+
 test("frise : le pace de la V3 d'abord, puis le dernier pace, puis le calcul", () => {
   const steps = Array.from({ length: 7 }, (_, i) => ({ label: `M.${i}`, w: 14, done: i < 4 }));
   const t = { at: Date.now(), eta: "13/10/2027", pace: "", elapsed: 1, total: 9, steps, months: [{ label: "Jan", w: 6 }], now: 50 };

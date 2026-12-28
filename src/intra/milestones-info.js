@@ -22,10 +22,14 @@
     return Object.keys(PACES).find((pace) => at < PACES[pace].length - 1 && Math.abs(PACES[pace].at(-1) - PACES[pace][at] - rest) <= CLOSE) ?? "";
   }
 
+  // Jours de milestone qui resteront une fois le freeze fini. La deadline du site compte déjà le freeze ; si elle tombe avant sa fin,
+  // c'est qu'elle n'a pas encore été repoussée : les jours restants sont alors intacts.
+  const afterFreeze = (left, days) => (left === null || left < days ? left : left - days);
+
   // Tout ce que montre la frise, calculé une fois : sert aussi aux autres styles de la carte (src/cards/).
   // t : la frise lue sur la V3 (profile/v3.js) ; deadline : la date de la bannière du site, si elle y est ;
-  // last : le site dit que la personne est dans le dernier pace.
-  function trackInfo(t, deadline = null, last = false) {
+  // last : le site dit que la personne est dans le dernier pace ; freeze : { days, until } pendant un freeze (core/page.js), sinon null.
+  function trackInfo(t, deadline = null, last = false, freeze = null) {
     // Entre deux relevés, on avance le repère jour par jour.
     const days = Math.max(0, Math.floor((Date.now() - t.at) / DAY));
     const month = t.months.map((m) => m.w).sort((a, b) => b - a)[0] || 6;
@@ -46,6 +50,7 @@
     });
     return {
       at, due, left, late: left !== null && left < 0, steps, months: t.months, critical, eta,
+      frozen: freeze && { days: freeze.days, until: freeze.until ?? today() + freeze.days * DAY, after: at < 0 ? null : afterFreeze(left, freeze.days) },
       pace: t.pace || (critical ? LAST : paceOf(at, due, eta)),
       done: t.steps.filter((s) => s.done).length,
       part: at < 0 ? 100 : t.total && left !== null ? Math.max(0, Math.min(100, 100 - (left / t.total) * 100)) : steps[at].spent,
