@@ -24,6 +24,9 @@ html:where(:scope).i42.i42.i42 {
   & .dropdown-menu > li > a:hover, & .dropdown-menu > li.active > a { background: var(--i-raise) !important; color: var(--i-ink) !important; }
   & .tt-suggestion { color: var(--i-ink) !important; }
   & .tt-suggestion:is(:hover, .tt-cursor) { background: var(--i-raise) !important; }
+  /* Le voile derrière une fenêtre : le site le met presque blanc. */
+  & .modal-backdrop { background: #000 !important; }
+  & .modal-backdrop.in { opacity: .6; }
   & :is(.modal-header, .modal-footer) { border-color: var(--i-line) !important; }
   & .tooltip-inner {
     background: var(--i-ink) !important; color: var(--i-bg) !important; border-radius: var(--i-r-s) !important; font-size: 12.5px; font-weight: 600;

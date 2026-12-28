@@ -84,6 +84,7 @@ export function navigateur({ taille = LARGE, seconde } = {}) {
   const stockage = {
     lire: (zone, valeurs = null) => outils.evaluate(([z, v]) => chrome.storage[z].get(v), [zone, valeurs]),
     regler: (zone, valeurs) => outils.evaluate(([z, v]) => chrome.storage[z].set(v), [zone, valeurs]),
+    vider: (zone) => outils.evaluate((z) => chrome.storage[z].clear(), zone),
     demander: (message) => outils.evaluate((m) => chrome.runtime.sendMessage(m), message), // comme le popup
   };
 

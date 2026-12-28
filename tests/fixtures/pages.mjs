@@ -68,8 +68,23 @@ function agenda() {
   const item = (id, genre, nom, sous) => `<div class="event-item" data-event-kind="${genre}"><div class="event-left"><div class="date-day">${le.getDate()}</div><div class="date-month">${le.toLocaleDateString("en-US", { month: "long" })}</div></div>
     <div class="event-main"><div class="event-top"><b class="event-name">${nom}</b> <span class="event-subname">${sous}</span></div>
     <div class="event-bottom"><div class="event-time"><span>2:00 PM</span></div><div class="event-date"><span>2 hours</span></div><div class="event-location"><span>Quay hall</span></div></div>
-    <div class="event-metadata"><a class="event-button" data-url="/events/${id}" href="#">See more</a></div></div></div>`;
-  return `<div class="overflowable-item"><div id="events-list" class="event-list">${item(SOIREE.id, "event", "Event", "Lighthouse...")}${item(502, "event", "Event", "Map drawing")}</div></div>`;
+    <div class="event-metadata"><a class="event-button" data-url="/events/${id}" href="#">See more</a><div class="event-button copy"><div class="icon-link"></div></div></div></div></div>`;
+  return `<div class="overflowable-item"><div id="events-list" class="event-list">${item(SOIREE.id, "event", "Event", "Lighthouse...")}${item(502, "event", "Event", "Map drawing")}</div></div>${fenetreEvenement()}`;
+}
+// La fenêtre que le site ouvre au clic : son titre en couleur, les détails, le texte, l'inscription. Ses noms de classes viennent du CSS public du site.
+function fenetreEvenement() {
+  return `<div class="modal fade event-modal" tabindex="-1"><div class="modal-dialog"><div class="modal-content">
+    <div class="modal-header"><div class="head" data-event-category="meet"><span class="kind">Event</span><h4>${SOIREE.nom}</h4></div>
+      <aside class="details" data-event-category="meet"><div class="event-modal-details"><div><span class="icon-calendar-1"></span> <span>In 3 days at 18:30</span></div><div class="event-date"><span class="icon-clock"></span> <span>for</span> <span>2 hours</span></div><div class="event-location"><span class="icon-location"></span> <span>${SOIREE.lieu}</span></div></div></aside></div>
+    <div class="modal-body"><p>Come and see how the great lamp works, from the first spark to the last turn of the lens.</p><p>Bring a warm coat: <a href="#">the upper gallery</a> is open to the wind.</p><ul><li>18:30, welcome</li><li>19:00, climbing the tower</li></ul></div>
+    <div class="modal-footer"><span>12 / 40 subscribed</span> <a class="btn btn-primary" href="#">Subscribe</a></div></div></div></div>
+  <script>for (const lien of document.querySelectorAll("a.event-button")) lien.onclick = (e) => {
+    e.preventDefault();
+    const fenetre = document.querySelector(".event-modal"), voile = document.createElement("div");
+    voile.className = "modal-backdrop fade in"; document.body.append(fenetre, voile); document.body.classList.add("modal-open");
+    fenetre.style.display = "block"; fenetre.classList.add("in");
+    fenetre.onclick = (clic) => { if (clic.target === fenetre) { fenetre.style.display = "none"; fenetre.classList.remove("in"); voile.remove(); } };
+  };</script>`;
 }
 const evaluation = ({ retard = 0 } = {}) => {
   const ligne = (phrase, dans, action = "") => `<div class="project-item reminder" data-scale-team="1"><div class="project-item-text">\n${phrase}\n</div><div class="project-item-actions">${action}<div class="time"><span class="icon-clock-3"></span><span data-long-date="${longue(new Date(Date.now() + dans * 6e4))}" data-toggle="tooltip">soon</span></div></div></div>`;

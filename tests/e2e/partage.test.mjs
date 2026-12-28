@@ -55,3 +55,22 @@ essai("ton propre profil garde toujours ton style", { sync: { look: "relief" } }
   await page.locator(".i42-skills").waitFor();
   assert.equal(await look(page), "relief");
 });
+
+const teinte = (page) => page.evaluate(() => document.documentElement.style.getPropertyValue("--i-seed"));
+
+essai("style partagé sans couleur : celle de sa coalition, lue sur sa page", async ({ ouvrir, serveur }) => {
+  serveur.partager(AUTRE.login, { ...PARTAGE, skin: { ...PARTAGE.skin, accent: "" } });
+  const page = await ouvrir(SIEN);
+  await jusqua(async () => (await look(page)) === PARTAGE.skin.look, "le style de la personne arrive");
+  await jusqua(async () => (await teinte(page)) === AUTRE.couleur, "la couleur de sa coalition est posée");
+});
+
+essai("extension réinstallée : la couleur de ta coalition est enregistrée de nouveau, même si la page s'en souvient", async ({ ouvrir, stockage }) => {
+  const connue = async () => (await stockage.lire("local")).coalition === MOI.couleur;
+  const avant = await ouvrir(PROFIL);
+  await jusqua(connue, "la couleur est enregistrée");
+  await avant.close();
+  await stockage.vider("local"); // le stockage de l'extension part avec elle, la copie gardée par le site reste
+  await ouvrir(PROFIL);
+  await jusqua(connue, "la couleur est enregistrée de nouveau");
+});

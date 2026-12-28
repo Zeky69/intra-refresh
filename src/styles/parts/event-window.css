@@ -1,0 +1,59 @@
+/* La fenêtre d'un événement ou d'un examen, ouverte depuis l'agenda ou un calendrier. Le site y empile deux bandeaux de couleur et des capitales :
+   ici, une carte comme les autres, où la couleur du genre d'événement ne reste que sur une pastille. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 :is(.event-modal, .exam-modal) {
+  --c: var(--event-default, var(--i-accent)); --x: calc(26px * var(--i-d));
+  &:focus-visible { outline: none !important; }
+  & .modal-dialog { box-sizing: border-box; width: auto; max-width: 580px; margin: 84px auto 40px; padding: 0 14px; } /* sous la barre du haut */
+  & .modal-content {
+    overflow: hidden; border-radius: var(--l-r, var(--i-r-card)) !important; color: var(--i-ink); font: 400 15px/24px var(--i-font); text-align: left; overflow-wrap: break-word;
+  }
+  & .modal-header { min-height: 0; padding: var(--x) var(--x) 0; border: 0 !important; background: none !important; }
+  & .modal-header .close { position: relative; z-index: 1; margin: -4px -4px 0 12px; color: var(--i-soft) !important; opacity: 1; text-shadow: none; }
+  & .modal-header .close:hover { color: var(--i-ink) !important; }
+
+  /* Titre */
+  & .head { padding: 0; background: none !important; color: var(--i-ink); text-align: left; }
+  & .head:is([data-event-category="pedago"], [data-event-kind="exam"]) { --c: var(--event-pedago); }
+  & .head[data-event-category="meet"] { --c: var(--event-meet); }
+  & .head[data-event-category="association"] { --c: var(--event-association); }
+  & .head[data-event-category="speed_working"] { --c: var(--event-speed-working); }
+  & .head .kind { display: flex; align-items: center; gap: 8px; color: var(--i-soft) !important; font: 500 14px/20px var(--i-font); text-transform: none; }
+  & .head .kind:first-letter { text-transform: uppercase; }
+  & .head .kind::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  & .head h4 {
+    margin: 6px 0 0; color: var(--i-ink) !important; font: var(--l-head-w, 700) 23px/30px var(--l-font, var(--i-font)) !important; letter-spacing: -.015em;
+    text-align: left; text-transform: none; text-wrap: balance;
+  }
+
+  /* Quand, combien de temps, où */
+  & aside.details { margin: 0; padding: 10px 0 0; background: none !important; color: var(--i-soft); font-size: 14.5px; line-height: 22px; }
+  & .event-modal-details { display: flex; flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: 4px 20px; padding: 0; text-align: left; }
+  & aside.details :is([class^="icon-"], [class*=" icon-"]) { color: var(--i-soft); }
+  & aside.warning {
+    margin: 16px 0 0; padding: 10px 14px; border-radius: var(--i-r); background: color-mix(in oklab, #f4a471 16%, var(--i-card)) !important; color: var(--i-ink); text-align: left;
+  }
+
+  /* Texte */
+  & .modal-body { max-height: none; padding: 20px var(--x) var(--x); color: var(--i-ink); font: inherit; text-align: left; }
+  & .modal-body :is(p, ul, ol) { margin: 0 0 12px; color: inherit; font: inherit; text-align: left; text-wrap: pretty; }
+  & .modal-body > :last-child { margin-bottom: 0; }
+  & .modal-body :is(ul, ol) { padding-left: 20px; list-style: disc; }
+  & .modal-body ol { list-style: decimal; }
+  & .modal-body li::marker { color: var(--i-soft); }
+  & .modal-body :is(h1, h2, h3, h4, h5) { margin: 20px 0 6px; color: var(--i-ink) !important; font: 650 16px/24px var(--i-font); letter-spacing: 0; text-align: left; text-transform: none; }
+  & .modal-body a:not(.btn) { color: var(--i-accent) !important; text-decoration: underline; text-decoration-color: color-mix(in oklab, currentcolor 40%, transparent); text-underline-offset: 3px; }
+  & .modal-body a:not(.btn):hover { text-decoration-color: currentcolor; }
+  & .modal-body img { max-width: 100%; height: auto; border-radius: var(--i-r-s); }
+
+  /* Inscription */
+  & .modal-footer {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 14px; padding: 14px var(--x);
+    background: none !important; color: var(--i-soft); font-size: 14px; text-align: left;
+    &::before, &::after { content: none; }
+    &:not(:has(*)) { display: none; }
+  }
+  & .modal-footer .btn { margin: 0; padding: 8px 18px; border: 0 !important; font: 650 14.5px/22px var(--i-font); text-decoration: none; }
+  @media (max-width: 767px) { --x: 18px; & .modal-dialog { margin-top: 70px; padding: 0 10px; } }
+}
+}

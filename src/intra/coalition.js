@@ -6,6 +6,7 @@
   const { apply } = I42.theme;
   const { state } = I42;
 
+  let stored = ""; // la dernière couleur confiée au stockage depuis cette page
   function readCoalition() {
     if (visit.guest && !I42.onMyProfile()) {
       const color = bannerColor() ?? (document.readyState === "loading" ? null : ""); // sans coalition : la couleur de départ
@@ -18,9 +19,14 @@
       chrome.storage.local.get({ campus: "" }, (local) => { if (local.campus !== campus) chrome.storage.local.set({ campus }); });
     }
     const color = bannerColor();
-    if (!color || color === state.coalition) return;
+    if (!color) return;
+    // Comparée à ce qui est vraiment enregistré : après une réinstallation, la copie gardée par le site connaît encore la couleur, pas l'extension.
+    if (color !== stored) {
+      stored = color;
+      chrome.storage.local.get({ coalition: "" }, (local) => { if (local.coalition !== color) chrome.storage.local.set({ coalition: color }); });
+    }
+    if (color === state.coalition) return;
     state.coalition = color;
-    chrome.storage.local.set({ coalition: color });
     apply();
   }
 

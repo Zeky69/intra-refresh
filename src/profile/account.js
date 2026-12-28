@@ -18,7 +18,8 @@
   function clean(found) {
     if (!found) return PLAIN;
     const { items, skin: { tune, ...skin }, more } = globalThis.I42_CLEAN.cleanProfile(found);
-    return { login, items, more, skin: { ...skin, fx: skin.fx ?? {}, tunes: tune ? { [skin.look || "base"]: tune } : {} } };
+    // Partagé sans couleur (la sienne n'était pas encore connue) : celle de sa coalition, lue dans sa bannière.
+    return { login, items, more, skin: { ...skin, accent: skin.accent || "auto", fx: skin.fx ?? {}, tunes: tune ? { [skin.look || "base"]: tune } : {} } };
   }
   let profile = null;
   let shown = false;

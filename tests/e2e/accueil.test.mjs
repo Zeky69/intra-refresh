@@ -116,6 +116,29 @@ essai("agenda : un titre coupé par le site est affiché en entier", async ({ ou
   await page.locator(".event-subname", { hasText: "Lighthouse evening" }).waitFor();
 });
 
+for (const [nom, sync] of [["d'origine", {}], ["choisi", { look: "suisse" }]]) {
+  essai(`agenda, style ${nom} : rien ne passe sur le texte au survol, et toute la ligne ouvre l'événement`, { sync }, async ({ ouvrir }) => {
+    const page = await ouvrir(PROFIL);
+    const ligne = page.locator(".event-item").first();
+    const copier = ligne.locator(".event-button.copy");
+    await page.locator('[data-i42-block="agenda"]').waitFor();
+    assert.equal(await copier.evaluate((n) => getComputedStyle(n).opacity), "0");
+    await ligne.hover();
+    await jusqua(() => copier.evaluate((n) => getComputedStyle(n).opacity === "1"), "le bouton qui copie l'adresse apparaît");
+    const vu = await ligne.evaluate((n) => ({
+      cache: getComputedStyle(n.querySelector(".event-metadata")).backgroundColor, lien: getComputedStyle(n.querySelector("a.event-button")).color,
+      large: n.querySelector("a.event-button").getBoundingClientRect().width / n.getBoundingClientRect().width, petit: n.querySelector(".copy").getBoundingClientRect().width,
+    }));
+    assert.deepEqual({ ...vu, large: Math.round(vu.large) }, { cache: "rgba(0, 0, 0, 0)", lien: "rgba(0, 0, 0, 0)", large: 1, petit: 32 });
+    await ligne.click({ position: { x: 20, y: 25 } }); // même la date, à gauche, ouvre
+    const fenetre = page.locator(".event-modal");
+    await fenetre.waitFor();
+    const fonds = await page.evaluate(() => [".modal-backdrop", ".event-modal .head", ".event-modal aside.details"].map((q) => getComputedStyle(document.querySelector(q)).backgroundColor));
+    assert.deepEqual(fonds, ["rgb(0, 0, 0)", "rgba(0, 0, 0, 0)", "rgba(0, 0, 0, 0)"], "ni voile blanc, ni bandeaux de couleur");
+    assert.match(await texte(fenetre), /Event Lighthouse evening In 3 days at 18:30 for 2 hours Quay hall Come and see .* Subscribe/);
+  });
+}
+
 const INDEX = { local: { projectIndex: { at: 1, list: [{ slug: "fx-paper-boat", name: "Paper Boat", state: "finished" }] } } };
 essai("évaluations : l'heure, le temps restant, et toute la ligne ouvre le projet", INDEX, async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);

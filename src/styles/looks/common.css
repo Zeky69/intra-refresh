@@ -17,7 +17,6 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look] {
   & :is(.v-photo, .user-image) { border-radius: var(--l-photo-r, calc(var(--i-radius) * 1.3)) !important; }
   & .v-faces .v-photo, & .v-dock .v-photo { border-radius: 50% !important; }
   & .i42-board .i42-month > div:first-child { background: var(--l-month, var(--i-card)) !important; }
-  & .event-metadata { background: transparent !important; }
 
   /* Titres et chiffres */
   & :is(.profile-title, .i42-friends-head > strong, .i42-log-head, .v-head > strong) {

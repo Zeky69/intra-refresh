@@ -25,7 +25,7 @@ const COMMON = {
     "base/fonts", "base/colors", "base/base", "base/improved-intra", "base/topbar", "base/notifications",
     "base/sidebar", "parts/cards", "parts/banner", "parts/level", "parts/milestones", "parts/friends",
     "parts/skills", "parts/loading", "parts/profile-grid", "parts/logtime", "parts/marks", "parts/achievements",
-    "parts/agenda", "parts/projects", "parts/forms", "parts/lists", "parts/evaluation", "parts/feedback",
+    "parts/agenda", "parts/projects", "parts/forms", "parts/event-window", "parts/lists", "parts/evaluation", "parts/feedback",
     "parts/feedback-list", "parts/calendars", "parts/slots", "parts/tables", "parts/home", "parts/home-blocks",
     "pages/cluster-map", "pages/seat-card", "pages/projects-list", "base/responsive", "pages/project",
     "pages/project-charts", "pages/project-team", "pages/project-small", "base/keyframes", "looks/values-1",
