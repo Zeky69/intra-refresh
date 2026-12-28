@@ -19,8 +19,10 @@ export default {
   stageAlt: "Vorschau von Intra Refresh auf dem 42-Intra",
   pickTitle: "Dreißig Stile. Ein Klick.",
   pickLegend: "Deine Seite behält dieselben Infos und sieht völlig anders aus. Fünfzehn Stile kannst du hier ausprobieren.",
-  boardTitle: "Jede Karte an ihrem Platz.",
-  boardText: "Verschiebe, vergrößere oder verstecke Karten auf der Startseite und in deinem Profil: Milestones, Logtime, Freunde, Projekte, Notizen, Aufgaben oder Schnellzugriffe. Probier es aus, diese hier bewegen sich.",
+  boardTitle: "Deine Startseite und dein Profil.",
+  boardText: "Das sind zwei Seiten, und du passt jede für sich an: Verschiebe, vergrößere oder verstecke ihre Karten, füge Notizen, Aufgaben oder Schnellzugriffe hinzu. Dein Profil kann sogar einen eigenen Stil haben.",
+  homePage: ["Deine Startseite", "Dein Dashboard, für dich."],
+  profilePage: ["Dein Profil", "Dein Schaufenster, für die anderen.", "Ein angepasstes Profil: Banner, gerahmtes Foto, Sticker und ein Bleistiftstrich", "Andere sehen deinen Stil, wenn sie die Erweiterung haben und du das Teilen einschaltest."],
   boardHint: "Zieh eine Karte auf eine andere, um sie zu tauschen (oder nutze die Pfeiltasten).",
   tiles: [
     ["Milestone-Leiste", "Milestone 5", "Tage übrig"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient dazu, deine Seite in all deinen Browsern zu haben und, wenn du willst, anderen deinen Stil zu zeigen. Sobald du angemeldet bist, zeigt ein kleines Zeichen neben deinem Login anderen, dass du die Erweiterung nutzt.",
   privacy: [
     ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest. Gespeichert wird bei Supabase in Irland, mit einer Kopie auf unserem Server."],
-    ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe."],
+    ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe. Um die Sterne deiner Projekte zu zeigen, sendet die Erweiterung deinen Login, und sonst nichts, an den öffentlichen Dienst von Improved Intra 42 (iintra.freekb.es)."],
     ["Teilen nur auf Wunsch", "Andere sehen den Stil und die Bilder deines Profils nur, wenn du das Teilen einschaltest. Notizen, Aufgaben und Freunde werden nie geteilt."],
     ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto, das Zeichen neben deinem Login und alle zugehörigen Daten vom Server."],
   ],

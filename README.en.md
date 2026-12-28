@@ -177,7 +177,7 @@ The 42 application secret expires every month. In production, the 42-secrets app
 ### Keeping the original intra
 
 - **A page** (clusters, Holy Graph, home…): “Keep this page original” in the extension's popup, or the “Original pages” list in its settings.
-- **A card**: “Customize the page”, click the card, then pick the “42's own” style.
+- **A card**: “Customize”, click the card, then pick the “42's own” style.
 
 ### Languages
 

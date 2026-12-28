@@ -23,8 +23,8 @@ html:where(:scope).i42.i42.i42 {
   & .page-content .on-grey { background: none !important; }
   & .video-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 26px 18px; align-items: start; }
   & .video-grid::before, & .video-grid::after { content: none; }
-  /* Accueil : quatre vidéos par rubrique, elles prennent toute la largeur. */
-  @media (min-width: 1200px) { & .video-grid:not(:has(> :nth-child(5))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* Accueil : quatre vidéos par rubrique, elles prennent toute la largeur. Seules les vidéos comptent : au survol, le site ajoute une infobulle dans la grille. */
+  @media (min-width: 1200px) { & .video-grid:not(:has(> :nth-child(5 of .video-item))) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   & .video-grid > .video-item { display: flex !important; flex-direction: column; min-width: 0 !important; max-width: none !important; min-height: 0 !important; margin: 0; padding: 0 !important; border-radius: var(--i-r); text-decoration: none; }
   & .video-grid > .video-item > img { display: block; order: 0; width: 100% !important; height: auto !important; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 0; box-sizing: border-box; border: 1px solid var(--i-line); border-radius: var(--i-r); background: var(--i-raise); transition: border-color .15s; }
   & .video-grid > .video-item:hover > img { border-color: var(--i-soft); }

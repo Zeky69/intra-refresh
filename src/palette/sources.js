@@ -81,11 +81,10 @@
   function actions(me, own) {
     // Pendant « Customize », le style et la page se règlent dans son propre panneau.
     if (document.documentElement.classList.contains("i42-editing")) return [];
-    const mine = location.origin === PROFILE && Boolean(me) && location.pathname.replace(/\/$/, "") === `/users/${me}`;
-    const here = mine || (location.origin === PROFILE && location.pathname === "/");
     const action = (id, name, icon, words, does) => ({ id: `action:${id}`, kind: "action", name, icon, words, side: "Action", ...does });
     return [
-      action("customize", here ? "Customize this page" : "Customize my home page", "grid", ["cards", "layout"], { url: `${mine ? userUrl(me) : `${PROFILE}/`}#customize` }),
+      action("customize", "Customize my home page", "grid", ["cards", "layout"], { url: `${PROFILE}/#customize` }),
+      me && action("customize-profile", "Customize my profile", "grid", ["cards", "layout", "picture", "stickers"], { url: `${userUrl(me)}#customize` }),
       action("looks", "Change the style", "drop", ["theme", "look", "colours", "colors"], { open: "looks" }),
       P.shadeAction(own, action),
     ].filter(Boolean);

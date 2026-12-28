@@ -4,6 +4,7 @@ import { LANGS, NAMES, textsOf } from "../langues/index.js";
 import { MOZILLA, STORE } from "../langues/liens.js";
 import { older } from "../store.js";
 import { safe } from "./gabarit.js";
+import { showcase } from "./vitrine.js";
 
 // Les styles à essayer sur la page (les captures sont dans public/img).
 const LOOKS = [
@@ -134,13 +135,23 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
   </section>
 
   <section class="bright" id="customize">
-    <div class="wrap duo">
-      <div>
-        <h2>${safe(t.boardTitle)}</h2>
-        <p>${safe(t.boardText)}</p>
-        <p class="live" aria-live="polite">${safe(t.boardHint)}</p>
+    <div class="wrap">
+      <h2>${safe(t.boardTitle)}</h2>
+      <p class="intro">${safe(t.boardText)}</p>
+      <div class="pages">
+        <article>
+          <h3>${safe(t.homePage[0])}</h3>
+          <p>${safe(t.homePage[1])}</p>
+          <div class="board">${tiles}</div>
+          <p class="live" aria-live="polite">${safe(t.boardHint)}</p>
+        </article>
+        <article>
+          <h3>${safe(t.profilePage[0])}</h3>
+          <p>${safe(t.profilePage[1])}</p>
+          ${showcase(safe(t.profilePage[2]))}
+          <p class="live">${safe(t.profilePage[3])}</p>
+        </article>
       </div>
-      <div class="board">${tiles}</div>
     </div>
     ${flow(2, "var(--n0)")}
   </section>

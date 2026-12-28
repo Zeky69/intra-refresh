@@ -2,7 +2,7 @@
 
 /* Extension désactivée : les ajouts disparaissent, les curseurs d'origine reviennent. */
 @scope (:root) to (.i42-plain) {
-html:where(:scope):not(.i42) :is(.i42-rate, .i42-rated, .i42-level, .i42-skills, .i42-nav, .i42-map, .i42-card, .i42-logtime, .i42-notif, .i42-friends,
+html:where(:scope):not(.i42) :is(.i42-rate, .i42-rated, .i42-eval, .i42-level, .i42-skills, .i42-nav, .i42-map, .i42-card, .i42-logtime, .i42-notif, .i42-friends,
 .i42-befriend, .i42-projects, .i42-stats, .i42-numbers, .i42-chips, .i42-tip) {
   display: none;
 }

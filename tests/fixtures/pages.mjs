@@ -71,9 +71,12 @@ function agenda() {
     <div class="event-metadata"><a class="event-button" data-url="/events/${id}" href="#">See more</a></div></div></div>`;
   return `<div class="overflowable-item"><div id="events-list" class="event-list">${item(SOIREE.id, "event", "Event", "Lighthouse...")}${item(502, "event", "Event", "Map drawing")}</div></div>`;
 }
-const evaluation = () => {
-  const debut = new Date(Date.now() + 5 * 36e5);
-  return `<div class="overflowable-item"><div class="collapse in" id="collapseEvaluations"><div class="project-item reminder"><div class="project-item-text">You will evaluate <a href="/users/pgalet">pgalet</a> on Paper Boat <span data-long-date="${longue(debut)}">soon</span></div><div class="project-item-actions"><a href="#">Cancel</a></div></div></div></div>`;
+const evaluation = ({ retard = 0 } = {}) => {
+  const ligne = (phrase, dans, action = "") => `<div class="project-item reminder" data-scale-team="1"><div class="project-item-text">\n${phrase}\n</div><div class="project-item-actions">${action}<div class="time"><span class="icon-clock-3"></span><span data-long-date="${longue(new Date(Date.now() + dans * 6e4))}" data-toggle="tooltip">soon</span></div></div></div>`;
+  const personne = (login, avant = "") => `<a data-user-link="${login}" data-tooltip-login="${login}" data-tooltip-url="https://profile.intra.42.fr" href="https://profile.intra.42.fr/users/${login}">${avant}${login}</a>`;
+  // Une évaluation commencée : la croix du site, et sa fenêtre rangée juste avant la ligne.
+  const commencee = retard && `<div class="modal modal-centered" id="missingModalContainer_2" role="dialog" style="display: none"><div class="modal-body">You're about to set the user as missing.</div></div>${ligne(`You will be evaluated by \n${personne("pgalet", "Mastermind ")}\n on Glass Harbor`, -retard, '<a class="missing-user" data-toggle="modal" data-target="#missingModalContainer_2" title="pgalet is missing ?" href="#"><span class="iconf-delete-2-1"></span></a>')}`;
+  return `<div class="overflowable-item"><div class="collapse in" id="collapseEvaluations">${commencee || ""}${ligne("You will be evaluated\n on Pebble Sort", 40.5)}${ligne(`You will evaluate ${personne("pgalet")}\n on Paper Boat`, 60 * 72, '<a href="#">Cancel</a>')}</div></div>`;
 };
 const succes = '<div class="achievement-item"><div class="achievement-item--content"><h1>Early gull</h1><p>Arrived before sunrise.</p></div><div class="achievement-item--image"></div></div>';
 
@@ -82,7 +85,7 @@ export function accueil(reglages = {}) {
   return coque(`<div class="container-item profile-item full-width"><div class="container-inner-item profile-item-top profile-banner home-banner">
     <div class="user-column"><div class="user-infos">${titre(MOI, reglages.titres)}</div><div class="profile-infos profile-right-box">${chiffres(MOI)}</div><div class="profile-left-box">${etat(MOI, reglages)}</div></div></div></div>
   <div class="container-fullsize full-width fixed-height"><div class="row">
-    ${bloc(trois, "Agenda", agenda())}${bloc(trois, "Evaluations", evaluation())}${bloc(trois, "Logtime", calendrier(MOI.login))}
+    ${bloc(trois, "Agenda", agenda())}${bloc(trois, "Evaluations", evaluation(reglages))}${bloc(trois, "Logtime", calendrier(MOI.login))}
     ${bloc(trois, "Expertises", '<div class="overflowable-item"><h3 class="note-title">No expertise yet</h3></div>')}${bloc(trois, "Projects", enCours(MOI.login))}
     ${bloc(trois, "Skills", radar)}${bloc(trois, "Last achievements", succes)}
   </div></div>`);
@@ -127,12 +130,14 @@ export function plan(etage) {
 // ---------- Projets ----------
 export const accueilProjets = () => coque('<div id="project-show" class="container-item"><h2>My projects</h2><ul><li><a class="simple-link" href="/42next-push_swap/mlunaire">Pebble Sort <small>Evaluation needed</small></a></li></ul></div>');
 export const listeOrigine = () => coque('<div class="container-item"><h2>Original list</h2><ul><li><a href="/projects/42cursus-libft">Paper Boat</a></li></ul></div>');
-export const graphe = (cursus) => coque(`<div class="container-item"><div class="graph-wrap"><canvas class="graph-canvas" id="view" ${cursus ? `data-quest="${cursus}"` : ""} width="600" height="400"></canvas>
+// De quelqu'un d'autre, le site ajoute son login à l'adresse des données.
+export const graphe = (cursus, login = "") => coque(`<div class="container-item"><div class="graph-wrap"><canvas class="graph-canvas" id="view" ${cursus ? `data-quest="${cursus}"` : ""} data-fetch-url="https://projects.intra.42.fr/project_data.json?cursus_id=%cursus_id&amp;campus_id=%campus_id${login && `&amp;login=${login}`}" width="600" height="400"></canvas>
   <select id="graph_cursus"><option value="21" selected="selected">42cursus</option><option value="9">C Piscine</option></select><input type="hidden" id="graph_campus" value="${CAMPUS}">
   <select id="graph_layer" class="graph-elem"><option value="">Please select a layer</option><option value="[7040,7041]">Outdoors</option></select>
   <input id="graph_search" class="graph-elem"><div id="graph_description"></div><div id="graph_help" class="graph-elem">Help</div><div class="graph-legend">Legend</div></div></div>`);
-export const projet = () => coque(`<div id="project-show"><h1 class="project-header"><a>Glass Kite</a></h1><div class="project-main">
-  <div class="project-summary"><div class="project-summary-item">Group – about 40 hours – 3200 XP</div><div class="project-summary-item"><span class="icon-contacts-2"></span> Team must contain between 2 and 3 students</div></div>
+// equipe : [minimum, maximum], ou null pour un projet seul.
+export const projet = (equipe = [2, 3]) => coque(`<div id="project-show"><h1 class="project-header"><a>Glass Kite</a></h1><div class="project-main">
+  <div class="project-summary"><div class="project-summary-item">${equipe ? "Group" : "Solo"} – about 40 hours – 3200 XP</div>${equipe ? `<div class="project-summary-item"><span class="icon-contacts-2">Your team must contain between ${equipe[0]} and ${equipe[1]} students</span></div>` : ""}</div>
   <div class="project-description"><div class="project-desc-item"><p>Fold a kite made of glass and make it fly.</p></div><div class="project-desc-item"><div id="project-chart-origine"><svg width="100" height="60"><rect width="100" height="60"/></svg></div></div></div>
   <div class="skill-list">Knots<br>Cartography<br></div>
   <div id="projects_registrations_stats"><p>85 attempts by 70 distinct students</p><p>Finished 60 times</p><p>12 students currently working on it</p></div></div></div>`);

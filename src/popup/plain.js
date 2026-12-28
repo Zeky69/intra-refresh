@@ -1,4 +1,4 @@
-// Les pages gardées d'origine (réglage « plain ») : la page ouverte, sous « Personnaliser la page », et la liste complète dans les Réglages.
+// Les pages gardées d'origine (réglage « plain ») : la page ouverte, sous « Personnaliser », et la liste complète dans les Réglages.
 import { $, make } from "./dom.js";
 import { T } from "./language.js";
 import { onDraw, save, state } from "./settings.js";
@@ -7,7 +7,7 @@ const { PAGES } = globalThis.I42.errors;
 const boxes = new Map(); // genre de page -> sa case dans la liste
 let here = ""; // le genre de la page ouverte, si l'extension la redessine
 
-const isPlain = (page) => Boolean(state.plain?.[page]);
+export const isPlain = (page) => Boolean(state.plain?.[page]);
 function set(page, on) {
   const { [page]: _, ...others } = state.plain ?? {};
   save({ plain: on ? { ...others, [page]: true } : others });
@@ -16,8 +16,6 @@ function drawPlain() {
   for (const [page, box] of boxes) box.checked = isPlain(page);
   $("here").hidden = !here;
   $("here-plain").checked = isPlain(here);
-  // « Personnaliser » ouvre cette page, ou l'accueil : gardée d'origine, elle ne se personnalise pas.
-  $("customize").disabled = isPlain(here === "profile" ? "profile" : "home");
 }
 
 // Le genre de la page ouverte, demandé à cette page (src/core/errors.js). Hors de l'intra, personne ne répond.

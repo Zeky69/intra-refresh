@@ -1,6 +1,6 @@
 # Publier Intra Refresh pour Firefox
 
-> En ligne : [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/), en version 2.7.1 au 27 décembre 2026. Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
+> En ligne : [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/), 2.10.0 et fiche à jour depuis le 27 décembre 2026. Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
 
 Firefox n'installe durablement que les extensions signées par Mozilla. La signature est gratuite, mais il faut un compte Mozilla.
 
@@ -19,39 +19,74 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 
 **Summary** (anglais)
 
-> A cleaner, customizable 42 intranet: 42 styles, movable cards, a faster cluster map and project list. Unofficial, made by a student.
+> Make the 42 intranet yours: 42 styles, movable cards, a profile you decorate, clearer clusters and projects. Unofficial, made by a student.
 
 **Summary** (français)
 
-> Un intra 42 plus clair et à ton goût : 42 styles, des cartes à déplacer, une carte des clusters et une liste des projets plus rapides. Non officiel, fait par un étudiant.
+> L'intra 42 à ta façon : 42 styles, des cartes à déplacer, un profil à décorer, des clusters et des projets plus clairs. Non officiel, fait par un étudiant.
 
-**Description** (anglais)
+**Description** (anglais, avec du Markdown simple)
 
-> Intra Refresh restyles the intranet of the 42 school (intra.42.fr). You need a 42 student account to use it.
+> Make the 42 intra yours.
 >
-> - 42 site styles, dark or light
-> - Change your profile piece by piece: picture frame, name, level bar, banner, background, pointer, and a style for each card
-> - Keep any page or card exactly as 42 made it
-> - Move, resize, hide and restyle every card on your home page and on profiles
-> - Extra cards: friends online, finished projects, notes, tasks, countdown and more
-> - A cluster map you can zoom, with a short profile when you point at someone
-> - A project list and project pages that load faster and are easier to read
+> Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
 >
-> Signing in is optional. If you sign in with 42, your page follows you in all your browsers, and you can choose to show your style to other users.
+> **42 styles, one click**
+> Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 >
-> This add-on is not affiliated with or endorsed by 42.
+> **A profile nobody else has**
+>
+> - 3D frames around your picture: black hole, liquid metal, blaze, crystal, reactor
+> - Living banners: planets, a volcano, mountains, an arcade game…
+> - Name effects: gold, chrome, ice, fire, neon
+> - Your own banner and profile picture
+> - Stickers, drawings, moving backgrounds and pointers
+>
+> **A page you build yourself**
+> Click a card to change it, drag it to move it, pull its edges to resize it. Add milestones, projects, logtime, skills, notes, tasks, countdowns, quick links or friends.
+>
+> **Easier to use, every day**
+>
+> - Clusters you can read at a glance
+> - Coalition pages with their own colours
+> - A redrawn Holy Graph, with search and filters
+> - Project details right on the intra
+> - Quick search with ⌘K or Ctrl+K: a page, a project or a person
+>
+> **Your page follows you (optional)**
+> Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use Intra Refresh.
+>
+> **Privacy**
+>
+> - No ads, no third-party tracking
+> - Your password and 42 access token are never stored
+> - Your style is shared only if you turn it on. Notes, tasks and friends are never shared
+> - Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
+> - To show your projects' stars, your login is sent to the public service of Improved Intra 42 (iintra.freekb.es), and nothing else
+> - "Erase everything" deletes your account and its data from the server
+>
+> Website: https://42intra.codeky.fr
+> Free and open source: https://github.com/Zeky69/intra-refresh
+>
+> Unofficial add-on, made by a student. Not affiliated with 42.
 
 **Catégories** : Appearance, Social & Communication
 
 **Licence** : MIT
 
+**Homepage** : https://42intra.codeky.fr
+
 **Support website** : https://github.com/Zeky69/intra-refresh/issues
 
-**Captures** : les images de [docs/firefox](firefox/), avec des personnes inventées.
+**Icône** : [icons/128.png](../icons/128.png)
+
+**Captures** : [1-hero](store/1-hero.png), [2-styles](store/2-styles.png), [3-profile](store/3-profile.png), [4-editor](store/4-editor.png) et [5-home](store/5-home.png), les mêmes que sur le Chrome Web Store, avec des personnes inventées.
 
 **Privacy policy** : cocher la case et coller ceci.
 
 > Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
+>
+> On your own profile and home page, the add-on asks a public service run by another student (https://iintra.freekb.es, made for the extension Improved Intra 42) how many "outstanding" stars your projects received. The request contains your 42 login, no cookie and no page address, and is made at most twice a day. It is never made for other people's profiles, and not before you grant the "personally identifying information" permission.
 >
 > If you turn on "Voir le style des autres" (see other people's style), the add-on downloads two lists from https://42intra.codeky.fr: the shared profiles, and the logins of the people who are signed in to the add-on. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >
@@ -77,7 +112,7 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 >
 > Permissions: "storage" keeps settings. "declarativeNetRequestWithHostAccess" has one static rule that redirects projects.intra.42.fr/projects/list to the faster project list built by the add-on. Access to 42intra.codeky.fr is for the optional account and shared styles. A content script on 42intra.codeky.fr/style reads a style from the address fragment and shows it; it is applied only after a real click by the user.
 >
-> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in src/background/consent.js. Removing one of the account permissions signs the add-on out.
+> No request is sent to 42intra.codeky.fr until the matching data permission is granted: see allowed() in src/background/consent.js. Removing one of the account permissions signs the add-on out. The request to iintra.freekb.es (src/cards/read/stars.js) is checked the same way, for personallyIdentifyingInfo.
 
 ## Ce qui change par rapport à Chrome
 

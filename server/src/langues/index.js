@@ -1,5 +1,6 @@
 // Les textes du site dans chaque langue, un fichier par langue. Les noms des styles et des langues viennent de src/shared/langs/, partagé avec l'extension.
 // Dans chaque fichier : seeds suit l'ordre turquoise, bleu, vert, rose, rouge, orange, neutre ;
+// homePage et profilePage : le nom de la page, à qui elle sert, puis pour le profil la description de l'image et la ligne sur le partage ;
 // tiles suit l'ordre milestones, amis, logtime, calendrier, agenda ; steps donne trois étapes [titre, texte], et stepsFirefox les deux premières pour Firefox (la dernière est la même).
 // people et downloads : le nombre de personnes et de téléchargements, au singulier puis au pluriel.
 // latest : quand le Store est en retard sur GitHub, le choix entre les deux versions ({v} : la plus récente).

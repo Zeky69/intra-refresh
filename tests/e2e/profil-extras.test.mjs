@@ -6,7 +6,7 @@ import { ETROIT, PROFIL, debord, jusqua, navigateur, texte } from "./lib/index.m
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 const SIEN = `${PROFIL}/users/${AUTRE.login}`;
-const BARRE = { name: "Customize this page", exact: true };
+const BARRE = { name: /^Customize your/ };
 const place = (noeud) => noeud.evaluate((n) => { const b = n.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 + scrollY].map(Math.round); });
 
 async function regler(ouvrir) {
@@ -59,6 +59,26 @@ essai("dessin : un trait, la gomme, et Cancel rend la bannière d'avant", async 
   await finir(page, "Cancel");
   await jusqua(async () => (await page.locator(".i42-ink").count()) === 0, "plus de dessin");
   assert.deepEqual((await stockage.lire("local")).deco?.drawing, undefined);
+});
+
+essai("dessin : un trait ne refait pas la planche d'autocollants", async ({ ouvrir }) => {
+  const page = await regler(ouvrir);
+  await page.getByRole("button", { name: "Take the pencil" }).click();
+  const planche = page.locator(".i42-sheet");
+  const defile = await planche.evaluate((n) => {
+    n.scrollTop = 60;
+    window.sorties = 0; // la sortir de la page, même un instant, gèle la page à chaque trait
+    new MutationObserver((liste) => { for (const { removedNodes } of liste) for (const r of removedNodes) if (r === n || r.contains(n)) window.sorties++; }).observe(document.body, { childList: true, subtree: true });
+    return n.scrollTop;
+  });
+  const b = await page.locator(".i42-pad-ink").boundingBox();
+  for (const y of [30, 80]) { await page.mouse.move(b.x + 60, b.y + y); await page.mouse.down(); await page.mouse.move(b.x + 200, b.y + y + 25, { steps: 8 }); await page.mouse.up(); }
+  await jusqua(async () => (await page.locator(".i42-ink path").count()) === 2, "deux traits");
+  await page.getByRole("button", { name: "Undo line" }).click();
+  await jusqua(async () => (await page.locator(".i42-ink path").count()) === 1, "un trait en moins");
+  assert.equal(await page.evaluate(() => window.sorties), 0, "la planche n'a pas quitté la page");
+  assert.ok(defile > 0);
+  assert.equal(await planche.evaluate((n) => n.scrollTop), defile, "et reste où elle était");
 });
 
 const MONTRE = { ...PARTAGE, items: PARTAGE.items.map((carte) => (carte.id === "banner" ? { ...carte, s: "cover" } : carte)), more: {

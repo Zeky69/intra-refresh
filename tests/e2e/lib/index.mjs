@@ -28,6 +28,7 @@ async function brancher(contexte, intra, serveur) {
     const { hostname } = new URL(route.request().url());
     if (hostname.endsWith(".intra.42.fr")) return intra.traiter(route);
     if (hostname === "42intra.codeky.fr" || hostname === "localhost") return serveur.traiter(route);
+    if (hostname === "iintra.freekb.es") return intra.donnerEtoiles(route);
     if (hostname === "github.com") return route.fulfill({ contentType: "text/html", body: "<!DOCTYPE html><title>GitHub</title>" });
     if (hostname === "api.github.com") return route.fulfill({ status: 404, body: "{}" });
     intra.inconnues.push(`${route.request().method()} ${route.request().url()}`);

@@ -19,8 +19,10 @@ export default {
   stageAlt: "42 intrasında Intra Refresh önizlemesi",
   pickTitle: "Otuz stil. Tek tık.",
   pickLegend: "Sayfan aynı bilgileri korur, görünümü tamamen değişir. On beş stili burada deneyebilirsin.",
-  boardTitle: "Her kart yerli yerinde.",
-  boardText: "Ana sayfadaki ve profilindeki kartları taşı, boyutlandır veya gizle: milestone, logtime, arkadaşlar, projeler, notlar, görevler ya da hızlı bağlantılar. Dene, bunlar hareket ediyor.",
+  boardTitle: "Ana sayfan ve profilin.",
+  boardText: "Bunlar iki ayrı sayfa ve her birini ayrı ayrı kişiselleştirirsin: kartlarını taşı, boyutlandır veya gizle, not, görev ya da hızlı bağlantı ekle. Profilinin kendi stili bile olabilir.",
+  homePage: ["Ana sayfan", "Sana özel panelin."],
+  profilePage: ["Profilin", "Başkalarına açık vitrinin.", "Kişiselleştirilmiş bir profil: afiş, çerçeveli fotoğraf, çıkartmalar ve bir kalem çizgisi", "Eklentiyi kullananlar, paylaşımı açarsan stilini görür."],
   boardHint: "İki kartın yerini değiştirmek için birini diğerinin üstüne sürükle (veya ok tuşlarını kullan).",
   tiles: [
     ["Milestone çizgisi", "Milestone 5", "gün kaldı"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Sayfanı tüm tarayıcılarında bulmana ve istersen stilini başkalarına göstermene yarar. Giriş yaptığında, login’inin yanındaki küçük bir işaret başkalarına uzantıyı kullandığını gösterir.",
   privacy: [
     ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır."],
-    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
+    ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır. Projelerinin yıldızlarını göstermek için eklenti yalnızca login’ini Improved Intra 42’nin herkese açık servisine (iintra.freekb.es) gönderir."],
     ["Paylaşım sana bağlı", "Başkaları profilinin stilini ve görsellerini yalnızca paylaşımı açarsan görür. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
     ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler."],
   ],

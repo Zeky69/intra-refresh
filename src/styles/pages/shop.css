@@ -30,6 +30,8 @@ html:where(:scope).i42.i42.i42.i42 {
     background: var(--s-face) !important; border: 0 !important; border-radius: var(--s-r) !important; box-shadow: var(--s-edge) !important; color: var(--i-ink) !important;
   }
   & .shop-item :is(.shop-item--overlay, .shop-item--description, .shop-item--body, .pull-right) { display: contents; }
+  /* Improved Intra 42 peint sur la description un calque de la couleur du thème, montré au survol. Son bloc effacé, il couvrirait toute la carte, tout le temps. */
+  & .shop-item .shop-item--overlay::before { content: none !important; }
   & .shop-item .shop-item--image {
     order: 0; flex: none; box-sizing: border-box; width: 100%; height: auto; aspect-ratio: 4 / 3; border: 0 !important; opacity: 1;
     border-radius: max(0px, calc(var(--s-r) - var(--s-pad) * .6)) !important; background-color: var(--s-tile) !important; background-blend-mode: multiply;

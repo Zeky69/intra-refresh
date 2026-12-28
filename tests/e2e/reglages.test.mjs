@@ -5,7 +5,7 @@ import { ETROIT, PROFIL, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
-const BARRE = { name: "Customize this page", exact: true };
+const BARRE = { name: /^Customize your/ };
 const bouton = (page, name) => page.getByRole("toolbar", BARRE).getByRole("button", { name, exact: true });
 const porte = (page) => page.evaluate(() => [document.documentElement.dataset.i42Look ?? "", document.documentElement.dataset.i42Fx ?? ""]);
 const panneau = (page) => page.locator(".i42-panel");

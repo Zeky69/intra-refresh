@@ -35,7 +35,7 @@
     hide: (v) => (Array.isArray(v) ? [...new Set(v.filter(like(/^[a-z]{1,12}$/)))].slice(0, 16) : undefined),
     label: words(60), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
     links: (v) => (Array.isArray(v) ? v.slice(0, 12).map((pair) => (Array.isArray(pair) ? [words(30)(pair[0]), address(pair[1])] : [])).filter(([name, url]) => name && url) : undefined),
-    order: one("mark", "name"), tries: one(false), pool: flag, failed: flag,
+    order: one("mark", "name"), tries: one(false), stars: one(false), pool: flag, failed: flag,
   };
   // Une carte : sa place, son style et ses options. accepts dit quelles cartes sont permises, options ce qu'elles gardent.
   const listed = (cards, single) => (id, type) => cards.includes(type) && (single.includes(type) ? id === type : /^[a-z]+-[a-z\d]{1,16}$/.test(id));

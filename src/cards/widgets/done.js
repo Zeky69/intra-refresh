@@ -1,14 +1,14 @@
 // Nouvelle carte « Finished projects » : les projets terminés, avec leurs notes et leurs étoiles.
 (() => {
   const I42 = globalThis.I42;
-  const { h, head, empty, markNode, markLink, markTiles } = I42.kit;
+  const { h, head, empty, markNode, markLink, markTiles, STARS, withStars } = I42.kit;
   const { doneProjects } = I42.cardData;
   const { DAY, day, whenDone, triesText, moodOf } = I42.cardMath;
   const TITLE = "Finished projects";
 
   const guard = (draw) => (d, o) => {
     if (d.wait) return [head(TITLE), empty("Checking")];
-    return d.length ? draw(d, o) : [head(TITLE), empty("No finished project yet.")];
+    return d.length ? draw(withStars(d, o), o) : [head(TITLE), empty("No finished project yet.")];
   };
   const counted = (d) => head(TITLE, String(d.length));
 
@@ -63,6 +63,7 @@
         key: "order", label: "Order", type: "choice", options: [["", "Newest"], ["mark", "Best mark"], ["name", "Name"]],
         when: (o, style) => style !== "months",
       },
+      STARS,
       { key: "tries", label: "Show the number of tries", type: "on" },
       { key: "pool", label: "Include the Piscine", type: "check" },
       { key: "failed", label: "Include failed projects", type: "check" },

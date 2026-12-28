@@ -55,7 +55,7 @@
     }
     Object.assign(panel.dataset, { side: "set", for: edit.selected });
     panel.setAttribute("aria-label", title);
-    panel.replaceChildren(h("header", "", [h("h2", "", title), button("i42-close", [icon("close")], closePanel, "Close")]), ...content);
+    B.fill(panel, [h("header", "", [h("h2", "", title), button("i42-close", [icon("close")], closePanel, "Close")]), ...content]);
     if (scroll) panel.scrollTop = scroll; // le redire à zéro ferait recalculer la page pour rien
     if (active) $(`[data-key="${CSS.escape(active)}"]`, panel)?.focus({ preventScroll: true });
   }

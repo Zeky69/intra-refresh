@@ -29,6 +29,7 @@ html:where(:scope).i42.i42.i42 {
   & .i42-view .v-days > .picked { outline: 2px solid var(--i-ink); outline-offset: 1px; }
   & .v-next { flex: 1; display: flex; flex-direction: column; justify-content: safe center; gap: 6px; }
   & .v-next .v-big { font-size: clamp(28px, min(13cqw, 24cqh), 52px); color: var(--i-accent); }
+  & .v-next .v-big.late { color: var(--i-bad); }
   & .v-next.none .v-big { color: var(--i-ink); }
   & .v-next .v-eval { font-size: 15px; font-weight: 600; }
   & .v-more { margin-top: 12px; border-top: 1px solid var(--i-line); }
@@ -37,5 +38,37 @@ html:where(:scope).i42.i42.i42 {
   & .v-eval { min-width: 0; overflow-wrap: break-word; }
   & .v-eval a { color: var(--i-accent) !important; }
   & .v-tiles .v-eval { margin-top: 6px; }
+
+  /* Variantes de la ligne d'évaluation (src/cards/site/evals.js). Toute la ligne ouvre le projet ; la personne et les boutons passent devant. */
+  & .v-ev { position: relative; isolation: isolate; display: flex; align-items: center; flex-wrap: wrap; gap: 2px 12px; padding: 9px 0; }
+  & .v-ev + .v-ev { border-top: 1px solid var(--i-line); }
+  & .v-ev::before {
+    content: ""; position: absolute; inset: 3px -8px; z-index: -1; border-radius: min(14px, var(--i-r)); background: var(--i-raise); opacity: 0; transition: opacity .15s;
+  }
+  & .v-ev:has(.v-ev-name):hover::before { opacity: .6; }
+  & .v-ev-what { flex: 1 1 150px; min-width: 0; overflow-wrap: break-word; }
+  & .v-ev-what > span { display: block; color: var(--i-soft); font-size: 13px; line-height: 19px; }
+  & .v-ev-what > span :is(a, b) { position: relative; z-index: 1; color: var(--i-ink) !important; font-weight: 500; }
+  & .v-ev-what > span a:hover { color: var(--i-accent) !important; }
+  & .v-ev a.v-ev-name { font-size: 14.5px; line-height: 21px; font-weight: 600; color: color-mix(in oklab, var(--i-accent) 75%, var(--i-ink)) !important; }
+  & .v-ev:hover a.v-ev-name { color: var(--i-accent) !important; }
+  & .v-ev-name::after { content: ""; position: absolute; inset: 0; }
+  & .v-ev-in { flex: none; color: var(--i-soft); font-size: 13.5px; white-space: nowrap; }
+  & .v-ev.near .v-ev-in { color: var(--i-accent); font-weight: 600; }
+  & .v-ev.late .v-ev-in { color: var(--i-bad); font-weight: 600; }
+  & .v-ev .v-actions { position: relative; z-index: 1; display: flex; gap: 6px; }
+  & .v-ev .v-actions > :not(.missing-user) { padding: 4px 10px; border-radius: var(--i-r-s); background: var(--i-raise); font-size: 13px; line-height: 20px; }
+  & .v-ev .v-actions > :not(.missing-user):hover { background: var(--i-line); }
+  & .s-compact .v-ev { padding: 6px 0; }
+  & .s-compact .v-ev::before { inset: 1px -8px; }
+  & .s-compact .v-ev-what > * { display: inline; margin-right: 8px; }
+  & .v-ev-face { flex: none; display: grid; place-items: center; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--i-raise); color: var(--i-soft); font-weight: 600; }
+  & .v-ev-face img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  & .v-ev-bar { flex: 0 0 100%; height: 3px; margin-top: 6px; overflow: hidden; border-radius: 3px; background: var(--i-raise); }
+  & .v-ev-bar i { display: block; height: 100%; border-radius: inherit; background: var(--i-accent); }
+  & .v-ev.late .v-ev-bar i { background: var(--i-bad); }
+  & .s-countdown .v-ev + .v-ev { border-top: 0; }
+  & .v-ev-group + .v-ev-group { margin-top: 14px; }
+  & .v-ev-group > strong { display: block; color: var(--i-soft); font-size: 13px; }
 }
 }

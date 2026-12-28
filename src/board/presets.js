@@ -6,25 +6,10 @@
   const { el: h } = I42.dom;
   const { page, copy, button, say, commit } = B;
 
-  // Une carte par ligne : id x y largeur hauteur style.
-  const layout = (text) => text.trim().split("\n").map((line) => {
-    const [id, x, y, w, height, s] = line.trim().split(/\s+/);
-    return { id, x: +x, y: +y, w: +w, h: +height, ...(s ? { s } : {}) };
-  });
+  const { read: layout, home, profile } = globalThis.I42_BOARDS;
   const PRESETS = {
     home: [
-      { name: "Default", hint: "The page as it was", items: layout(`
-        banner 0 0 24 20
-        milestone 0 20 24 21
-        agenda 0 41 9 44
-        evals 9 41 8 22
-        projects 9 63 8 22
-        friends 17 41 7 44
-        logtime 0 85 24 32
-        wins 0 117 9 26
-        skills 9 117 8 34
-        expertises 17 117 7 16
-      `) },
+      { name: "Default", hint: "The page as it was", items: home },
       { name: "Compact", hint: "Everything on one screen", items: layout(`
         banner 0 0 24 12 slim
         milestone 0 12 8 17 count
@@ -53,14 +38,7 @@
       `) },
     ],
     profile: [
-      { name: "Default", hint: "The page as it was", items: layout(`
-        banner 0 0 24 27
-        milestone 0 27 24 21
-        logtime 0 48 12 29
-        marks 12 48 12 48
-        skills 0 77 12 50
-        projects 12 96 12 31
-      `) },
+      { name: "Default", hint: "The page as it was", items: profile },
       { name: "Portrait", hint: "Centred, one thing at a time", items: layout(`
         banner 2 0 20 44 center
         milestone 2 44 20 20 path

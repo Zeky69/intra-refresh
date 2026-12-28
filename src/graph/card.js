@@ -3,7 +3,7 @@
   const G = I42.graph;
   if (!G) return;
   const { el } = I42.dom;
-  const { labelOf } = G;
+  const { labelOf, teamOf, askTeam, forgetTeam } = G;
   const KINDS = { piscine: "Piscine", exam: "Exam", rush: "Rush" };
   const card = { node: null, from: null, timer: 0 }; // from : le projet montré
 
@@ -19,7 +19,7 @@
       ...(p.time ? [fact("Duration", p.time)] : []),
     ];
     const rules = p.state === "unavailable" ? needs(p) : [];
-    const tags = [el("span", `i42-graph-state ${p.state}`, labelOf(p.state)), ...(KINDS[p.kind] ? [el("span", "", KINDS[p.kind])] : [])];
+    const tags = [el("span", `i42-graph-state ${p.state}`, labelOf(p.state)), ...[KINDS[p.kind], teamOf(p)].filter(Boolean).map((text) => el("span", "", text))];
     return [
       el("strong", "i42-card-name", p.name),
       el("div", "i42-graph-tags", tags),
@@ -50,13 +50,20 @@
     card.from = from;
     light(true);
     card.node ??= el("div", "i42-card i42-graph-card", null, { role: "status" });
-    card.node.replaceChildren(...fill(from.spot.p, from.spot.others));
+    const { p, others } = from.spot;
+    card.node.replaceChildren(...fill(p, others));
+    askTeam(p, () => {
+      if (card.from !== from) return;
+      card.node.replaceChildren(...fill(p, others));
+      placeCard();
+    });
     if (!card.node.isConnected) document.body.append(card.node);
     card.node.classList.add("on");
     placeCard();
   }
   function hideCard() {
     clearTimeout(card.timer);
+    forgetTeam();
     light(false);
     card.from = null;
     card.node?.classList.remove("on");

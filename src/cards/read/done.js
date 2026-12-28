@@ -1,6 +1,6 @@
 // Cartes : les projets terminés de la personne.
 // Lus dans la page sur un profil, demandés au site sur l'accueil (gardés pour la visite suivante).
-// Les étoiles sont ajoutées sur le profil par Improved Intra 42 : on les retient en passant sur son propre profil.
+// Les étoiles viennent de stars.js. Celles qu'Improved Intra 42 ajoute sur son propre profil sont retenues aussi, en passant.
 (() => {
   const I42 = globalThis.I42;
   const { $, $$ } = I42.kit;
@@ -12,6 +12,7 @@
     own.stars = { ...stars, ...own.stars };
     if (doneProjects && !own.list) Object.assign(own, { list: doneProjects.list, login: doneProjects.login });
     I42.refresh?.();
+    I42.scan(); // les étoiles de la liste d'origine : cards/site/marks.js
   });
 
   function readDone(root) {
@@ -46,24 +47,28 @@
   function doneProjects(o) {
     const home = location.pathname === "/";
     let list;
-    if (home) { askDone(); list = own.list; } else if ($("#marks") || document.readyState !== "loading") list = readDone(document);
+    if (home) { askDone(); D.askStars(); list = own.list; } else if ($("#marks") || document.readyState !== "loading") list = readDone(document);
     if (!list) return { wait: true };
     if (home || I42.onMyProfile()) list = list.map((p) => ({ ...p, stars: Math.max(p.stars, own.stars[p.id] ?? 0) }));
     return pickDone(list, o);
   }
 
-  // Sur son propre profil, les étoiles arrivent après la page.
-  function keepStars() {
+  function keepStars(found) {
+    if (!Object.entries(found).some(([id, count]) => own.stars[id] !== count)) return;
+    own.stars = { ...own.stars, ...found };
+    chrome.storage.local.set({ stars: own.stars });
+    I42.refresh?.();
+    I42.scan();
+  }
+  // Celles d'Improved Intra 42 arrivent après la page.
+  function noteStars() {
     if (!I42.onMyProfile()) return;
     const list = readDone(document);
     const login = I42.myLogin();
     if (list.length && login) keep(list, login);
-    const found = Object.fromEntries(list.filter((p) => p.id && p.stars).map((p) => [p.id, p.stars]));
-    if (!Object.entries(found).some(([id, count]) => own.stars[id] !== count)) return;
-    own.stars = { ...own.stars, ...found };
-    chrome.storage.local.set({ stars: own.stars });
+    keepStars(Object.fromEntries(list.filter((p) => p.id && p.stars > (own.stars[p.id] ?? 0)).map((p) => [p.id, p.stars])));
   }
-  for (const wait of [2500, 6000, 12000]) setTimeout(keepStars, wait);
+  for (const wait of [2500, 6000, 12000]) setTimeout(noteStars, wait);
 
-  Object.assign(D, { doneProjects });
+  Object.assign(D, { doneProjects, keepStars });
 })();

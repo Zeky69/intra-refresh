@@ -24,6 +24,45 @@ html:where(:scope).i42.i42.i42 {
   @media (min-width: 860px) { & .row > [data-i42-block="evals"] { min-height: calc((400px + 2 * var(--i-pad) - var(--i-gap)) / 2); } }
   & #collapseEvaluations:not(:has(*))::before { content: "No evaluation scheduled"; color: var(--i-soft); font-size: 14px; line-height: 24px; }
 
+  /* Une évaluation (src/cards/eval-line.js) : la phrase du site, l'heure dessous, le temps restant à droite. Toute la ligne ouvre le projet. */
+  & [data-i42-eval] { position: relative; isolation: isolate; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 8px 0 !important; margin: 0 !important; }
+  & [data-i42-eval]:last-child { border-bottom: 0 !important; }
+  & [data-i42-eval]::before {
+    content: ""; position: absolute; inset: 3px -8px; z-index: -1; border-radius: min(14px, var(--i-r)); background: var(--i-raise); opacity: 0; transition: opacity .15s;
+  }
+  & [data-i42-eval]:has(.i42-eval-name[href]):hover::before { opacity: .6; }
+  & [data-i42-eval] > .project-item-text, & [data-i42-eval] .time, & [data-i42-eval] > .project-item-actions:not(:has(> :not(.time))) { display: none !important; }
+  & [data-i42-eval] > .project-item-actions { position: relative; z-index: 1; display: flex; gap: 6px; margin-left: auto; }
+  & [data-i42-eval] > .project-item-actions :is(a, button) {
+    padding: 4px 10px; border: 0; border-radius: var(--i-r-s); background: var(--i-raise) !important; font-size: 13px; line-height: 20px; text-decoration: none;
+    &:not(.missing-user) { color: var(--i-ink) !important; }
+    &:hover { background: var(--i-line) !important; }
+  }
+  & .i42-eval { flex: 1 1 200px; display: flex; align-items: center; gap: 14px; min-width: 0; }
+  & .i42-eval-what { flex: 1; min-width: 0; overflow-wrap: break-word; color: var(--i-soft); font-size: 13px; line-height: 19px; }
+  & .i42-eval-what > span { display: block; }
+  & .i42-eval-say { color: var(--i-ink); font-size: 14.5px; line-height: 21px; }
+  & .i42-eval-say a { position: relative; z-index: 1; color: var(--i-ink) !important; font-weight: 500; text-decoration: none; }
+  & .i42-eval-say a.i42-eval-name { position: static; color: color-mix(in oklab, var(--i-accent) 75%, var(--i-ink)) !important; font-weight: 600; }
+  & .i42-eval-say a.i42-eval-name::after { content: ""; position: absolute; inset: 0; }
+  & .i42-eval-say a:hover, & [data-i42-eval]:hover .i42-eval-say a.i42-eval-name { color: var(--i-accent) !important; }
+  & .i42-eval-at, & .i42-eval-in { font-variant-numeric: tabular-nums; }
+  & .i42-eval-in { flex: none; color: var(--i-soft); font-size: 13.5px; white-space: nowrap; }
+  & [data-i42-eval~="near"] .i42-eval-in { color: var(--i-accent); font-weight: 600; }
+  & [data-i42-eval~="late"] .i42-eval-in { color: var(--i-bad); font-weight: 600; }
+  /* La croix « … is missing ? » du site : discrète, rouge seulement au survol. */
+  & :is([data-i42-eval] > .project-item-actions, .i42-view .v-actions) a.missing-user {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-right: -6px; padding: 0; border-radius: var(--i-r-s);
+    background: transparent !important; color: var(--i-soft) !important; transition: background-color .15s, color .15s;
+    & > * { display: none; }
+    &::before {
+      content: ""; width: 14px; height: 14px; background: currentcolor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M3 3l8 8M11 3l-8 8'/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .v-eval & { margin: 0 0 0 -7px; }
+    &:hover { background: color-mix(in oklab, var(--i-bad) 14%, transparent) !important; color: var(--i-bad) !important; }
+  }
+
   /* Au-delà de quatre événements, la liste défile ; elle profite de toute la hauteur disponible. */
   & [data-i42-block="agenda"] .overflowable-item { max-height: none !important; }
   & [data-i42-block="agenda"] .overflowable-item:has(.event-item:nth-child(5)) { flex: 1 1 364px; min-height: 364px; }

@@ -9,6 +9,8 @@
 
   const state = {
     store: { login: "", picked: "", lists: {} }, // gardé dans le navigateur : à qui, cursus affiché, projets de chaque cursus
+    source: null, // où lire les projets, et de qui (data.js)
+    visiting: false, // graphe d'une autre personne : rien n'en est gardé, ta copie reste la tienne
     campus: "",
     cursus: [], // [numéro, nom]
     layers: [], // [nom, Set(project_id)]
@@ -25,7 +27,7 @@
     plan: null, // graphe dessiné (plan.js)
   };
   try { state.store = { ...state.store, ...JSON.parse(localStorage.getItem(CACHE)) }; } catch {}
-  const save = () => { try { localStorage.setItem(CACHE, JSON.stringify(state.store)); } catch {} };
+  const save = () => { if (state.visiting) return; try { localStorage.setItem(CACHE, JSON.stringify(state.store)); } catch {} };
 
   I42.graph = { state, save };
 })();

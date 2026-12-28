@@ -25,11 +25,12 @@
   function readEvals(root) {
     const box = $("#collapseEvaluations", root);
     if (!box) return null;
-    return [...box.children].filter((item) => text(item)).map((item) => {
+    // La fenêtre « … is missing » du site est rangée entre les lignes : ce n'est pas une évaluation.
+    return [...box.children].filter((item) => text(item) && !item.matches(".modal")).map((item) => {
       const body = ($(".project-item-text", item) ?? item).cloneNode(true);
-      for (const node of $$("[data-long-date], .time, .project-item-actions, .pull-right", body)) node.remove();
+      for (const node of $$(".i42-eval, [data-long-date], .time, .project-item-actions, .pull-right", body)) node.remove();
       return {
-        at: stampOf($("[data-long-date]", item)?.dataset.longDate), body, text: text(body),
+        at: stampOf($("[data-long-date]", item)?.dataset.longDate), body, text: text(body), said: I42.evals.read(body),
         actions: $$(".project-item-actions a, .project-item-actions button", item),
       };
     }).sort((a, b) => a.at - b.at);

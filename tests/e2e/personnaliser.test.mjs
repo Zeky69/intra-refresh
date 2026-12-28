@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { ETROIT, PROFIL, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
-const ENTRER = { name: "Customize this page", exact: true };
+const ENTRER = { name: /^Customize your/ };
 
 // Toutes les données sont arrivées : la page ne bougera plus d'elle-même.
 async function accueil(ouvrir) {

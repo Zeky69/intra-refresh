@@ -161,8 +161,31 @@ section { position: relative; }
 .duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 48px 80px; }
 .duo.turn { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
 .duo p { max-width: 40ch; margin-top: 20px; font-size: 18px; }
-.duo .live { font-size: 16px; font-weight: 600; }
 .map { display: block; width: 100%; height: auto; aspect-ratio: 1720 / 1164; border-radius: 28px; box-shadow: 0 0 0 12px var(--n3), 0 0 0 24px var(--n2), 0 0 0 36px var(--n1); }
+
+/* ---------- Ton accueil et ton profil, côte à côte ---------- */
+.intro { max-width: 62ch; margin-top: 20px; font-size: 18px; }
+.pages { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 48px 56px; margin-top: 44px; }
+.pages h3 { font-size: 28px; letter-spacing: -.03em; }
+.pages h3 + p { margin: 4px 0 20px; font-size: 18px; }
+.pages .live { max-width: 52ch; margin-top: 18px; font-size: 16px; font-weight: 600; }
+
+.showcase { position: relative; height: 438px; overflow: hidden; border-radius: 24px; background: var(--n0); color: #fff; }
+.showcase svg { display: block; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
+.showcase .banner { width: 100%; height: 190px; overflow: hidden; background: var(--n1); }
+.photo { position: absolute; top: 122px; left: 28px; width: 128px; height: 128px; overflow: hidden; border-radius: 34px; background: var(--pale); outline: 7px solid var(--n0); box-shadow: 0 0 0 13px var(--n3); }
+.photo svg { fill: var(--n2); }
+.who { position: absolute; top: 278px; left: 24px; }
+.who strong { display: block; font-size: 30px; font-weight: 750; line-height: 1.1; letter-spacing: -.035em; }
+.who span { display: block; margin-top: 24px; color: var(--mist); font-size: 16px; }
+.scribble { position: absolute; top: 32px; left: -2px; width: 190px; }
+.level { position: absolute; right: 24px; bottom: 28px; left: 24px; display: flex; align-items: center; gap: 14px; }
+.level b { font-size: 20px; font-weight: 750; letter-spacing: -.02em; }
+.level i { flex: 1; height: 14px; border-radius: 14px; background: linear-gradient(90deg, var(--n3) 42%, var(--n1) 0); }
+.sticker { position: absolute; width: 84px; }
+.sticker.coffee { top: 28px; right: 34px; rotate: 9deg; }
+.sticker.fortytwo { top: 208px; right: 104px; width: 78px; rotate: -10deg; }
+.sticker.duck { top: 272px; right: 22px; width: 92px; rotate: 5deg; }
 
 /* ---------- Mini-page à réorganiser ---------- */
 .board { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 78px; gap: 12px; }
@@ -291,6 +314,7 @@ footer a { text-decoration: none; }
 @media (max-width: 1000px) {
   .duo, .duo.turn, .rings { grid-template-columns: minmax(0, 1fr); }
   .duo.turn > :last-child { order: -1; }
+  .pages { grid-template-columns: minmax(0, 1fr); }
   .duo p { max-width: 60ch; }
   .graph { justify-self: center; }
   .more { gap: 32px 40px; }
@@ -319,6 +343,15 @@ footer a { text-decoration: none; }
   .versions { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-inline: 14px; }
   .graph text { font-size: 28px; }
   .board { grid-auto-rows: 70px; gap: 10px; }
+  .showcase { height: 400px; }
+  .showcase .banner { height: 160px; }
+  .photo { top: 104px; left: 24px; width: 112px; height: 112px; border-radius: 30px; }
+  .who { top: 244px; left: 20px; }
+  .who strong { font-size: 26px; }
+  .scribble { top: 28px; width: 165px; }
+  .level { right: 20px; bottom: 24px; left: 20px; }
+  .sticker.fortytwo { top: 182px; right: 84px; }
+  .sticker.duck { top: 244px; right: 14px; }
   .tile { padding: 15px; border-radius: 20px; }
   .tile strong { padding-right: 26px; font-size: 15px; }
   .people { gap: 13px; font-size: 13px; }

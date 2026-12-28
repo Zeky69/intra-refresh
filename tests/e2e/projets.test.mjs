@@ -1,6 +1,6 @@
 // Liste des projets et Holy Graph.
 import assert from "node:assert/strict";
-import { projets } from "../fixtures/monde.mjs";
+import { AUTRE, projets } from "../fixtures/monde.mjs";
 import { PROJETS, debord, jusqua, navigateur, texte } from "./lib/index.mjs";
 
 const { essai } = navigateur();
@@ -76,6 +76,36 @@ essai("Holy Graph : passer d'une version à l'autre, chercher, ouvrir la bulle",
   await jusqua(async () => /Paper Boat.*Done.*112/.test(await texte(page.locator(".i42-graph-card"))), "la bulle montre l'état et la note");
   await page.getByRole("searchbox", { name: "Find a project" }).fill("glass");
   await page.getByText(/^1 project/).waitFor();
+});
+
+essai("Holy Graph d'une autre personne : ses projets, et les miens restent en mémoire", async ({ ouvrir, intra }) => {
+  const page = await ouvrir(GRAPHE);
+  await page.getByText("3 of ", { exact: false }).waitFor();
+  const garde = () => page.evaluate(() => localStorage.getItem("i42-graph"));
+  const avant = await garde();
+  await page.goto(`${GRAPHE}?login=${AUTRE.login}`);
+  await page.getByText(/^0 of \d+ done$/).waitFor();
+  assert.match(intra.demandes.filter((d) => d.includes("/project_data.json")).at(-1), new RegExp(`login=${AUTRE.login}`));
+  await noeud(page, "Paper Boat").hover();
+  await jusqua(async () => /Paper Boat.*In progress/.test(await texte(page.locator(".i42-graph-card"))), "l'état montré est celui de l'autre");
+  assert.equal(await garde(), avant, "ma copie gardée n'a pas changé");
+});
+
+essai("Holy Graph : la bulle d'un projet de groupe dit à combien il se fait", async ({ ouvrir, intra }) => {
+  const page = await ouvrir(GRAPHE);
+  const bulle = page.locator(".i42-graph-card");
+  await noeud(page, "Hedge Labyrinth").hover();
+  await bulle.getByText("Group of 2", { exact: true }).waitFor();
+  await noeud(page, "Moth Swarm").hover();
+  await bulle.getByText("Group of 2 to 3", { exact: true }).waitFor();
+  await noeud(page, "Paper Boat").hover();
+  await jusqua(() => intra.combien("/projects/42cursus-libft") === 1, "la page du projet est lue");
+  await jusqua(() => page.evaluate(() => "42cursus-libft" in JSON.parse(localStorage.getItem("i42-teams"))), "la réponse est gardée");
+  assert.doesNotMatch(await texte(bulle), /Group/, "un projet seul n'en dit rien");
+  await page.reload();
+  await noeud(page, "Hedge Labyrinth").hover();
+  await bulle.getByText("Group of 2", { exact: true }).waitFor();
+  assert.equal(intra.combien("/projects/a-maze-ing"), 1, "pas relue après un rechargement");
 });
 
 essai("Holy Graph : un réglage est gardé après un rechargement", async ({ ouvrir, stockage }) => {

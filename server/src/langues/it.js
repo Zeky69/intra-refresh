@@ -19,8 +19,10 @@ export default {
   stageAlt: "Anteprima di Intra Refresh sull'intra 42",
   pickTitle: "Trenta stili. Un clic.",
   pickLegend: "La tua pagina mantiene le stesse informazioni e cambia completamente aspetto. Qui puoi provare quindici stili.",
-  boardTitle: "Ogni card al suo posto.",
-  boardText: "Sposta, ridimensiona o nascondi le card nella home e nel tuo profilo: milestone, logtime, amici, progetti, note, attività o link rapidi. Prova, queste si muovono.",
+  boardTitle: "La tua home e il tuo profilo.",
+  boardText: "Sono due pagine e le personalizzi separatamente: sposta, ridimensiona o nascondi le card, aggiungi note, attività o link rapidi. Il tuo profilo può anche avere un suo stile.",
+  homePage: ["La tua home", "La tua dashboard, per te."],
+  profilePage: ["Il tuo profilo", "La tua vetrina, per gli altri.", "Un profilo personalizzato: banner, foto con cornice, adesivi e un tratto di matita", "Gli altri vedono il tuo stile se hanno l'estensione e se attivi la condivisione."],
   boardHint: "Trascina una card su un'altra per scambiarle (o usa le frecce della tastiera).",
   tiles: [
     ["Linea delle milestone", "Milestone 5", "giorni rimasti"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve a ritrovare la tua pagina in tutti i tuoi browser e, se vuoi, a mostrare il tuo stile agli altri. Una volta fatto l'accesso, un piccolo segno accanto al tuo login dice agli altri che usi l'estensione.",
   privacy: [
     ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi. È conservato da Supabase, in Irlanda, con una copia sul nostro server."],
-    ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale."],
+    ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale. Per mostrare le stelle dei tuoi progetti, l'estensione invia il tuo login, e nient'altro, al servizio pubblico di Improved Intra 42 (iintra.freekb.es)."],
     ["Condividi se vuoi", "Gli altri vedono lo stile e le immagini del tuo profilo solo se attivi la condivisione. Note, attività e amici non vengono mai condivisi."],
     ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account, il segno accanto al tuo login e tutti i suoi dati dal server."],
   ],

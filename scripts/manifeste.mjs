@@ -14,7 +14,7 @@ const COMMON = {
     "core/alone", "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
     "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/settings",
     "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/navigation", "intra/coalition",
-    "intra/place", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback",
+    "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback",
     "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
     "palette/match", "palette/people", "palette/sources", "palette/looks", "palette/window",
     "effects/bg-math", "effects/bg-lines", "effects/bg-points", "effects/bg-scenes", "effects/bg-nature-1", "effects/bg-nature-2", "effects/bg-nature-3",
@@ -40,9 +40,9 @@ const SITES = {
   profile: {
     js: [
       "coalitions/calc", "coalitions/read", "coalitions/parts", "coalitions/pages", "coalitions/chart", "coalitions/compare", "coalitions/start",
-      "shared/clean", "profile/badge", "profile/friends/texts", "profile/friends/data", "profile/friends/card",
-      "profile/friends/button", "profile/friends/start", "cards/calc", "cards/goal-math", "cards/kit", "cards/marks",
-      "cards/goal-view", "cards/kept", "cards/read/agenda", "cards/read/projects", "cards/read/done",
+      "shared/clean", "shared/boards", "profile/badge", "profile/friends/texts", "profile/friends/data", "profile/friends/card",
+      "profile/friends/button", "profile/friends/start", "cards/calc", "cards/goal-math", "cards/kit", "cards/eval-line", "cards/marks",
+      "cards/goal-view", "cards/kept", "cards/read/agenda", "cards/read/projects", "cards/read/done", "cards/read/stars",
       "cards/read/banner", "cards/read/live", "cards/photo", "cards/site/banner", "cards/site/milestone",
       "cards/site/agenda", "cards/site/evals", "cards/site/projects", "cards/site/friends", "cards/site/logtime",
       "cards/site/wins", "cards/site/skills", "cards/site/expertises", "cards/site/marks", "cards/widgets/clock",
@@ -79,7 +79,7 @@ const SITES = {
   meta: {
     js: [
       "clusters/state", "clusters/campuses", "clusters/data", "clusters/map", "clusters/zoom", "clusters/zones",
-      "clusters/card", "clusters/input", "clusters/campus-switch", "clusters/start",
+      "clusters/input", "clusters/campus-switch", "clusters/start",
     ],
     css: [
       "pages/clusters", "pages/articles",
@@ -106,7 +106,7 @@ const SITES = {
       "projects/page/campus", "projects/page/tip", "projects/page/charts", "projects/page/marks-chart",
       "projects/page/facts", "projects/page/layout", "projects/page/start", "graph/state", "graph/data",
       "graph/trunks", "graph/geometry", "graph/arrange", "graph/layout", "graph/choices", "graph/text",
-      "graph/labels", "graph/plan", "graph/draw", "graph/card", "graph/zoom", "graph/input", "graph/search",
+      "graph/labels", "graph/plan", "graph/draw", "graph/team", "graph/card", "graph/zoom", "graph/input", "graph/search",
       "graph/page", "graph/panel", "graph/build", "graph/start",
     ],
     css: [

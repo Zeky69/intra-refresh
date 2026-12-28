@@ -53,6 +53,11 @@ test("le profil garde la liste des profils publics, l'accueil a la sienne", () =
   assert.deepEqual(profile.map(({ id }) => id), ["marks", "clock-1"]);
 });
 
+test("les étoiles masquées d'une carte suivent le style et le profil public", () => {
+  const { profile } = clean({ skin: {}, profile: [card("marks", { stars: false }), card("done-1", { stars: "non" })] });
+  assert.deepEqual(profile, [card("marks", { stars: false }), card("done-1")]);
+});
+
 test("la couleur « ma coalition » devient sa vraie couleur", () => {
   assert.equal(styleOf({}, "rgb(32, 163, 158)").skin.accent, "#20a39e");
   assert.equal(styleOf({ accent: "auto" }, "#20A39E").skin.accent, "#20A39E");

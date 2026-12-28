@@ -19,8 +19,10 @@ export default {
   stageAlt: "Vista previa de Intra Refresh en la intra 42",
   pickTitle: "Treinta estilos. Un clic.",
   pickLegend: "Tu página conserva la misma información y cambia por completo de aspecto. Aquí puedes probar quince estilos.",
-  boardTitle: "Cada tarjeta en su sitio.",
-  boardText: "Mueve, redimensiona u oculta tarjetas en el inicio y en tu perfil: milestones, logtime, amigos, proyectos, notas, tareas o enlaces rápidos. Pruébalo, estas se mueven.",
+  boardTitle: "Tu inicio y tu perfil.",
+  boardText: "Son dos páginas y personalizas cada una por separado: mueve, redimensiona u oculta sus tarjetas, añade notas, tareas o enlaces rápidos. Tu perfil puede incluso tener su propio estilo.",
+  homePage: ["Tu inicio", "Tu panel, para ti."],
+  profilePage: ["Tu perfil", "Tu escaparate, para los demás.", "Un perfil personalizado: banner, foto enmarcada, pegatinas y un trazo de lápiz", "Los demás ven tu estilo si tienen la extensión y activas la opción de compartir."],
   boardHint: "Arrastra una tarjeta sobre otra para intercambiarlas (o usa las flechas del teclado).",
   tiles: [
     ["Línea de milestones", "Milestone 5", "días restantes"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "Iniciar sesión con 42 es totalmente opcional. Sirve para tener tu página en todos tus navegadores y, si quieres, mostrar tu estilo a los demás. En cuanto inicias sesión, una pequeña marca junto a tu login indica a los demás que usas la extensión.",
   privacy: [
     ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión. Se guarda en Supabase, en Irlanda, con una copia en nuestro servidor."],
-    ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total."],
+    ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total. Para mostrar las estrellas de tus proyectos, la extensión envía tu login, y nada más, al servicio público de Improved Intra 42 (iintra.freekb.es)."],
     ["Compartes si quieres", "Los demás solo ven el estilo y las imágenes de tu perfil si activas la opción. Tus notas, tareas y amigos nunca se comparten."],
     ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta, la marca junto a tu login y todos sus datos del servidor."],
   ],

@@ -1,8 +1,8 @@
-// Clusters : qui est connecté, et le profil des personnes survolées.
+// Clusters : qui est connecté.
 (() => {
   const C = I42.clusters;
   if (!C) return;
-  const { HOME, PROFILE, state, remember, recall } = C;
+  const { HOME, state, remember, recall } = C;
   const CACHE = "i42-clusters";
 
   const json = (url) => fetch(url, { credentials: "include", headers: { Accept: "application/json" } })
@@ -39,23 +39,5 @@
     return state.loading;
   }
 
-  const users = new Map(); // login -> { user, goals, coalition }, demandé au premier survol
-  function profile(login) {
-    if (!users.has(login)) {
-      const base = `${PROFILE}/users/${encodeURIComponent(login)}`;
-      const quiet = (promise) => promise.catch(() => null);
-      const all = Promise.all([
-        quiet(json(`${base}?ams=true`)),
-        quiet(json(`${base}/goals?cursus=42cursus`)),
-        quiet(json(`${base}/coalitions?cursus=42cursus`)),
-      ]).then(([user, goals, coalition]) => {
-        if (!user) users.delete(login); // échec : on réessaiera au prochain survol
-        return { user, goals, coalition: coalition?.coalitions_user };
-      });
-      users.set(login, all);
-    }
-    return users.get(login);
-  }
-
-  Object.assign(C, { recallPeople, load, profile });
+  Object.assign(C, { recallPeople, load });
 })();

@@ -31,6 +31,22 @@ html:where(:scope).i42.i42.i42 {
     font-size: 14px; font-weight: 650; font-variant-numeric: tabular-nums; line-height: 21px;
   }
   & .boxed .project-item > [class*="icon-"].pull-right::before { margin-right: 6px; }
+  /* Étoiles : les mêmes que dans les autres styles de la carte, à la place des dessins très fins d'Improved Intra 42 (icon-…).
+     data-i42-stars : celles que l'extension a retenues (src/cards/site/marks.js). */
+  & .boxed .project-item .pull-right:is([data-i42-stars], .icon-star-1, .icon-2stars, .icon-star-8) {
+    display: block; transform: none; white-space: nowrap;
+    & > [class*="icon-star"] { display: none; }
+    &::before {
+      content: "★"; display: inline; margin: 0 7px 0 0; color: color-mix(in oklab, var(--i-good) 72%, var(--i-ink));
+      font-family: var(--i-font) !important; font-size: 12px; letter-spacing: 1px; vertical-align: 1px;
+    }
+    &:is(.icon-2stars, [data-i42-stars="2"])::before { content: "★★"; }
+    &:is(.icon-star-8, [data-i42-stars="3"])::before { content: "★★★"; }
+  }
+  /* Étoiles masquées sur cette carte : la coche du site revient. */
+  & [data-i42-nostars] .boxed .project-item .pull-right:is([data-i42-stars], .icon-star-1, .icon-2stars, .icon-star-8)::before {
+    content: "\e2ff"; margin-right: 6px; color: inherit; font-family: streamline-30px !important; font-size: inherit; letter-spacing: normal; vertical-align: baseline;
+  }
   & .boxed .collapsable .project-item { padding-left: 24px; }
 }
 }

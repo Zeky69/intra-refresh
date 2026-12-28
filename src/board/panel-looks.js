@@ -53,7 +53,8 @@
   function looks() {
     const { I42_LOOKS: LOOKS, I42_MINI: MINI } = globalThis;
     const { look } = I42.state;
-    const place = B.page === "profile" ? "your profile only: the rest of the intra keeps its own style" : "the intra: a style chosen on your profile stays there";
+    const place = B.page === "profile" ? "Changes your profile only. Until you change something here, it follows the style of the intra."
+      : I42.settings.apart() ? "Changes the whole intra, except your profile: it has its own style." : "Changes the whole intra. Your profile follows until you give it its own style.";
     const now = LOOKS[look] ? look : "";
     const tab = state.edit.tab ?? "";
     const tabs = h("div", "i42-choice i42-tabs", [["", "Styles"], ["adjust", "Adjust"]].map(([key, name]) => {
@@ -72,7 +73,7 @@
       node.dataset.key = `look-${key}`;
       return node;
     }));
-    const note = `Changes ${place}. Each card can also have its own: click the card.`;
+    const note = `${place} Each card can also have its own: click the card.`;
     // Le profil suit l'intra tant qu'on n'y a rien changé ; ce bouton l'y ramène.
     const same = button("i42-wide", "Same as the rest of the intra", () => { wear(I42.settings.intraLook()); say("Your profile looks like the rest of the intra."); });
     same.dataset.key = "look-same";

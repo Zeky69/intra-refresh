@@ -16,7 +16,7 @@ const shadeNow = () => (lookNow() ? state.shade || LOOKS[lookNow()].shade : "");
 function drawLook() {
   const [look, shade] = [lookNow(), shadeNow()];
   $("look-name").textContent = T.looks[look];
-  $("apart").hidden = !Object.keys(state.profileStyle ?? {}).length; // ton profil ne suit pas ce qui est choisi ici
+  $("apart").firstChild.textContent = Object.keys(state.profileStyle ?? {}).length ? T.apart : T.follows; // ton profil suit-il ce qui est choisi ici ?
   $("shades").hidden = !look;
   $("themes").hidden = Boolean(look);
   for (const radio of radios("shade")) radio.checked = radio.value === shade;

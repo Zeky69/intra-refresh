@@ -19,8 +19,10 @@ export default {
   stageAlt: "Intra Refresh preview on the 42 Intranet",
   pickTitle: "Thirty styles. One click.",
   pickLegend: "Your page keeps the same information and changes its look completely. Fifteen styles are here to try.",
-  boardTitle: "Every card where you want it.",
-  boardText: "Move, resize, or hide cards on your home and profile pages: milestones, logtime, friends, projects, notes, tasks, or quick links. Try dragging a card right here.",
+  boardTitle: "Your home page and your profile.",
+  boardText: "They are two pages, and you customize each one on its own: move, resize, or hide their cards, add notes, tasks, or quick links. Your profile can even have its own style.",
+  homePage: ["Your home page", "Your dashboard, for you."],
+  profilePage: ["Your profile", "Your showcase, for others.", "A customized profile: banner, framed picture, stickers, and a pencil stroke", "Others see your style if they have the extension and you turn sharing on."],
   boardHint: "Drag two cards to swap them (or use arrow keys).",
   tiles: [
     ["Milestones track", "Milestone 5", "days left"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "Signing in with 42 is completely optional. It keeps your Intra Refresh page the same in every browser, and, if you want, lets others see your profile the way you styled it. Once you are signed in, a small mark next to your login tells others that you use the extension.",
   privacy: [
     ["What is kept", "Your 42 login and its numeric ID, plus your settings, layouts, pictures (chosen banner and photo), friends list, notes, and tasks if you sign in. It is kept with Supabase, in Ireland, with a copy on our server."],
-    ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total."],
+    ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total. To show your projects' stars, the extension sends your login, and nothing else, to the public service of Improved Intra 42 (iintra.freekb.es)."],
     ["Opt-in sharing", "Your profile's style and pictures are shown to others only if you turn on sharing. Notes, tasks, and friends are never part of it."],
     ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once."],
   ],

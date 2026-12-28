@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { AMIS, AUTRE, ARRIVEE, ECHEANCE, MOI, cle, jour, presences } from "../fixtures/monde.mjs";
 import { ETAPES } from "../fixtures/pages.mjs";
-import { PROFIL, aspect, debord, jusqua, navigateur, sansExtension, texte } from "./lib/index.mjs";
+import { PROFIL, PROJETS, aspect, debord, jusqua, navigateur, sansExtension, texte } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const visibles = (page, selecteur) => page.locator(selecteur).filter({ visible: true }).count();
@@ -114,6 +114,87 @@ essai("poste occupé : la place et depuis combien de temps", { intra: { place: "
 essai("agenda : un titre coupé par le site est affiché en entier", async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   await page.locator(".event-subname", { hasText: "Lighthouse evening" }).waitFor();
+});
+
+const INDEX = { local: { projectIndex: { at: 1, list: [{ slug: "fx-paper-boat", name: "Paper Boat", state: "finished" }] } } };
+essai("évaluations : l'heure, le temps restant, et toute la ligne ouvre le projet", INDEX, async ({ ouvrir }) => {
+  const page = await ouvrir(PROFIL);
+  const [mienne, autre] = [0, 1].map((n) => page.locator("#collapseEvaluations > .project-item").nth(n));
+  await jusqua(async () => /In 40 min/.test(await texte(mienne)), "le temps restant est écrit");
+  assert.match(await texte(mienne), /You will be evaluated on Pebble Sort (Today|Tomorrow) at \d\d:\d\d/);
+  assert.match(await texte(autre), /You will evaluate pgalet on Paper Boat .* at \d\d:\d\d .*In 3 days .*Cancel/);
+  // Au milieu de la ligne comme sur la tuile : le projet. Sur la personne ou un bouton du site : eux.
+  const sous = (ligne, cible) => ligne.locator(cible).evaluate((n) => { const r = n.getBoundingClientRect(); return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest("a")?.href; });
+  assert.equal(await sous(mienne, ".i42-eval-at"), `${PROJETS}/42next-push_swap/${MOI.login}`, "la page de ton équipe, comme dans Projects");
+  await jusqua(async () => (await sous(autre, ".i42-eval-at")) === `${PROJETS}/projects/fx-paper-boat`, "la page du projet");
+  assert.match(await sous(autre, ".i42-eval-say a[href*=pgalet]"), /\/users\/pgalet$/);
+  assert.match(await sous(autre, ".project-item-actions a"), /#$/);
+});
+
+essai("évaluations : le projet est aussi un lien dans les autres styles, et la phrase du site revient sans l'extension", INDEX, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  for (const style of ["next", "tiles", "line"]) {
+    await stockage.regler("sync", { "board-home": [{ id: "evals", x: 0, y: 0, w: 12, h: 40, s: style }] });
+    await page.locator(`.i42-view.s-${style} a[href="${PROJETS}/projects/fx-paper-boat"]`, { hasText: "Paper Boat" }).waitFor();
+  }
+  await stockage.regler("sync", { on: false });
+  await page.locator(".project-item-text", { hasText: "You will be evaluated" }).waitFor();
+  assert.equal(await page.locator(".i42-eval").count(), 0);
+});
+
+const RETARD = { intra: { retard: 21.2 } };
+const photographier = async (page, cible, nom) => { if (process.env.I42_PHOTOS) await page.locator(cible).first().screenshot({ path: `${process.env.I42_PHOTOS}/${nom}.png` }); };
+essai("évaluations : une fois l'heure passée, le retard, et la croix du site reste cliquable", RETARD, async ({ ouvrir }) => {
+  const page = await ouvrir(PROFIL);
+  const ligne = page.locator("#collapseEvaluations > .project-item").first();
+  await jusqua(async () => /by Mastermind pgalet on Glass Harbor.*21 min late/.test(await texte(ligne)), "le retard est écrit");
+  const croix = ligne.locator("a.missing-user");
+  await croix.evaluate((n) => n.addEventListener("click", () => { n.dataset.vu = "1"; }));
+  await croix.click();
+  assert.equal(await croix.getAttribute("data-vu"), "1");
+  await photographier(page, '[data-i42-block="evals"]', "ligne-classic");
+});
+
+essai("évaluations : la bulle des clusters au survol du login, sans celle du site", RETARD, async ({ ouvrir }) => {
+  const page = await ouvrir(PROFIL);
+  await page.evaluate(() => document.body.addEventListener("mouseover", (e) => { if (e.target.closest("[data-tooltip-login]")) document.body.dataset.bulleDuSite = "1"; }));
+  const login = page.locator(".i42-eval-say a[data-tooltip-login]").first();
+  await login.hover();
+  const bulle = page.locator(".i42-card.on");
+  await jusqua(async () => /Level 6\.40/.test(await texte(bulle)), "le niveau arrive dans la bulle");
+  assert.match(await texte(bulle), /pgalet.*Not connected.*Les Lanternes, rank 7.*24 days left/);
+  assert.equal(await page.evaluate(() => document.body.dataset.bulleDuSite), undefined);
+  if (process.env.I42_PHOTOS) await page.screenshot({ path: `${process.env.I42_PHOTOS}/bulle.png` });
+  await page.mouse.move(2, 500);
+  await page.locator(".i42-card.on").waitFor({ state: "detached" });
+});
+
+essai("évaluations : la bulle dit aussi la place et depuis quand", RETARD, async ({ ouvrir, intra }) => {
+  intra.repondre("/users/pgalet?ams", { contentType: "application/json", body: JSON.stringify({ login: "pgalet", usual_full_name: "Paul Galet", location: "z1r2p3", image: { versions: { small: "https://cdn.intra.42.fr/faux/photo.svg" } }, cursus: [{ "42cursus": { level: 6.4 } }], groups: [] }) });
+  const page = await ouvrir(PROFIL);
+  await page.locator(".i42-eval-say a[data-tooltip-login]").first().hover();
+  const bulle = page.locator(".i42-card.on");
+  await jusqua(async () => /Paul Galet pgalet z1r2p3 .*rank 7.*Connected for 4[2-4] min/.test(await texte(bulle)), "la place et la durée arrivent");
+  const photo = await bulle.locator(".i42-card-photo").boundingBox();
+  assert.deepEqual([photo.width, photo.height], [76, 76], "la photo garde sa taille à côté du nom");
+  if (process.env.I42_PHOTOS) await page.screenshot({ path: `${process.env.I42_PHOTOS}/bulle-place.png` });
+});
+
+essai("évaluations : les variantes de la ligne disent la même chose", { ...INDEX, ...RETARD }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  for (const style of ["compact", "faces", "countdown", "roles", "next", "tiles", "line"]) {
+    await stockage.regler("sync", { "board-home": [{ id: "evals", x: 0, y: 0, w: 9, h: 40, s: style }] });
+    const vue = page.locator(`.i42-view.s-${style}`);
+    await vue.waitFor();
+    const dit = await texte(vue);
+    assert.match(dit, /Glass Harbor/, style);
+    if (!["tiles", "line"].includes(style)) assert.match(dit, /21 min late/, style); // ces deux-là n'écrivent que l'heure
+    assert.doesNotMatch(dit, /set the user as missing/, `${style} : la fenêtre du site n'est pas une évaluation`);
+    await vue.locator(`a[href="${PROJETS}/projects/fx-paper-boat"]`, { hasText: "Paper Boat" }).waitFor();
+    assert.equal(await vue.locator("a.missing-user").count(), 1, style);
+    assert.equal(await debord(page), 0, style);
+    await photographier(page, '[data-i42-card="evals"]', `ligne-${style}`);
+  }
 });
 
 essai("amis : les personnes connectées d'abord, avec leur place", { sync: { friends: [...AMIS].reverse() } }, async ({ ouvrir }) => {

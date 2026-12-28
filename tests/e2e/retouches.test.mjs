@@ -6,7 +6,7 @@ import { PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
-const BARRE = { name: "Customize this page", exact: true };
+const BARRE = { name: /^Customize your/ };
 const carte = (s, o) => [{ id: "banner", x: 0, y: 0, w: 24, h: 28, s, ...(o ? { o } : {}) }];
 const profil = (fx, o, s = "center") => ({ sync: { profileStyle: { look: "", fx }, "board-profile": carte(s, o) } });
 const barre = (page, nom) => page.getByRole("toolbar", BARRE).getByRole("button", { name: nom, exact: true });

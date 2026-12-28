@@ -27,6 +27,14 @@
     const days = daysUntil(time);
     return days === 1 ? "Tomorrow" : `In ${days} days`;
   }
+  // Pour une évaluation : une fois l'heure passée, le retard. « 5 min late », « 1 h 05 late ».
+  const minutesLate = (time) => Math.floor((Date.now() - time) / 6e4);
+  function dueText(time) {
+    const late = minutesLate(time);
+    if (late < 1) return whenText(time);
+    if (late < 60) return `${late} min late`;
+    return late < 1440 ? `${Math.floor(late / 60)} h ${String(late % 60).padStart(2, "0")} late` : `${plural(Math.floor(late / 1440), "day")} late`;
+  }
   const dayTitle = (time) => {
     const days = daysUntil(time);
     if (days === 0) return "Today";
@@ -45,6 +53,12 @@
   function stampOf(long) {
     const stamp = long?.match(/^(\S+) (\S+) ?([+-]\d\d):?(\d\d)$/);
     return stamp ? Date.parse(`${stamp[1]}T${stamp[2]}${stamp[3]}:${stamp[4]}`) : 0;
+  }
+
+  // « You will evaluate pgalet on Libft », « You will be evaluated on Libft » : est-ce la tienne, et sur quel projet. null si la phrase est autre.
+  function evalOf(phrase) {
+    const [, role, project] = phrase.match(/^You will (evaluate|be evaluated)\b.*? on (.+)$/i) ?? [];
+    return project ? { mine: role.toLowerCase() !== "evaluate", project } : null;
   }
 
   // Date d'un évènement de l'agenda, écrite en trois morceaux : « July », « 14 », « 9:30 AM ». null si elle est illisible.
@@ -131,7 +145,7 @@
   }
 
   I42.cardMath = {
-    DAY, part, plural, number, day, midnight, clock, whenText, dayTitle, byDay, stampOf, eventTime,
+    DAY, part, plural, number, day, midnight, clock, whenText, minutesLate, dueText, dayTitle, byDay, stampOf, evalOf, eventTime,
     weekOf, total, whenDone, triesText, noteOf, moodOf, pickDone, readCountdown, timerOf, digits,
   };
 })();

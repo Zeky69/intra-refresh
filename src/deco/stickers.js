@@ -216,7 +216,6 @@
   }
   // La planche : une fois faite, elle ressert à chaque ouverture.
   let sheet = null;
-  let scrolled = null; // son défilement, le temps de redessiner le panneau : sortie puis remise dans la page, elle repart du haut
   function book(ui) {
     if (sheet) return sheet;
     sheet = ui.h("div", "i42-sheet", themes.map(([title, keys]) => ui.h("section", "", [ui.h("h4", "", title), ui.h("div", "", keys.map((k) => {
@@ -232,10 +231,6 @@
     const items = list();
     const pages = book(ui);
     for (const node of pages.querySelectorAll("button")) node.disabled = items.length >= MAX;
-    if (scrolled === null) {
-      scrolled = pages.isConnected ? pages.scrollTop : 0;
-      queueMicrotask(() => { pages.scrollTop = scrolled; scrolled = null; });
-    }
     const chosen = items[selected] && has(items[selected].k) ? items[selected] : null;
     const moves = chosen && ui.pick("sticker-move", `${nameOf(chosen.k)} movement`, MOVES, moveOf(chosen), (m) => moveLike(selected, m));
     moves?.classList.add("i42-moves");

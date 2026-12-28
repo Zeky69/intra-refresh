@@ -51,7 +51,7 @@
   // Le plan : chaque carte à sa place, sans son nom. La carte « Amis » dans le coin n'a pas de place dans la grille.
   const COLUMN = 58;
   const ROW = 10;
-  function plan(title, items, skin, T) {
+  function drawingOf(items) {
     const placed = items.filter(({ id, s }) => !(id === "friends" && s === "corner"));
     const bottom = Math.max(1, ...placed.map(({ y, h }) => y + h));
     const drawing = shape("svg", { viewBox: `0 0 ${24 * COLUMN} ${bottom * ROW}` });
@@ -63,8 +63,9 @@
       if (o?.color) card.style.fill = o.color;
       return card;
     }));
-    return el("figure", "", dressed(skin, "i42-gift-plan", drawing), el("figcaption", "", `${title}, ${T.cards(items.length)}`));
+    return drawing;
   }
+  const plan = (title, items, skin, T) => el("figure", "", dressed(skin, "i42-gift-plan", drawingOf(items)), el("figcaption", "", `${title}, ${T.cards(items.length)}`));
 
   function view(style, T) {
     const { skin } = style;
@@ -80,4 +81,5 @@
   }
 
   globalThis.I42_STYLE_VIEW = view;
+  globalThis.I42_PLAN = drawingOf;
 })();

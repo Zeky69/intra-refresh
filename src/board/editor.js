@@ -6,12 +6,17 @@
   const { $, $$, el: h } = I42.dom;
   const { state, html, copy, WIDE, known, mine, container, render, store, button, icon, say, skin } = B;
 
+  // Ton accueil et ton profil se personnalisent à part : la page ouverte dit toujours son nom.
+  const NAMES = { home: "home page", profile: "profile" };
+  const OTHER = B.page === "home" ? "profile" : "home";
+  const TITLE = `Customize your ${NAMES[B.page]}`;
+
   // Bouton « Customize » dans la barre du haut.
   function addButton() {
     const nav = $(".main-navbar-user-nav");
     if (!mine()) return $(".i42-customize")?.remove();
     if (!nav || !container() || $(".i42-customize", nav)) return;
-    nav.prepend(button("i42-customize", [icon("grid")], () => (state.edit ? leave(true) : enter()), "Customize this page"));
+    nav.prepend(button("i42-customize", [icon("grid")], () => (state.edit ? leave(true) : enter()), TITLE));
   }
 
   // Appelé par account.js : null pour revenir à ta propre vue.
@@ -53,7 +58,7 @@
     html.classList.add("i42-editing");
     const bar = state.bar = h("div", "i42-toolbar");
     bar.setAttribute("role", "toolbar");
-    bar.setAttribute("aria-label", "Customize this page");
+    bar.setAttribute("aria-label", TITLE);
     document.body.append(bar);
     drawBar();
     render();
@@ -90,6 +95,31 @@
   }
   addEventListener("beforeunload", (event) => { if (dirty()) event.preventDefault(); });
 
+  // ---------- Quelle page, et qui la voit ----------
+  let shared = false; // le profil est-il montré aux autres ?
+  const readShared = (account) => { shared = Boolean(account?.token && account.public); if (state.bar) $(".i42-where span", state.bar)?.replaceChildren(seenBy()); };
+  const seenBy = () => (B.page === "home" ? "Only you see it" : shared ? "Others see it" : "Sharing is off: only you see your style");
+  chrome.storage.local.get({ account: null }, ({ account }) => readShared(account));
+  chrome.storage.onChanged.addListener((changes, area) => { if (area === "local" && changes.account) readShared(changes.account.newValue); });
+
+  // Vers l'autre page, en gardant ce qui vient d'être fait ici.
+  async function swap() {
+    const me = I42.myLogin();
+    B.settle();
+    if (B.pending) await B.pending; // une image recadrée, bientôt prête
+    if (!state.edit) return;
+    leave(true);
+    // Relire après avoir écrit : la page ne se ferme pas avant la fin de l'enregistrement, même quand il passe d'un stockage à l'autre.
+    for (const area of ["sync", "local"]) await chrome.storage[area].get("on");
+    location.assign(`${OTHER === "home" ? "/" : `/users/${encodeURIComponent(me)}`}#customize`);
+  }
+  function where() {
+    const go = button("i42-swap", `Go to your ${NAMES[OTHER]}`, swap);
+    go.title = "Your changes here are kept";
+    const reachable = !I42.state.plain?.[OTHER] && (OTHER === "home" || I42.myLogin()); // gardée d'origine, elle ne se personnalise pas
+    return h("div", "i42-where", [h("strong", "", `Your ${NAMES[B.page]}`), h("span", "", seenBy()), ...(reachable ? [go] : [])]);
+  }
+
   // Construite une fois, puis seulement remise à jour : la refaire à chaque clic obligerait à recalculer toute la page.
   function drawBar() {
     const { edit, bar } = state;
@@ -102,7 +132,8 @@
     const help = state.room >= WIDE
       ? "Click a card, your picture, your name or your level to change it. Drag a card to move it, pull its edges to resize it."
       : "Click a card, your picture, your name or your level to change it. Widen the window to move and resize cards.";
-    if (bar.firstChild.textContent !== help) bar.firstChild.textContent = help;
+    const line = $(":scope > p", bar);
+    if (line.textContent !== help) line.textContent = help;
   }
   function buildBar(bar) {
     const undo = button("icon", [icon("undo")], B.undo, "Undo");
@@ -127,6 +158,7 @@
     });
     back.title = "Put every card back to its default place and look";
     bar.replaceChildren(
+      where(),
       h("p", "", ""),
       h("div", "", [h("div", "", [add, looks, effects, ...deco, back]), h("div", "", [undo, redo, h("i", ""), cancel, done])]),
     );

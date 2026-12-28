@@ -32,8 +32,15 @@
       })),
     };
   }
+  // La page dit elle-même où lire : sur le graphe d'une autre personne (« ?login= »), l'adresse porte son login. Sans lui, le site répond avec tes projets.
+  function sourceOf(canvas) {
+    const usual = "/project_data.json?cursus_id=%cursus_id&campus_id=%campus_id";
+    const url = new URL(canvas.dataset.fetchUrl || usual, location.origin);
+    const login = url.searchParams.get("login") || new URLSearchParams(location.search).get("login") || "";
+    return { login, address: (id) => `/project_data.json?${new URLSearchParams({ cursus_id: id, campus_id: G.state.campus, ...(login && { login }) })}` };
+  }
   async function read(id) {
-    const answer = await fetch(`/project_data.json?cursus_id=${id}&campus_id=${G.state.campus}`, {
+    const answer = await fetch(G.state.source.address(id), {
       credentials: "same-origin", headers: { Accept: "application/json" }, signal: AbortSignal.timeout(WAIT),
     });
     if (!answer.ok) throw answer.status;
@@ -42,5 +49,5 @@
     return list.filter((p) => p && p.name && p.slug).map(tidy);
   }
 
-  Object.assign(G, { STATES, labelOf, stateOf, linkOf, tidy, read });
+  Object.assign(G, { STATES, labelOf, stateOf, linkOf, tidy, sourceOf, read });
 })();

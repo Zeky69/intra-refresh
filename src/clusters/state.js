@@ -35,5 +35,6 @@
     remember, recall, plural,
     state,
     view: { x: 0, y: 0, z: 1 }, // centre et zoom du plan
+    ...I42.person, // la bulle d'une personne : card, placeCard, showCard, hideCard, hover (intra/person.js)
   };
 })();

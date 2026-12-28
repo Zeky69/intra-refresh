@@ -20,6 +20,14 @@
   const icon = (name) => svg("svg", { class: "i42-icon", viewBox: "0 0 24 24", "aria-hidden": "true" }, [svg("path", { d: ICONS[name] })]);
   const section = (title, content) => h("section", "", [h("h3", "", title), ...content]);
 
+  // Remplace le contenu d'un bloc sans toucher à ce qui y reste : sortir puis remettre un gros morceau ferait recalculer tous ses styles.
+  function fill(node, next) {
+    const stays = new Set(next);
+    for (const old of [...node.childNodes]) if (!stays.has(old)) old.remove();
+    let at = node.firstChild;
+    for (const child of next) if (child === at) at = at.nextSibling; else node.insertBefore(child, at);
+  }
+
   function say(message) {
     if (!state.live) {
       state.live = h("div", "i42-live");
@@ -43,5 +51,5 @@
     );
   }
 
-  Object.assign(B, { button, icon, section, say, tell, glide });
+  Object.assign(B, { button, icon, section, fill, say, tell, glide });
 })();

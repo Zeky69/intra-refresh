@@ -95,7 +95,7 @@
 
   // Rien à redessiner ici quand seules ces clés changent.
   const QUIET = [
-    "palette", "paletteRecent", "projectIndex", "tried", "eventDates", "eventTitles", "friendInfos", "friends", "friendsCard", "photo", "campus", "stars",
+    "palette", "paletteRecent", "projectIndex", "tried", "eventDates", "eventTitles", "friendInfos", "friends", "friendsCard", "photo", "campus", "stars", "starsAsked",
     "doneProjects", "account", "boardNotes", "publicProfiles", "marks", "errors", "styleBefore", "pictureFiles", "pictureSources", "guestPictures",
   ];
   chrome.storage.onChanged.addListener((changes) => {

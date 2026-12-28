@@ -6,7 +6,7 @@ import { PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
-const BARRE = { name: "Customize this page", exact: true };
+const BARRE = { name: /^Customize your/ };
 const MOUVEMENTS = ["float", "swing", "spin", "pulse", "jump", "shake", "peel"];
 const ANCIENS = "fortytwo segfault best coffee norm make leaks duck escape terminal bug headphones moon evaluation flag push blackhole noodles plant semicolon free heart star seat".split(" ");
 const centre = (noeud) => noeud.evaluate((n) => { const b = n.getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2 + scrollY]; });

@@ -55,6 +55,7 @@
     setData(node, "i42Bg", o.bg);
     setData(node, "i42Size", o.size);
     setData(node, "i42Title", o.title === false ? "off" : "");
+    setData(node, "i42Nostars", o.stars === false); // la liste d'origine des notes : styles/parts/marks.css
     setData(node, "i42Tone", Boolean(o.color));
     setStyle(node, "--i-seed", o.color);
     B.decor(node, item, o);
@@ -69,7 +70,7 @@
       setStyle(node, "--ph", o.photoSize === undefined ? "" : String(o.photoSize / 100));
     }
   }
-  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Still", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Tone", "i42Photo", "i42Hide", "i42Position", "i42Shape", "i42Sized", "i42Float", "i42Wait", "i42Off"];
+  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Still", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Nostars", "i42Tone", "i42Photo", "i42Hide", "i42Position", "i42Shape", "i42Sized", "i42Float", "i42Wait", "i42Off"];
   function strip(node) {
     for (const name of WORDS) delete node.dataset[name];
     node.classList.remove("i42-skin", "i42-light", "i42-plain");

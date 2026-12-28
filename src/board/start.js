@@ -4,7 +4,7 @@
   const B = I42?.board;
   if (!B) return;
   const { $ } = I42.dom;
-  const { state, html, defOf, optionsOf, shownItems, mine, container, enter } = B;
+  const { state, page, html, defOf, optionsOf, shownItems, mine, container, enter } = B;
 
   new MutationObserver(() => I42.refresh()).observe(html, { childList: true, subtree: true });
   addEventListener("resize", I42.refresh);
@@ -23,17 +23,23 @@
   setInterval(() => { if (!document.hidden) I42.refresh(); }, 3e4);
   document.addEventListener("visibilitychange", I42.refresh);
 
-  // Bouton « Customize » du popup.
+  // « Personnaliser », dans la fenêtre de l'extension : ton accueil ou ton profil, au choix. panel : le panneau à ouvrir tout de suite.
+  const profile = () => { const me = I42.myLogin(); return me && `/users/${encodeURIComponent(me)}`; };
+  const start = (panel) => { enter(); if (panel && state.edit) B.openPanel(panel); };
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
-    if (message !== "customize") return;
-    const me = I42.myLogin();
-    reply(mine() ? Boolean(container()) : me && `/users/${encodeURIComponent(me)}`); // chez quelqu'un d'autre : le popup ouvre ton profil
-    enter();
+    const { customize, panel } = message ?? {};
+    if (!customize) return;
+    if (customize === page && mine() && container()) { reply(true); start(panel); return; }
+    const path = customize === "home" ? "/" : profile(); // une autre page : la fenêtre l'ouvre à cette adresse
+    reply(path && { path: `${path}#customize${panel ? `-${panel}` : ""}` });
   });
+  // #customize ouvre cette page ; #customize-profile, à l'accueil, mène à ton profil (la fenêtre ne connaît pas toujours ton login).
   const fromLink = () => {
-    if (location.hash !== "#customize") return;
+    const [found, toProfile, panel = ""] = location.hash.match(/^#customize(-profile)?(?:-(looks))?$/) ?? [];
+    if (!found) return;
+    if (toProfile && page === "home" && profile()) return location.replace(`${profile()}${found.replace(toProfile, "")}`);
     history.replaceState(null, "", location.pathname);
-    if (!state.edit) setTimeout(enter, 600);
+    if (!state.edit) setTimeout(start, 600, panel);
   };
   // Sur téléphone, la photo arrive après coup et agrandit la bannière.
   document.addEventListener("load", (event) => { if (event.target.matches?.(".profile-mobile-image")) I42.refresh(); }, true);

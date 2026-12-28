@@ -175,7 +175,7 @@ Le secret de l'application 42 expire chaque mois. En ligne, l'application 42-sec
 ### Garder l'intra d'origine
 
 - **Une page** (clusters, Holy Graph, accueil…) : « Garder cette page d'origine » dans la fenêtre de l'extension, ou la liste « Pages d'origine » de ses réglages.
-- **Une carte** : « Personnaliser la page », un clic sur la carte, puis le style « 42's own ».
+- **Une carte** : « Personnaliser », un clic sur la carte, puis le style « 42's own ».
 
 ### Langues
 

@@ -9,6 +9,7 @@ import { buildAppearance, showWorn } from "./appearance.js";
 import { buildGive } from "./give.js";
 import { buildImport } from "./import.js";
 import { buildMove } from "./move.js";
+import { buildPages } from "./pages.js";
 import { buildPlain } from "./plain.js";
 import "./report.js";
 import { buildSections } from "./sections.js";
@@ -17,6 +18,7 @@ import { draw, load } from "./settings.js";
 load(() => {
   buildAppearance();
   buildSections();
+  buildPages();
   buildPlain();
   buildGive();
   buildImport();

@@ -42,7 +42,7 @@
     on({ id, f, o, label }) {
       const box = input("checkbox", { checked: o[f.key] !== false });
       const text = label(box);
-      box.addEventListener("change", () => setOption(id, f.key, box.checked ? undefined : false));
+      box.addEventListener("change", () => { setOption(id, f.key, box.checked ? undefined : false); B.drawPanel(); }); // les aperçus suivent
       return h("div", "i42-field row", [text, box]);
     },
 

@@ -77,6 +77,10 @@ export function projets() {
     projet(42, "Été en Forêt", "fx-ete-en-foret", "unavailable", { x: 4700, y: 3000, kind: "piscine" }),
   ];
 }
+// Les mêmes projets chez une autre personne : elle n'en a fini aucun.
+export const projetsAutre = () => projets().map((p) => ({ ...p, state: p.slug === "42cursus-libft" ? "in_progress" : "unavailable", final_mark: null }));
+// Taille des équipes ; un projet absent d'ici est à 2 ou 3.
+export const EQUIPES = { "42cursus-libft": null, "a-maze-ing": [2, 2] };
 export const COULOIR = [projet(60, "Sand Castle", "fx-sand-castle", "done", { final_mark: 90, x: 2600, y: 2700 }), projet(61, "Tin Whistle", "fx-tin-whistle", "done", { final_mark: 75, x: 2750, y: 2700 })];
 
 export const STATS = {

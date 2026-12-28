@@ -19,8 +19,10 @@ export default {
   stageAlt: "Aperçu d'Intra Refresh sur l'intra 42",
   pickTitle: "Trente styles. Un clic.",
   pickLegend: "Ta page garde les mêmes infos et change complètement d'allure. Quinze styles sont à essayer ici.",
-  boardTitle: "Chaque carte à sa place.",
-  boardText: "Déplace, redimensionne ou masque tes cartes sur l'accueil et ton profil : milestones, logtime, amis, projets, notes, tâches ou liens rapides. Essaie, celles-ci bougent.",
+  boardTitle: "Ton accueil et ton profil.",
+  boardText: "Ce sont deux pages, et tu personnalises chacune à part : déplace, redimensionne ou masque leurs cartes, ajoute des notes, des tâches ou des liens rapides. Ton profil peut même avoir son propre style.",
+  homePage: ["Ton accueil", "Ton tableau de bord, pour toi."],
+  profilePage: ["Ton profil", "Ta vitrine, pour les autres.", "Un profil personnalisé : bannière, photo encadrée, autocollants et trait de crayon", "Les autres voient ton style s'ils ont l'extension et si tu actives le partage."],
   boardHint: "Glisse deux cartes pour les échanger (ou utilise les flèches au clavier).",
   tiles: [
     ["Frise des milestones", "Milestone 5", "jours restants"],
@@ -74,7 +76,7 @@ export default {
   privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres. Dès que tu es connecté, une petite marque à côté de ton login dit aux autres que tu utilises l'extension.",
   privacy: [
     ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur."],
-    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
+    ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total. Pour afficher les étoiles de tes projets, l'extension envoie ton login, et rien d'autre, au service public d'Improved Intra 42 (iintra.freekb.es)."],
     ["Partage à la carte", "Les autres ne voient le style et les images de ton profil que si tu actives le partage. Tes notes, tâches et amis ne sont jamais partagés."],
     ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur."],
   ],

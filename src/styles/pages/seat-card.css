@@ -1,4 +1,4 @@
-/* Plan des clusters : la carte d'une personne, au survol de sa place. */
+/* La bulle d'une personne (src/intra/person.js) : au survol de sa place sur le plan des clusters, ou de son login. */
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42 {
   & .i42-card {
@@ -12,11 +12,11 @@ html:where(:scope).i42.i42.i42 {
   & .i42-card strong { font-weight: 600; }
   & .i42-card-top { display: flex; gap: 14px; align-items: center; }
   & .i42-card-top > div:last-child { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-  & .i42-photo {
+  & .i42-card-photo {
     position: relative; flex: none; display: grid; place-items: center; width: 76px; height: 76px; overflow: hidden;
     border-radius: max(8px, var(--i-r)); background: var(--i-raise); color: var(--i-soft); font-size: 20px; font-weight: 600;
   }
-  & .i42-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+  & .i42-card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
   & .i42-card-name {
     max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; line-height: 24px; letter-spacing: -.01em;
   }
@@ -25,6 +25,7 @@ html:where(:scope).i42.i42.i42 {
     margin-top: 6px; padding: 1px 9px; border-radius: 6px; background: color-mix(in oklab, var(--i-good) 18%, transparent); color: var(--i-good);
     font-size: 13px; font-weight: 600;
   }
+  & .i42-card-seat.away { background: var(--i-raise); color: var(--i-soft); }
   & .i42-card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
   & .i42-card-coa { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   & .i42-card-coa i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; background: var(--i-soft); }

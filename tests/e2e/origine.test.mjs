@@ -86,7 +86,7 @@ essai("carte d'origine : choisie dans Customize, gardée après rechargement, le
 
   const page = await ouvrir(PROFIL);
   await page.locator(".i42-skills").waitFor();
-  await page.getByRole("button", { name: "Customize this page", exact: true }).click();
+  await page.getByRole("button", { name: /^Customize your/ }).click();
   await page.locator('[data-i42-card="projects"] .i42-grip').click();
   await page.getByRole("button", { name: "42's own", exact: true }).click();
   const carte = page.locator('[data-i42-card="projects"]');
@@ -105,7 +105,7 @@ essai("carte d'origine : choisie dans Customize, gardée après rechargement, le
 essai("carte ajoutée par l'extension : pas de version d'origine, et la bannière du site revient avec sa photo", async ({ ouvrir }) => {
   const page = await ouvrir(PAGES.profile);
   await page.locator(".i42-track:not(.i42-wait)").waitFor();
-  await page.getByRole("button", { name: "Customize this page", exact: true }).click();
+  await page.getByRole("button", { name: /^Customize your/ }).click();
   await page.locator('[data-i42-card="milestone"] .i42-grip').click();
   await page.locator('.i42-panel [data-key="skin-base"]').waitFor();
   assert.equal(await page.locator('.i42-panel [data-key="skin-plain"]').count(), 0);
@@ -128,12 +128,12 @@ essai("fenêtre de l'extension : la page ouverte, puis la liste complète", asyn
   const ici = page.getByLabel("Keep this page original");
   await ici.check();
   assert.deepEqual((await stockage.lire("sync")).plain, { clusters: true });
-  assert.equal(await page.getByRole("button", { name: "Customize page" }).isEnabled().catch(() => true), true);
+  assert.equal(await page.locator('#customize [data-page="home"]').isEnabled(), true);
   await page.getByRole("tab", { name: "Settings" }).click();
   await page.locator("summary", { hasText: "Original pages" }).click();
   assert.equal(await page.locator("#plain-list").getByLabel("clusters").isChecked(), true);
   await page.locator("#plain-list").getByLabel("home").check();
-  assert.equal(await page.locator("#customize").isDisabled(), true, "l'accueil d'origine ne se personnalise pas");
+  assert.equal(await page.locator('#customize [data-page="home"]').isDisabled(), true, "l'accueil d'origine ne se personnalise pas");
   await page.locator("#plain-list").getByLabel("home").uncheck();
   await ici.uncheck();
   assert.deepEqual((await stockage.lire("sync")).plain, {});

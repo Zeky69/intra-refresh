@@ -78,7 +78,17 @@ p:empty { display: none; }
 button:disabled { opacity: .5; cursor: default; }
 button.main { background: var(--accent); color: var(--on-accent); }
 button.main:hover { filter: brightness(1.1); }
-#customize { height: 40px; margin-top: 10px; }
+
+/* ---------- Tes deux pages ---------- */
+#customize { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+#customize h2 { grid-column: 1 / -1; margin: 0 0 -1px; color: var(--soft); font-size: 13px; font-weight: 400; }
+#customize button { display: flex; flex-direction: column; justify-content: flex-start; height: auto; margin: 0; padding: 10px 11px 9px; text-align: left; }
+#customize svg { display: block; width: 100%; height: 34px; margin-bottom: 8px; }
+#customize rect { fill: color-mix(in oklab, var(--ink) 24%, var(--raise)); }
+#customize rect.banner { fill: var(--accent); }
+#customize rect.space { fill: none; }
+#customize strong { font-size: 14px; font-weight: 600; line-height: 1.25; }
+#customize small { margin-top: 2px; color: var(--soft); font-size: 12px; font-weight: 450; line-height: 1.3; }
 
 #here { min-height: 44px; margin-top: 8px; }
 #here small { display: block; color: var(--soft); font-size: 12.5px; }
@@ -94,16 +104,16 @@ button.main:hover { filter: brightness(1.1); }
 .tabs .wait::after { position: absolute; top: 6px; right: 8px; }
 [role=tabpanel] { padding-top: 14px; }
 [role=tabpanel] > fieldset { margin: 0 0 14px; }
-#apart { margin-bottom: 14px; }
-/* La fenêtre d'une extension s'arrête à 600 px : seuls la galerie et l'onglet ouvert défilent, le haut ne bouge pas. */
+#apart { margin-bottom: 12px; }
+#apart button { display: inline; color: var(--ink); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+/* La fenêtre d'une extension s'arrête à 600 px : seul l'onglet ouvert défile, le haut ne bouge pas. */
 body:not(.importing) { display: flex; flex-direction: column; max-height: 600px; }
 body:not(.importing) > * { flex: none; }
-body:not(.importing) > #style { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; }
-body:not(.importing) > :is(#account, #settings) {
+body:not(.importing) > :is(#style, #account, #settings) {
   flex: 0 1 auto; min-height: 0; margin-right: -12px; padding-right: 12px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent;
 }
-#style > * { flex: none; }
-#style > #looks { flex: 0 1 auto; min-height: 112px; margin: 0 -8px 0 -3px; padding: 3px 8px 3px 3px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+body:not(.importing) > #style { margin-left: -5px; padding-left: 5px; } /* le contour d'un choix n'est pas coupé */
+#style > #looks { margin: 0; padding: 3px 0; }
 
 /* ---------- Compte et Réglages ---------- */
 .row i { margin-right: 14px; }
@@ -189,10 +199,8 @@ body.importing > :not(main) { display: none !important; }
 .join li::before { content: ""; position: absolute; top: 3px; left: 4px; width: 5px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; rotate: 42deg; }
 .join #join-mark { margin: -4px 0 12px; font-size: 12.5px; }
 .join .link-btn { display: block; margin: 10px auto 0; }
-/* Un seul bouton de couleur à la fois, et l'onglet Style défile en entier : la place manque. */
-body:has(.join.big:not([hidden])) #customize { background: var(--raise); color: var(--ink); }
-body.tight:not(.importing) > #style { display: block; margin: 0 -12px 0 -5px; padding: 14px 12px 0 5px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-body.tight #looks { margin: 0; padding: 3px 0; overflow: visible; }
+/* L'invitation prend la place : les deux pages gardent leur nom et qui les voit, sans leur plan. */
+body.tight #customize svg { display: none; }
 #out:has(> #out-ask[hidden]) { margin: 0; }
 .icon-btn { width: 22px; height: 22px; margin: 0; padding: 0; border-radius: 6px; background: none; color: var(--soft); font-size: 16px; line-height: 1; }
 .icon-btn:hover { background: var(--raise); color: var(--ink); }

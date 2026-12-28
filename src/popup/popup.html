@@ -62,7 +62,12 @@
       <button type="button" id="mark-ok" class="primary" data-t="markOk"></button>
     </div>
   </section>
-  <button type="button" id="customize" class="main" data-t="customize"></button>
+  <!-- Deux pages différentes, chacune avec son plan et qui la voit : voir pages.js. -->
+  <section id="customize" aria-labelledby="customize-title">
+    <h2 id="customize-title" data-t="customize"></h2>
+    <button type="button" data-page="home"><strong data-t="myHome"></strong><small></small></button>
+    <button type="button" data-page="profile"><strong data-t="myProfile"></strong><small></small></button>
+  </section>
   <!-- Seulement quand une page de l'intra est ouverte : voir plain.js. -->
   <label class="row" id="here" hidden><i><span data-t="plainHere"></span><small id="here-name"></small></i><input type="checkbox" id="here-plain"></label>
   <div class="seg tabs" role="tablist">
@@ -71,7 +76,7 @@
     <button type="button" role="tab" id="tab-settings" aria-controls="settings" data-t="tabSettings"></button>
   </div>
   <section role="tabpanel" id="style" aria-labelledby="tab-style">
-    <p id="apart" data-t="apart" hidden></p>
+    <p id="apart"><span></span> <button type="button" id="apart-go" class="link-btn" data-t="profileLook"></button></p>
     <fieldset id="shades" hidden>
       <legend data-t="theme"></legend>
       <div class="seg">

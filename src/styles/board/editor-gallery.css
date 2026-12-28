@@ -89,12 +89,12 @@ html:where(:scope).i42.i42.i42 {
     background: color-mix(in oklab, var(--i-accent) 45%, var(--i-raise)) padding-box;
   }
 
-  @media (max-width: 1640px) { & .i42-panel { bottom: 126px; } }
+  @media (max-width: 1640px) { & .i42-panel { bottom: 165px; } }
   /* Deux rangées : ce qu'on ouvre, puis annuler et terminer. */
   @media (max-width: 980px) {
-    & .i42-toolbar > div { flex-direction: column; }
+    & .i42-toolbar > div:not(.i42-where) { flex-direction: column; }
     & .i42-toolbar > div > div + div::before { display: none; }
-    & .i42-panel { bottom: 170px; }
+    & .i42-panel { bottom: 209px; }
   }
   @media (max-width: 767px) {
     & .i42-panel, & .i42-panel.left {

@@ -2,7 +2,7 @@
 (() => {
   const P = I42.projectPage;
   const { el } = P;
-  const { clean, count, many } = P.text;
+  const { clean, count, many, teamSize } = P.text;
 
   // « about 150 hours » -> « About 150 hours », « 15836 XP » -> « 15,836 XP »
   const tag = (part) => (/^\d+ XP$/.test(part) ? `${count(part.split(" ")[0])} XP` : part[0].toUpperCase() + part.slice(1));
@@ -14,10 +14,9 @@
     const line = items.find((i) => !i.querySelector("a, button, form")
       && /\bXP\b|\bhours?\b|\bdays?\b/.test(i.textContent) && /^\s*(solo|group)\b/i.test(i.textContent));
     const size = items.find((i) => i.querySelector(".icon-contacts-2") && !i.querySelector("a, button, form"));
-    const sizeText = clean(size?.textContent);
-    const people = sizeText.match(/between (\d+) and (\d+)/) ?? sizeText.match(/contain (?:exactly )?(\d+)/);
+    const people = teamSize([size?.textContent]);
     const tags = line ? clean(line.textContent).split(/\s*[–-]\s+/).filter(Boolean).map(tag) : [];
-    if (people) tags.splice(1, 0, people[2] ? `${people[1]} to ${people[2]} students` : many(people[1], "student"));
+    if (people) tags.splice(1, 0, people[0] === people[1] ? many(people[1], "student") : `${people[0]} to ${people[1]} students`);
     if (!title || !tags.length) return;
     title.append(el("ul", "i42-chips", tags.map((t) => el("li", "", t))));
     line.classList.add("i42-told");

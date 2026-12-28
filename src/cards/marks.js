@@ -27,5 +27,9 @@
     ])));
   }
 
-  Object.assign(I42.kit, { markNode, markLink, markTiles });
+  // Chaque carte choisit de montrer ou non les étoiles.
+  const STARS = { key: "stars", label: "Show the stars", type: "on" };
+  const withStars = (d, o) => (o.stars === false ? d.map((p) => ({ ...p, stars: 0 })) : d);
+
+  Object.assign(I42.kit, { markNode, markLink, markTiles, STARS, withStars });
 })();

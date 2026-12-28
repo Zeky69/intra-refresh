@@ -10,7 +10,7 @@ const { pictureId } = globalThis.I42_CLEAN;
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 const SIEN = `${PROFIL}/users/${AUTRE.login}`;
-const BARRE = { name: "Customize this page", exact: true };
+const BARRE = { name: /^Customize your/ };
 const GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const GIF2 = "data:image/gif;base64,R0lGODlhAQABAIABAP///wAAACwAAAAAAQABAAACAkQBADs=";
 const [ID, ID2] = [await pictureId(GIF), await pictureId(GIF2)];

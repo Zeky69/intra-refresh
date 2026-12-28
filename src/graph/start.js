@@ -3,7 +3,7 @@
   const G = I42.graph;
   if (!G) return;
   const S = G.state;
-  const { cleanLook, loaded, hideCard, draw, wait, open, change, dress, build } = G;
+  const { cleanLook, loaded, sourceOf, hideCard, draw, wait, open, change, dress, build } = G;
   const root = document.documentElement;
 
   let started = false;
@@ -28,8 +28,11 @@
       } catch { return []; }
     });
     // Autre compte ou autre campus sur ce navigateur : on ne montre pas ses projets.
-    const owner = `${I42.myLogin?.() ?? ""}@${S.campus}`;
-    if (S.store.login !== owner) S.store = { login: owner, picked: "", lists: {} };
+    S.source = sourceOf(canvas);
+    const me = I42.myLogin?.() ?? "";
+    S.visiting = Boolean(S.source.login) && S.source.login !== me;
+    const owner = `${S.visiting ? S.source.login : me}@${S.campus}`;
+    if (S.visiting || S.store.login !== owner) S.store = { login: owner, picked: "", lists: {} };
     if (!S.cursus.some(([id]) => id === S.store.picked)) S.store.picked = (options.find((o) => o.hasAttribute("selected")) ?? options[0]).value;
     build(canvas);
     wait();
