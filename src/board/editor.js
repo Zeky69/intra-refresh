@@ -41,6 +41,7 @@
     const root = container();
     if (state.edit || !root || !I42.state.on || !mine()) return;
     if (state.guest) { I42.setGuest(null); I42.guestLeft?.(); } // on personnalise toujours sa propre vue
+    I42.state.pointerAll = I42.settings.onePointer();
     const items = state.saved ? copy(state.saved) : B.measure();
     const start = JSON.stringify(items);
     state.edit = {

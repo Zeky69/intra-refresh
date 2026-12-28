@@ -1,7 +1,7 @@
 // « Customize », morceau par morceau : la photo, le nom, le niveau, une carte, le fond et le pointeur. Et le profil qui a son propre style.
 import assert from "node:assert/strict";
-import { MOI } from "../fixtures/monde.mjs";
-import { ETROIT, PROFIL, debord, jusqua, navigateur } from "./lib/index.mjs";
+import { AUTRE, MOI, PARTAGE } from "../fixtures/monde.mjs";
+import { ETROIT, META, PROFIL, PROJETS, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const MIEN = `${PROFIL}/users/${MOI.login}`;
@@ -96,6 +96,65 @@ essai("fond et pointeur : choix, couleur, et Cancel n'enregistre rien", async ({
   assert.equal(await page.evaluate(() => document.documentElement.style.getPropertyValue("--cur")), "");
   const { fx, profileStyle } = await stockage.lire("sync");
   assert.deepEqual([fx, profileStyle], [undefined, undefined]);
+});
+
+const curseur = (page) => page.evaluate(() => document.documentElement.dataset.i42Fx?.match(/cursor-(\w+)/)?.[1] ?? "");
+const ouvrirPointeur = async (page) => { await bouton(page, "Effects").click(); await choisir(page, "Pointer"); };
+
+essai("pointeur choisi sur le profil : partout d'office, ou seulement là", async ({ ouvrir, stockage }) => {
+  let page = await ouverte(ouvrir);
+  await ouvrirPointeur(page);
+  await choisir(page, "Rainbow"); // la traînée avant la forme : l'ordre ne compte pas
+  await choisir(page, "Sword");
+  assert.equal(await panneau(page).getByRole("button", { name: "Everywhere" }).getAttribute("aria-pressed"), "true");
+  await bouton(page, "Done").click();
+  await jusqua(async () => (await stockage.lire("sync")).fx?.cursor === "epee", "le pointeur est celui de l'intra");
+  assert.deepEqual((await stockage.lire("sync")).profileStyle, {}, "le profil suit encore l'intra");
+  for (const adresse of [PROFIL, `${PROJETS}/projects/graph`, `${META}/clusters`, MIEN]) {
+    const autre = await ouvrir(adresse);
+    await jusqua(async () => (await curseur(autre)) === "epee", `le pointeur est sur ${adresse}`);
+    await autre.close();
+  }
+  await page.close();
+  page = await ouverte(ouvrir);
+  await ouvrirPointeur(page);
+  await choisir(page, "My profile only");
+  await bouton(page, "Undo").click();
+  assert.equal(await panneau(page).getByRole("button", { name: "Everywhere" }).getAttribute("aria-pressed"), "true");
+  await choisir(page, "My profile only");
+  await bouton(page, "Done").click();
+  await jusqua(async () => (await stockage.lire("sync")).profileStyle?.fx?.cursor === "epee", "le profil le garde");
+  assert.deepEqual((await stockage.lire("sync")).fx, {}, "le reste de l'intra ne l'a plus");
+});
+
+essai("pointeur déjà sur le profil seul : « Everywhere » le met partout, sans toucher au reste", { sync: { look: "papier", fx: { bg: "neige" }, profileStyle: { look: "neon", shade: "", theme: "dark", accent: "auto", radius: 14, density: "1", tunes: {}, fx: { cursor: "canard", cursorColor: "#d1579b", frame: "neon" } } } }, async ({ ouvrir, stockage }) => {
+  const page = await ouverte(ouvrir);
+  await ouvrirPointeur(page);
+  assert.equal(await panneau(page).getByRole("button", { name: "My profile only" }).getAttribute("aria-pressed"), "true");
+  await choisir(page, "Everywhere");
+  await bouton(page, "Done").click();
+  await jusqua(async () => (await stockage.lire("sync")).fx?.cursor === "canard", "l'intra a le pointeur du profil");
+  const { look, fx, profileStyle } = await stockage.lire("sync");
+  assert.deepEqual([look, fx, profileStyle.look, profileStyle.fx.frame], ["papier", { bg: "neige", cursor: "canard", cursorColor: "#d1579b" }, "neon", "neon"]);
+});
+
+essai("pointeur changé depuis l'accueil : le profil qui a son style le reçoit aussi", { sync: { profileStyle: { look: "neon", shade: "", theme: "dark", accent: "auto", radius: 14, density: "1", tunes: {}, fx: { frame: "neon" } } } }, async ({ ouvrir, stockage }) => {
+  const page = await ouverte(ouvrir, PROFIL);
+  await ouvrirPointeur(page);
+  await choisir(page, "Duck");
+  await bouton(page, "Done").click();
+  await jusqua(async () => (await stockage.lire("sync")).fx?.cursor === "canard", "enregistré pour l'intra");
+  assert.deepEqual((await stockage.lire("sync")).profileStyle.fx, { frame: "neon", cursor: "canard" });
+});
+
+essai("chez les autres : ton pointeur, sauf s'ils ont choisi le leur", { sync: { fx: { cursor: "epee", bg: "neige" } } }, async ({ ouvrir, serveur }) => {
+  const sien = `${PROFIL}/users/${AUTRE.login}`;
+  let page = await ouvrir(sien);
+  await jusqua(async () => (await porte(page))[1] === "cursor-epee", "ton pointeur, pas ton fond");
+  await page.close();
+  serveur.partager(AUTRE.login, { ...PARTAGE, skin: { ...PARTAGE.skin, fx: { cursor: "canard" } } }, 2);
+  page = await ouvrir(sien);
+  await jusqua(async () => (await curseur(page)) === "canard", "le sien");
 });
 
 essai("écran étroit : rien ne dépasse dans aucun panneau", async ({ ouvrir }) => {

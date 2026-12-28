@@ -8,12 +8,14 @@
 
   // Style du site porté en ce moment. Il fait partie de l'historique, comme les cartes.
   // Avec lui, la décoration du profil : autocollants, dessin et images.
-  const skin = () => Object.fromEntries([...Object.keys(I42.SKIN), "deco"].map((key) => [key, I42.state[key]]));
+  // « pointerAll » : le pointeur est-il le même partout ? (panel-effects.js) Il ne vit que le temps de « Customize ».
+  const skin = () => Object.fromEntries([...Object.keys(I42.SKIN), "deco", "pointerAll"].map((key) => [key, I42.state[key]]));
   function keepSkin() {
-    const { deco, ...look } = skin();
-    const { deco: gone, ...before } = JSON.parse(state.edit.worn);
+    const { deco, pointerAll, ...look } = skin();
+    const { deco: gone, pointerAll: was, ...before } = JSON.parse(state.edit.worn);
     // Une image ou un autocollant ne change pas le style : le profil garde alors celui de l'intra, s'il le suivait.
-    if (JSON.stringify(look) !== JSON.stringify(before)) chrome.storage.sync.set(I42.settings.toKeep(look)); // sur un profil : seulement ton profil
+    // Sur un profil, seul ton profil change, et le pointeur s'il est le même partout.
+    if (JSON.stringify(look) !== JSON.stringify(before) || pointerAll !== was) chrome.storage.sync.set(I42.settings.toKeep(look, pointerAll));
     chrome.storage.local.set({ deco, ...I42.pictures.kept(deco) }, () => {
       if (chrome.runtime.lastError) say("Your browser has no room left for these pictures.");
     });

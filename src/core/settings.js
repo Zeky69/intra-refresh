@@ -33,11 +33,19 @@
   };
   const apart = () => Boolean(state.profileStyle && "look" in state.profileStyle); // ton profil a-t-il sa propre apparence ?
   const ownLook = () => ({ ...base, ...(onProfile && apart() ? state.profileStyle : {}) });
-  const dress = () => Object.assign(state, ownLook(), visit.guest ?? {});
+
+  // Le pointeur (sa forme, sa traînée et ses clics) est à toi, pas à la page : il peut être le même sur ton profil et sur le reste de l'intra.
+  const pointerOf = (fx) => Object.fromEntries(Object.entries(fx ?? {}).filter(([key]) => /^(cursor|mouse)/.test(key)).sort());
+  const withPointer = (fx, from) => ({ ...Object.fromEntries(Object.entries(fx ?? {}).filter(([key]) => !/^(cursor|mouse)/.test(key))), ...pointerOf(from) });
+  const samePointer = (a, b) => JSON.stringify(pointerOf(a)) === JSON.stringify(pointerOf(b));
+  const onePointer = () => !apart() || samePointer(base.fx, state.profileStyle.fx);
+  // Chez quelqu'un qui n'a choisi ni pointeur ni traînée, tu gardes les tiens.
+  const guestLook = () => (visit.guest && samePointer(visit.guest.fx, {}) ? { ...visit.guest, fx: withPointer(visit.guest.fx, base.fx) } : visit.guest ?? {});
+  const dress = () => Object.assign(state, ownLook(), guestLook());
   dress();
 
   function remember() {
-    const copy = { ...state, ...base, on: power, timeline: null, timelines: {}, failed: false };
+    const copy = { ...state, ...base, on: power, timeline: null, timelines: {}, failed: false, pointerAll: undefined };
     try { localStorage.setItem(CACHE, JSON.stringify(copy)); } catch {}
   }
   function redraw(sized = true) {
@@ -61,11 +69,20 @@
   }
   // Ce qu'il faut enregistrer pour garder ce changement d'apparence sur cette page : sur un profil, seul ton profil change.
   // Redevenu pareil que l'intra : rien à garder, le profil suit de nouveau l'intra.
-  const same = (look) => LOOK_KEYS.every((key) => JSON.stringify(look[key]) === JSON.stringify(base[key]));
-  function toKeep(change) {
-    if (!onProfile) return change;
+  // all : le choix « Where » du pointeur. true : le même partout ; false : ici seulement ; absent : on n'y touche pas.
+  const written = (look, key) => JSON.stringify(key === "fx" ? Object.entries(look.fx ?? {}).sort() : look[key]); // l'ordre où les effets ont été choisis ne compte pas
+  const same = (look, other) => LOOK_KEYS.every((key) => written(look, key) === written(other, key));
+  function toKeep(change, all) {
     const look = { ...ownLook(), ...change };
-    return { profileStyle: same(look) ? {} : look };
+    // Les effets de l'autre page. « Ici seulement », avec le pointeur qui était partout : l'autre page le perd.
+    const other = (fx) => (all ? withPointer(fx, look.fx) : all === false && onePointer() && samePointer(fx, look.fx) ? withPointer(fx, {}) : fx);
+    if (!onProfile) {
+      if (all === undefined || !apart()) return change;
+      const mine = { ...state.profileStyle, fx: other(state.profileStyle.fx) };
+      return { ...change, profileStyle: same(mine, look) ? {} : mine };
+    }
+    const intra = { ...base, fx: other(base.fx) };
+    return { ...(samePointer(intra.fx, base.fx) ? {} : { fx: intra.fx }), profileStyle: same(look, intra) ? {} : look };
   }
 
   // L'apparence par défaut, pour les personnes qui n'ont pas partagé de style.
@@ -106,7 +123,7 @@
     }
     switchOn();
     // Seul ce qui a changé est repris : un essai en cours dans « Customize » garde le reste.
-    const now = { ...ownLook(), ...visit.guest };
+    const now = { ...ownLook(), ...guestLook() };
     for (const key of "profileStyle" in changes ? LOOK_KEYS : LOOK_KEYS.filter((name) => name in changes)) state[key] = now[key];
     if (Object.keys(changes).every((key) => QUIET.includes(key))) return;
     I42.theme.apply();
@@ -127,6 +144,6 @@
     dispatchEvent(new Event("resize"));
   });
 
-  I42.settings = { visit, remember, onLoaded, onChanged, onProfile, isOn, apart, ownLook, toKeep, intraLook: () => ({ ...base }) };
+  I42.settings = { visit, remember, onLoaded, onChanged, onProfile, isOn, apart, ownLook, toKeep, onePointer, intraLook: () => ({ ...base }) };
   Object.assign(I42, { state, SKIN, plainSkin, dressAs, wear });
 })();

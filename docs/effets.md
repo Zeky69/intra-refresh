@@ -34,6 +34,7 @@ Un détail (`bgColor`, `bgSpeed`…) se lit avec `I42.fx.more("bgSpeed", 100)`. 
 - **Arrivée (`arrive`)** : jouée une fois à l'ouverture d'un profil, jamais en mouvement réduit ni sans carte graphique. Un clic, une touche ou un défilement la termine, et la page est libre après 4 secondes au plus. `I42.arrive.play("nom")` la rejoue.
 - **Designs en 3D (`src/effects/signature/`)** : cinq, chacun en cadre et en arrivée dans la même matière. `I42.signature.add("mercure", { time, colour, span, fine, ground, make(G, kind) })` : `make` rend la fonction qui dessine une image. `engine.js` donne la scène en haute lumière, le halo et les tons de cinéma ; `common.js`, le bruit et les reflets du studio ; `start.js` pose la toile autour de la photo, joue l'arrivée, et baisse la finesse si la machine ralentit. Deux toiles au plus à la fois. Sans carte graphique : un anneau simple.
   L'éclairage de studio (`studio.js`) vient de « Studio Small 09 », Poly Haven, licence CC0. Une nouvelle vignette va dans `board/art-signatures.js`.
+- **Pointeur (`cursor`, `mouse`)** : à la personne, pas à la page. « Where » le met partout ou sur une seule page : aucun réglage de plus, les mêmes valeurs sont écrites dans `fx` et dans `profileStyle.fx` (`toKeep` et `onePointer`, `core/settings.js`). Chez quelqu'un qui n'en a pas choisi, on garde le sien.
 - **Nom (`name`)** : le vrai texte ne change jamais, ni sa largeur.
 - **Autocollants** : les dessins sont dans `src/deco/stickers-art*.js`, rangés par thème ; `m` est le mouvement de chacun.
 

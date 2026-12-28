@@ -60,14 +60,23 @@
     ...(valueOf("bg") ? [section("Adjust", [colour("bgColor"), ...motion("bg"), ...(valueOf("bgStill") ? [] : [slider("bgSpeed", "Speed", 20, 300)]), slider("bgForce", "Strength", 20, 200), slider("seeCards", "See-through cards", 0, 50, 0)])] : []),
   ];
   const SIZES = [["s", "Small"], ["", "Normal"], ["l", "Large"]];
+  // Le même pointeur sur tout l'intra, ou seulement ici. Un profil qui suit le style de l'intra a forcément le même : rien à choisir depuis l'accueil.
+  function where() {
+    const all = I42.state.pointerAll;
+    const [here, text] = B.page === "profile" ? ["My profile only", "On your profile only. Everyone who opens your shared profile sees it."] : ["Not on my profile", "On the whole intra, except your profile."];
+    return [
+      ...(B.page === "profile" || I42.settings.apart() ? [B.pick("fx-pointerAll", "Where", [[true, "Everywhere"], [false, here]], all, (value) => wear({ pointerAll: value }))] : []),
+      note(all ? "On every page, your profile included. On someone else's profile, theirs shows if they chose one." : text),
+    ];
+  }
   const pointer = () => [
-    seen(),
+    ...where(),
     section("Shape", [
       choices("cursor"),
       ...(valueOf("cursor") ? [colour("cursorColor"), B.pick("fx-cursorSize", "Size", SIZES, valueOf("cursorSize"), (value) => put("cursorSize", value))] : []),
     ]),
     section("Trail and clicks", [...still(), choices("mouse"), ...(valueOf("mouse") ? [colour("mouseColor")] : [])]),
-    section("When it is over a card", [choices("hover")]),
+    section("When it is over a card", [seen(), choices("hover")]),
   ];
 
   // L'arrivée : ce que voit la personne qui ouvre ton profil. Elle se rejoue ici sans quitter « Customize ».
