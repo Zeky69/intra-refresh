@@ -3,10 +3,10 @@ import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: das 42-Intra auf deine Art",
-  desc: "Ein modernes Design, 42 Stile, ein anpassbares Dashboard und Synchronisierung zwischen Browsern für das 42-Intra.",
+  desc: "Ein modernes Design, 45 Stile, ein anpassbares Dashboard und Synchronisierung zwischen Browsern für das 42-Intra.",
   nav: ["Stile", "Anpassen", "Installieren", "Datenschutz"],
   heroTitle: "Das 42-Intra, auf deine Art.",
-  lead: "Ein modernes Design, 42 komplette Stile, Karten zum Verschieben und Cluster, die man endlich lesen kann. Ohne etwas von deinem Intra zu verlieren.",
+  lead: "Ein modernes Design, 45 komplette Stile, Karten zum Verschieben und Cluster, die man endlich lesen kann. Ohne etwas von deinem Intra zu verlieren.",
   seeds: ["Türkis", "Blau", "Grün", "Rosa", "Rot", "Orange", "Neutral"],
   seedLegend: "Wähle deine Farbe und die ganze Seite zieht mit. Die Erweiterung auch.",
   cta: "Zu Chrome hinzufügen",

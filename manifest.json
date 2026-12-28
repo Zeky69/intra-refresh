@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Intra Refresh",
-  "version": "2.11.3",
+  "version": "2.12.0",
   "description": "__MSG_description__",
   "default_locale": "en",
   "minimum_chrome_version": "120",

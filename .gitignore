@@ -8,3 +8,8 @@ server/public/*.zip
 # Captures du vrai intra : seulement sur ce Mac
 propositions/styles/*.png
 node_modules/
+# Maquettes et outils de travail : seulement sur ce Mac
+propositions/
+.mcp.json
+.claude/
+skills-lock.json

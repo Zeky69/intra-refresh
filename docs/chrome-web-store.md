@@ -66,11 +66,11 @@ Make the 42 intra yours.
 
 Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
 
-42 STYLES, ONE CLICK
+45 STYLES, ONE CLICK
 Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 
 A PROFILE NOBODY ELSE HAS
-• 3D frames around your picture: black hole, liquid metal, blaze, crystal, reactor
+• 3D designs for your picture and your banner: crumpled paper, golden repair, morpho butterflies, black hole, liquid metal…
 • Living banners: planets, a volcano, mountains, an arcade game…
 • Name effects: gold, chrome, ice, fire, neon
 • Your own banner and profile picture

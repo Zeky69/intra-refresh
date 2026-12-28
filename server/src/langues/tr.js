@@ -3,10 +3,10 @@ import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: 42 intrası, senin tarzınla",
-  desc: "42 intrası için modern bir tasarım, 42 stil, kişiselleştirilebilir bir panel ve tarayıcılar arası eşitleme.",
+  desc: "42 intrası için modern bir tasarım, 45 stil, kişiselleştirilebilir bir panel ve tarayıcılar arası eşitleme.",
   nav: ["Stiller", "Kişiselleştir", "Yükle", "Gizlilik"],
   heroTitle: "42 intrası, senin tarzınla.",
-  lead: "Modern bir tasarım, 42 eksiksiz stil, taşıyabildiğin kartlar ve sonunda okunabilen cluster haritaları. İntrandan hiçbir şey kaybetmeden.",
+  lead: "Modern bir tasarım, 45 eksiksiz stil, taşıyabildiğin kartlar ve sonunda okunabilen cluster haritaları. İntrandan hiçbir şey kaybetmeden.",
   seeds: ["Turkuaz", "Mavi", "Yeşil", "Pembe", "Kırmızı", "Turuncu", "Nötr"],
   seedLegend: "Rengini seç, tüm site sana uysun. Uzantı da.",
   cta: "Chrome’a ekle",

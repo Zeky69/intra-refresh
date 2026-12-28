@@ -19,11 +19,11 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 
 **Summary** (anglais)
 
-> Make the 42 intranet yours: 42 styles, movable cards, a profile you decorate, clearer clusters and projects. Unofficial, made by a student.
+> Make the 42 intranet yours: 45 styles, movable cards, a profile you decorate, clearer clusters and projects. Unofficial, made by a student.
 
 **Summary** (français)
 
-> L'intra 42 à ta façon : 42 styles, des cartes à déplacer, un profil à décorer, des clusters et des projets plus clairs. Non officiel, fait par un étudiant.
+> L'intra 42 à ta façon : 45 styles, des cartes à déplacer, un profil à décorer, des clusters et des projets plus clairs. Non officiel, fait par un étudiant.
 
 **Description** (anglais, avec du Markdown simple)
 
@@ -31,12 +31,12 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 >
 > Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
 >
-> **42 styles, one click**
+> **45 styles, one click**
 > Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 >
 > **A profile nobody else has**
 >
-> - 3D frames around your picture: black hole, liquid metal, blaze, crystal, reactor
+> - 3D designs for your picture and your banner: crumpled paper, golden repair, morpho butterflies, black hole, liquid metal…
 > - Living banners: planets, a volcano, mountains, an arcade game…
 > - Name effects: gold, chrome, ice, fire, neon
 > - Your own banner and profile picture

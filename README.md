@@ -40,7 +40,7 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>42 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
+    <td><b>45 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
