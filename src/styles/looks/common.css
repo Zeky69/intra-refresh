@@ -2,7 +2,8 @@
 
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42.i42.i42[data-i42-look] {
-  background: var(--l-page, var(--i-bg)) !important;
+  background: var(--l-page, var(--i-bg)) !important; background-blend-mode: var(--l-blend, normal) !important;
+  &[data-i42-tune*="page-"] { background-blend-mode: normal !important; } /* un fond choisi dans « Adjust » ne se mélange pas */
   & body { background: transparent !important; }
   @media (min-width: 768px) { & :is(.main-navbar, .main-navbar-logo, .main-left-navbar, .app-sidebar-left) { background: transparent !important; } }
 

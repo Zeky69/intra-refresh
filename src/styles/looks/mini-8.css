@@ -1,0 +1,15 @@
+/* Vignettes, suite : Pulsar, Jardin de sable, Kintsugi. */
+.i42-mini:is([data-i42-look="pulsar"], [data-i42-look="sable"], [data-i42-look="kintsugi"]) svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; } /* leur anneau est plus petit que ceux des pages */
+.i42-mini:is([data-i42-look="pulsar"], [data-i42-look="sable"], [data-i42-look="kintsugi"]) circle { stroke-width: 11 !important; }
+.i42-mini[data-i42-look="pulsar"] { background: radial-gradient(90px 70px at 55% 20%, var(--i-accent), #fff), var(--l-field) 54.5% 0 / 620px auto, var(--i-bg); background-blend-mode: multiply, normal; }
+.i42-mini[data-i42-look="pulsar"].i42-light { background: radial-gradient(90px 70px at 55% 20%, var(--i-accent), #000), var(--l-field) 54.5% 0 / 620px auto, var(--i-bg); background-blend-mode: screen, normal; }
+.i42-mini[data-i42-look="pulsar"] > div { position: relative; background: linear-gradient(transparent 6.5px, var(--l-top-card) 0, var(--i-card)); }
+.i42-mini[data-i42-look="pulsar"] > div::after {
+  content: ""; position: absolute; inset: -7px 0 auto; height: 20px; background: radial-gradient(40px 24px at 50% 50%, var(--i-accent) 30%, var(--l-trace));
+  -webkit-mask: var(--l-crest) 50% 0 / 260px 20px no-repeat; mask: var(--l-crest) 50% 0 / 260px 20px no-repeat;
+}
+.i42-mini[data-i42-look="pulsar"] strong { text-transform: uppercase; }
+.i42-mini[data-i42-look="sable"] { background: var(--l-sand) 0 0 / 150px 150px, var(--i-bg); }
+.i42-mini[data-i42-look="sable"] > div { border: 0 solid transparent; border-image: var(--l-knob) 54 / 17px / 5px round; }
+.i42-mini[data-i42-look="kintsugi"] { background: var(--l-rift) -250px -4px / 900px auto no-repeat, var(--i-bg); }
+.i42-mini[data-i42-look="kintsugi"] > div { background: var(--l-vein-b) 100% 0 / 105px 50px no-repeat, var(--l-glaze) 0 0 / 130px 130px, var(--i-card); }

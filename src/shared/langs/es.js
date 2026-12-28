@@ -43,7 +43,7 @@
   unconfigured: "Repositorio sin configurar", norelease: "Ninguna versión", unreachable: "Sin conexión", badge: "NEW",
   words: ["Nada", "Un poco", "Regular", "Bastante", "Totalmente"], rated: (n, all) => `${n} de ${all} puntuados. Sin elección, se envía un 0.`,
   complete: "Todo está puntuado, ya puedes enviar.", rate: "Por puntuar", mark: "Nota",
-  looks: "Original, Línea, Relieve, Cristal, Contorno, Matices, Consola, Suizo, Aparato, Porcelana, Bloques, Billete, Plano, Crepúsculo, Matriz, Grafito, Papel, Tinta, Topo, Salidas, Vinilo, Costura, Película, Holo, Cuaderno, Riso, Ventanas 1984, Brutal, Fósforo, Píxel, Neón, Boceto, Acuarela, Periódico, Cómic, Origami, Caramelo, Terciopelo, Vidriera, Cosmos, Latón, Coalición",
+  looks: "Original, Línea, Relieve, Cristal, Contorno, Matices, Consola, Suizo, Aparato, Porcelana, Bloques, Billete, Plano, Crepúsculo, Matriz, Grafito, Papel, Tinta, Topo, Salidas, Vinilo, Costura, Película, Holo, Cuaderno, Riso, Ventanas 1984, Brutal, Fósforo, Píxel, Neón, Boceto, Acuarela, Periódico, Cómic, Origami, Caramelo, Terciopelo, Vidriera, Cosmos, Latón, Coalición, Pulsar, Jardín de arena, Kintsugi",
   tunes: {
     cards: "Tarjetas : Rellenas, Contorno fino, Contorno grueso, Sombra, Sin fondo",
     page: "Fondo de página : Liso, Degradado, Puntos, Cuadrícula, Líneas",

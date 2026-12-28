@@ -42,6 +42,9 @@ globalThis.I42_LOOKS = {
   cosmos: { en: "Cosmos", hint: "Cards floating in deep space", shade: "dark", seeded: true },
   cuivre: { en: "Brass", hint: "Engraved plates, rivets and dials", shade: "dark" },
   coalition: { en: "Coalition", hint: "A banner in the colours of your coalition", shade: "dark", seeded: true },
+  pulsar: { en: "Pulsar", hint: "Radio signals: every card is a trace, every bar a wave", shade: "dark" },
+  sable: { en: "Sand garden", hint: "Raked sand around flat stones", shade: "light" },
+  kintsugi: { en: "Kintsugi", hint: "Dark glaze, broken and mended with gold", shade: "dark", seeded: true },
 };
 
 // Réglages posés par-dessus n'importe quel style. Chaque style garde les siens : state.tunes[style], « base » pour celui d'origine.

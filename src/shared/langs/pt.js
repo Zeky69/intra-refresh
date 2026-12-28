@@ -44,7 +44,7 @@
   words: ["Nem um pouco", "Um pouco", "Mais ou menos", "Bastante", "Totalmente"],
   rated: (n, all) => `${n} de ${all} avaliados. Sem escolha, a nota enviada é 0.`, complete: "Tudo avaliado, você já pode enviar.", rate: "A avaliar",
   mark: "Nota",
-  looks: "Original, Linha, Relevo, Vidro, Contorno, Nuances, Console, Suíço, Aparelho, Porcelana, Blocos, Bilhete, Planta, Crepúsculo, Matriz, Grafite, Papel, Tinta, Topo, Partidas, Vinil, Costura, Película, Holo, Caderno, Riso, Janelas 1984, Bruto, Fósforo, Pixel, Neon, Esboço, Aquarela, Jornal, Quadrinhos, Origami, Doce, Veludo, Vitral, Cosmos, Latão, Coalizão",
+  looks: "Original, Linha, Relevo, Vidro, Contorno, Nuances, Console, Suíço, Aparelho, Porcelana, Blocos, Bilhete, Planta, Crepúsculo, Matriz, Grafite, Papel, Tinta, Topo, Partidas, Vinil, Costura, Película, Holo, Caderno, Riso, Janelas 1984, Bruto, Fósforo, Pixel, Neon, Esboço, Aquarela, Jornal, Quadrinhos, Origami, Doce, Veludo, Vitral, Cosmos, Latão, Coalizão, Pulsar, Jardim de areia, Kintsugi",
   tunes: {
     cards: "Cartões : Preenchidos, Contorno fino, Contorno grosso, Sombra, Sem fundo", page: "Fundo da página : Liso, Degradê, Pontos, Grade, Linhas",
     text: "Fonte", titles: "Fonte dos títulos", head: "Tamanho dos títulos : Pequeno, Grande, Muito grande",

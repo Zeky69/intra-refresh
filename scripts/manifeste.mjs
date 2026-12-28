@@ -29,8 +29,8 @@ const COMMON = {
     "parts/feedback-list", "parts/calendars", "parts/slots", "parts/tables", "parts/home", "parts/home-blocks",
     "pages/cluster-map", "pages/seat-card", "pages/projects-list", "base/responsive", "pages/project",
     "pages/project-charts", "pages/project-team", "pages/project-small", "base/keyframes", "looks/values-1",
-    "looks/values-2", "looks/values-3", "looks/values-4", "looks/values-5", "looks/values-6", "looks/values-7", "looks/common", "looks/details-1", "looks/details-2",
-    "looks/details-3", "looks/details-4", "looks/details-5", "looks/details-6", "looks/details-7", "looks/tunes", "looks/mini", "looks/mini-3", "looks/mini-4", "looks/mini-5", "looks/mini-6", "looks/mini-7", "parts/menus", "parts/palette",
+    "looks/values-2", "looks/values-3", "looks/values-4", "looks/values-5", "looks/values-6", "looks/values-7", "looks/values-8", "looks/common", "looks/details-1", "looks/details-2",
+    "looks/details-3", "looks/details-4", "looks/details-5", "looks/details-6", "looks/details-7", "looks/details-8", "looks/tunes", "looks/mini", "looks/mini-3", "looks/mini-4", "looks/mini-5", "looks/mini-6", "looks/mini-7", "looks/mini-8", "parts/menus", "parts/palette",
     "effects/backgrounds", "effects/bars", "effects/bars-more", "effects/hover", "effects/hover-more", "effects/mouse", "deco/pictures",
   ],
 };
@@ -169,12 +169,14 @@ const ALONE = [
       "src/styles/looks/values-5.css",
       "src/styles/looks/values-6.css",
       "src/styles/looks/values-7.css",
+      "src/styles/looks/values-8.css",
       "src/styles/looks/mini.css",
       "src/styles/looks/mini-3.css",
       "src/styles/looks/mini-4.css",
       "src/styles/looks/mini-5.css",
       "src/styles/looks/mini-6.css",
       "src/styles/looks/mini-7.css",
+      "src/styles/looks/mini-8.css",
       "src/site/style.css"
     ],
     "run_at": "document_idle"

@@ -45,7 +45,7 @@
   words: ["Gar nicht", "Ein wenig", "Mittel", "Ziemlich", "Voll und ganz"],
   rated: (n, all) => `${n} von ${all} bewertet. Ohne Auswahl wird 0 gesendet.`, complete: "Alles bewertet, du kannst absenden.", rate: "Zu bewerten",
   mark: "Bewertung",
-  looks: "Original, Linie, Relief, Glas, Kontur, Nuancen, Konsole, Schweiz, Gerät, Porzellan, Blöcke, Ticket, Bauplan, Dämmerung, Punktmatrix, Graphit, Papier, Tinte, Topo, Abflug, Vinyl, Naht, Film, Holo, Heft, Riso, Fenster 1984, Brutal, Phosphor, Pixel, Neon, Skizze, Aquarell, Zeitung, Comic, Origami, Bonbon, Samt, Buntglas, Kosmos, Messing, Koalition",
+  looks: "Original, Linie, Relief, Glas, Kontur, Nuancen, Konsole, Schweiz, Gerät, Porzellan, Blöcke, Ticket, Bauplan, Dämmerung, Punktmatrix, Graphit, Papier, Tinte, Topo, Abflug, Vinyl, Naht, Film, Holo, Heft, Riso, Fenster 1984, Brutal, Phosphor, Pixel, Neon, Skizze, Aquarell, Zeitung, Comic, Origami, Bonbon, Samt, Buntglas, Kosmos, Messing, Koalition, Pulsar, Sandgarten, Kintsugi",
   tunes: {
     cards: "Karten : Gefüllt, Dünne Linie, Dicke Linie, Schatten, Ohne Füllung",
     page: "Seitenhintergrund : Einfarbig, Verlauf, Punkte, Raster, Linien",

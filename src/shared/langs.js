@@ -9,7 +9,7 @@
     "", "ligne", "relief", "verre", "contour", "nuances", "console", "suisse", "appareil",
     "porcelaine", "blocs", "billet", "plan", "crepuscule", "matrice", "graphite", "papier", "encre",
     "topo", "departs", "vinyle", "couture", "pellicule", "holo", "cahier", "riso", "fenetres",
-    "brut", "phosphore", "pixel", "neon", "dessin", "aquarelle", "journal", "bd", "origami", "bonbon", "velours", "vitrail", "cosmos", "cuivre", "coalition",
+    "brut", "phosphore", "pixel", "neon", "dessin", "aquarelle", "journal", "bd", "origami", "bonbon", "velours", "vitrail", "cosmos", "cuivre", "coalition", "pulsar", "sable", "kintsugi",
   ];
   const styles = (list) => Object.fromEntries(list.split(", ").map((name, i) => [STYLES[i], name]));
   // Réglage d'un style : son nom, puis ses choix dans l'ordre de I42_TUNES (looks.js), « Du style » mis à part.

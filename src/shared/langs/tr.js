@@ -42,7 +42,7 @@
   unconfigured: "Depo ayarlanmamış", norelease: "Sürüm yok", unreachable: "Çevrimdışı", badge: "NEW",
   words: ["Hiç", "Biraz", "Orta", "Oldukça", "Kesinlikle"], rated: (n, all) => `${all} sorudan ${n} tanesi puanlandı. Seçim yapmazsan 0 gönderilir.`,
   complete: "Hepsi puanlandı, gönderebilirsin.", rate: "Puanla", mark: "Puan",
-  looks: "Orijinal, Çizgi, Kabartma, Cam, Kontur, Tonlar, Konsol, İsviçre, Cihaz, Porselen, Bloklar, Bilet, Plan, Alacakaranlık, Nokta matris, Grafit, Kâğıt, Mürekkep, Topo, Kalkışlar, Plak, Dikiş, Film, Holo, Defter, Riso, Pencereler 1984, Brüt, Fosfor, Piksel, Neon, Eskiz, Suluboya, Gazete, Çizgi roman, Origami, Şeker, Kadife, Vitray, Kozmos, Pirinç, Koalisyon",
+  looks: "Orijinal, Çizgi, Kabartma, Cam, Kontur, Tonlar, Konsol, İsviçre, Cihaz, Porselen, Bloklar, Bilet, Plan, Alacakaranlık, Nokta matris, Grafit, Kâğıt, Mürekkep, Topo, Kalkışlar, Plak, Dikiş, Film, Holo, Defter, Riso, Pencereler 1984, Brüt, Fosfor, Piksel, Neon, Eskiz, Suluboya, Gazete, Çizgi roman, Origami, Şeker, Kadife, Vitray, Kozmos, Pirinç, Koalisyon, Pulsar, Kum bahçesi, Kintsugi",
   tunes: {
     cards: "Kartlar : Dolu, İnce çizgi, Kalın çizgi, Gölge, Dolgusuz", page: "Sayfa arka planı : Düz, Geçişli, Noktalar, Izgara, Çizgiler",
     text: "Yazı tipi", titles: "Başlık yazı tipi", head: "Başlık boyutu : Küçük, Büyük, Çok büyük", weight: "Başlık kalınlığı : İnce, Orta, Kalın",
