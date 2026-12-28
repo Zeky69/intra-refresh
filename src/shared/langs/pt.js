@@ -41,6 +41,7 @@
   update: (v) => `Atualização v${v} disponível`, checking: "Verificando…", updating: (v) => `Atualizando para v${v}…`, already: "Já verificado",
   latest: "Atualizado", available: (v) => `v${v} disponível`,
   unconfigured: "Repositório não configurado", norelease: "Nenhuma versão", unreachable: "Sem conexão", badge: "NEW",
+  recapTitle: "Antes de enviar", recapMain: "Parte obrigatória", recapFull: "Nada esquecido.", recapLeft: "ficou em Não", recapNo: "Não", recapNone: "sem resposta", recapZero: "controle em 0",
   words: ["Nem um pouco", "Um pouco", "Mais ou menos", "Bastante", "Totalmente"],
   rated: (n, all) => `${n} de ${all} avaliados. Sem escolha, a nota enviada é 0.`, complete: "Tudo avaliado, você já pode enviar.", rate: "A avaliar",
   mark: "Nota",

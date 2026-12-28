@@ -144,6 +144,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -297,7 +298,9 @@
         "src/styles/pages/settings.css",
         "src/styles/pages/settings-api.css",
         "src/styles/pages/coalitions.css",
-        "src/styles/pages/coalitions-tables.css"
+        "src/styles/pages/coalitions-tables.css",
+        "src/styles/pages/points.css",
+        "src/styles/parts/transcript.css"
       ],
       "js": [
         "src/core/alone.js",
@@ -332,6 +335,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -505,7 +509,8 @@
         "src/deco/drawing.js",
         "src/deco/panel.js",
         "src/board/start.js",
-        "src/profile/account.js"
+        "src/profile/account.js",
+        "src/profile/transcript.js"
       ],
       "run_at": "document_start"
     },
@@ -624,6 +629,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -783,6 +789,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -933,6 +940,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -1083,6 +1091,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -1198,7 +1207,8 @@
         "src/styles/effects/hover-more.css",
         "src/styles/effects/mouse.css",
         "src/styles/deco/pictures.css",
-        "src/styles/pages/graph.css"
+        "src/styles/pages/graph.css",
+        "src/styles/parts/evaluation-recap.css"
       ],
       "js": [
         "src/core/alone.js",
@@ -1233,6 +1243,7 @@
         "src/intra/logtime.js",
         "src/intra/level.js",
         "src/intra/feedback.js",
+        "src/intra/feedback-list.js",
         "src/intra/milestones-info.js",
         "src/intra/milestones.js",
         "src/intra/milestones-v3.js",
@@ -1278,6 +1289,7 @@
         "src/projects/page/facts.js",
         "src/projects/page/layout.js",
         "src/projects/page/start.js",
+        "src/projects/evaluation.js",
         "src/graph/state.js",
         "src/graph/data.js",
         "src/graph/trunks.js",

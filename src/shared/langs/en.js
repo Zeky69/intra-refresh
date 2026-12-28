@@ -39,6 +39,7 @@
   update: (v) => `Update v${v} available`, checking: "Checking…", updating: (v) => `Updating to v${v}…`, already: "Already checked",
   latest: "Up to date", available: (v) => `v${v} available`,
   unconfigured: "Repository not set", norelease: "No release", unreachable: "Offline", badge: "NEW",
+  recapTitle: "Before you send", recapMain: "Mandatory part", recapFull: "Nothing left out.", recapLeft: "left on No", recapNo: "No", recapNone: "no answer", recapZero: "slider at 0",
   words: ["Not at all", "A little", "Somewhat", "Mostly", "Absolutely"],
   rated: (n, all) => `${n} of ${all} rated. Without a choice, the rating sent is 0.`, complete: "Everything is rated, you can send it.",
   rate: "To rate", mark: "Rating",

@@ -120,9 +120,36 @@ export function profil(qui = AUTRE, reglages = {}) {
     <div class="${deux} fixed-height"><div class="container-inner-item boxed"><div class="tab-content"><div id="locations" class="tab-pane active">${calendrier(qui.login)}</div></div></div></div>
     <div class="${deux} fixed-height"><div class="container-inner-item boxed"><ul class="nav nav-pills profile-menu"><li class="active"><a class="profile-title">Marks</a></li></ul>
       <div class="tab-content"><div id="marks" class="tab-pane active"><div class="overflowable-item">${note(1, "Paper Boat", "42cursus-libft", 112)}${note(2, "River Reader", "42cursus-get_next_line", 100)}${note(3, "Copper Orchard", "fx-copper-orchard", 30)}</div></div></div></div></div>
-    ${bloc(deux, "Projects", enCours(qui.login))}${bloc(deux, "Skills", radar)}
+    ${bloc(deux, "Projects", enCours(qui.login), reglages.transcript ? transcript(qui.login) : "")}${bloc(deux, "Skills", radar)}
   </div>`);
 }
+
+// Le menu « Transcript » et ses voisins. Comme le script du site : tout clic hors d'un champ de texte le ferme, et les flèches y sont bloquées.
+const transcript = (login) => `<div class="pull-right title-container"><div class="school-record-container"><button class="school-record-button dropdown-toggle">Transcript</button>
+  <ul class="dropdown-menu" id="school-record-dropdown-menu" role="menu" style="position:absolute;text-align:center"><div class="transcript"><form action="https://projects.intra.42.fr/users/1/transcripts/46/generate.pdf" method="post" target="_blank">
+    <div class="form-group"><label>Start Year</label><input class="form-control" name="start_year" placeholder="2025" type="number"></div><div class="form-group"><label>End Year</label><input class="form-control" name="end_year" placeholder="2026" type="number"></div>
+    <div class="form-group"><label>Choose pdf</label><select class="form-control" name="sr_id"><option value="46">42cursus - Français</option><option value="85">42cursus - English</option></select></div><button class="btn btn-primary" type="submit">Download</button></form></div></ul></div>
+  <a class="simple-link" href="/users/${login}/correction_point_historics">evaluation logs</a></div>
+  <style>.school-record-container{position:relative}.school-record-container>.dropdown-menu{display:none}.school-record-container.open>.dropdown-menu{display:block}</style>
+  <script>{ const boite = document.querySelector(".school-record-container");
+    document.addEventListener("click", (e) => { if (e.target.closest(".school-record-button")) boite.classList.toggle("open"); else if (!(e.target.matches("input") && boite.contains(e.target))) boite.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (boite.contains(e.target) && !e.target.matches("input") && /Arrow|Escape| /.test(e.key)) e.preventDefault(); });
+    boite.querySelector("form").addEventListener("submit", (e) => { e.preventDefault(); document.documentElement.dataset.pdf = e.target.sr_id.value; }); }</script>`;
+
+// ---------- Historique des points, feedbacks ----------
+// La frise du site : les mouvements d'un jour, la barre, puis la date. Relevé sur la vraie page le 28/12/2026.
+const mouvement = (points, raison, total) => `<p class="title"><code data-count="${total}" ${points > 0 ? "data-positive" : ""}>${points > 0 ? "+" : ""}${points}</code> <span class="reason">${raison}</span></p><p class="content"><a href="#">pgalet</a> evaluated <a href="#">${MOI.login}</a> on Glass Kite<br>${total} points</p><p></p>`;
+// Une journée peut mêler gains et dépenses.
+const journee = (quand, ...mouvements) => `<div class="changelog-item"><div class="changelog-main">${mouvements.join("")}</div><div class="changelog-middle"></div><div class="changelog-left"><span>${quand}</span></div></div>`;
+export const historique = () => coque(`<div class="container-item"><h2>Evaluation points</h2><div class="changelogs-list">${journee("2026-12-24", mouvement(1, "Earning after defense", 5), mouvement(-1, "Defense plannification", 4))}${journee("2026-07-06", mouvement(-1, "Defense plannification", 5))}</div></div>
+  <style>.changelog-item{display:flex;flex-direction:row-reverse}.changelog-left span{position:relative;background:#fff}.changelog-left span::after{content:"";position:absolute;right:-4px;width:6px;height:6px}@media (max-width:480px){.changelog-left{display:none}}</style>`);
+
+const corrige = (qui, equipe, projet, reussi, note, texte, retour) => `<li class="table-item scaleteam-list-item"><div class="header"><b><a href="#">${qui}</a></b> evaluated <b><a href="#">${equipe}</a></b> scheduled on <b>December 22, 2026 15:00</b> <div class="pull-right"><b>${projet}</b> <code class="rating" ${reussi ? "data-positive" : ""}>${reussi ? "ok" : "Incomplete work"}</code> <a class="btn btn-info btn-xs" href="#">show</a></div></div>
+  <div class="final-mark"><div class="rating" ${reussi ? "data-positive" : ""}>${note} %</div><div class="comment">\n  ${texte}\n  </div></div>
+  ${retour ? `<div class="feedback"><div class="rating" data-positive data-toggle="tooltip" title="" data-original-title="${retour.detail}">${retour.note} / 5</div><div class="comment">\n  ${retour.texte}\n  </div></div>` : ""}</li>`;
+export const feedbacks = () => coque(`<div class="container-item add-padding"><div class="table-list"><nav class="table-list--header"></nav><ul class="table-list--list">
+  <h2>Evaluations needing your feedback</h2>${corrige("pgalet", "Paper crew", "Paper Boat", true, 91, "Clean and easy to follow.")}<br><br>
+  <h2>Feedbacks you made</h2>${corrige(MOI.login, "abruine's group", "Glass Kite", true, 100, "Very good.", { note: 4, detail: "Nice: 4 / 4\nRigorous: 3 / 4", texte: "Kind and precise." })}${corrige(MOI.login, "tvague's group", "Pebble Sort", false, 42, "It does not build.\nNo error handling.")}</ul></div></div><style>.table-list li.table-item:hover{background-color:#f2f2f2}</style>`);
 
 // La V3, telle que la lit v3.js : des libellés, des largeurs et un repère.
 // Le pace n'y est que pour soi. arrivee : jours avant la fin du tronc commun.
@@ -180,3 +207,17 @@ export const boutique = () => coque(`<div class="shop-sidebar"><div class="shop-
   ${article("Fog horn", "Heard from very far away.", "12 left", '<a class="btn btn-primary">30 ₳</a>')}${article("Spare lamp", "Burns all night.", "0 left", '<button class="btn btn-danger" disabled>75 ₳</button>')}</div>`);
 export const cours = () => coque(`<div class="container-item"><h2 class="main-title">Videos</h2><div class="video-grid">
   ${["How to read a tide table without getting your feet wet", "Tying a bowline"].map((nom) => `<a class="video-item" href="#"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><div class="video-item-inner-footer"><span class="video-tag label">Sea</span></div><div class="video-item-footer"><div class="video-item-name">${nom}</div><div class="video-item-views">40 views</div></div></a>`).join("")}</div></div>`);
+
+// ---------- Page de correction ----------
+// « No » est coché d'avance, et le curseur d'origine est remplacé par un dessin (rangeslider) qui ne prévient aucun évènement du navigateur.
+const ouiNon = (n, nom) => `<h4 class="scale-question-name">${nom}</h4><p class="scale-section-guidelines"></p><p>Check it together.</p><div class="scale-question-answers"><div class="btn-group block">
+  <input type="radio" class="checkbox-input" name="reponse${n}" id="r${n}_true" value="true"><label class="btn btn-success checkbox-label" for="r${n}_true">Yes</label>
+  <input type="radio" class="checkbox-input" name="reponse${n}" id="r${n}_false" value="false" checked><label class="btn btn-danger checkbox-label" for="r${n}_false">No</label></div></div>`;
+const curseur = (n, nom) => `<h4 class="scale-question-name">${nom}</h4><div class="scale-question-answers"><input type="range" name="reponse${n}" id="r${n}" min="0" max="5" value="0" style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0"><div class="rangeslider"><div class="rangeslider__fill" style="width:0"></div><div class="rangeslider__handle" data-percent="0"></div></div></div>`;
+const partie = (nom, contenu) => `<section class="scale-section-item"><div class="section-header"><h3>${nom}</h3><p></p></div>${contenu}</section>`;
+export const correction = () => coque(`<div class="container-item scale-team-container"><div class="row"><div class="scale-section-infos scale-div"><h3>Scale for project <a href="#">Glass Kite</a></h3></div>
+  <form class="simple_form"><div class="scale-section-answers scale-div">${partie("Preliminaries", ouiNon(1, "Repository") + ouiNon(2, "README check"))}${partie("Mandatory part", ouiNon(3, "It flies") + curseur(4, "Code quality"))}${partie("Bonus", ouiNon(5, "Two tails") + curseur(6, "Colours"))}</div>
+  <div class="scale-div"><h3>Conclusion</h3><textarea id="scale_team_comment"></textarea></div><div class="scale-final-submit"><input type="submit" value="Finish evaluation" class="btn btn-primary btn-block"></div></form></div></div>
+  <style>.checkbox-input{display:none}</style>
+  <script>document.querySelector(".simple_form").addEventListener("submit", (e) => { e.preventDefault(); document.documentElement.dataset.envoi = "1"; });
+    window.glisser = (id, valeur) => { const c = document.getElementById(id); c.value = valeur; c.parentElement.querySelector(".rangeslider__fill").style.width = valeur * 20 + "%"; };</script>`);

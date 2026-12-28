@@ -41,6 +41,7 @@
   update: (v) => `Mise à jour v${v} disponible`, checking: "Vérification…", updating: (v) => `MAJ v${v} en cours…`, already: "Déjà vérifié",
   latest: "À jour", available: (v) => `v${v} disponible`,
   unconfigured: "Dépôt non configuré", norelease: "Aucune release", unreachable: "Hors ligne", badge: "MAJ",
+  recapTitle: "Avant d'envoyer", recapMain: "Partie obligatoire", recapFull: "Rien d'oublié.", recapLeft: "resté à Non", recapNo: "Non", recapNone: "sans réponse", recapZero: "curseur à 0",
   words: ["Pas du tout", "Un peu", "Moyennement", "Plutôt", "Tout à fait"],
   rated: (n, all) => `${n} sur ${all} notés. Sans choix, la note envoyée est 0.`, complete: "Tout est noté, tu peux envoyer.", rate: "À noter",
   mark: "Note",

@@ -1,0 +1,27 @@
+/* Menu « Transcript » de la carte Projects : un petit formulaire, posé au-dessus de la page par src/profile/transcript.js. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  /* Les quatre boutons du titre se ressemblent. */
+  & .profile-title .school-record-button { font-weight: 600 !important; }
+  & [data-i42-block] .profile-title .school-record-button { font-weight: 500 !important; }
+  & .profile-title .title-container > :is(.simple-link, .school-record-container) { margin: 0 !important; }
+  & .profile-title .title-container { gap: 6px; }
+  & [data-i42-block] .profile-title .title-container { gap: 0; }
+  & .profile-title .title-container .simple-link::first-letter { text-transform: uppercase; }
+  & .school-record-container.open > .school-record-button { background: var(--i-line) !important; color: var(--i-ink) !important; }
+
+  & #school-record-dropdown-menu {
+    width: 280px; max-width: calc(100vw - 16px); min-width: 0; margin: 0; padding: 16px !important; text-align: left !important;
+    font: 400 14px/20px var(--i-font); letter-spacing: 0; text-transform: none; white-space: normal;
+  }
+  & #school-record-dropdown-menu:popover-open { position: absolute; inset: var(--t-top) auto auto var(--t-left); float: none; overflow: visible; }
+  & #school-record-dropdown-menu .transcript:not(.hidden) form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; margin: 0; }
+  & #school-record-dropdown-menu .form-group { min-width: 0; margin: 0; }
+  & #school-record-dropdown-menu .form-group:has(select) { grid-column: 1 / -1; }
+  & #school-record-dropdown-menu label { display: block; margin: 0 0 6px; color: var(--i-soft); font-size: 13px; font-weight: 500; line-height: 18px; }
+  & #school-record-dropdown-menu .form-control { width: 100%; height: 38px; padding: 0 12px; font-size: 14px; font-weight: 500; line-height: 36px; text-overflow: ellipsis; }
+  & #school-record-dropdown-menu .form-control::placeholder { color: var(--i-soft); opacity: .7; font-weight: 400; }
+  & #school-record-dropdown-menu .btn { grid-column: 1 / -1; width: 100%; height: 38px; margin: 0; padding: 0 16px; font-size: 14px; line-height: 38px; }
+  & #school-record-dropdown-menu p { margin: 0; color: var(--i-soft); font-size: 14px; font-weight: 400; line-height: 20px; }
+}
+}

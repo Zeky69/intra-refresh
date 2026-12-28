@@ -16,7 +16,7 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 | `src/deco/` | Ce qu'on pose sur son profil : autocollants, dessin sur la bannière (voir [effets.md](effets.md)) |
 | `src/deco/` | Ce que la personne pose sur son profil : autocollants, dessin, image de bannière et photo |
 | `src/coalitions/` | Les quatre pages de coalition : toutes, une seule, tous ses points, comparer. `read.js` lit la page du site, `pages.js` et `compare.js` la redessinent, `start.js` pose notre page et cache les blocs remplacés sans les modifier |
-| `src/clusters/`, `src/projects/`, `src/graph/` | Clusters, liste et page des projets, Holy Graph |
+| `src/clusters/`, `src/projects/`, `src/graph/` | Clusters, liste et page des projets, récapitulatif avant l'envoi d'une correction (`projects/evaluation.js` : il lit, ne répond et n'envoie jamais), Holy Graph |
 | `src/palette/` | Recherche rapide (Cmd+K) |
 | `src/background/` | Seul endroit qui parle au serveur : compte, synchronisation, mises à jour |
 | `src/popup/` | La fenêtre de l'extension |

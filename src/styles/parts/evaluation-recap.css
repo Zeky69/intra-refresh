@@ -1,0 +1,28 @@
+/* Page de correction : récapitulatif avant l'envoi (src/projects/evaluation.js). La carte et son titre viennent de parts/evaluation.css. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  & .i42-recap { clear: both; }
+  & .i42-recap-part { margin-top: 18px; }
+  & .i42-recap-part + .i42-recap-part { margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--i-line); }
+  & .i42-recap-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 15px; line-height: 24px; }
+  & .i42-recap-head strong { font-weight: 650; }
+  & .i42-recap-head b { color: var(--i-soft); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  & .i42-recap-part.full .i42-recap-head b { color: var(--i-good); }
+  & .i42-recap-bar { height: 4px; margin: 8px 0 12px; overflow: hidden; border-radius: 4px; background: var(--i-raise); }
+  & .i42-recap-bar i { display: block; height: 100%; border-radius: inherit; background: var(--i-accent); }
+  & .i42-recap-part.full .i42-recap-bar i { background: var(--i-good); }
+  & .i42-recap ul { margin: 0 -12px; padding: 0; list-style: none; }
+  & .i42-recap li { margin: 0; }
+  & .i42-recap p { margin: 0; color: var(--i-soft) !important; font-size: 14px; }
+  & .i42-recap li button {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 16px; width: 100%; padding: 8px 12px; border: 0; border-radius: var(--i-r); background: none;
+    color: var(--i-ink); font: 500 14.5px/22px var(--i-font); text-align: left; cursor: pointer;
+  }
+  & .i42-recap li button:hover { background: var(--i-raise); }
+  & .i42-recap li button span { min-width: 0; overflow-wrap: anywhere; }
+  & .i42-recap li button em { flex: none; color: var(--i-soft); font-size: 13.5px; font-style: normal; }
+  & .i42-recap li button.left em { color: var(--i-bad); font-weight: 600; }
+  /* La question où l'on vient d'arriver. */
+  & .scale-question-answers.i42-recap-here { border-radius: var(--i-r); outline: 2px solid var(--i-accent); outline-offset: 6px; }
+}
+}

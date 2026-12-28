@@ -41,6 +41,7 @@
   update: (v) => `Actualización v${v} disponible`, checking: "Buscando…", updating: (v) => `Actualizando a v${v}…`, already: "Ya comprobado",
   latest: "Al día", available: (v) => `v${v} disponible`,
   unconfigured: "Repositorio sin configurar", norelease: "Ninguna versión", unreachable: "Sin conexión", badge: "NEW",
+  recapTitle: "Antes de enviar", recapMain: "Parte obligatoria", recapFull: "No falta nada.", recapLeft: "se quedó en No", recapNo: "No", recapNone: "sin respuesta", recapZero: "control en 0",
   words: ["Nada", "Un poco", "Regular", "Bastante", "Totalmente"], rated: (n, all) => `${n} de ${all} puntuados. Sin elección, se envía un 0.`,
   complete: "Todo está puntuado, ya puedes enviar.", rate: "Por puntuar", mark: "Nota",
   looks: "Original, Línea, Relieve, Cristal, Contorno, Matices, Consola, Suizo, Aparato, Porcelana, Bloques, Billete, Plano, Crepúsculo, Matriz, Grafito, Papel, Tinta, Topo, Salidas, Vinilo, Costura, Película, Holo, Cuaderno, Riso, Ventanas 1984, Brutal, Fósforo, Píxel, Neón, Boceto, Acuarela, Periódico, Cómic, Origami, Caramelo, Terciopelo, Vidriera, Cosmos, Latón, Coalición, Pulsar, Jardín de arena, Kintsugi",

@@ -14,7 +14,7 @@ const COMMON = {
     "core/alone", "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
     "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/settings",
     "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/navigation", "intra/coalition",
-    "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback",
+    "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback", "intra/feedback-list",
     "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
     "palette/match", "palette/people", "palette/sources", "palette/looks", "palette/window",
     "effects/bg-math", "effects/bg-lines", "effects/bg-points", "effects/bg-scenes", "effects/bg-nature-1", "effects/bg-nature-2", "effects/bg-nature-3",
@@ -65,7 +65,7 @@ const SITES = {
       "effects/frame/shapes", "effects/frame/moving", "effects/frame/start",
       "effects/names", "effects/names-matter", "effects/names-more", "effects/name-look",
       "deco/strokes", "deco/banner", "deco/stickers-art", "deco/stickers-art-2", "deco/stickers-art-3", "deco/stickers", "deco/drawing", "deco/panel",
-      "board/start", "profile/account",
+      "board/start", "profile/account", "profile/transcript",
     ],
     css: [
       "board/grid", "board/cards", "board/view-base", "board/view-parts", "board/view-milestones",
@@ -75,7 +75,7 @@ const SITES = {
       "effects/names", "effects/names-more", "effects/arrive",
       "deco/deco", "looks/skins", "board/card-look",
       "effects/edges-1", "effects/edges-2", "effects/motifs-1", "effects/motifs-2", "effects/rings", "effects/still",
-      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api", "pages/coalitions", "pages/coalitions-tables",
+      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api", "pages/coalitions", "pages/coalitions-tables", "pages/points", "parts/transcript",
     ],
   },
   meta: {
@@ -106,13 +106,13 @@ const SITES = {
     js: [
       "projects/list-sort", "projects/list-data", "projects/list-view", "projects/page/text", "projects/page/marks",
       "projects/page/campus", "projects/page/tip", "projects/page/charts", "projects/page/marks-chart",
-      "projects/page/facts", "projects/page/layout", "projects/page/start", "graph/state", "graph/data",
+      "projects/page/facts", "projects/page/layout", "projects/page/start", "projects/evaluation", "graph/state", "graph/data",
       "graph/trunks", "graph/geometry", "graph/arrange", "graph/layout", "graph/choices", "graph/text",
       "graph/labels", "graph/plan", "graph/draw", "graph/team", "graph/card", "graph/zoom", "graph/input", "graph/search",
       "graph/page", "graph/panel", "graph/build", "graph/start",
     ],
     css: [
-      "pages/graph",
+      "pages/graph", "parts/evaluation-recap",
     ],
   },
 };

@@ -40,6 +40,7 @@
   update: (v) => `v${v} güncellemesi hazır`, checking: "Denetleniyor…", updating: (v) => `v${v} yükleniyor…`, already: "Zaten denetlendi",
   latest: "Güncel", available: (v) => `v${v} hazır`,
   unconfigured: "Depo ayarlanmamış", norelease: "Sürüm yok", unreachable: "Çevrimdışı", badge: "NEW",
+  recapTitle: "Göndermeden önce", recapMain: "Zorunlu bölüm", recapFull: "Unutulan yok.", recapLeft: "Hayır'da kaldı", recapNo: "Hayır", recapNone: "cevap yok", recapZero: "kaydırıcı 0'da",
   words: ["Hiç", "Biraz", "Orta", "Oldukça", "Kesinlikle"], rated: (n, all) => `${all} sorudan ${n} tanesi puanlandı. Seçim yapmazsan 0 gönderilir.`,
   complete: "Hepsi puanlandı, gönderebilirsin.", rate: "Puanla", mark: "Puan",
   looks: "Orijinal, Çizgi, Kabartma, Cam, Kontur, Tonlar, Konsol, İsviçre, Cihaz, Porselen, Bloklar, Bilet, Plan, Alacakaranlık, Nokta matris, Grafit, Kâğıt, Mürekkep, Topo, Kalkışlar, Plak, Dikiş, Film, Holo, Defter, Riso, Pencereler 1984, Brüt, Fosfor, Piksel, Neon, Eskiz, Suluboya, Gazete, Çizgi roman, Origami, Şeker, Kadife, Vitray, Kozmos, Pirinç, Koalisyon, Pulsar, Kum bahçesi, Kintsugi",
