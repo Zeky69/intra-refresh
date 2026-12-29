@@ -113,6 +113,16 @@
       slide("tint", "Background tint", { min: 0, max: 100, value: tune.tint ?? 0, text: (v) => `${v ?? tune.tint ?? 0} %` }, (v) => set({ tint: v }, "tint")),
       ...(tune.tint ? [colours("hue", "Tint colour", ["", "Same as the main colour"], tune.hue ?? "", (v, tag) => set({ hue: v }, tag), (v) => { document.documentElement.style.setProperty("--t-hue", v); })] : []),
     ];
+    // Un autre type de carte enlève les décorations du style, sauf si cette case est cochée.
+    const keepDeco = () => {
+      if (!tune.cards || !LOOKS[now].deco) return [];
+      const box = Object.assign(h("input", ""), { type: "checkbox", checked: tune.deco === true, id: "i42-tune-deco" });
+      box.dataset.key = "tune-deco";
+      box.addEventListener("change", () => set({ deco: box.checked || "" }));
+      const name = h("label", "", "Keep the style's decorations");
+      name.htmlFor = box.id;
+      return [h("div", "i42-field row", [name, box])];
+    };
     const back = button("i42-wide", "Reset this style", () => {
       set(Object.fromEntries(Object.keys(tune).map((key) => [key, ""])));
       say("This style is back to its own look.");
@@ -128,7 +138,7 @@
         ...list(["page"]),
         ...(MOVING.includes(now) ? [pick("motion", "Animation", [["", "Moving"], ["still", "Still"]], tune.motion ?? "", (v) => set({ motion: v }))] : []),
       ]),
-      section("Shapes", [...list(["cards"]), corners, pick("density", "Spacing", SPACES, site.density, (v) => wear({ density: v }))]),
+      section("Shapes", [...list(["cards"]), ...keepDeco(), corners, pick("density", "Spacing", SPACES, site.density, (v) => wear({ density: v }))]),
       section("Text", list(["text", "titles", "head", "weight"])),
       section("Charts", list(["bars", "fill", "paint", "days"])),
       h("div", "i42-end", [back]),

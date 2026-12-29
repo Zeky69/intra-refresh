@@ -46,6 +46,21 @@ essai("objectif de logtime : à côté du calendrier et dans sa carte", { sync: 
   assert.match(await texte(cote), /a day|reached|done|left|today/i);
   await jusqua(async () => /This week/.test(await texte(page.locator('[data-i42-card="goal-essai"]'))), "la carte est remplie");
 });
+essai("objectif de logtime : on choisit ses jours de venue", { sync: { "board-home": [carte("goal-essai", 0, 0, 12, 20, { days: "work" })] } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  await page.getByRole("button", { name: /^Customize your/ }).click();
+  await page.locator('[data-i42-card="goal-essai"] .i42-grip').click();
+  await page.locator(".i42-panel").getByRole("button", { name: "View", exact: true }).click();
+  const jours = page.getByRole("group", { name: "Days you come" });
+  const choisis = () => jours.locator('[aria-pressed="true"]').allInnerTexts();
+  assert.deepEqual(await choisis(), ["Mon", "Tue", "Wed", "Thu", "Fri"], "l'ancien réglage est relu");
+  for (const jour of ["Wednesday", "Thursday", "Friday", "Tuesday", "Monday"]) await jours.getByRole("button", { name: jour }).click();
+  assert.deepEqual(await choisis(), ["Mon"], "il reste toujours un jour");
+  await jours.getByRole("button", { name: "Tuesday" }).click();
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  const garde = await jusqua(async () => (await stockage.lire("sync"))["board-home"]?.[0].o, "le choix est enregistré");
+  assert.deepEqual(garde.days, [0, 1]);
+});
 essai("objectif de logtime : rien ne s'ajoute tant qu'on ne l'allume pas", async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   await page.locator(".i42-logtime").waitFor();

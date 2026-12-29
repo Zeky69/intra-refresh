@@ -19,7 +19,7 @@
   }
 
   // Un design aux nombreuses pièces (run.ready) les construit un peu à chaque image. L'arrivée passe d'abord ; combien de ms pour les autres :
-  I42.signature.pace = () => (I42.arrive.waiting() ? 0 : I42.arrive.playing() ? 4 : 8);
+  I42.signature.pace = () => (I42.arrive.building() ? 0 : I42.arrive.playing() ? 4 : 8);
 
   // ---------- Le cadre ----------
   const live = new Set();
@@ -143,7 +143,7 @@
         canvas.style.opacity = 1 - seg(p, 0.92, 1);
       };
     }
-    return { ready, building: () => !!run.ready && G.settled(), start, close: () => { delete root.dataset.i42Signature; G.close(); } };
+    return { ready, start, close: () => { delete root.dataset.i42Signature; G.close(); } };
   }
   for (const [name, { time }] of Object.entries(all)) I42.arrive.add(name, { time, prepare: (layer) => prepare(name, layer) });
 

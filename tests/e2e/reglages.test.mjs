@@ -177,3 +177,52 @@ essai("style partagé : la page d'aperçu cite les effets portés", { sync: { la
   await page.locator(".i42-gift li", { hasText: "Cadre de photo" }).waitFor();
   await page.locator(".i42-gift li", { hasText: "Effet du nom" }).waitFor();
 });
+
+essai("Adjust : la queue du renard reste sur une carte sans fond quand la case est cochée", { sync: { look: "kitsune", tunes: { kitsune: { cards: "clear" } } } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  const fond = () => page.locator(".i42-track").evaluate((carte) => { const { backgroundImage, backgroundColor, borderImageSource } = getComputedStyle(carte); return { queue: /kitsune-queue/.test(backgroundImage), tresse: borderImageSource !== "none", backgroundColor }; });
+  await page.locator(".i42-track:not(.i42-wait)").waitFor();
+  const VIDE = "rgba(0, 0, 0, 0)";
+  assert.deepEqual(await fond(), { queue: false, tresse: false, backgroundColor: VIDE });
+  await page.getByRole("button", { name: /^Customize your/ }).click();
+  await page.getByRole("button", { name: "Style", exact: true }).click();
+  await page.getByRole("button", { name: "Adjust", exact: true }).click();
+  await page.getByLabel("Keep the style's decorations").check();
+  await jusqua(async () => (await fond()).queue, "la queue revient");
+  assert.deepEqual(await fond(), { queue: true, tresse: true, backgroundColor: VIDE });
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await jusqua(async () => (await stockage.lire("sync")).tunes?.kitsune?.deco === true, "le choix est enregistré");
+});
+
+essai("Adjust : sans fond, l'éclat de « Temps figé » ne passe pas sous le texte des milestones", { sync: { look: "eclats", tunes: { eclats: { cards: "clear", deco: true } } } }, async ({ ouvrir }) => {
+  const page = await ouvrir(PROFIL);
+  await page.locator(".i42-track:not(.i42-wait)").waitFor();
+  assert.match(await page.locator(".i42-track").evaluate((carte) => getComputedStyle(carte).backgroundImage), /eclats-seul-c-nuit/);
+});
+
+essai("Adjust : la teinte prend aussi la recherche et les boutons du haut", async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  await page.locator(".i42-customize").waitFor();
+  const HAUT = [".search-input", ".main-navbar-user-nav .user-action", ".main-navbar-user-nav > .dropdown > a", ".i42-customize"];
+  const fonds = () => page.evaluate((liste) => liste.map((un) => { const noeud = document.querySelector(un); noeud.style.transition = "none"; const { backgroundColor, backgroundImage } = getComputedStyle(noeud); return backgroundColor + backgroundImage; }), HAUT);
+  for (const look of ["kitsune", "eclats", "porcelaine", "departs"]) { // fond en dégradé, en image, uni, et règle à part
+    await stockage.regler("sync", { look, tunes: {} });
+    await jusqua(async () => (await porte(page))[0] === look, `le style ${look} est porté`);
+    const avant = await fonds();
+    await stockage.regler("sync", { tunes: { [look]: { tint: 60, hue: "#00aa44" } } });
+    await jusqua(async () => (await fonds()).every((fond, i) => fond !== avant[i]), `${look} : tout le haut est teinté`);
+  }
+});
+
+essai("Adjust : la teinte prend les cartes dont la matière est peinte par le style", async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  await page.locator(".i42-track:not(.i42-wait)").waitFor();
+  const fonds = () => page.evaluate(() => [".i42-track", ".i42-friends", '[data-i42-block="agenda"] .boxed'].map((une) => { const { backgroundColor, backgroundImage } = getComputedStyle(document.querySelector(une)); return backgroundColor + backgroundImage; }));
+  for (const look of ["kitsune", "pulsar", "sable"]) {
+    await stockage.regler("sync", { look, tunes: {} });
+    await jusqua(async () => (await porte(page))[0] === look, `le style ${look} est porté`);
+    const avant = await fonds();
+    await stockage.regler("sync", { tunes: { [look]: { tint: 60, hue: "#00aa44" } } });
+    await jusqua(async () => (await fonds()).every((fond, i) => fond !== avant[i]), `${look} : les cartes sont teintées`);
+  }
+});

@@ -17,6 +17,22 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     --t-card: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .05) c h) calc(var(--t-tint) * .8), var(--i-card));
     --t-raise: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .13) c h) calc(var(--t-tint) * .8), var(--i-raise));
     --t-line: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .17) c h) calc(var(--t-tint) * .8), var(--i-line));
+    /* Recherche et boutons du haut : beaucoup de styles leur donnent un fond à eux, calculé ici avant la teinte. Un voile de la même teinte que les cartes
+       s'y pose, et la matière du style reste. Un style sans fond à lui n'a pas de « --t-top » : il prend la couleur des cartes, déjà teintée. */
+    --t-veil: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .05) c h) calc(var(--t-tint) * .8), transparent);
+    --t-veil-on: color-mix(in oklab, oklch(from var(--t-mix) calc(l + .13) c h) calc(var(--t-tint) * .8), transparent);
+    --t-top: var(--l-top); --t-top-on: var(--l-top-on); --t-search: var(--l-search);
+    & body { --l-top-on: linear-gradient(var(--t-veil-on) 0 0), var(--t-top-on); --l-search: linear-gradient(var(--t-veil) 0 0), var(--t-search); }
+    /* « ligne », « contour »… n'ont pas de fond en haut : la page teintée se voit déjà au travers. « departs » a sa règle dans details-3.css. */
+    &:not(:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="graphite"], [data-i42-look="encre"], [data-i42-look="journal"], [data-i42-look="departs"])) body {
+      --l-top: linear-gradient(var(--t-veil) 0 0), var(--t-top);
+    }
+    /* Même chose pour les cartes de ces styles : leur matière est peinte dans --l-card. */
+    --t-paint: var(--l-card);
+    &:is([data-i42-look="kitsune"], [data-i42-look="pulsar"], [data-i42-look="sable"]) body { --l-card: linear-gradient(var(--t-veil) 0 0), var(--t-paint); }
+    &[data-i42-look="origami"] body { /* son coin plié reste transparent */
+      --l-top: linear-gradient(225deg, transparent 8px, var(--t-card) 8.5px); --l-top-on: linear-gradient(225deg, transparent 8px, var(--t-raise) 8.5px);
+    }
     background: var(--t-ground) !important;
     & body {
       --i-bg: var(--t-ground); --i-card: var(--t-card); --i-raise: var(--t-raise); --i-line: var(--t-line);
@@ -39,6 +55,8 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     --t-card: color-mix(in oklab, oklch(from var(--t-mix) .965 calc(c * .45) h) calc(var(--t-tint) * .8), var(--i-card));
     --t-raise: color-mix(in oklab, oklch(from var(--t-mix) .86 c h) calc(var(--t-tint) * .8), var(--i-raise));
     --t-line: color-mix(in oklab, oklch(from var(--t-mix) .81 c h) calc(var(--t-tint) * .8), var(--i-line));
+    --t-veil: color-mix(in oklab, oklch(from var(--t-mix) .965 calc(c * .45) h) calc(var(--t-tint) * .8), transparent);
+    --t-veil-on: color-mix(in oklab, oklch(from var(--t-mix) .86 c h) calc(var(--t-tint) * .8), transparent);
   }
 
   /* Fond de page */
@@ -58,9 +76,9 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
   }
   &[data-i42-tune~="page-lines"] { background: linear-gradient(var(--t-trace) 1px, transparent 1px) 0 0 / 100% 28px, var(--t-ground) !important; }
 
-  /* Cartes */
-  &:is([data-i42-tune~="cards-flat"], [data-i42-tune~="cards-line"], [data-i42-tune~="cards-bold"], [data-i42-tune~="cards-float"],
-  [data-i42-tune~="cards-clear"]) {
+  /* Cartes. « keep- » au lieu de « cards- » : la carte garde les décorations de son style. Les feuilles details-*.css ne les coupent que pour « cards- » ;
+     celles qui sont peintes dans le fond de la carte sont reposées ici, par-dessus le fond choisi (--t-deco). */
+  &:is([data-i42-tune*="cards-"], [data-i42-tune*="keep-"]) {
     & :is(.container-inner-item.boxed, .scale-div, .i42-track.i42-track.i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *, .i42-skin, .i42-skin *) {
       border-top: 0 !important; outline: 0; background: var(--t-face) !important; box-shadow: var(--t-edge) !important;
     }
@@ -70,18 +88,40 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     }
     & .container-item:not(.profile-item, .scale-team-container) { box-shadow: var(--t-edge) !important; }
   }
-  &[data-i42-tune~="cards-flat"] { --t-edge: none; }
-  &[data-i42-tune~="cards-line"] { --t-edge: inset 0 0 0 1px color-mix(in oklab, var(--i-ink) 20%, var(--t-card)); }
-  &[data-i42-tune~="cards-bold"] { --t-edge: inset 0 0 0 3px color-mix(in oklab, var(--i-ink) 28%, var(--t-card)); }
-  &[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -10px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .05); }
-  &.i42-light[data-i42-tune~="cards-float"] { --t-edge: 0 1px 2px rgb(20 24 34 / .08), 0 12px 28px -10px rgb(20 24 34 / .24); }
-  &[data-i42-tune~="cards-clear"] { --t-edge: none; }
+  &[data-i42-tune*="keep-"] {
+    & :is(.container-inner-item.boxed, .scale-div, .i42-track.i42-track.i42-track, .i42-friends, .i42-widget:not(.bare)):not([data-i42-bg], [data-i42-bg] > *, .i42-skin, .i42-skin *) {
+      background: var(--t-deco, linear-gradient(transparent 0 0)), var(--t-face) !important;
+    }
+    &[data-i42-look="kitsune"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-tail, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="anime"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bank, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="manga"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-coin) 100% 0 / 340px 170px no-repeat; }
+    &[data-i42-look="kintsugi"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-vein); }
+    &[data-i42-look="deferlante"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-wet); }
+    &[data-i42-look="dragon"] :is(.i42-track, [data-i42-block="skills"] .boxed, .container-fullsize > .col-lg-6:nth-child(4) .boxed, [data-i42-card]:nth-child(4n) .boxed) { --t-deco: var(--l-skin) 100% 100% / 250px 130px no-repeat; }
+    &[data-i42-look="eclats"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-cut, linear-gradient(transparent 0 0)); }
+    /* Temps figé : son décor remplit aussi la carte. Sans fond, il ne reste que l'éclat du coin, détouré, au même endroit que dans details-eclats.css. */
+    &[data-i42-look="eclats"][data-i42-tune~="keep-clear"] {
+      --t-coin-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-a-nuit.webp"); --t-coin-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-b-nuit.webp"); --t-coin-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-c-nuit.webp"); --t-coin-d: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-d-nuit.webp");
+      &.i42-light { --t-coin-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-a-jour.webp"); --t-coin-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-b-jour.webp"); --t-coin-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-c-jour.webp"); --t-coin-d: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/eclats-seul-d-jour.webp"); }
+      & :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--t-coin-a) 100% 0 / 260px 88px no-repeat; }
+      & :is([data-i42-block="skills"] .boxed, [data-i42-card="skills"] .boxed, [data-i42-block="wins"] .boxed, [data-i42-card="wins"] .boxed, .i42-friends, .i42-track) { --t-deco: var(--t-coin-b) 100% 0 / 190px 78px no-repeat; }
+      & :is([data-i42-block="logtime"], [data-i42-card="logtime"], [data-i42-block="agenda"], [data-i42-card="agenda"], [data-i42-block="marks"], [data-i42-card="marks"]) .boxed { --t-deco: var(--t-coin-d) 100% 100% / 210px 56px no-repeat; }
+      @media (min-width: 768px) { & .i42-track.i42-track.i42-track { --t-deco: var(--t-coin-c) 0 100% / 116px 92px no-repeat; } }
+    }
+    &[data-i42-look="pellicule"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-film) 0 6px / 20px 7px space no-repeat, var(--l-film) 0 calc(100% - 6px) / 20px 7px space no-repeat; }
+  }
+  &:is([data-i42-tune~="cards-flat"], [data-i42-tune~="keep-flat"]) { --t-edge: none; }
+  &:is([data-i42-tune~="cards-line"], [data-i42-tune~="keep-line"]) { --t-edge: inset 0 0 0 1px color-mix(in oklab, var(--i-ink) 20%, var(--t-card)); }
+  &:is([data-i42-tune~="cards-bold"], [data-i42-tune~="keep-bold"]) { --t-edge: inset 0 0 0 3px color-mix(in oklab, var(--i-ink) 28%, var(--t-card)); }
+  &:is([data-i42-tune~="cards-float"], [data-i42-tune~="keep-float"]) { --t-edge: 0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -10px rgb(0 0 0 / .65), inset 0 1px 0 rgb(255 255 255 / .05); }
+  &.i42-light:is([data-i42-tune~="cards-float"], [data-i42-tune~="keep-float"]) { --t-edge: 0 1px 2px rgb(20 24 34 / .08), 0 12px 28px -10px rgb(20 24 34 / .24); }
+  &:is([data-i42-tune~="cards-clear"], [data-i42-tune~="keep-clear"]) { --t-edge: none; }
   & :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: var(--i-card); }
   &:is([data-i42-look="ligne"], [data-i42-look="contour"], [data-i42-look="console"], [data-i42-look="suisse"], [data-i42-look="plan"],
   [data-i42-look="encre"]) :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) {
     --t-face: var(--t-card);
   }
-  &[data-i42-tune~="cards-clear"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: transparent; --l-month: var(--i-bg); }
+  &:is([data-i42-tune~="cards-clear"], [data-i42-tune~="keep-clear"]) :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-face: transparent; --l-month: var(--i-bg); }
 
   /* Arrondis : valeur libre, posée dans --i-radius par src/intra */
   &[data-i42-tune~="r"] {

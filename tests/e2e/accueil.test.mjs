@@ -250,6 +250,20 @@ essai("évaluations : les variantes de la ligne disent la même chose", { ...IND
   }
 });
 
+essai("évaluations : la croix ouvre la fenêtre du site, visible et cliquable dans chaque style", { ...INDEX, ...RETARD }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  for (const style of ["classic", "compact", "faces", "countdown", "roles", "next", "tiles", "line"]) {
+    await stockage.regler("sync", { "board-home": [{ id: "evals", x: 0, y: 0, w: 9, h: 40, s: style }] });
+    if (style !== "classic") await page.locator(`.i42-view.s-${style}`).waitFor();
+    await page.locator("a.missing-user").filter({ visible: true }).click();
+    const fenetre = page.locator("#missingModalContainer_2");
+    await fenetre.getByText("set the user as missing").waitFor({ timeout: 5000 });
+    await photographier(page, "body", `fenetre-${style}`);
+    await fenetre.getByRole("button", { name: "Close" }).click({ timeout: 5000 }); // échoue si le voile ou une carte passe devant
+    await fenetre.waitFor({ state: "hidden" });
+  }
+});
+
 essai("amis : les personnes connectées d'abord, avec leur place", { sync: { friends: [...AMIS].reverse() } }, async ({ ouvrir }) => {
   const page = await ouvrir(PROFIL);
   await page.getByText("1 online").waitFor();

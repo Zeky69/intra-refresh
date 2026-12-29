@@ -30,6 +30,8 @@ html:where(:scope).i42.i42.i42 {
 
   &.i42-editing .page-content { padding-bottom: 130px; }
   &.i42-editing .i42-board [data-i42-card] { overflow: visible; }
+  & .i42-board .i42-measured { overflow: hidden !important; }
+  & .i42-board .i42-measured > .i42-tools { display: none !important; }
   &.i42-dragging, &.i42-dragging *, &.i42-resizing, &.i42-resizing * { user-select: none; }
   & .i42-tools { position: absolute; inset: 0; z-index: 5; display: block !important; visibility: visible !important; }
   & .i42-grip {

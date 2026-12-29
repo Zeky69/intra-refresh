@@ -17,6 +17,12 @@
     }
   }
 
+  // Le site range certaines fenêtres dans ses blocs (« … is missing ? » des évaluations). Une carte redessinée cache ce contenu,
+  // et la fenêtre avec : elle passe à la fin de la page, où le site la retrouve par son id.
+  function freeWindows() {
+    if (state.on) document.body.append(...$$("[data-i42-block] .modal"));
+  }
+
   // Le site coupe les titres longs de l'agenda (« ... »). Le texte complet est lu une fois sur la page de l'événement, puis gardé.
   let titles = null;
   const known = new Map(); // titre dans la page -> { short : celui du site, full }
@@ -58,6 +64,7 @@
   }
 
   I42.onScan(nameBlocks);
+  I42.onScan(freeWindows);
   I42.onScan(fullTitles);
   I42.onScan(writeTitles);
 })();

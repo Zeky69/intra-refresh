@@ -11,7 +11,9 @@
   // Réglages posés sur le style porté : des mots dans data-i42-tune, et trois valeurs libres.
   function tuneOf(look) {
     const tune = (state.on && state.tunes?.[look || "base"]) || {};
-    const words = TUNES.flatMap(({ key }) => (typeof tune[key] === "string" && tune[key] ? [`${key}-${tune[key]}`] : []));
+    // « keep-clear » plutôt que « cards-clear » : les cartes changent, les décorations du style restent (styles/looks/tunes.css).
+    const nameOf = (key) => (key === "cards" && tune.deco === true && LOOKS[look]?.deco ? "keep" : key);
+    const words = TUNES.flatMap(({ key }) => (typeof tune[key] === "string" && tune[key] ? [`${nameOf(key)}-${tune[key]}`] : []));
     if (tune.motion === "still") words.push("motion-still"); // le style ne bouge plus (styles/looks/tunes.css)
     const round = Boolean(look) && Number.isFinite(tune.r);
     if (round) words.push("r");

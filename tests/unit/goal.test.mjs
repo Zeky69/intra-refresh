@@ -10,7 +10,7 @@ const { goalOf, goalWords, leadWords, span } = globalThis.I42.goalMath;
 const week = (stats, now, plus = {}) => goalOf(stats, { hours: 35, period: "week", ...plus }, new Date(now));
 const month = (stats, now, plus = {}) => goalOf(stats, { hours: 140, period: "month", ...plus }, new Date(now));
 // Semaine du lundi 14 au dimanche 20 décembre 2026.
-const WORK = { weekdays: true };
+const WORK = { on: [0, 1, 2, 3, 4] };
 
 test("lundi matin : tout reste à faire, réparti sur la semaine", () => {
   const g = week({}, "2026-12-14T00:00");
@@ -59,6 +59,19 @@ test("week-end quand seuls les jours ouvrés comptent", () => {
   assert.deepEqual([g.daysLeft, g.todayLeft, g.counted], [9, 0, false]);
   assert.equal(goalWords(g).now, "Off until Monday");
   assert.equal(goalWords(month({}, "2026-12-20T12:00", WORK)).now, "Off until tomorrow");
+});
+
+test("jours choisis : seuls le lundi et le mardi portent l'objectif", () => {
+  const g = week({}, "2026-12-14T09:00", { hours: 14, on: [0, 1] });
+  assert.deepEqual([g.daysLeft, g.todayLeft, g.pace, g.nextDays], [2, 420, 420, 1]);
+  const last = week({ "2026-12-14": 420 }, "2026-12-15T09:00", { hours: 14, on: [0, 1] });
+  assert.deepEqual(goalWords(last), { value: "7h", unit: "today", rest: "7h of 14h", now: "Last planned day of the week" });
+  // Mercredi : plus de jour prévu cette semaine, mais une heure faite un autre jour compte quand même.
+  const over = week({ "2026-12-14": 420, "2026-12-16": 60 }, "2026-12-16T12:00", { hours: 14, on: [0, 1] });
+  assert.deepEqual([over.over, over.done, goalWords(over).now], [true, 480, "No planned day left"]);
+  // Dans le mois : du mercredi 16 au 31, il reste les 21, 22, 28 et 29.
+  const m = month({}, "2026-12-16T12:00", { hours: 28, on: [0, 1] });
+  assert.deepEqual([m.daysLeft, m.perDay, goalWords(m).now], [4, 420, "Off until Monday"]);
 });
 
 test("un seul jour après aujourd'hui : il est nommé", () => {

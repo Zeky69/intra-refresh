@@ -32,3 +32,11 @@ test("chaque réglage commence par « comme le style » et ses choix sont dessin
     for (const [valeur] of options.slice(1)) assert.ok(css.includes(`${key}-${valeur}`), `${key}-${valeur} n'a aucune règle`);
   }
 });
+
+test("la case « garder les décorations » n'existe que pour les styles qui en ont sur leurs cartes", () => {
+  const details = readdirSync(new URL("looks/", dossier)).filter((nom) => nom.startsWith("details-")).map((nom) => readFileSync(new URL(`looks/${nom}`, dossier), "utf8")).join("\n");
+  // Un bloc par style : celui qui coupe quelque chose quand un autre type de carte est choisi.
+  const blocs = details.split(/^html:where/m).filter((bloc) => bloc.includes('&:not([data-i42-tune*="cards-"])') && !bloc.startsWith("(:scope).i42.i42.i42.i42.i42:is("));
+  const decores = blocs.map((bloc) => bloc.match(/data-i42-look="([a-z]+)"/)[1]);
+  assert.deepEqual([...new Set(decores)].sort(), Object.keys(LOOKS).filter((cle) => LOOKS[cle].deco).sort());
+});

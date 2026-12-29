@@ -181,7 +181,11 @@
     // Les poignées dépassent un peu de la carte : on mesure la liste qu'elle contient, pas la carte elle-même.
     const inside = $$(LISTS, node);
     const lists = inside.length ? inside : [node];
+    // Sans liste (la frise des milestones), c'est la carte qu'on mesure : pendant « Customize », ses poignées et son débordement visible
+    // faussaient sa hauteur, et elle changeait de taille en sortant. Elle est mesurée comme hors de ce mode (styles/board/editor.css).
+    if (!inside.length) node.classList.add("i42-measured");
     const extra = Math.max(0, ...lists.map((list) => list.scrollHeight - list.clientHeight));
+    node.classList.remove("i42-measured");
     return Math.ceil((node.offsetHeight + extra + gap()) / ROW);
   }
 

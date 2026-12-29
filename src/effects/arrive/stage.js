@@ -5,10 +5,12 @@
   const I42 = globalThis.I42;
   const { $$, el, calm } = I42.dom;
   const root = document.documentElement;
-  const LIMIT = 3800; // ms : passé ce temps, la page est libre, quoi qu'il arrive
-  const PATIENCE = 250; // ms : attente de la page, au plus ; elle finit de se charger sous l'arrivée
-  const TOO_SLOW = 600; // ms : dessin toujours pas compilé, on montre la page sans arrivée
-  const BUILDING = 1100; // ms : pareil, quand il est compilé et finit de construire ses pièces
+  const LIMIT = 3800; // ms : passé ce temps après son départ, la page est libre, quoi qu'il arrive
+  const PATIENCE = 3500; // ms : attente d'une page calme, au plus ; ensuite elle part quand même
+  const TOO_SLOW = 4500; // ms : dessin toujours pas prêt, on montre la page sans arrivée
+  const LOADED = 1200; // ms après la lecture de la page : on n'attend plus ses dernières images
+  const CALM = 8; // images de suite à l'heure : la page a fini ses gros calculs
+  const ON_TIME = 34; // ms entre deux images, au plus, pour être « à l'heure »
   const NOISE = 150; // ms : l'élan du défilement d'avant ne la coupe pas
   const FADE = 170; // ms : la couche se pose en douceur sur une page déjà affichée
   const shows = {};
@@ -28,19 +30,29 @@
   }
 
   // ---------- Jouer ----------
-  // Prête : le dessin est compilé, la page est lue et les cartes ont eu trois images pour se placer.
+  // Prête : le dessin est construit et la page a fini de travailler. Partir avant, c'est saccader : l'intra bloque la page jusqu'à 2 secondes
+  // en se chargeant. En attendant, la couche cache la page, et l'arrivée se joue ensuite aussi bien que dans « Customize ».
   function ready(item) {
-    const spent = performance.now() - item.from;
-    if (document.readyState !== "loading") item.frames += 1;
-    if (spent < (item.soft ? FADE : 0) || !item.kit.ready()) return false;
+    const now = performance.now(), spent = now - item.from;
+    item.calm = now - item.seen < ON_TIME ? item.calm + 1 : 0;
+    item.seen = now;
+    if (document.readyState !== "loading") item.read ??= now;
+    if (spent < (item.soft ? FADE : 0) || !(item.built ||= item.kit.ready())) return false;
     if (!item.wait || spent > PATIENCE) return true;
-    return item.frames > 3;
+    const loaded = document.readyState === "complete" || now - item.read > LOADED;
+    return loaded && item.calm >= CALM;
+  }
+  // Le filet de sécurité, même si plus aucune image n'est dessinée.
+  function guard(item, ms) {
+    clearTimeout(item.guard);
+    item.guard = setTimeout(() => { if (run === item) stop(); }, ms);
   }
   function begin(item) {
     const speed = Math.max(40, Math.min(200, I42.fx.more("arriveSpeed", 100))) / 100;
-    item.length = Math.min(shows[item.name].time / speed, LIMIT - 60 - (performance.now() - item.from));
+    item.length = Math.min(shows[item.name].time / speed, LIMIT - 60);
     item.scene = sceneOf(item.length);
     item.started = true;
+    guard(item, LIMIT);
     item.onStart?.();
     item.draw = item.kit.start(item.scene);
   }
@@ -48,7 +60,7 @@
     if (run !== item) return false;
     try {
       if (!item.started) {
-        if (!ready(item)) { if (performance.now() - item.from > (item.kit.building?.() ? BUILDING : TOO_SLOW)) stop(); return true; }
+        if (!ready(item)) return true;
         begin(item);
       }
       // Une image en retard ralentit l'effet au lieu d'en sauter un morceau.
@@ -67,13 +79,13 @@
     const layer = el("div", `i42-arrive a-${name}`, "", { "aria-hidden": "true" });
     const kit = shows[name].prepare(layer);
     if (!kit) return;
-    const item = run = { name, layer, kit, wait, soft, onStart, onHidden, from: performance.now(), time: 0, frames: 0, after: [kit.close], started: false };
+    const item = run = { name, layer, kit, wait, soft, onStart, onHidden, from: performance.now(), time: 0, seen: 0, calm: 0, built: false, after: [kit.close], started: false };
     root.dataset.i42Arriving = "";
     document.body.append(layer);
     if (soft) layer.animate({ opacity: [0, 1] }, { duration: FADE, fill: "backwards" });
-    const guard = setTimeout(() => { if (run === item) stop(); }, LIMIT);
+    guard(item, TOO_SLOW);
     const unloop = I42.fx.loop((_, ms) => step(item, ms));
-    item.after.push(() => clearTimeout(guard), unloop);
+    item.after.push(() => clearTimeout(item.guard), unloop);
     listen(item);
   }
   function stop() {
@@ -98,5 +110,5 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) return; stop(); if (!item.started) item.onHidden?.(); }, quiet);
   }
 
-  I42.arrive = { focus, add: (name, show) => { shows[name] = show; }, play, stop, playing: () => run?.name ?? "", waiting: () => !!run && !run.started };
+  I42.arrive = { focus, add: (name, show) => { shows[name] = show; }, play, stop, playing: () => run?.name ?? "", building: () => !!run && !run.built };
 })();

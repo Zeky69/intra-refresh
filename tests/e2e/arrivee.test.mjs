@@ -91,6 +91,34 @@ essai("elle part dès l'affichage, dure moins de 2 secondes, et ⌘ seule ne la 
   assert.deepEqual(await reste(page), RIEN);
 });
 
+essai("page lente : elle attend la fin des gros calculs, cachée, puis se joue en entier", { sync: { fx: { arrive: "mercure" } } }, async ({ ouvrir }) => {
+  const page = await ouvrir();
+  await anime(page);
+  // Comme le vrai intra : la page se bloque plusieurs fois en se chargeant.
+  await page.addInitScript(() => {
+    window.temps = {};
+    document.addEventListener("DOMContentLoaded", () => {
+      let n = 0;
+      const bloc = () => { const fin = performance.now() + 140; while (performance.now() < fin); window.temps.calme = performance.now(); if (++n < 8) setTimeout(bloc, 25); };
+      setTimeout(bloc, 30);
+    });
+    const suivre = () => {
+      const scene = document.querySelector(".i42-arrive");
+      if (scene) window.temps.pose ??= performance.now();
+      if (scene?.style.background === "none") window.temps.debut ??= performance.now(); // le fond uni s'en va à la première image
+      if (!scene && window.temps.pose) window.temps.fin ??= performance.now();
+      requestAnimationFrame(suivre);
+    };
+    suivre();
+  });
+  await page.goto(MIEN, { waitUntil: "commit" });
+  await page.waitForTimeout(6000);
+  const { pose, calme, debut, fin } = await page.evaluate(() => window.temps);
+  assert.ok(pose < calme && debut > calme, `posée à ${pose}, page calme à ${calme}, partie à ${debut}`);
+  assert.ok(fin - debut > 1200, `jouée en entier : ${fin - debut} ms`);
+  assert.deepEqual(await reste(page), RIEN);
+});
+
 essai("choisie bien après l'affichage, elle ne passe pas par-dessus la page", { sync: {} }, async ({ ouvrir, stockage }) => {
   const page = await ouvrirAnime(ouvrir, MIEN);
   await page.waitForLoadState("load");
@@ -100,9 +128,10 @@ essai("choisie bien après l'affichage, elle ne passe pas par-dessus la page", {
   assert.deepEqual(await vues(page), []);
 });
 
-essai("au plus lent, la page est libre 4 secondes après, au plus", { sync: { fx: { arrive: "reacteur", arriveSpeed: 40 } } }, async ({ ouvrir }) => {
+essai("au plus lent, la page est libre 4 secondes après son départ, au plus", { sync: { fx: { arrive: "reacteur", arriveSpeed: 40 } } }, async ({ ouvrir }) => {
   const page = await ouvrirAnime(ouvrir, MIEN);
   await couche(page).waitFor({ state: "attached" });
+  await page.waitForFunction(() => document.querySelector(".i42-arrive")?.style.background === "none");
   const debut = Date.now();
   await couche(page).waitFor({ state: "detached" });
   assert.ok(Date.now() - debut < 4000, `${Date.now() - debut} ms`);

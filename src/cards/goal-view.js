@@ -2,17 +2,24 @@
 (() => {
   const I42 = globalThis.I42;
   const { h, bar } = I42.kit;
-  const { goalOf, goalWords } = I42.goalMath;
+  const { EVERY, WEEKDAYS, goalOf, goalWords } = I42.goalMath;
 
   const positive = (value, base) => (Number(value) > 0 ? Number(value) : base);
 
+  // Les jours où l'on vient. « work » : du lundi au vendredi, enregistré par les versions d'avant.
+  function daysOf({ days }) {
+    if (days === "work") return WEEKDAYS;
+    const list = Array.isArray(days) ? EVERY.filter((day) => days.includes(day)) : [];
+    return list.length ? list : EVERY;
+  }
+
   // Un objectif par période choisie : « week », « month » ou « both ».
   function plansOf(stats, period, o) {
-    const weekdays = o.days === "work";
+    const on = daysOf(o);
     const all = [["week", positive(o.hours, 35)], ["month", positive(o.monthHours, 140)]];
     return all
       .filter(([name]) => period === "both" || period === name)
-      .map(([name, hours]) => goalOf(stats, { period: name, hours, weekdays }));
+      .map(([name, hours]) => goalOf(stats, { period: name, hours, on }));
   }
 
   // key : l'option qui porte la période. base : sa valeur quand rien n'est choisi.
@@ -22,7 +29,7 @@
       { key: "hours", label: "Hours per week", type: "number", min: 1, max: 100, base: 35, when: (o) => has(o, "week") },
       { key: "monthHours", label: "Hours per month", type: "number", min: 1, max: 400, base: 140, when: (o) => has(o, "month") },
       {
-        key: "days", label: "Days", type: "choice", options: [["", "Every day"], ["work", "Weekdays only"]],
+        key: "days", label: "Days you come", type: "week", read: daysOf,
         when: (o) => has(o, "week") || has(o, "month"),
       },
     ];

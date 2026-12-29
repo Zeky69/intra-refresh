@@ -12,6 +12,8 @@
     ["#3fa65a", "Green"], ["#d1579b", "Pink"], ["#8b6fe0", "Purple"],
   ];
 
+  const WEEK = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
   // Où une couleur se pose sur la carte (card.js, card-decor.js) : l'aperçu pendant qu'on glisse écrit au même endroit.
   const VARS = { color: "--i-seed", edgeColor: "--e-own", motifColor: "--m-own" };
 
@@ -54,6 +56,23 @@
       range.addEventListener("input", () => { shown.textContent = `${range.value} ${f.unit}`; push(Number(range.value)); });
       range.addEventListener("change", push.end);
       return h("div", "i42-field", [h("div", "i42-field row", [text, shown]), range]);
+    },
+
+    // Jours de la semaine, un bouton chacun. Tous les jours : rien n'est enregistré. Le dernier jour choisi ne s'enlève pas.
+    week({ f, o, key, set }) {
+      const on = f.read(o);
+      const group = h("div", "i42-choice i42-week", WEEK.map((name, day) => {
+        const node = button("", name.slice(0, 3), () => {
+          const next = on.includes(day) ? on.filter((one) => one !== day) : [...on, day].sort();
+          if (next.length) set(next.length === 7 ? undefined : next);
+        }, name);
+        node.setAttribute("aria-pressed", String(on.includes(day)));
+        node.dataset.key = `${key}-${day}`;
+        return node;
+      }));
+      group.setAttribute("role", "group");
+      group.setAttribute("aria-label", f.label);
+      return h("div", "i42-field", [h("span", "", f.label), group]);
     },
 
     // Morceaux de la carte à montrer : on enregistre ceux qui sont masqués.

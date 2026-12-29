@@ -10,6 +10,11 @@
   const lengthOf = (date) => (after(date, 1) - date) / MINUTE;
   const sumOf = (list, value) => list.reduce((sum, item) => sum + value(item), 0);
 
+  const EVERY = [0, 1, 2, 3, 4, 5, 6];
+  const WEEKDAYS = [0, 1, 2, 3, 4];
+  // Le nom d'un jour prévu : « day », « weekday » du lundi au vendredi, sinon « planned day ».
+  const kindOf = (on) => (on.length === 7 ? "day" : on.length === 5 && WEEKDAYS.every((day) => on.includes(day)) ? "weekday" : "planned day");
+
   // Semaine : du lundi au dimanche. Mois : le mois civil.
   function datesOf(period, today) {
     const month = period === "month";
@@ -18,17 +23,18 @@
     return Array.from({ length: count }, (_, i) => after(first, i));
   }
 
-  // stats : { "2026-12-25": minutes }. hours : l'objectif. weekdays : seuls les jours du lundi au vendredi sont prévus.
-  // Le temps fait un week-end compte toujours dans le total : c'est du logtime comme un autre.
+  // stats : { "2026-12-25": minutes }. hours : l'objectif. on : les jours où l'on vient, 0 pour lundi à 6 pour dimanche ; tous si la liste est vide.
+  // Le temps fait un autre jour compte toujours dans le total : c'est du logtime comme un autre.
   // Rend des minutes, arrondies vers le haut : suivre ce qui est affiché suffit pour y arriver.
-  function goalOf(stats, { hours, period = "week", weekdays = false }, now = Date.now()) {
+  function goalOf(stats, { hours, period = "week", on = [] }, now = Date.now()) {
     const moment = new Date(now);
     const today = new Date(moment.getFullYear(), moment.getMonth(), moment.getDate());
     const goal = Math.round(hours * 60);
+    const chosen = on.length ? on : EVERY;
     const days = datesOf(period, today).map((date) => ({
       date,
       minutes: Math.max(0, Number(stats?.[keyOf(date)]) || 0),
-      counted: !weekdays || (date.getDay() + 6) % 7 < 5,
+      counted: chosen.includes((date.getDay() + 6) % 7),
       today: date.getTime() === today.getTime(),
       next: date > today,
     }));
@@ -55,7 +61,7 @@
     const lead = Math.round(done < morning ? done - morning : Math.max(0, done - evening));
 
     return {
-      period, weekdays, goal, done, left, reached, over, impossible, daysLeft, lead, days,
+      period, kind: kindOf(chosen), goal, done, left, reached, over, impossible, daysLeft, lead, days,
       today: present.minutes,
       counted: present.counted,
       todayLeft: Math.ceil(todayLeft),
@@ -84,9 +90,9 @@
       const extra = g.done - g.goal;
       return { value: span(g.done), unit: "done", rest: extra ? `${span(extra)} over ${span(g.goal)}` : progress, now: "Goal reached" };
     }
-    if (g.over) return { value: span(g.left), unit: "short", rest: progress, now: "No weekday left" };
+    if (g.over) return { value: span(g.left), unit: "short", rest: progress, now: `No ${g.kind} left` };
     if (g.impossible) return { value: span(g.left), unit: "left", rest: progress, now: "Not enough time left" };
-    if (!g.nextDays) return { value: span(g.todayLeft), unit: "today", rest: progress, now: `Last ${g.weekdays ? "weekday" : "day"} of the ${name}` };
+    if (!g.nextDays) return { value: span(g.todayLeft), unit: "today", rest: progress, now: `Last ${g.kind} of the ${name}` };
 
     const tomorrow = g.nextDate.getTime() === g.days.find((d) => d.next)?.date.getTime();
     const once = g.nextDays === 1 && !g.todayLeft;
@@ -104,5 +110,5 @@
   // Un nom et une valeur : ["Behind", "1h40"].
   const leadWords = (g) => (g.lead ? [g.lead > 0 ? "Ahead" : "Behind", span(Math.abs(g.lead))] : ["Pace", "On time"]);
 
-  I42.goalMath = { goalOf, goalWords, leadWords, span };
+  I42.goalMath = { EVERY, WEEKDAYS, goalOf, goalWords, leadWords, span };
 })();

@@ -57,7 +57,7 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 - **Une carte ne se refait pas sous le doigt** : la carte de profil (`keep` dans `cards/site/banner.js`) ne remplace que les morceaux qui changent quand la photo ou « depuis 1 h 24 » arrive (`board/card.js`). Un clic commencé aboutit et le clavier garde sa place.
 - **Invitation à se connecter** : `src/shared/join.js` dit si elle se montre en grand, sur une ligne ou pas ; la fenêtre (`popup/join.js`) et la pastille de l'icône (`background/badge.js`) le lisent toutes les deux. « Continuer sans compte » la réduit trois jours. Rien n'est jamais bloqué sans compte.
 - **Carte `whole: true`** : toujours montrée en entier, elle prend la hauteur de son contenu et ne défile pas (Milestones).
-- **Arrivée sur un profil** : 1,5 s, tout de suite ou pas du tout (`src/effects/arrive/`). Elle ne passe jamais par-dessus une page qu'on lit déjà.
+- **Arrivée sur un profil** : la couche se pose tout de suite, puis l'arrivée attend que la page soit calme (chargée, 8 images de suite à l'heure ; 3,5 s au plus) pour ne jamais saccader (`src/effects/arrive/stage.js`). Elle ne passe jamais par-dessus une page qu'on lit déjà.
 - **CSS : tout est dans `@scope (:root) to (.i42-plain) { … }`**, pour s'arrêter aux cartes gardées d'origine. La racine s'y écrit `html:where(:scope).i42`, jamais `html.i42`. Les `@keyframes` restent dehors. Seules la grille, l'édition et `board/plain.css` entrent dans ces cartes. C'est ce qui demande Firefox 146 (`scripts/release.mjs`).
 
 ## Garder l'intra d'origine
