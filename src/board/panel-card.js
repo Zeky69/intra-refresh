@@ -190,7 +190,7 @@
     return [
       ...(canMove ? pads(id) : [h("p", "i42-note", "Widen the window to move and resize this card.")]),
       h("div", "i42-end", [
-        ...(isWidget(id) ? [button("", "Duplicate", () => B.add(typeOf(id), item))] : []),
+        ...(isWidget(id) || defOf(id).twice ? [button("", "Duplicate", () => B.add(typeOf(id), item))] : []),
         button("", isWidget(id) ? "Remove card" : "Hide card", () => B.remove(id)),
         ...(isWorn(item) ? [button("i42-reset", "Reset this card", () => resetCard(id))] : []),
       ]),

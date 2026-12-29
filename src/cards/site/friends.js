@@ -8,8 +8,8 @@
     if (f.online) node.classList.add("online");
     return node;
   }
-  function seatLink(f) {
-    const node = link(`https://meta.intra.42.fr/clusters#${encodeURIComponent(f.host)}`, "v-seat", f.host);
+  function seatLink(f, className = "v-seat") {
+    const node = link(`https://meta.intra.42.fr/clusters#${encodeURIComponent(f.host)}`, className, f.host);
     node.title = "Show on the map";
     return node;
   }
@@ -44,21 +44,34 @@
     h("span", "v-right", f.online ? `${f.host} ${f.since}` : away(f)),
   ]))) : noFriends()];
 
-  // Un bouton flottant qui déplie la liste. I42.dockOpen : resté ouvert quand la vue est refaite.
-  function corner(d) {
+  // La liste par défaut, pour un double de la carte : l'original est dessiné par profile/friends/card.js, avec les mêmes classes.
+  function classic(d) {
+    const row = (f) => {
+      const cross = action("i42-friend-remove", "×", () => I42.friendList.remove(f.login), `Remove ${f.login} from your friends`);
+      const photo = h("span", "i42-friend-photo", f.login.slice(0, 2));
+      if (f.photo) { const picture = new Image(); Object.assign(picture, { alt: "", src: f.photo, onerror: () => picture.remove() }); photo.append(picture); }
+      const status = h("span", "i42-friend-state", f.online ? [seatLink(f, ""), ` ${f.since}`] : f.text);
+      return h("li", f.online ? "online" : "", [photo, h("div", "", [link(`/users/${encodeURIComponent(f.login)}`, "i42-friend-name", f.login), status]), cross]);
+    };
+    return [h("div", "i42-friends-head", [h("strong", "", "Friends"), h("span", "", d.length ? online(d) : "")]), d.length ? h("ul", "", d.map(row)) : noFriends()];
+  }
+
+  // Un bouton flottant qui déplie la liste. open : les cartes restées ouvertes quand leur vue est refaite.
+  const open = new Set();
+  function corner(d, o, id) {
     const list = h("div", "v-dock-list", d.length ? d.map((f) => friendLink(f, "v-friend", [
       image(f.photo, "", f.login),
       h("strong", "", f.login),
       h("span", "v-right", f.online ? `${f.host} ${f.since}` : f.text),
     ])) : [noFriends()]);
-    list.hidden = !I42.dockOpen;
+    list.hidden = !open.has(id);
     const first = d.filter((f) => f.online).slice(0, 5).map((f) => image(f.photo, "", f.login));
     const button = action("v-dock", [...first, h("span", "", online(d))], () => {
-      I42.dockOpen = !I42.dockOpen;
-      list.hidden = !I42.dockOpen;
-      button.setAttribute("aria-expanded", String(I42.dockOpen));
+      if (!open.delete(id)) open.add(id);
+      list.hidden = !open.has(id);
+      button.setAttribute("aria-expanded", String(open.has(id)));
     });
-    button.setAttribute("aria-expanded", String(Boolean(I42.dockOpen)));
+    button.setAttribute("aria-expanded", String(open.has(id)));
     return [list, button];
   }
 
@@ -69,6 +82,7 @@
 
   I42.CARDS.friends = {
     name: "Friends", pages: HOME, min: [4, 9], own: true, ours: true, setting: "friendsCard",
+    twice: true, hint: "One more list of your friends", // peut être mise plusieurs fois
     fields: [{
       key: "side", label: "Corner", type: "choice", options: [["", "Right"], ["left", "Left"]],
       when: (o, style) => style === "corner",
@@ -77,7 +91,7 @@
     sample,
     read: () => I42.friends?.() ?? null,
     styles: {
-      classic: { name: "List" },
+      classic: { name: "List", draw: classic },
       faces: { name: "Faces", draw: faces },
       seats: { name: "Seats", draw: seats },
       rows: { name: "Compact", draw: rows },

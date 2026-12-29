@@ -20,8 +20,10 @@
   const HOME = [
     ...CARDS.filter((type) => type !== "marks"), ...HOME_ONLY, "notes", "todo", "timer", "goal", "floors", "next",
   ];
+  const inHome = listed(HOME, [...SINGLE, ...HOME_ONLY]);
+  const inHomeAgain = listed(["friends"], []); // la carte des amis peut être là plusieurs fois
   const RULES = {
-    home: { accepts: listed(HOME, [...SINGLE, ...HOME_ONLY]), options },
+    home: { accepts: (id, type) => inHome(id, type) || inHomeAgain(id, type), options },
     profile: { accepts: listed(CARDS, SINGLE), options },
   };
   const PAGES = Object.keys(RULES);
@@ -66,7 +68,7 @@
     const left = (Array.isArray(mine) ? mine : []).filter((item) => typeof item?.id === "string");
     return items.map(({ o, ...item }, i) => {
       const type = typeOf(item.id);
-      const at = left.findIndex(({ id }) => typeOf(id) === type);
+      const at = left.findIndex(({ id }) => typeOf(id) === type && (id === type) === (item.id === type));
       const own = at < 0 ? null : left.splice(at, 1)[0];
       const written = Object.fromEntries(Object.entries(own?.o ?? {}).filter(([key]) => !isWorn(key)));
       const all = { ...o, ...written };

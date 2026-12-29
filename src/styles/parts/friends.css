@@ -17,17 +17,18 @@ html:where(:scope).i42.i42.i42 {
     max-height: 520px; margin: 4px -10px 0; padding: 0; overflow-y: auto; list-style: none; scrollbar-width: thin;
     scrollbar-color: var(--i-line) transparent;
   }
-  & .i42-friends li { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 6px 10px; border-radius: var(--i-r); }
-  & .i42-friends li:hover { background: var(--i-raise); }
-  & .i42-friends li > div { flex: 1; min-width: 0; }
+  & .i42-view.w-friends > ul { margin: 4px -10px 0; padding: 0; list-style: none; } /* un double de la carte */
+  & :is(.i42-friends, .w-friends) li { position: relative; display: flex; align-items: center; gap: 11px; min-width: 0; padding: 6px 10px; border-radius: var(--i-r); }
+  & :is(.i42-friends, .w-friends) li:hover { background: var(--i-raise); }
+  & :is(.i42-friends, .w-friends) li > div { flex: 1; min-width: 0; }
   & .i42-friend-photo {
     position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--i-raise);
     color: var(--i-soft); font-size: 13px; font-weight: 600; text-transform: uppercase;
   }
-  & .i42-friends li:hover .i42-friend-photo { background: var(--i-line); }
+  & :is(.i42-friends, .w-friends) li:hover .i42-friend-photo { background: var(--i-line); }
   & .i42-friend-photo img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-  & .i42-friends li:not(.online) .i42-friend-photo img { filter: grayscale(1); opacity: .55; }
-  & .i42-friends li.online .i42-friend-photo::after {
+  & :is(.i42-friends, .w-friends) li:not(.online) .i42-friend-photo img { filter: grayscale(1); opacity: .55; }
+  & :is(.i42-friends, .w-friends) li.online .i42-friend-photo::after {
     content: ""; position: absolute; right: 0; bottom: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--i-good);
     box-shadow: 0 0 0 2px var(--i-card);
   }
@@ -36,14 +37,14 @@ html:where(:scope).i42.i42.i42 {
     font-weight: 600; line-height: 20px; text-decoration: none;
   }
   & .i42-friend-name::after { content: ""; position: absolute; inset: 0; border-radius: inherit; } /* toute la ligne ouvre le profil */
-  & .i42-friends li:not(.online) .i42-friend-name { color: var(--i-soft) !important; }
+  & :is(.i42-friends, .w-friends) li:not(.online) .i42-friend-name { color: var(--i-soft) !important; }
   & .i42-friend-state {
     display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--i-soft); font-size: 13.5px; line-height: 19px;
     font-variant-numeric: tabular-nums;
   }
-  & .i42-friend-state a { position: relative; z-index: 1; margin-right: 4px; color: var(--i-good) !important; font-weight: 600; text-decoration: none; }
+  & .i42-friend-state a, & .i42-view .i42-friend-state a { position: relative; z-index: 1; margin-right: 4px; color: var(--i-good) !important; font-weight: 600; text-decoration: none; }
   & .i42-friend-state a:hover { text-decoration: underline; }
-  & .i42-friends li.i42-asking .i42-friend-state {
+  & :is(.i42-friends, .w-friends) li.i42-asking .i42-friend-state {
     width: 110px; height: 11px; margin: 4px 0; border-radius: 4px; background: var(--i-raise); color: transparent;
     animation: i42-wait 1s ease-in-out infinite alternate;
   }
@@ -51,10 +52,10 @@ html:where(:scope).i42.i42.i42 {
     position: absolute; z-index: 1; right: 8px; top: 50%; translate: 0 -50%; width: 28px; height: 28px; padding: 0; border: 0;
     border-radius: var(--i-r-s); background: transparent; color: var(--i-soft); font: 500 18px/26px var(--i-font); opacity: 0;
   }
-  & .i42-friends li:hover .i42-friend-remove, & .i42-friend-remove:focus-visible { opacity: 1; }
-  & .i42-friends li:hover .i42-friend-remove { background: var(--i-raise); }
-  & .i42-friends li .i42-friend-remove:hover { background: var(--i-line); color: var(--i-ink); }
-  @media (hover: none) { & .i42-friend-remove { opacity: 1; } & .i42-friends li { padding-right: 40px; } }
+  & :is(.i42-friends, .w-friends) li:hover .i42-friend-remove, & .i42-friend-remove:focus-visible { opacity: 1; }
+  & :is(.i42-friends, .w-friends) li:hover .i42-friend-remove { background: var(--i-raise); }
+  & :is(.i42-friends, .w-friends) li .i42-friend-remove:hover { background: var(--i-line); color: var(--i-ink); }
+  @media (hover: none) { & .i42-friend-remove { opacity: 1; } & :is(.i42-friends, .w-friends) li { padding-right: 40px; } }
   & .i42-befriend {
     height: 32px; margin: 0 6px 0 0; padding: 0 13px; border: 0; border-radius: var(--i-r); background: rgb(255 255 255 / .16); color: #fff;
     font: 600 13.5px/32px var(--i-font); white-space: nowrap; transition: background-color .15s;

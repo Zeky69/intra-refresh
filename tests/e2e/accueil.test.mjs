@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { AMIS, AUTRE, ARRIVEE, ECHEANCE, MOI, cle, jour, presences } from "../fixtures/monde.mjs";
 import { ETAPES } from "../fixtures/pages.mjs";
-import { PROFIL, PROJETS, aspect, debord, jusqua, navigateur, sansExtension, texte } from "./lib/index.mjs";
+import { LARGE, PROFIL, PROJETS, aspect, debord, jusqua, navigateur, sansExtension, texte } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const visibles = (page, selecteur) => page.locator(selecteur).filter({ visible: true }).count();
@@ -291,6 +291,65 @@ essai("amis : les personnes connectées d'abord, avec leur place", { sync: { fri
   assert.match(lignes[1], /vtalus.*Offline since yesterday/);
   assert.match(lignes[2], /yfalaise.*Offline for 12 days/);
   assert.equal(await page.locator(".i42-friends a", { hasText: "z1r1p2" }).getAttribute("href"), "https://meta.intra.42.fr/clusters#z1r1p2");
+});
+
+essai("amis dans le coin : la bulle reste à l'écran, s'ouvre et se referme au clic", async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  const bulle = page.locator(".v-dock"), liste = page.locator(".v-dock-list"), carte = page.locator("[data-i42-float]");
+  // Sans style, puis avec un style qui place et décore ses cartes.
+  for (const look of ["", "cosmos", "couture"]) for (const side of ["right", "left"]) {
+    await stockage.regler("sync", { look, friends: AMIS, "board-home": [{ id: "friends", x: 0, y: 0, w: 6, h: 31, s: "corner", ...(side === "left" ? { o: { side } } : {}) }] });
+    await page.reload();
+    await bulle.getByText("1 online").waitFor(); // la carte est redessinée quand les présences arrivent
+    const place = await bulle.boundingBox();
+    assert.ok(place.y + place.height <= LARGE.height, `${look} ${side} : la bulle est entière à l'écran`);
+    await bulle.click();
+    await liste.getByText("abruine").waitFor();
+    assert.deepEqual(await bulle.boundingBox(), place, `${look} ${side} : la bulle ne bouge pas en s'ouvrant`);
+    const ouverte = await liste.boundingBox();
+    assert.ok(ouverte.y >= 0 && ouverte.height > 100 && ouverte.y + ouverte.height <= place.y, `${look} ${side} : la liste s'ouvre au-dessus`);
+    assert.equal(await carte.evaluate((n) => getComputedStyle(n).backgroundImage + getComputedStyle(n, "::after").content + getComputedStyle(n).outlineStyle), "nonenonenone", `${look} ${side} : pas de fond derrière`);
+    await bulle.click();
+    await liste.waitFor({ state: "hidden" });
+  }
+});
+
+essai("amis : la carte peut être mise deux fois, chacune son style", { sync: { friends: AMIS } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  await page.getByText("1 online").waitFor();
+  await page.getByRole("button", { name: /^Customize your/ }).click();
+  await page.getByRole("button", { name: "Add a card", exact: true }).click();
+  await page.getByRole("button", { name: "Add Friends", exact: true }).click();
+  const double = page.locator('[data-i42-card^="friends-"]');
+  await double.locator("li").nth(2).waitFor();
+  assert.equal(await page.locator('[data-i42-card="friends"] li').count(), 3, "la première reste");
+  await photographier(page, "body", "amis-deux-fois");
+  const postes = await page.locator(".i42-friend-state a").evaluateAll((liste) => liste.map((lien) => getComputedStyle(lien)).map(({ color, fontSize }) => color + fontSize));
+  assert.equal(postes.length, 2);
+  assert.equal(postes[0], postes[1], "le double ressemble à l'original");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await double.locator(".i42-tools").waitFor({ state: "detached" });
+  await double.getByText("z1r1p2").waitFor();
+  const liste = (await stockage.lire("sync"))["board-home"];
+  assert.equal(liste.filter(({ id }) => id.startsWith("friends")).length, 2);
+  await stockage.regler("sync", { "board-home": liste.map((item) => (item.id.startsWith("friends-") ? { ...item, s: "faces" } : item)) });
+  await page.reload();
+  await double.locator(".v-faces a").nth(2).waitFor();
+  assert.equal(await page.locator(".i42-friends li").count(), 3);
+  // Dupliquer une bulle : l'autre va dans le coin d'en face.
+  await stockage.regler("sync", { "board-home": [{ id: "friends", x: 0, y: 0, w: 6, h: 31, s: "corner" }] });
+  await page.reload();
+  await page.locator(".v-dock").waitFor();
+  await page.getByRole("button", { name: /^Customize your/ }).click();
+  await page.locator('[data-i42-card="friends"] .i42-grip').focus();
+  await page.keyboard.press("Enter");
+  await page.getByRole("button", { name: "Place", exact: true }).click();
+  await page.getByRole("button", { name: "Duplicate", exact: true }).click();
+  await page.locator('[data-i42-float="left"] .v-dock').waitFor();
+  assert.equal(await page.locator('[data-i42-float="right"] .v-dock').count(), 1);
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await stockage.regler("sync", { friendsCard: false });
+  await double.waitFor({ state: "detached" });
 });
 
 essai("amis : ajouter puis retirer depuis un profil", async ({ ouvrir, stockage }) => {

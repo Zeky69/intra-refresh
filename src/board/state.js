@@ -30,7 +30,8 @@
   // ---------- Une carte ----------
   const typeOf = (id) => id.split("-")[0];
   const defOf = (id) => CARDS[typeOf(id)] ?? WIDGETS[typeOf(id)];
-  const isWidget = (id) => typeOf(id) in WIDGETS;
+  // Un double d'une carte du site (« twice » : « friends-m1abc ») vit comme une carte ajoutée.
+  const isWidget = (id) => typeOf(id) in WIDGETS || id.includes("-");
   const optionsOf = (item) => item.o ?? {};
   const firstStyle = (id) => Object.keys(defOf(id).styles)[0];
   // Une carte de l'intra 42 peut rester telle que le site la fait (skin : « plain »). « ours » : les cartes que l'extension a ajoutées.
@@ -69,7 +70,8 @@
   const container = () => $(".container-item.profile-item")?.parentElement ?? null;
   // Une carte masquée depuis le popup reste masquée.
   const switchedOff = (id) => (typeOf(id) === "logtime" && !I42.state.calendar)
-    || (typeOf(id) === "skills" && page === "profile" && !I42.state.skills);
+    || (typeOf(id) === "skills" && page === "profile" && !I42.state.skills)
+    || (typeOf(id) === "friends" && I42.friendList?.state.shown === false);
   function elementOf(item) {
     if (isWidget(item.id)) return state.widgets.get(item.id) ?? null;
     return switchedOff(item.id) ? null : defOf(item.id).find(page);

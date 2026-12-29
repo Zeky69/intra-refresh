@@ -53,6 +53,13 @@ test("le profil garde la liste des profils publics, l'accueil a la sienne", () =
   assert.deepEqual(profile.map(({ id }) => id), ["marks", "clock-1"]);
 });
 
+test("deux cartes d'amis : gardées à l'accueil, chacune la sienne", () => {
+  const { home, profile } = clean({ skin: {}, home: [card("friends-1"), card("friends")], profile: [card("friends-1")] });
+  assert.deepEqual(home.map(({ id }) => id), ["friends-1", "friends"]);
+  assert.equal(profile, undefined);
+  assert.deepEqual(adopt(home, [card("friends")], (type) => `${type}-neuf`).map(({ id }) => id), ["friends-neuf", "friends"]);
+});
+
 test("les étoiles masquées d'une carte suivent le style et le profil public", () => {
   const { profile } = clean({ skin: {}, profile: [card("marks", { stars: false }), card("done-1", { stars: "non" })] });
   assert.deepEqual(profile, [card("marks", { stars: false }), card("done-1")]);

@@ -20,15 +20,19 @@ html:where(:scope).i42.i42.i42 {
   & .v-seats a:not(.v-seat) { font-weight: 600; overflow-wrap: anywhere; }
   & .v-seats a:hover { text-decoration: underline; }
   & .v-seats span { color: var(--i-soft); }
-  /* Posée dans un coin de l'écran */
-  & .i42-board [data-i42-float] {
-    position: fixed; bottom: 18px; z-index: 900; margin: 0 !important; padding: 0 !important; overflow: visible; background: none !important;
-    box-shadow: none !important;
+  /* Posée dans un coin de l'écran : seules la bulle et sa liste se voient. « :not(#i42) » passe devant tous les styles, qui donnent à leurs cartes
+     une place (« position: relative »), un fond, une bordure et des décors. */
+  & .i42-board [data-i42-float]:not(#i42) {
+    position: fixed !important; bottom: 18px; z-index: 900; margin: 0 !important; padding: 0 !important; overflow: visible; border: 0 !important; outline: 0 !important;
+    background: none !important; box-shadow: none !important;
+    &::before, &::after { content: none !important; }
+    & > :is(.i42-edge, .i42-motif) { display: none !important; }
   }
   & .i42-board [data-i42-float="right"] { right: 18px; }
   & .i42-board [data-i42-float="left"] { left: 88px; }
-  &.i42-editing .i42-board [data-i42-float] { bottom: 128px; }
-  & .w-friends.s-corner { container-type: normal; align-items: flex-end; gap: 10px; overflow: visible; }
+  &.i42-editing .i42-board [data-i42-float]:not(#i42) { bottom: 128px; }
+  /* Hors de la grille, rien ne lui donne sa hauteur : elle prend celle de son contenu, sinon la bulle pend sous l'écran. */
+  & .w-friends.s-corner { flex: none; container-type: normal; align-items: flex-end; gap: 10px; overflow: visible; }
   & [data-i42-float="left"] .s-corner { align-items: flex-start; }
   & .i42-view .v-dock {
     display: flex; align-items: center; min-height: 48px; padding: 7px 18px 7px 11px; border-radius: 26px; background: var(--i-card);
