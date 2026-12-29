@@ -21,7 +21,7 @@
     first: "D'abord, garde tes réglages (étape 1).", removeGo: "Retirer cette version",
   },
   joinTitle: "Connecte-toi avec 42", joinSmall: "Pas connecté", joinLater: "Continuer sans compte",
-  joinPoints: ["Ta page te suit sur tous les ordis", "Tes réglages sont gardés en ligne", "Tu peux montrer ton style aux autres"],
+  joinPoints: ["Ta page te suit sur tous les ordis", "Tes réglages sont gardés en ligne", "Les autres voient ton style, sauf si tu le coupes"],
   account: "Compte", out: "Connecte-toi pour retrouver ta page dans tous tes navigateurs et la montrer aux autres.", signin: "Se connecter avec 42",
   share: "Montrer le style de mon profil",
   shareText: "Les autres voient ton profil avec ta mise en page et tes images. Tes notes, tes tâches et tes amis ne sont jamais partagés. Ton accueil reste pour toi.",

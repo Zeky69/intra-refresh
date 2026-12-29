@@ -143,3 +143,36 @@ for (const [nom, mark, fois] of [["informée tout de suite", false, 1], ["déjà
     await page.waitForURL(`${PROFIL}/`);
   });
 }
+
+// ---------- Le partage, actif par défaut ----------
+const CONNEXION = "https://42intra.codeky.fr/auth/callback?code=x";
+async function connecter(ouvrir, serveur, saved) {
+  serveur.repondre("POST /api/claim", { token: "t", login: MOI.login, saved });
+  serveur.repondre("POST /api/sync", { ...SYNCHRO, mark: true });
+  serveur.repondre("PUT /api/profile", { public: true });
+  const page = await ouvrir();
+  await page.route(CONNEXION, (route) => route.fulfill({ contentType: "text/html", body: '<!DOCTYPE html><title>Signed in</title><div id="i42-connect" data-code="c"></div>' }));
+  await page.goto(CONNEXION);
+  await page.getByRole("button", { name: "Open the intra", exact: true }).waitFor();
+  return page;
+}
+const SIGNE = { local: { signing: { verifier: "v", at: Date.now() } } };
+const partages = (serveur) => serveur.demandes.filter((demande) => demande === "PUT /api/profile").length;
+
+essai("nouveau compte : le style est partagé, et se coupe dans l'onglet Compte", SIGNE, async ({ ouvrir, popup, serveur, stockage }) => {
+  await connecter(ouvrir, serveur, false);
+  assert.equal((await stockage.lire("local")).account.public, true);
+  assert.equal(partages(serveur), 1);
+  serveur.repondre("DELETE /api/profile", { public: false });
+  const page = await ouvrir(popup);
+  await page.locator("#tab-account").click();
+  assert.equal(await page.locator("#share").isChecked(), true);
+  await page.locator("#share").click();
+  await jusqua(async () => (await stockage.lire("local")).account.public === false, "le partage est coupé");
+});
+
+essai("compte qui existait déjà : son choix de partage ne change pas", SIGNE, async ({ ouvrir, serveur, stockage }) => {
+  await connecter(ouvrir, serveur, true);
+  assert.equal(partages(serveur), 0);
+  assert.notEqual((await stockage.lire("local")).account.public, true);
+});

@@ -22,7 +22,7 @@ export default {
   boardTitle: "Your home page and your profile.",
   boardText: "They are two pages, and you customize each one on its own: move, resize, or hide their cards, add notes, tasks, or quick links. Your profile can even have its own style.",
   homePage: ["Your home page", "Your dashboard, for you."],
-  profilePage: ["Your profile", "Your showcase, for others.", "A customized profile: banner, framed picture, stickers, and a pencil stroke", "Others see your style if they have the extension and you turn sharing on."],
+  profilePage: ["Your profile", "Your showcase, for others.", "A customized profile: banner, framed picture, stickers, and a pencil stroke", "Others see your style if they have the extension, unless you turn sharing off."],
   boardHint: "Drag two cards to swap them (or use arrow keys).",
   tiles: [
     ["Milestones track", "Milestone 5", "days left"],
@@ -73,11 +73,11 @@ export default {
     note: `This version does not update by itself: the extension tells you (“NEW” badge). Keep only one of the two versions in your browser. On Linux / Chromium (42 campus), the <a href="/download/crx">.crx package</a> updates by itself: the steps are <a href="${GUIDE}">on GitHub</a>.`,
   },
   privacyTitle: "Your account, your privacy.",
-  privacyLead: "Signing in with 42 is completely optional. It keeps your 42 Intra Refresh page the same in every browser, and, if you want, lets others see your profile the way you styled it. Once you are signed in, a small mark next to your login tells others that you use the extension.",
+  privacyLead: "Signing in with 42 is completely optional. It keeps your 42 Intra Refresh page the same in every browser, and lets others see your profile the way you styled it, unless you turn sharing off. Once you are signed in, a small mark next to your login tells others that you use the extension.",
   privacy: [
     ["What is kept", "Your 42 login and its numeric ID, plus your settings, layouts, pictures (chosen banner and photo), friends list, notes, and tasks if you sign in. It is kept with Supabase, in Ireland, with a copy on our server."],
     ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total."],
-    ["Opt-in sharing", "Your profile's style and pictures are shown to others only if you turn on sharing. Notes, tasks, and friends are never part of it."],
+    ["Sharing is your choice", "When you create your account, others see your profile's style, layout and pictures. You can turn sharing off at any time. Notes, tasks, and friends are never part of it."],
     ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once."],
   ],
   style: {

@@ -78,7 +78,7 @@ La fiche (textes et images) se change toujours à la main.
 >
 > - No ads, no third-party tracking
 > - Your password and 42 access token are never stored
-> - Your style is shared only if you turn it on. Notes, tasks and friends are never shared
+> - When you create an account, others see your profile's style. You can turn this off at any time. Notes, tasks and friends are never shared
 > - Once you sign in, a small mark next to your login tells other users that you use 42 Intra Refresh
 > - "Erase everything" deletes your account and its data from the server
 >
@@ -107,7 +107,7 @@ La fiche (textes et images) se change toujours à la main.
 >
 > If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. This data is hosted by Supabase in Ireland (European Union), with a working copy on our own server. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
-> If you turn on sharing, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
+> When you create an account, sharing is on: the sign-in invitation in the add-on says so, and you can turn it off at any time. While it is on, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
 >
 > If you sign in, a small mark next to your login tells other users of the add-on that you use it too. The add-on says so before and after you sign in, and nothing is shown before that. Your login is then in a list that anyone can request from the server. Deleting your account ("Tout effacer") removes it.
 >

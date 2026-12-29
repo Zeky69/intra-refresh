@@ -85,3 +85,23 @@ essai("barre : pas de passage vers une page gardée d'origine", { sync: { plain:
   await page.locator(".i42-where").getByText("Your home page", { exact: true }).waitFor();
   assert.equal(await page.locator(".i42-swap").count(), 0);
 });
+
+essai("barre du profil : partage coupé, un bouton le met en route sur place", { local: compte(false) }, async ({ ouvrir, serveur, stockage }) => {
+  const page = await ouvrir(`${MON_PROFIL}#customize`);
+  const ou = page.locator(".i42-where");
+  const montrer = ou.getByRole("button", { name: "Show it to others" });
+  await montrer.click(); // le serveur ne répond pas encore à cette adresse
+  await ou.getByText("Sharing failed: try again", { exact: true }).waitFor();
+  serveur.repondre("PUT /api/profile", { public: true });
+  await montrer.click();
+  await ou.getByText("Others see it", { exact: true }).waitFor();
+  assert.equal(await montrer.isVisible(), false);
+  assert.equal((await stockage.lire("local")).account.public, true);
+  assert.deepEqual(serveur.corps.map(([route, , connecte]) => [route, connecte]), [["PUT /api/profile", true]]);
+});
+
+essai("barre du profil sans compte : elle dit comment montrer son style", async ({ ouvrir }) => {
+  const page = await ouvrir(`${MON_PROFIL}#customize`);
+  await page.locator(".i42-where").getByText(/sign in from the extension's window/).waitFor();
+  assert.equal(await page.locator(".i42-share").isVisible(), false);
+});

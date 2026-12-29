@@ -22,7 +22,7 @@ export default {
   boardTitle: "Ton accueil et ton profil.",
   boardText: "Ce sont deux pages, et tu personnalises chacune à part : déplace, redimensionne ou masque leurs cartes, ajoute des notes, des tâches ou des liens rapides. Ton profil peut même avoir son propre style.",
   homePage: ["Ton accueil", "Ton tableau de bord, pour toi."],
-  profilePage: ["Ton profil", "Ta vitrine, pour les autres.", "Un profil personnalisé : bannière, photo encadrée, autocollants et trait de crayon", "Les autres voient ton style s'ils ont l'extension et si tu actives le partage."],
+  profilePage: ["Ton profil", "Ta vitrine, pour les autres.", "Un profil personnalisé : bannière, photo encadrée, autocollants et trait de crayon", "Les autres voient ton style s'ils ont l'extension, sauf si tu coupes le partage."],
   boardHint: "Glisse deux cartes pour les échanger (ou utilise les flèches au clavier).",
   tiles: [
     ["Frise des milestones", "Milestone 5", "jours restants"],
@@ -73,11 +73,11 @@ export default {
     note: `Cette version ne se met pas à jour toute seule : l'extension te prévient (badge « MAJ »). Garde une seule des deux versions dans ton navigateur. Sur Linux / Chromium (postes 42), le <a href="/download/crx">.crx</a> se met à jour tout seul : les étapes sont <a href="${GUIDE}">sur GitHub</a>.`,
   },
   privacyTitle: "Ton compte, ta vie privée.",
-  privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert à retrouver ta page sur tous tes navigateurs et, si tu le souhaites, à montrer ton style aux autres. Dès que tu es connecté, une petite marque à côté de ton login dit aux autres que tu utilises l'extension.",
+  privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert à retrouver ta page sur tous tes navigateurs et à montrer ton style aux autres, sauf si tu coupes le partage. Dès que tu es connecté, une petite marque à côté de ton login dit aux autres que tu utilises l'extension.",
   privacy: [
     ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur."],
     ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
-    ["Partage à la carte", "Les autres ne voient le style et les images de ton profil que si tu actives le partage. Tes notes, tâches et amis ne sont jamais partagés."],
+    ["Partage au choix", "Quand tu crées ton compte, les autres voient le style, la mise en page et les images de ton profil. Tu peux couper ce partage à tout moment. Tes notes, tâches et amis ne sont jamais partagés."],
     ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur."],
   ],
   style: {

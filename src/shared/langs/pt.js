@@ -21,7 +21,7 @@
     first: "Primeiro, guarde os seus ajustes (etapa 1).", removeGo: "Remover esta versão",
   },
   joinTitle: "Entre com a 42", joinSmall: "Você não entrou", joinLater: "Continuar sem conta",
-  joinPoints: ["A sua página segue você em todos os computadores", "Os seus ajustes ficam guardados online", "Você pode mostrar o seu estilo aos outros"],
+  joinPoints: ["A sua página segue você em todos os computadores", "Os seus ajustes ficam guardados online", "Os outros veem o seu estilo, a menos que você desative"],
   account: "Conta", out: "Entre para ter a sua página em todos os seus navegadores e mostrá-la aos outros.", signin: "Entrar com a 42",
   share: "Mostrar o estilo do meu perfil",
   shareText: "Os outros veem o seu perfil com o seu layout e as suas imagens. Suas notas, tarefas e amigos nunca são compartilhados. A sua página inicial é só sua.",

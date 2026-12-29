@@ -92,7 +92,7 @@ Sign in with 42 to find your page in all your browsers and, if you like, show yo
 PRIVACY
 • No ads, no third-party tracking
 • Your password and 42 access token are never stored
-• Your style is shared only if you turn it on. Notes, tasks and friends are never shared
+• When you create an account, others see your profile's style. You can turn this off at any time. Notes, tasks and friends are never shared
 • Once you sign in, a small mark next to your login tells other users that you use 42 Intra Refresh
 • "Erase everything" deletes your account and its data from the server
 

@@ -1,5 +1,6 @@
 // Compte 42beauty : connexion, choix du premier passage, déconnexion.
 import { SERVER, ask } from "./api.js";
+import { share } from "./profiles.js";
 import { KEYS, accountOf, current, forget, keep, text, write } from "./store.js";
 import { syncNow } from "./sync.js";
 
@@ -42,6 +43,9 @@ export async function finish(code) {
     || Object.keys(values.boardNotes ?? {}).length);
   await local.set({ account: { token, login, rev: 0, seen: {}, pending: saved && touched } });
   if (saved && !touched) await settle("account"); else if (!saved) await syncNow();
+  // Compte tout neuf : son style est montré aux autres, sauf s'il le coupe (onglet Compte). L'invitation à se connecter le dit.
+  // Un compte qui existait déjà garde son choix.
+  if (!saved) await share(true).catch(() => {}); // sans réponse, la connexion est faite quand même
   return { login, choose: saved && touched };
 }
 

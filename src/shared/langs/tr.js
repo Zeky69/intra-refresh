@@ -21,7 +21,7 @@
     first: "Önce ayarlarını sakla (1. adım).", removeGo: "Bu sürümü kaldır",
   },
   joinTitle: "42 ile giriş yap", joinSmall: "Giriş yapmadın", joinLater: "Hesapsız devam et",
-  joinPoints: ["Sayfan her bilgisayarda seninle gelir", "Ayarların çevrimiçi saklanır", "Stilini başkalarına gösterebilirsin"],
+  joinPoints: ["Sayfan her bilgisayarda seninle gelir", "Ayarların çevrimiçi saklanır", "Kapatmadıkça başkaları stilini görür"],
   account: "Hesap", out: "Sayfanı tüm tarayıcılarında bulmak ve başkalarına göstermek için giriş yap.", signin: "42 ile giriş yap",
   share: "Profilimin stilini göster", shareText: "Başkaları profilini senin düzenin ve görsellerinle görür. Notların, görevlerin ve arkadaşların asla paylaşılmaz. Ana sayfan sana özel kalır.",
   markTitle: "Login’inin yanında bir işaret",

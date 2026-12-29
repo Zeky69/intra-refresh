@@ -22,7 +22,7 @@ export default {
   boardTitle: "Ana sayfan ve profilin.",
   boardText: "Bunlar iki ayrı sayfa ve her birini ayrı ayrı kişiselleştirirsin: kartlarını taşı, boyutlandır veya gizle, not, görev ya da hızlı bağlantı ekle. Profilinin kendi stili bile olabilir.",
   homePage: ["Ana sayfan", "Sana özel panelin."],
-  profilePage: ["Profilin", "Başkalarına açık vitrinin.", "Kişiselleştirilmiş bir profil: afiş, çerçeveli fotoğraf, çıkartmalar ve bir kalem çizgisi", "Eklentiyi kullananlar, paylaşımı açarsan stilini görür."],
+  profilePage: ["Profilin", "Başkalarına açık vitrinin.", "Kişiselleştirilmiş bir profil: afiş, çerçeveli fotoğraf, çıkartmalar ve bir kalem çizgisi", "Paylaşımı kapatmadıkça eklentiyi kullananlar stilini görür."],
   boardHint: "İki kartın yerini değiştirmek için birini diğerinin üstüne sürükle (veya ok tuşlarını kullan).",
   tiles: [
     ["Milestone çizgisi", "Milestone 5", "gün kaldı"],
@@ -73,11 +73,11 @@ export default {
     note: `Bu sürüm kendini güncellemez: uzantı sana haber verir (“NEW” rozeti). Tarayıcında iki sürümden yalnızca birini tut. Linux / Chromium (42 bilgisayarları) için <a href="/download/crx">.crx paketi</a> kendini günceller: adımlar <a href="${GUIDE}">GitHub’da</a>.`,
   },
   privacyTitle: "Senin hesabın, senin gizliliğin.",
-  privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Sayfanı tüm tarayıcılarında bulmana ve istersen stilini başkalarına göstermene yarar. Giriş yaptığında, login’inin yanındaki küçük bir işaret başkalarına uzantıyı kullandığını gösterir.",
+  privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Sayfanı tüm tarayıcılarında bulmana ve paylaşımı kapatmadıkça stilini başkalarına göstermene yarar. Giriş yaptığında, login’inin yanındaki küçük bir işaret başkalarına uzantıyı kullandığını gösterir.",
   privacy: [
     ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır."],
     ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
-    ["Paylaşım sana bağlı", "Başkaları profilinin stilini ve görsellerini yalnızca paylaşımı açarsan görür. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
+    ["Paylaşım sana bağlı", "Hesabını oluşturduğunda başkaları profilinin stilini, düzenini ve görsellerini görür. Paylaşımı istediğin zaman kapatabilirsin. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
     ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler."],
   ],
   style: {

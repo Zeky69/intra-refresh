@@ -22,7 +22,7 @@ export default {
   boardTitle: "Sua página inicial e seu perfil.",
   boardText: "São duas páginas, e você personaliza cada uma separadamente: mova, redimensione ou esconda os cartões, adicione notas, tarefas ou links rápidos. Seu perfil pode até ter um estilo próprio.",
   homePage: ["Sua página inicial", "Seu painel, para você."],
-  profilePage: ["Seu perfil", "Sua vitrine, para os outros.", "Um perfil personalizado: banner, foto com moldura, adesivos e um traço de lápis", "Os outros veem seu estilo se tiverem a extensão e se você ativar o compartilhamento."],
+  profilePage: ["Seu perfil", "Sua vitrine, para os outros.", "Um perfil personalizado: banner, foto com moldura, adesivos e um traço de lápis", "Os outros veem seu estilo se tiverem a extensão, a menos que você desative o compartilhamento."],
   boardHint: "Arraste um cartão sobre outro para trocá-los (ou use as setas do teclado).",
   tiles: [
     ["Linha de milestones", "Milestone 5", "dias restantes"],
@@ -73,11 +73,11 @@ export default {
     note: `Esta versão não se atualiza sozinha: a extensão avisa (selo “NEW”). Mantenha só uma das duas versões no navegador. No Linux / Chromium (computadores da 42), o <a href="/download/crx">.crx</a> se atualiza sozinho: as etapas estão <a href="${GUIDE}">no GitHub</a>.`,
   },
   privacyTitle: "Sua conta, sua privacidade.",
-  privacyLead: "Entrar com a 42 é totalmente opcional. Serve para ter a sua página em todos os seus navegadores e, se você quiser, mostrar o seu estilo aos outros. Assim que você entra, uma pequena marca ao lado do seu login diz aos outros que você usa a extensão.",
+  privacyLead: "Entrar com a 42 é totalmente opcional. Serve para ter a sua página em todos os seus navegadores e mostrar o seu estilo aos outros, a menos que você desative o compartilhamento. Assim que você entra, uma pequena marca ao lado do seu login diz aos outros que você usa a extensão.",
   privacy: [
     ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar. Fica guardado no Supabase, na Irlanda, com uma cópia no nosso servidor."],
     ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros. O número de pessoas mostrado neste site é só um total."],
-    ["Você decide compartilhar", "Os outros só veem o estilo e as imagens do seu perfil se você ativar a opção. Suas notas, tarefas e amigos nunca são compartilhados."],
+    ["Compartilhar é escolha sua", "Quando você cria a sua conta, os outros veem o estilo, o layout e as imagens do seu perfil. Você pode desativar o compartilhamento a qualquer momento. Suas notas, tarefas e amigos nunca são compartilhados."],
     ["Apagar tudo com um clique", "Na extensão, “Apagar tudo” remove na hora a sua conta, a marca ao lado do seu login e todos os dados dela no servidor."],
   ],
   style: {

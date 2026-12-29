@@ -21,7 +21,7 @@
     first: "Behalte zuerst deine Einstellungen (Schritt 1).", removeGo: "Diese Version entfernen",
   },
   joinTitle: "Melde dich mit 42 an", joinSmall: "Nicht angemeldet", joinLater: "Ohne Konto weitermachen",
-  joinPoints: ["Deine Seite folgt dir auf jeden Computer", "Deine Einstellungen sind online gesichert", "Du kannst anderen deinen Stil zeigen"],
+  joinPoints: ["Deine Seite folgt dir auf jeden Computer", "Deine Einstellungen sind online gesichert", "Andere sehen deinen Stil, außer du schaltest es aus"],
   account: "Konto", out: "Melde dich an, um deine Seite in allen Browsern zu haben und sie anderen zu zeigen.", signin: "Mit 42 anmelden",
   share: "Stil meines Profils zeigen",
   shareText: "Andere sehen dein Profil mit deinem Layout und deinen Bildern. Deine Notizen, Aufgaben und Freunde werden nie geteilt. Deine Startseite bleibt privat.",

@@ -22,7 +22,7 @@ export default {
   boardTitle: "La tua home e il tuo profilo.",
   boardText: "Sono due pagine e le personalizzi separatamente: sposta, ridimensiona o nascondi le card, aggiungi note, attività o link rapidi. Il tuo profilo può anche avere un suo stile.",
   homePage: ["La tua home", "La tua dashboard, per te."],
-  profilePage: ["Il tuo profilo", "La tua vetrina, per gli altri.", "Un profilo personalizzato: banner, foto con cornice, adesivi e un tratto di matita", "Gli altri vedono il tuo stile se hanno l'estensione e se attivi la condivisione."],
+  profilePage: ["Il tuo profilo", "La tua vetrina, per gli altri.", "Un profilo personalizzato: banner, foto con cornice, adesivi e un tratto di matita", "Gli altri vedono il tuo stile se hanno l'estensione, a meno che tu non disattivi la condivisione."],
   boardHint: "Trascina una card su un'altra per scambiarle (o usa le frecce della tastiera).",
   tiles: [
     ["Linea delle milestone", "Milestone 5", "giorni rimasti"],
@@ -73,11 +73,11 @@ export default {
     note: `Questa versione non si aggiorna da sola: l'estensione ti avvisa (badge «NEW»). Tieni una sola delle due versioni nel browser. Su Linux / Chromium (postazioni 42), il <a href="/download/crx">.crx</a> si aggiorna da solo: i passaggi sono <a href="${GUIDE}">su GitHub</a>.`,
   },
   privacyTitle: "Il tuo account, la tua privacy.",
-  privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve a ritrovare la tua pagina in tutti i tuoi browser e, se vuoi, a mostrare il tuo stile agli altri. Una volta fatto l'accesso, un piccolo segno accanto al tuo login dice agli altri che usi l'estensione.",
+  privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve a ritrovare la tua pagina in tutti i tuoi browser e a mostrare il tuo stile agli altri, a meno che tu non disattivi la condivisione. Una volta fatto l'accesso, un piccolo segno accanto al tuo login dice agli altri che usi l'estensione.",
   privacy: [
     ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi. È conservato da Supabase, in Irlanda, con una copia sul nostro server."],
     ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale."],
-    ["Condividi se vuoi", "Gli altri vedono lo stile e le immagini del tuo profilo solo se attivi la condivisione. Note, attività e amici non vengono mai condivisi."],
+    ["Condividere è una tua scelta", "Quando crei il tuo account, gli altri vedono lo stile, il layout e le immagini del tuo profilo. Puoi disattivare la condivisione in qualsiasi momento. Note, attività e amici non vengono mai condivisi."],
     ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account, il segno accanto al tuo login e tutti i suoi dati dal server."],
   ],
   style: {

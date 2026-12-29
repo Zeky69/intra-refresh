@@ -22,7 +22,7 @@ export default {
   boardTitle: "Tu inicio y tu perfil.",
   boardText: "Son dos páginas y personalizas cada una por separado: mueve, redimensiona u oculta sus tarjetas, añade notas, tareas o enlaces rápidos. Tu perfil puede incluso tener su propio estilo.",
   homePage: ["Tu inicio", "Tu panel, para ti."],
-  profilePage: ["Tu perfil", "Tu escaparate, para los demás.", "Un perfil personalizado: banner, foto enmarcada, pegatinas y un trazo de lápiz", "Los demás ven tu estilo si tienen la extensión y activas la opción de compartir."],
+  profilePage: ["Tu perfil", "Tu escaparate, para los demás.", "Un perfil personalizado: banner, foto enmarcada, pegatinas y un trazo de lápiz", "Los demás ven tu estilo si tienen la extensión, salvo que dejes de compartirlo."],
   boardHint: "Arrastra una tarjeta sobre otra para intercambiarlas (o usa las flechas del teclado).",
   tiles: [
     ["Línea de milestones", "Milestone 5", "días restantes"],
@@ -73,11 +73,11 @@ export default {
     note: `Esta versión no se actualiza sola: la extensión te avisa (aviso «NEW»). Conserva solo una de las dos versiones en tu navegador. En Linux / Chromium (puestos de 42), el <a href="/download/crx">.crx</a> se actualiza solo: los pasos están <a href="${GUIDE}">en GitHub</a>.`,
   },
   privacyTitle: "Tu cuenta, tu privacidad.",
-  privacyLead: "Iniciar sesión con 42 es totalmente opcional. Sirve para tener tu página en todos tus navegadores y, si quieres, mostrar tu estilo a los demás. En cuanto inicias sesión, una pequeña marca junto a tu login indica a los demás que usas la extensión.",
+  privacyLead: "Iniciar sesión con 42 es totalmente opcional. Sirve para tener tu página en todos tus navegadores y mostrar tu estilo a los demás, salvo que dejes de compartirlo. En cuanto inicias sesión, una pequeña marca junto a tu login indica a los demás que usas la extensión.",
   privacy: [
     ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión. Se guarda en Supabase, en Irlanda, con una copia en nuestro servidor."],
     ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total."],
-    ["Compartes si quieres", "Los demás solo ven el estilo y las imágenes de tu perfil si activas la opción. Tus notas, tareas y amigos nunca se comparten."],
+    ["Compartir es tu decisión", "Al crear tu cuenta, los demás ven el estilo, el diseño y las imágenes de tu perfil. Puedes dejar de compartirlo en cualquier momento. Tus notas, tareas y amigos nunca se comparten."],
     ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta, la marca junto a tu login y todos sus datos del servidor."],
   ],
   style: {

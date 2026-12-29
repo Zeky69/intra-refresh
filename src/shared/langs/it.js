@@ -21,7 +21,7 @@
     first: "Prima conserva le impostazioni (passo 1).", removeGo: "Rimuovi questa versione",
   },
   joinTitle: "Accedi con 42", joinSmall: "Accesso non fatto", joinLater: "Continua senza account",
-  joinPoints: ["La tua pagina ti segue su ogni computer", "Le tue impostazioni restano online", "Puoi mostrare il tuo stile agli altri"],
+  joinPoints: ["La tua pagina ti segue su ogni computer", "Le tue impostazioni restano online", "Gli altri vedono il tuo stile, a meno che tu non lo disattivi"],
   account: "Account", out: "Accedi per ritrovare la tua pagina in tutti i tuoi browser e mostrarla agli altri.", signin: "Accedi con 42",
   share: "Mostra lo stile del mio profilo",
   shareText: "Gli altri vedono il tuo profilo con il tuo layout e le tue immagini. Note, attività e amici non vengono mai condivisi. La tua home resta solo tua.",

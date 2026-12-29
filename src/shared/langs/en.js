@@ -20,7 +20,7 @@
     first: "First, keep your settings (step 1).", removeGo: "Remove this version",
   },
   joinTitle: "Sign in with 42", joinSmall: "Not signed in", joinLater: "Continue without an account",
-  joinPoints: ["Your page follows you on every computer", "Your settings are kept online", "You can show your style to others"],
+  joinPoints: ["Your page follows you on every computer", "Your settings are kept online", "Others see your style, unless you turn it off"],
   account: "Account", out: "Sign in to find your page in all your browsers and show it to others.", signin: "Sign in with 42",
   share: "Show my profile's style", shareText: "Others see your profile with your layout and pictures. Your notes, tasks and friends are never shared. Your home page stays private.",
   markTitle: "A mark next to your login",

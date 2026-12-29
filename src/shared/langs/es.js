@@ -21,7 +21,7 @@
     first: "Primero, guarda tus ajustes (paso 1).", removeGo: "Quitar esta versión",
   },
   joinTitle: "Inicia sesión con 42", joinSmall: "Sin sesión iniciada", joinLater: "Seguir sin cuenta",
-  joinPoints: ["Tu página te sigue en todos los ordenadores", "Tus ajustes se guardan en línea", "Puedes mostrar tu estilo a los demás"],
+  joinPoints: ["Tu página te sigue en todos los ordenadores", "Tus ajustes se guardan en línea", "Los demás ven tu estilo, salvo que lo desactives"],
   account: "Cuenta", out: "Inicia sesión para tener tu página en todos tus navegadores y mostrársela a los demás.", signin: "Iniciar sesión con 42",
   share: "Mostrar el estilo de mi perfil", shareText: "Los demás ven tu perfil con tu diseño y tus imágenes. Tus notas, tareas y amigos nunca se comparten. Tu inicio es solo para ti.",
   markTitle: "Una marca junto a tu login",

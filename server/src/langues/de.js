@@ -22,7 +22,7 @@ export default {
   boardTitle: "Deine Startseite und dein Profil.",
   boardText: "Das sind zwei Seiten, und du passt jede für sich an: Verschiebe, vergrößere oder verstecke ihre Karten, füge Notizen, Aufgaben oder Schnellzugriffe hinzu. Dein Profil kann sogar einen eigenen Stil haben.",
   homePage: ["Deine Startseite", "Dein Dashboard, für dich."],
-  profilePage: ["Dein Profil", "Dein Schaufenster, für die anderen.", "Ein angepasstes Profil: Banner, gerahmtes Foto, Sticker und ein Bleistiftstrich", "Andere sehen deinen Stil, wenn sie die Erweiterung haben und du das Teilen einschaltest."],
+  profilePage: ["Dein Profil", "Dein Schaufenster, für die anderen.", "Ein angepasstes Profil: Banner, gerahmtes Foto, Sticker und ein Bleistiftstrich", "Andere sehen deinen Stil, wenn sie die Erweiterung haben und du das Teilen nicht ausschaltest."],
   boardHint: "Zieh eine Karte auf eine andere, um sie zu tauschen (oder nutze die Pfeiltasten).",
   tiles: [
     ["Milestone-Leiste", "Milestone 5", "Tage übrig"],
@@ -73,11 +73,11 @@ export default {
     note: `Diese Version aktualisiert sich nicht selbst: Die Erweiterung sagt dir Bescheid („NEW“-Badge). Behalte nur eine der beiden Versionen im Browser. Für Linux / Chromium (42-Rechner) aktualisiert sich das <a href="/download/crx">.crx-Paket</a> von selbst: Die Schritte stehen <a href="${GUIDE}">auf GitHub</a>.`,
   },
   privacyTitle: "Dein Konto, deine Daten.",
-  privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient dazu, deine Seite in all deinen Browsern zu haben und, wenn du willst, anderen deinen Stil zu zeigen. Sobald du angemeldet bist, zeigt ein kleines Zeichen neben deinem Login anderen, dass du die Erweiterung nutzt.",
+  privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient dazu, deine Seite in all deinen Browsern zu haben und anderen deinen Stil zu zeigen, außer du schaltest das Teilen aus. Sobald du angemeldet bist, zeigt ein kleines Zeichen neben deinem Login anderen, dass du die Erweiterung nutzt.",
   privacy: [
     ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest. Gespeichert wird bei Supabase in Irland, mit einer Kopie auf unserem Server."],
     ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe."],
-    ["Teilen nur auf Wunsch", "Andere sehen den Stil und die Bilder deines Profils nur, wenn du das Teilen einschaltest. Notizen, Aufgaben und Freunde werden nie geteilt."],
+    ["Teilen ist deine Wahl", "Wenn du dein Konto erstellst, sehen andere den Stil, das Layout und die Bilder deines Profils. Du kannst das Teilen jederzeit ausschalten. Notizen, Aufgaben und Freunde werden nie geteilt."],
     ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto, das Zeichen neben deinem Login und alle zugehörigen Daten vom Server."],
   ],
   style: {

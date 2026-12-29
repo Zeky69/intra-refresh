@@ -97,10 +97,30 @@
   addEventListener("beforeunload", (event) => { if (dirty()) event.preventDefault(); });
 
   // ---------- Quelle page, et qui la voit ----------
-  let shared = false; // le profil est-il montré aux autres ?
-  const readShared = (account) => { shared = Boolean(account?.token && account.public); if (state.bar) $(".i42-where span", state.bar)?.replaceChildren(seenBy()); };
-  const seenBy = () => (B.page === "home" ? "Only you see it" : shared ? "Others see it" : "Sharing is off: only you see your style");
-  chrome.storage.local.get({ account: null }, ({ account }) => readShared(account));
+  let account = null;
+  const isShared = () => Boolean(account?.token && account.public);
+  const seenBy = () => (B.page === "home" ? "Only you see it" : isShared() ? "Others see it"
+    : account?.token ? "Sharing is off: only you see your style" : "Only you see your style: sign in from the extension's window to share it");
+  // Partage coupé : le bouton est ici aussi, sinon on croit son style visible. Le partage reste un choix.
+  async function share() {
+    const node = $(".i42-share", state.bar);
+    node.disabled = true;
+    const answer = await chrome.runtime.sendMessage({ i42: "share", on: true }).catch(() => null);
+    node.disabled = false;
+    if (!answer || answer.error) {
+      if (state.bar && !isShared()) $(".i42-where span", state.bar).textContent = "Sharing failed: try again";
+      say("Sharing failed: try again.");
+    } else say("Others see your profile's style.");
+  }
+  const canShare = () => B.page === "profile" && Boolean(account?.token) && !account.pending && !isShared();
+  const readShared = (now) => {
+    account = now;
+    if (!state.bar) return;
+    $(".i42-where span", state.bar)?.replaceChildren(seenBy());
+    const node = $(".i42-share", state.bar);
+    if (node) node.hidden = !canShare();
+  };
+  chrome.storage.local.get({ account: null }, (kept) => readShared(kept.account));
   chrome.storage.onChanged.addListener((changes, area) => { if (area === "local" && changes.account) readShared(changes.account.newValue); });
 
   // Vers l'autre page, en gardant ce qui vient d'être fait ici.
@@ -118,7 +138,10 @@
     const go = button("i42-swap", `Go to your ${NAMES[OTHER]}`, swap);
     go.title = "Your changes here are kept";
     const reachable = !I42.state.plain?.[OTHER] && (OTHER === "home" || I42.myLogin()); // gardée d'origine, elle ne se personnalise pas
-    return h("div", "i42-where", [h("strong", "", `Your ${NAMES[B.page]}`), h("span", "", seenBy()), ...(reachable ? [go] : [])]);
+    const show = button("i42-share", "Show it to others", share);
+    show.title = "Your layout and pictures. Never your notes, tasks or friends";
+    show.hidden = !canShare();
+    return h("div", "i42-where", [h("strong", "", `Your ${NAMES[B.page]}`), h("span", "", seenBy()), show, ...(reachable ? [go] : [])]);
   }
 
   // Construite une fois, puis seulement remise à jour : la refaire à chaque clic obligerait à recalculer toute la page.
