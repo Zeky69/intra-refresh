@@ -17,5 +17,5 @@ export async function paintBadge() {
   await chrome.action.setBadgeText({ text: available ? words.badge : join || mark ? "1" : "" });
   await chrome.action.setBadgeBackgroundColor({ color: available ? "#007a80" : "#d6303f" });
   await chrome.action.setBadgeTextColor?.({ color: "#ffffff" });
-  await chrome.action.setTitle({ title: ["Intra Refresh", available ? words.update(update.version) : join ? words.signin : mark ? words.markTitle : ""].filter(Boolean).join(" — ") });
+  await chrome.action.setTitle({ title: ["42 Intra Refresh", available ? words.update(update.version) : join ? words.signin : mark ? words.markTitle : ""].filter(Boolean).join(" — ") });
 }

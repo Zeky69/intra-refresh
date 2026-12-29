@@ -31,6 +31,7 @@ jobs:
           node-version: "22"
 
       - name: Construire les paquets (.zip et optionnellement .crx + updates.xml)
+        id: paquets
         env:
           CRX_PRIVATE_KEY: ${{ secrets.CRX_PRIVATE_KEY }}
           RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
@@ -59,6 +60,16 @@ jobs:
           CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
           CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
         run: node scripts/publish-cws.mjs dist/intra-refresh.zip
+
+      - name: Publier chez Mozilla (Firefox)
+        # même si le Chrome Web Store a refusé : les deux envois ne dépendent pas l'un de l'autre
+        if: github.event_name == 'release' && !cancelled() && steps.paquets.outcome == 'success'
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          git archive --format=zip -o source.zip HEAD manifest.json _locales fonts icons src scripts tests package.json package-lock.json README.md README.en.md LICENSE
+          node scripts/publish-amo.mjs dist/intra-refresh-firefox.zip source.zip
 
       - name: Archiver le build de test
         if: github.event_name == 'workflow_dispatch'

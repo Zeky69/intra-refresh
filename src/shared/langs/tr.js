@@ -62,9 +62,9 @@
   useCards: "Kartların düzenini de al", useCardsText: "Metinlerin, notların ve görevlerin sende kalır.",
   worn: "Artık senin stilin bu.", openIntra: "Intra'yı aç", home: "Ana sayfa", profile: "Profil", cards: (n) => `${n} kart`,
   linkBroken: "Bu bağlantı bozuk", linkBrokenText: "Büyük ihtimalle bir parçası eksik. Gönderen kişiden tekrar göndermesini iste.",
-  linkNewer: "Bu stil uzantından daha yeni", newer: "Intra Refresh'i güncelle, sonra tekrar dene.",
-  importText: "Intra Refresh ile kaydedilmiş bir stil ya da yedek. Sen onaylamadan hiçbir şey değişmez.", choose: "Dosya seç",
-  chooseOther: "Başka bir dosya seç", fileBroken: "Bu dosya bozuk ya da Intra Refresh'ten gelmiyor.",
+  linkNewer: "Bu stil uzantından daha yeni", newer: "42 Intra Refresh'i güncelle, sonra tekrar dene.",
+  importText: "42 Intra Refresh ile kaydedilmiş bir stil ya da yedek. Sen onaylamadan hiçbir şey değişmez.", choose: "Dosya seç",
+  chooseOther: "Başka bir dosya seç", fileBroken: "Bu dosya bozuk ya da 42 Intra Refresh'ten gelmiyor.",
   savedOn: (date) => `${date} tarihli yedek`, replaceText: "Dosya bunların yerine geçer. Şu anda burada olanlar kaybolur.",
   now: "Burada", then: "Dosyada", parts: ["Stil", "Ana sayfa", "Profil", "Arkadaşlar", "Not veya görev içeren kartlar"], usual: "Varsayılan",
   partial: "Dosyanın bir kısmı okunamıyor. O kısım burada olduğu gibi kalır.", saveFirst: "Önce buradakileri yedekle",
@@ -76,7 +76,7 @@
   facts: ["Sürüm", "Tarayıcı", "Dil", "Stil", "Açık sayfa", "Son hatalar"],
   pages: {
     home: "ana sayfa", profile: "profil", slots: "slots", projects: "My Projects", list: "proje listesi", project: "proje sayfası", graph: "Holy Graph",
-    clusters: "clusters", coalitions: "koalisyonlar", articles: "makaleler", companies: "şirketler", shop: "mağaza", elearning: "e-learning", v3: "intra v3", site: "Intra Refresh sitesi",
+    clusters: "clusters", coalitions: "koalisyonlar", articles: "makaleler", companies: "şirketler", shop: "mağaza", elearning: "e-learning", v3: "intra v3", site: "42 Intra Refresh sitesi",
     intra: "başka bir intra sayfası", other: "intra dışında", background: "uzantının arka planı", extension: "uzantı penceresi",
   },
 };

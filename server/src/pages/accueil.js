@@ -27,6 +27,8 @@ const BODIES = [
   () => `<div class="days">${bars([20, 65, 85, 40, 95, 30, 0, 50, 90, 75, 100, 60, 15, 0, 45, 80, 70, 55, 90, 25, 10])}</div>`,
   (events) => `<div class="lines">${events.map((event) => `<i>${safe(event)}</i>`).join("")}</div>`,
 ];
+const NAME = "42 Intra Refresh";
+const LOCALES = { fr: "fr_FR", en: "en_US", es: "es_ES", pt: "pt_BR", de: "de_DE", it: "it_IT", tr: "tr_TR" };
 const FOOTER = [["https://github.com/Zeky69/intra-refresh", "GitHub"], ["https://github.com/Zeky69/intra-refresh/releases/latest", "Releases"]];
 
 // Les morceaux répétés de la page : boutons radio, tuiles, étapes, listes.
@@ -63,6 +65,14 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
   const langs = LANGS.map((code) => `<a href="/${code}" lang="${code}" hreflang="${code}"${here(code)}>${NAMES[code]}</a>`).join("");
   const share = `${site}/partage${lang === "fr" ? "" : `-${lang}`}.png`;
 
+  // Ce que lisent les moteurs de recherche : une extension gratuite, ses navigateurs, sa version. Rien d'inventé, pas de note.
+  const facts = JSON.stringify({
+    "@context": "https://schema.org", "@type": "SoftwareApplication", name: NAME, alternateName: "Intra Refresh", description: t.desc, url: `${site}/${lang}`, image: share,
+    applicationCategory: "BrowserApplication", operatingSystem: "Windows, macOS, Linux", browserRequirements: "Chrome, Brave, Edge, Opera, Firefox", inLanguage: LANGS,
+    isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, license: "https://opensource.org/license/mit",
+    ...(version ? { softwareVersion: version } : {}), sameAs: [FOOTER[0][0], STORE, MOZILLA],
+  }).replaceAll("<", "\\u003c");
+
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
@@ -74,11 +84,18 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
 <meta property="og:title" content="${safe(t.title)}">
 <meta property="og:description" content="${safe(t.desc)}">
 <meta property="og:type" content="website">
-${site ? `<meta property="og:image" content="${safe(share)}">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:locale" content="${LOCALES[lang]}">
+${site ? `<meta property="og:url" content="${safe(site)}/${lang}">
+<meta property="og:image" content="${safe(share)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${safe(t.title)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="${safe(site)}/${lang}">
 ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(site)}/${code}">`).join("\n")}
-<link rel="alternate" hreflang="x-default" href="${safe(site)}/">` : ""}
+<link rel="alternate" hreflang="x-default" href="${safe(site)}/">
+<script type="application/ld+json">${facts}</script>` : ""}
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" sizes="128x128" type="image/png">
 <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,7 +104,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
 <body>
 <div class="hero">
   <header class="wrap">
-    <a class="brand" href="/${lang}">${tile("logo")}Intra Refresh</a>
+    <a class="brand" href="/${lang}">${tile("logo")}42 Intra Refresh</a>
     <nav>
       <a href="#styles">${safe(t.nav[0])}</a>
       <a href="#customize">${safe(t.nav[1])}</a>
@@ -98,7 +115,8 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
   </header>
   <div class="wrap opening">
     <div class="words">
-      <h1>${safe(t.heroTitle)}</h1>
+      <h1>${NAME}</h1>
+      <p class="tagline">${safe(t.heroTitle)}</p>
       <p class="lead">${safe(t.lead)}</p>
       <div class="gets">
         <a class="get" href="${STORE}" data-firefox="${MOZILLA}" data-label="${safe(t.ctaFirefox)}">${safe(t.cta)}</a>
@@ -228,7 +246,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
   </div>
   ${signature()}
   <footer class="wrap">
-    <span>Intra Refresh</span>
+    <span>42 Intra Refresh</span>
     <nav>${footerLinks}</nav>
   </footer>
 </div>

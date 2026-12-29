@@ -14,7 +14,7 @@ export function stylePage(lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>${safe(t.title)} · Intra Refresh</title>
+<title>${safe(t.title)} · 42 Intra Refresh</title>
 <meta name="theme-color" content="#062b2e">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" sizes="128x128" type="image/png">
@@ -22,7 +22,7 @@ export function stylePage(lang) {
 </head>
 <body class="gate">
 <header class="wrap">
-  <a class="brand" href="/${lang}">${tile("logo")}Intra Refresh</a>
+  <a class="brand" href="/${lang}">${tile("logo")}42 Intra Refresh</a>
   <nav><details class="langs"><summary aria-label="${NAMES[lang]}">${lang.toUpperCase()}</summary><div>${langs}</div></details></nav>
 </header>
 <main id="i42-style">

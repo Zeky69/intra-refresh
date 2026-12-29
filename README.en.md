@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://42intra.codeky.fr/en"><img src="docs/assets/banniere-en.svg" alt="Intra Refresh: 42 Intra, your way" width="100%"></a>
+<a href="https://42intra.codeky.fr/en"><img src="docs/assets/banniere-en.svg" alt="42 Intra Refresh: 42 Intra, your way" width="100%"></a>
 
-<br><br>
+<h1>42 Intra Refresh</h1>
 
 **A modern look and useful info for the 42 intra, yours to customize and find again in every browser.**
 
@@ -29,7 +29,7 @@
 
 <br>
 
-<img src="server/public/img/origine.webp" alt="Intra Refresh preview on the 42 intra" width="100%">
+<img src="server/public/img/origine.webp" alt="42 Intra Refresh preview on the 42 intra" width="100%">
 
 </div>
 
@@ -108,7 +108,7 @@ Pick your browser: [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) · [Fi
 
 ### Chrome, Brave, Edge, Opera
 
-1. Open [Intra Refresh on the Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
+1. Open [42 Intra Refresh on the Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
 2. Click **Add to Chrome** and confirm. On Edge, first allow extensions from other stores if it asks.
 3. Reload the intra.
 
@@ -132,7 +132,7 @@ As soon as a new version is published, a `NEW` badge appears on the extension's 
 
 You need Firefox 146 or newer, on a computer.
 
-1. Open [Intra Refresh on the Firefox add-ons site](https://addons.mozilla.org/firefox/addon/intra-refresh/).
+1. Open [42 Intra Refresh on the Firefox add-ons site](https://addons.mozilla.org/firefox/addon/intra-refresh/).
 2. Click **Add to Firefox** and confirm.
 3. Reload the intra.
 

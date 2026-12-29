@@ -8,7 +8,7 @@ const SIEN = `${PROFIL}/users/${AUTRE.login}`;
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 const COMPTE = { login: MOI.login, token: "jeton-invente", at: Date.now() + 36e5, rev: 0, seen: {}, public: false }; // « at » : rien à synchroniser pendant le test
 const SYNCHRO = { login: MOI.login, rev: 1, values: {}, pictures: {}, public: false };
-const marque = (page) => page.getByRole("img", { name: "Uses Intra Refresh" });
+const marque = (page) => page.getByRole("img", { name: "Uses 42 Intra Refresh" });
 const carte = (s) => [{ id: "banner", x: 0, y: 0, w: 24, h: 28, s }];
 const pastille = (page, texte) => jusqua(() => page.evaluate((t) => chrome.action.getBadgeText({}).then((lu) => lu === t), texte), `la pastille « ${texte} »`);
 

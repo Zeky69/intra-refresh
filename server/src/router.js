@@ -8,6 +8,7 @@ import { bodyOf, json, limit, page, Refusal } from "./http.js";
 import { LANGS, preferred } from "./langues/index.js";
 import { informed, markList } from "./marques.js";
 import { isUp, writable } from "./miroir.js";
+import { robots, sitemap } from "./moteurs.js";
 import { home } from "./pages/accueil.js";
 import { stylePage } from "./pages/style.js";
 import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
@@ -36,6 +37,8 @@ const ROUTES = {
   "GET /download/crx": () => downloadRedirect("intra-refresh.crx"),
   "GET /download/firefox": () => firefoxDownload(),
   "GET /health": () => json(health()),
+  "GET /robots.txt": robots,
+  "GET /sitemap.xml": sitemap,
   "GET /api/update": async () => json({ ...(await latestRelease()), store: storeVersion() }, { "cache-control": "public, max-age=300" }),
   "GET /auth/start": (request, { url }) => start(request, url),
   "GET /auth/callback": (request, { url }) => callback(request, url),

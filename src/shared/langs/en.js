@@ -62,9 +62,9 @@
   useCards: "Take the layout of the cards too", useCardsText: "Your texts, notes and tasks stay yours.",
   worn: "This is your style now.", openIntra: "Open the intra", home: "Home", profile: "Profile", cards: (n) => (n > 1 ? `${n} cards` : `${n} card`),
   linkBroken: "This link is damaged", linkBrokenText: "Part of it is probably missing. Ask the person to send it again.",
-  linkNewer: "This style is newer than your extension", newer: "Update Intra Refresh, then try again.",
-  importText: "A style or a backup saved with Intra Refresh. Nothing changes without your say.", choose: "Choose a file",
-  chooseOther: "Choose another file", fileBroken: "This file is damaged, or does not come from Intra Refresh.",
+  linkNewer: "This style is newer than your extension", newer: "Update 42 Intra Refresh, then try again.",
+  importText: "A style or a backup saved with 42 Intra Refresh. Nothing changes without your say.", choose: "Choose a file",
+  chooseOther: "Choose another file", fileBroken: "This file is damaged, or does not come from 42 Intra Refresh.",
   savedOn: (date) => `Backup from ${date}`, replaceText: "This is what the file replaces. What is here now will be lost.",
   now: "Here", then: "In the file", parts: ["Style", "Home", "Profile", "Friends", "Cards with notes or tasks"], usual: "Default",
   partial: "Part of the file cannot be read. That part stays as it is here.", saveFirst: "Back up what is here first",
@@ -76,7 +76,7 @@
   facts: ["Version", "Browser", "Language", "Style", "Open page", "Last errors"],
   pages: {
     home: "home", profile: "profile", slots: "slots", projects: "My Projects", list: "project list", project: "project page", graph: "Holy Graph",
-    clusters: "clusters", coalitions: "coalitions", articles: "articles", companies: "companies", shop: "shop", elearning: "e-learning", v3: "intra v3", site: "Intra Refresh site",
+    clusters: "clusters", coalitions: "coalitions", articles: "articles", companies: "companies", shop: "shop", elearning: "e-learning", v3: "intra v3", site: "42 Intra Refresh site",
     intra: "another intra page", other: "outside the intra", background: "extension background", extension: "extension window",
   },
 };

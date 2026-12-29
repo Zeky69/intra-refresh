@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="https://42intra.codeky.fr"><img src="docs/assets/banniere.svg" alt="Intra Refresh : l'intra 42, à ta façon" width="100%"></a>
+<a href="https://42intra.codeky.fr"><img src="docs/assets/banniere.svg" alt="42 Intra Refresh : l'intra 42, à ta façon" width="100%"></a>
 
-<br><br>
+<h1>42 Intra Refresh</h1>
 
 **Un design moderne et des infos utiles pour l'intra 42, à personnaliser et à retrouver sur tous tes navigateurs.**
 
@@ -29,7 +29,7 @@
 
 <br>
 
-<img src="server/public/img/origine.webp" alt="Aperçu d'Intra Refresh sur l'intra 42" width="100%">
+<img src="server/public/img/origine.webp" alt="Aperçu de 42 Intra Refresh sur l'intra 42" width="100%">
 
 </div>
 
@@ -106,7 +106,7 @@ Choisis ton navigateur : [Chrome, Brave, Edge, Opera](#chrome-brave-edge-opera) 
 
 ### Chrome, Brave, Edge, Opera
 
-1. Ouvre [Intra Refresh sur le Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
+1. Ouvre [42 Intra Refresh sur le Chrome Web Store](https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl).
 2. Clique sur **Ajouter à Chrome** et confirme. Sur Edge, autorise d'abord les extensions d'autres magasins s'il te le demande.
 3. Recharge l'intra.
 
@@ -130,7 +130,7 @@ Dès qu'une nouvelle version est publiée, un badge `MAJ` apparaît sur l'icône
 
 Il faut Firefox 146 ou plus récent, sur ordinateur.
 
-1. Ouvre [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/).
+1. Ouvre [42 Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/).
 2. Clique sur **Ajouter à Firefox** et confirme.
 3. Recharge l'intra.
 

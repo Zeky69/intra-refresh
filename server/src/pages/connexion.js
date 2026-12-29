@@ -4,5 +4,5 @@ import { safe, shell } from "./gabarit.js";
 export const signedIn = (login, code) => shell("Signed in", `
 <div id="i42-connect" data-code="${safe(code)}">
 <h1>Hello ${safe(login)}</h1>
-<p role="status">Intra Refresh is finishing the sign-in. If nothing happens, reload the extension and try again.</p>
+<p role="status">42 Intra Refresh is finishing the sign-in. If nothing happens, reload the extension and try again.</p>
 </div>`);

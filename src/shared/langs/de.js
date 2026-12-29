@@ -67,9 +67,9 @@
   useCards: "Auch die Anordnung der Karten übernehmen", useCardsText: "Deine Texte, Notizen und Aufgaben bleiben deine.",
   worn: "Das ist jetzt dein Stil.", openIntra: "Intra öffnen", home: "Startseite", profile: "Profil", cards: (n) => (n > 1 ? `${n} Karten` : `${n} Karte`),
   linkBroken: "Dieser Link ist beschädigt", linkBrokenText: "Wahrscheinlich fehlt ein Stück. Bitte die Person, ihn noch einmal zu schicken.",
-  linkNewer: "Dieser Stil ist neuer als deine Erweiterung", newer: "Aktualisiere Intra Refresh und versuch es dann noch einmal.",
-  importText: "Ein Stil oder eine Sicherung aus Intra Refresh. Ohne deine Zustimmung ändert sich nichts.", choose: "Datei auswählen",
-  chooseOther: "Andere Datei auswählen", fileBroken: "Diese Datei ist beschädigt oder stammt nicht von Intra Refresh.",
+  linkNewer: "Dieser Stil ist neuer als deine Erweiterung", newer: "Aktualisiere 42 Intra Refresh und versuch es dann noch einmal.",
+  importText: "Ein Stil oder eine Sicherung aus 42 Intra Refresh. Ohne deine Zustimmung ändert sich nichts.", choose: "Datei auswählen",
+  chooseOther: "Andere Datei auswählen", fileBroken: "Diese Datei ist beschädigt oder stammt nicht von 42 Intra Refresh.",
   savedOn: (date) => `Sicherung vom ${date}`, replaceText: "Das ersetzt die Datei. Was jetzt hier ist, geht verloren.",
   now: "Hier", then: "In der Datei", parts: ["Stil", "Startseite", "Profil", "Freunde", "Karten mit Notizen oder Aufgaben"], usual: "Standard",
   partial: "Ein Teil der Datei ist unlesbar. Dieser Teil bleibt hier, wie er ist.", saveFirst: "Zuerst sichern, was hier ist",
@@ -81,7 +81,7 @@
   facts: ["Version", "Browser", "Sprache", "Stil", "Offene Seite", "Letzte Fehler"],
   pages: {
     home: "Startseite", profile: "Profil", slots: "Slots", projects: "My Projects", list: "Projektliste", project: "Projektseite", graph: "Holy Graph",
-    clusters: "Clusters", coalitions: "Koalitionen", articles: "Artikel", companies: "Firmen", shop: "Shop", elearning: "E-Learning", v3: "Intra v3", site: "Website von Intra Refresh",
+    clusters: "Clusters", coalitions: "Koalitionen", articles: "Artikel", companies: "Firmen", shop: "Shop", elearning: "E-Learning", v3: "Intra v3", site: "Website von 42 Intra Refresh",
     intra: "andere Intra-Seite", other: "außerhalb des Intra", background: "Hintergrund der Erweiterung", extension: "Fenster der Erweiterung",
   },
 };

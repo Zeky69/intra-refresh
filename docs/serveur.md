@@ -78,7 +78,7 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 
 ## Marque à côté du login
 
-Elle dit, sur un profil, que la personne utilise Intra Refresh. Elle vaut pour tous les comptes, sans réglage pour la masquer. Chacun en est informé avant qu'elle s'affiche : avant et juste après la connexion, ou dans la fenêtre de l'extension pour les comptes plus anciens.
+Elle dit, sur un profil, que la personne utilise 42 Intra Refresh. Elle vaut pour tous les comptes, sans réglage pour la masquer. Chacun en est informé avant qu'elle s'affiche : avant et juste après la connexion, ou dans la fenêtre de l'extension pour les comptes plus anciens.
 
 | Adresse | Rôle |
 | --- | --- |
@@ -91,7 +91,7 @@ Elle dit, sur un profil, que la personne utilise Intra Refresh. Elle vaut pour t
 
 ## Chiffres du site
 
-« N personnes utilisent Intra Refresh · N téléchargements » :
+« N personnes utilisent 42 Intra Refresh · N téléchargements » :
 
 - **Personnes** : les comptes connectés avec 42, un par personne. « Tout effacer » en retire un.
 - **Téléchargements** : le total de GitHub pour tous les `.zip` et `.crx` de toutes les versions, relu toutes les heures. Il compte aussi quelqu'un qui télécharge deux fois, et les mises à jour automatiques du `.crx`.

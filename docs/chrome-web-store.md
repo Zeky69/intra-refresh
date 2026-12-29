@@ -1,6 +1,6 @@
-# Publier Intra Refresh sur le Chrome Web Store
+# Publier 42 Intra Refresh sur le Chrome Web Store
 
-Ce guide résume les étapes (une seule fois) pour publier **Intra Refresh** sur le Chrome Web Store et activer la **publication automatique à chaque release GitHub**.
+Ce guide résume les étapes (une seule fois) pour publier **42 Intra Refresh** sur le Chrome Web Store et activer la **publication automatique à chaque release GitHub**.
 
 ---
 
@@ -55,7 +55,7 @@ rm cws-sa.json
 
 La fiche : <https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdfhnpkjieeemmeelpokjl>
 
-1. Dans le [tableau de bord](https://chrome.google.com/webstore/devconsole), ouvre Intra Refresh, puis **Package → Upload New Package** et choisis `intra-refresh.zip`.
+1. Dans le [tableau de bord](https://chrome.google.com/webstore/devconsole), ouvre 42 Intra Refresh, puis **Package → Upload New Package** et choisis `intra-refresh.zip`.
 2. Mets à jour **Store listing** et **Privacy practices** si quelque chose a changé.
 3. Clique sur **Submit for Review**. La version en ligne reste disponible pendant l'examen.
 
@@ -64,12 +64,13 @@ La fiche : <https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdf
 ```text
 Make the 42 intra yours.
 
-Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
+42 Intra Refresh is a free extension with 52 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
 
 52 STYLES, ONE CLICK
 Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 
 A PROFILE NOBODY ELSE HAS
+• Full themes with their own opening, picture frame, banner and page: anime, manga, dragon, kitsune, exo-armour, breaking wave, frozen time
 • 3D designs for your picture and your banner: crumpled paper, golden repair, morpho butterflies, black hole, liquid metal…
 • Living banners: planets, a volcano, mountains, an arcade game…
 • Name effects: gold, chrome, ice, fire, neon
@@ -86,13 +87,13 @@ EASIER TO USE, EVERY DAY
 • Quick search with ⌘K or Ctrl+K
 
 YOUR PAGE FOLLOWS YOU (OPTIONAL)
-Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use Intra Refresh.
+Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use 42 Intra Refresh.
 
 PRIVACY
 • No ads, no third-party tracking
 • Your password and 42 access token are never stored
 • Your style is shared only if you turn it on. Notes, tasks and friends are never shared
-• Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
+• Once you sign in, a small mark next to your login tells other users that you use 42 Intra Refresh
 • "Erase everything" deletes your account and its data from the server
 
 Free and open source: https://github.com/Zeky69/intra-refresh

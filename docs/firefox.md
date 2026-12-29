@@ -1,6 +1,6 @@
-# Publier Intra Refresh pour Firefox
+# Publier 42 Intra Refresh pour Firefox
 
-> En ligne : [Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/), 2.10.0 et fiche à jour depuis le 27 décembre 2026. Pour la suite : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
+> En ligne : [42 Intra Refresh sur le site des extensions de Firefox](https://addons.mozilla.org/firefox/addon/intra-refresh/), 2.10.0 et fiche à jour depuis le 27 décembre 2026. À la main : **Upload a New Version** sur [la page des versions](https://addons.mozilla.org/en-US/developers/addon/intra-refresh/versions).
 
 Firefox n'installe durablement que les extensions signées par Mozilla. La signature est gratuite, mais il faut un compte Mozilla.
 
@@ -11,11 +11,28 @@ Firefox n'installe durablement que les extensions signées par Mozilla. La signa
 
 Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues/liens.js`). Firefox met à jour l'extension depuis Mozilla : une version qui n'y est pas envoyée n'arrive à personne.
 
+## Envoi automatique
+
+Chaque release GitHub envoie la version à Mozilla avec son code source (`scripts/publish-amo.mjs`), dès que ces deux secrets existent. Sans eux, l'étape est ignorée.
+
+1. Crée une clé sur [la page des clés de Mozilla](https://addons.mozilla.org/en-US/developers/addon/api/key/).
+2. Enregistre ses deux parties ; chaque commande demande la valeur sans l'afficher.
+
+```bash
+gh secret set AMO_JWT_ISSUER --repo Zeky69/intra-refresh
+```
+
+```bash
+gh secret set AMO_JWT_SECRET --repo Zeky69/intra-refresh
+```
+
+La fiche (textes et images) se change toujours à la main.
+
 ## Fiche à copier
 
 **Fichier** : `server/public/intra-refresh-firefox.zip`. **Plateforme** : Firefox pour ordinateur seulement. **Code source à fournir** : oui, car `scripts/release.mjs` adapte le manifeste et les CSS. Joindre les fichiers de l'extension, `scripts/release.mjs`, `LICENSE` et un `README.md` avec la commande de construction, sans `server/` ni `propositions/`.
 
-**Name** : Intra Refresh
+**Name** : 42 Intra Refresh
 
 **Summary** (anglais)
 
@@ -29,13 +46,14 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 
 > Make the 42 intra yours.
 >
-> Intra Refresh gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
+> 42 Intra Refresh is a free extension with 52 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
 >
 > **52 styles, one click**
 > Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 >
 > **A profile nobody else has**
 >
+> - Full themes with their own opening, picture frame, banner and page: anime, manga, dragon, kitsune, exo-armour, breaking wave, frozen time
 > - 3D designs for your picture and your banner: crumpled paper, golden repair, morpho butterflies, black hole, liquid metal…
 > - Living banners: planets, a volcano, mountains, an arcade game…
 > - Name effects: gold, chrome, ice, fire, neon
@@ -54,14 +72,14 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 > - Quick search with ⌘K or Ctrl+K: a page, a project or a person
 >
 > **Your page follows you (optional)**
-> Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use Intra Refresh.
+> Sign in with 42 to find your page in all your browsers and, if you like, show your style to other people who use 42 Intra Refresh.
 >
 > **Privacy**
 >
 > - No ads, no third-party tracking
 > - Your password and 42 access token are never stored
 > - Your style is shared only if you turn it on. Notes, tasks and friends are never shared
-> - Once you sign in, a small mark next to your login tells other users that you use Intra Refresh
+> - Once you sign in, a small mark next to your login tells other users that you use 42 Intra Refresh
 > - "Erase everything" deletes your account and its data from the server
 >
 > Website: https://42intra.codeky.fr
@@ -83,7 +101,7 @@ Le site et les README mènent à cette fiche (`MOZILLA` dans `server/src/langues
 
 **Privacy policy** : cocher la case et coller ceci.
 
-> Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
+> 42 Intra Refresh sends nothing to its server until you agree in Firefox's own data prompt. You can withdraw that agreement at any time in the add-on's settings.
 >
 > If you turn on "Voir le style des autres" (see other people's style), the add-on downloads two lists from https://42intra.codeky.fr: the shared profiles, and the logins of the people who are signed in to the add-on. When you open the profile of someone on that list, it asks the server for that person's style, so the server receives the login of the profile you opened. This request is not linked to your account.
 >

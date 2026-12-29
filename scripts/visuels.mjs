@@ -13,7 +13,7 @@ const font = readFileSync(new URL("server/public/fonts/host-grotesk-latin.woff2"
 const FACE = `@font-face{font-family:"Host Grotesk";font-weight:300 800;src:url(data:font/woff2;base64,${font}) format("woff2")}text{font-family:"Host Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif}`;
 
 // ---------- Logo et pictos ----------
-const LOGO = still(MARK, { rest: REST, line: 54, label: "Intra Refresh" });
+const LOGO = still(MARK, { rest: REST, line: 54, label: "42 Intra Refresh" });
 for (const path of ["icons/icon.svg", "server/public/icon.svg"]) write(path, LOGO);
 mkdirSync(new URL("docs/assets/pictos/", root), { recursive: true });
 for (const name of ["styles", "board", "clusters", "graph", "sync", "play"]) write(`docs/assets/pictos/${name}.svg`, still(ICONS[name], { label: "" }));
@@ -28,16 +28,16 @@ function banner({ width, height, scale, x, y, corner, words, label = textsOf("fr
   const line = SIGNATURE.replace(/^M-?\d+/, `M${left}`).replace(/H\d+$/, `H${right}`);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}"><style>${FACE}</style><defs><clipPath id="c"><rect width="${width}" height="${height}" rx="${corner}"/></clipPath><path id="m" d="${MARK}"/><path id="s" d="${line}"/></defs><g clip-path="url(#c)"><rect width="${width}" height="${height}" fill="${N0}"/><g transform="translate(${x} ${y}) scale(${scale})" fill="none" stroke-linecap="round" stroke-linejoin="round">${far}${drawn}</g>${words}</g></svg>\n`;
 }
-const words = (x, y, size, sub, phrase = textsOf("fr").heroTitle) => `<text x="${x}" y="${y}" fill="#fff" font-size="${size}" font-weight="750" letter-spacing="${(-size * 0.028).toFixed(1)}">Intra Refresh</text><text x="${x + 3}" y="${y + size * 0.62}" fill="${MIST}" font-size="${sub}" font-weight="500" letter-spacing="-.3">${phrase}</text>`;
+const words = (x, y, size, sub, phrase = textsOf("fr").heroTitle) => `<text x="${x}" y="${y}" fill="#fff" font-size="${size}" font-weight="750" letter-spacing="${(-size * 0.028).toFixed(1)}">42 Intra Refresh</text><text x="${x + 3}" y="${y + size * 0.62}" fill="${MIST}" font-size="${sub}" font-weight="500" letter-spacing="-.3">${phrase}</text>`;
 // Le français n'a pas de suffixe ; les autres langues ont le leur (partage-en.svg).
 for (const lang of LANGS) {
   const { title: label, heroTitle } = textsOf(lang);
   const end = lang === "fr" ? "" : `-${lang}`;
-  if (lang === "fr" || lang === "en") write(`docs/assets/banniere${end}.svg`, banner({ width: 1280, height: 440, scale: 0.72, x: 830, y: 34, corner: 36, words: words(72, 164, 98, 31, heroTitle), label }));
-  write(`docs/assets/partage${end}.svg`, banner({ width: 1200, height: 630, scale: 0.98, x: 640, y: 92, corner: 0, words: words(72, 200, 92, 34, heroTitle), label }));
+  if (lang === "fr" || lang === "en") write(`docs/assets/banniere${end}.svg`, banner({ width: 1280, height: 440, scale: 0.72, x: 830, y: 34, corner: 36, words: words(72, 164, 78, 31, heroTitle), label }));
+  write(`docs/assets/partage${end}.svg`, banner({ width: 1200, height: 630, scale: 0.98, x: 640, y: 92, corner: 0, words: words(72, 200, 74, 34, heroTitle), label }));
 }
 // Image promo du Chrome Web Store (440 × 280), à exporter en PNG.
-write("docs/assets/promo.svg", banner({ width: 440, height: 280, scale: 0.36, x: 236, y: 62, corner: 0, words: words(28, 84, 34, 14) }));
+write("docs/assets/promo.svg", banner({ width: 440, height: 280, scale: 0.36, x: 236, y: 62, corner: 0, words: words(28, 84, 27, 14) }));
 
 // ---------- Séparation ----------
 const wave = "M-40 52C160 52 260 26 480 30S880 66 1060 62S1260 38 1320 36";

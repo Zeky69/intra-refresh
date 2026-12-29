@@ -72,7 +72,7 @@ function draw(account) {
 export async function buildMove() {
   if (location.search !== "?store" || FIREFOX || MANAGED) return;
   document.body.classList.add("importing");
-  document.title = `${T.moveTitle} · Intra Refresh`;
+  document.title = `${T.moveTitle} · 42 Intra Refresh`;
   $("move").hidden = false;
   chrome.action.setBadgeText({ text: MARK });
   addEventListener("pagehide", () => {

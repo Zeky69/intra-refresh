@@ -65,9 +65,9 @@
   useCards: "Usar também a disposição dos cartões", useCardsText: "Seus textos, notas e tarefas continuam sendo seus.",
   worn: "Agora este é o seu estilo.", openIntra: "Abrir a intra", home: "Início", profile: "Perfil", cards: (n) => (n > 1 ? `${n} cartões` : `${n} cartão`),
   linkBroken: "Este link está danificado", linkBrokenText: "Deve faltar um pedaço. Peça para a pessoa enviar de novo.",
-  linkNewer: "Este estilo é mais recente que a sua extensão", newer: "Atualize o Intra Refresh e tente de novo.",
-  importText: "Um estilo ou um backup salvos com o Intra Refresh. Nada muda sem a sua permissão.", choose: "Escolher um arquivo",
-  chooseOther: "Escolher outro arquivo", fileBroken: "Este arquivo está danificado ou não vem do Intra Refresh.",
+  linkNewer: "Este estilo é mais recente que a sua extensão", newer: "Atualize o 42 Intra Refresh e tente de novo.",
+  importText: "Um estilo ou um backup salvos com o 42 Intra Refresh. Nada muda sem a sua permissão.", choose: "Escolher um arquivo",
+  chooseOther: "Escolher outro arquivo", fileBroken: "Este arquivo está danificado ou não vem do 42 Intra Refresh.",
   savedOn: (date) => `Backup de ${date}`, replaceText: "Isto é o que o arquivo substitui. O que está aqui agora será perdido.",
   now: "Aqui", then: "No arquivo", parts: ["Estilo", "Início", "Perfil", "Amigos", "Cartões com notas ou tarefas"], usual: "Padrão",
   partial: "Uma parte do arquivo não pode ser lida. Essa parte fica como está aqui.", saveFirst: "Salvar antes o que está aqui",
@@ -79,7 +79,7 @@
   facts: ["Versão", "Navegador", "Idioma", "Estilo", "Página aberta", "Últimos erros"],
   pages: {
     home: "início", profile: "perfil", slots: "slots", projects: "My Projects", list: "lista de projetos", project: "página de um projeto", graph: "Holy Graph",
-    clusters: "clusters", coalitions: "coalizões", articles: "artigos", companies: "empresas", shop: "loja", elearning: "e-learning", v3: "intra v3", site: "site do Intra Refresh",
+    clusters: "clusters", coalitions: "coalizões", articles: "artigos", companies: "empresas", shop: "loja", elearning: "e-learning", v3: "intra v3", site: "site do 42 Intra Refresh",
     intra: "outra página da intra", other: "fora da intra", background: "fundo da extensão", extension: "janela da extensão",
   },
 };

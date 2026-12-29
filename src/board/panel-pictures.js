@@ -118,6 +118,6 @@
   B.pictures = (kind) => [
     h("div", "i42-pics", [row(kind)]), ...(busy ? [] : B.crop(kind)),
     problem ? h("p", "i42-pics-note", problem, { role: "alert" })
-      : h("p", "i42-pics-note", "Only people with Intra Refresh can see it, and only if you share your profile."),
+      : h("p", "i42-pics-note", "Only people with 42 Intra Refresh can see it, and only if you share your profile."),
   ];
 })();

@@ -87,7 +87,7 @@ async function open(file) {
 export function buildImport() {
   if (location.search !== "?importer") return;
   document.body.classList.add("importing");
-  document.title = `${T.openFile} · Intra Refresh`;
+  document.title = `${T.openFile} · 42 Intra Refresh`;
   $("import").hidden = false;
   $("import-choose").addEventListener("click", () => $("import-file").click());
   $("import-file").addEventListener("change", ({ target }) => {

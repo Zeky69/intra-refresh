@@ -1,10 +1,10 @@
-// Profil : la petite marque à côté du login de quelqu'un qui utilise Intra Refresh.
+// Profil : la petite marque à côté du login de quelqu'un qui utilise 42 Intra Refresh.
 // Seulement chez les personnes connectées avec 42, une fois informées (popup/mark.js, site/connect.js, server/src/marques.js).
 (() => {
   const I42 = globalThis.I42;
   const { $, el, svg } = I42.dom;
   const { loginInPath } = I42.page;
-  const NAME = "Uses Intra Refresh";
+  const NAME = "Uses 42 Intra Refresh";
   const MARK = "M192 404V108L78 288H206C262 288 262 250 262 200C262 142 296 110 340 110C386 110 414 142 414 182C414 220 394 244 368 274L262 404H424"; // icons/icon.svg
   const shown = { mine: false, theirs: false }; // chez toi ; chez la personne affichée
 

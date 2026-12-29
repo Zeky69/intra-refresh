@@ -104,6 +104,8 @@ header nav a:hover, footer a:hover { text-decoration: underline; }
 .langs div a[aria-current] { font-weight: 750; background: var(--pale); }
 .opening { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 16px 0 calc(var(--h) * .95); }
 .words { position: relative; z-index: 1; }
+.tagline { margin-top: 20px; color: var(--n3); font-size: clamp(24px, 2.6vw, 38px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; text-wrap: balance; }
+.tagline + .lead { margin-top: 16px; }
 .lead { max-width: 33em; margin-top: 24px; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; }
 .words .get { margin-top: 32px; }
 .fine { margin-top: 16px; color: var(--mist); font-size: 15px; }

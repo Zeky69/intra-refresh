@@ -118,7 +118,7 @@ test("un Supabase vide n'efface pas la base d'ici ; l'outil la copie, puis le se
   await b.start();
   const headers = { authorization: `Bearer ${alice.token}` };
   assert.deepEqual((await b.call("GET", "/api/pictures/photo", { headers })).body, { data: GIF });
-  assert.match((await b.call("GET", "/fr")).body, /1 personne utilise Intra Refresh/);
+  assert.match((await b.call("GET", "/fr")).body, /1 personne utilise 42 Intra Refresh/);
 });
 
 test("le site dit combien de personnes ont un compte, et combien de téléchargements GitHub a comptés", async (t) => {
@@ -138,10 +138,10 @@ test("le site dit combien de personnes ont un compte, et combien de télécharge
   assert.ok(await until(async () => await line("fr") === "30 téléchargements"));
   const alice = await b.signIn(7, "alice");
   await b.signIn(7, "alice"); // un deuxième navigateur : toujours une personne
-  assert.equal(await line("fr"), "1 personne utilise Intra Refresh · 30 téléchargements");
+  assert.equal(await line("fr"), "1 personne utilise 42 Intra Refresh · 30 téléchargements");
   await b.signIn(8, "bob");
-  assert.equal(await line("en"), "2 people use Intra Refresh · 30 downloads");
+  assert.equal(await line("en"), "2 people use 42 Intra Refresh · 30 downloads");
   await alice.ask("DELETE", "/api/account");
-  assert.equal(await line("fr"), "1 personne utilise Intra Refresh · 30 téléchargements");
+  assert.equal(await line("fr"), "1 personne utilise 42 Intra Refresh · 30 téléchargements");
   assert.deepEqual(far.rows("counts"), [{ name: "downloads", n: 30 }]);
 });

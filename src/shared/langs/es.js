@@ -66,9 +66,9 @@
   useCards: "Usar también la disposición de las tarjetas", useCardsText: "Tus textos, notas y tareas siguen siendo tuyos.",
   worn: "Ahora es tu estilo.", openIntra: "Abrir la intra", home: "Inicio", profile: "Perfil", cards: (n) => (n > 1 ? `${n} tarjetas` : `${n} tarjeta`),
   linkBroken: "Este enlace está dañado", linkBrokenText: "Seguramente falta un trozo. Pide a la persona que te lo envíe otra vez.",
-  linkNewer: "Este estilo es más reciente que tu extensión", newer: "Actualiza Intra Refresh e inténtalo de nuevo.",
-  importText: "Un estilo o una copia guardados con Intra Refresh. Nada cambia sin tu permiso.", choose: "Elegir un archivo",
-  chooseOther: "Elegir otro archivo", fileBroken: "Este archivo está dañado o no viene de Intra Refresh.",
+  linkNewer: "Este estilo es más reciente que tu extensión", newer: "Actualiza 42 Intra Refresh e inténtalo de nuevo.",
+  importText: "Un estilo o una copia guardados con 42 Intra Refresh. Nada cambia sin tu permiso.", choose: "Elegir un archivo",
+  chooseOther: "Elegir otro archivo", fileBroken: "Este archivo está dañado o no viene de 42 Intra Refresh.",
   savedOn: (date) => `Copia del ${date}`, replaceText: "Esto es lo que reemplaza el archivo. Lo que hay aquí ahora se perderá.",
   now: "Aquí", then: "En el archivo", parts: ["Estilo", "Inicio", "Perfil", "Amigos", "Tarjetas con notas o tareas"], usual: "Por defecto",
   partial: "Una parte del archivo no se puede leer. Esa parte se queda como está aquí.", saveFirst: "Guardar antes lo que hay aquí",
@@ -80,7 +80,7 @@
   facts: ["Versión", "Navegador", "Idioma", "Estilo", "Página abierta", "Últimos errores"],
   pages: {
     home: "inicio", profile: "perfil", slots: "slots", projects: "My Projects", list: "lista de proyectos", project: "página de un proyecto", graph: "Holy Graph",
-    clusters: "clusters", coalitions: "coaliciones", articles: "artículos", companies: "empresas", shop: "tienda", elearning: "e-learning", v3: "intra v3", site: "sitio de Intra Refresh",
+    clusters: "clusters", coalitions: "coaliciones", articles: "artículos", companies: "empresas", shop: "tienda", elearning: "e-learning", v3: "intra v3", site: "sitio de 42 Intra Refresh",
     intra: "otra página de la intra", other: "fuera de la intra", background: "fondo de la extensión", extension: "ventana de la extensión",
   },
 };
