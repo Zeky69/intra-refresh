@@ -34,6 +34,7 @@
 
   function dress(node, item) {
     const plain = isPlain(item);
+    if (!plain) I42.late.need(I42.late.card(item));
     const o = plain ? {} : optionsOf(item);
     if (node.classList.toggle("i42-plain", plain) !== worn.has(node)) {
       if (plain) worn.add(node); else worn.delete(node);

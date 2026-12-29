@@ -2,6 +2,7 @@
 // Même règle que mouse.js : la toile laisse passer la souris, rien au doigt, et la boucle s'arrête quand plus rien ne bouge.
 (() => {
   const { fx } = globalThis.I42;
+  const { sheet } = fx; // pris ici : les fonds (bg-shapes-1.js) posent d'autres outils sous ces noms
   const TAU = Math.PI * 2;
   const rnd = (from, to) => from + Math.random() * (to - from);
   const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -156,7 +157,7 @@
   // ---------- Feu : trois couches de la même flamme, du plus sombre au plus clair ----------
   function feu() {
     let parts = [];
-    const paper = fx.sheet("i42-mouse", (ctx, now, dt) => {
+    const paper = sheet("i42-mouse", (ctx, now, dt) => {
       const { A, L, W, D, light } = hues();
       parts = parts.filter((p) => (p.t += dt) < p.d);
       for (const p of parts) { p.vy -= 210 * dt; p.vx *= 1 - 2.2 * dt; p.x += (p.vx + Math.sin(p.t * 11 + p.a) * 26) * dt; p.y += p.vy * dt; }

@@ -1,6 +1,7 @@
 // Traînées de souris en bande : un ruban de satin qui vrille, un arc-en-ciel. Teintes et outils : mouse.js, mouse-more.js.
 (() => {
   const { fx } = globalThis.I42;
+  const { sheet, hues } = fx; // pris ici : les fonds (bg-shapes-1.js) posent d'autres outils sous ces noms
 
   // Les deux bords d'une ligne : chaque point, décalé sur le côté. wide(i) : la distance, qui peut être négative.
   function sideOf(line, wide) {
@@ -23,7 +24,7 @@
   function ruban() {
     const [N, LONG, WIDE] = [48, 6.8, 10];
     let rope = null, stirred = 0, stretch = 0, wind = 0;
-    const paper = fx.sheet("i42-mouse", (ctx, now, dt) => {
+    const paper = sheet("i42-mouse", (ctx, now, dt) => {
       if (!rope) return false;
       const moving = performance.now() - stirred < 90;
       // La main s'arrête : le ruban la rejoint et disparaît dedans.
@@ -45,7 +46,7 @@
       const turn = (i) => Math.cos(i * .235 - wind * 2.6 + .5);
       const half = (i) => WIDE * turn(i) * Math.min(1, .25 + i / 7) * Math.min(1, (N - 1 - i) / 9) * Math.min(1, stretch * 1.6);
       const one = sideOf(wave, (i) => half(i)), two = sideOf(wave, (i) => -half(i));
-      const { A, D, L } = fx.hues();
+      const { A, D, L } = hues();
       // Un morceau par face : sans couture entre deux points. Le dos d'abord, il passe derrière.
       for (const back of [true, false]) {
         for (let from = 0; from < N - 1;) {
@@ -88,11 +89,11 @@
       for (let i = 0; i < 8; i++) { const [a, far] = [i * Math.PI / 4, i % 2 ? r * .26 : r]; ctx.lineTo(p.x + Math.cos(a) * far, p.y + Math.sin(a) * far); }
       ctx.fill();
     };
-    const paper = fx.sheet("i42-mouse", (ctx) => {
+    const paper = sheet("i42-mouse", (ctx) => {
       const now = performance.now();
       line = line.filter((p) => now - p.at < LIFE);
       if (line.length < 3) return line.length > 0;
-      const { sky } = fx.hues();
+      const { sky } = hues();
       const left = line.map((p) => { const rest = 1 - (now - p.at) / LIFE; return rest * (2 - rest); }); // reste large, puis s'affine d'un coup
       const edges = Array.from({ length: 7 }, (_, k) => sideOf(line, (i) => (3 - k) * BAND * left[i]));
       sky.forEach((color, k) => {
@@ -110,7 +111,7 @@
         const last = line.at(-1);
         if (last && Math.hypot(soft.x - last.x, soft.y - last.y) < 3) return;
         line.push({ ...soft, at: performance.now() });
-        if (++steps % 5 === 0) glints.push([{ draw: glint, x: x + fx.rnd(-19, 19), y: y + fx.rnd(-19, 19), r: fx.rnd(3.5, 7), c: fx.pick([fx.hues().snow, ...fx.hues().sky]), t: -fx.rnd(0, .15), d: fx.rnd(.35, .7) }]);
+        if (++steps % 5 === 0) glints.push([{ draw: glint, x: x + fx.rnd(-19, 19), y: y + fx.rnd(-19, 19), r: fx.rnd(3.5, 7), c: fx.pick([hues().snow, ...hues().sky]), t: -fx.rnd(0, .15), d: fx.rnd(.35, .7) }]);
         paper.wake();
       },
     });

@@ -3,7 +3,7 @@
 //
 // Un seul bloc par site, qui contient tout ce dont il a besoin : Chrome ne garantit pas l'ordre entre deux blocs.
 // Après une mise à jour de l'extension, un bloc « profil » séparé passait parfois avant le bloc commun dont il dépend.
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const MANIFEST = fileURLToPath(new URL("../manifest.json", import.meta.url));
@@ -12,7 +12,7 @@ const MANIFEST = fileURLToPath(new URL("../manifest.json", import.meta.url));
 const COMMON = {
   js: [
     "core/alone", "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
-    "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/settings",
+    "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/late", "core/settings",
     "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/navigation", "intra/coalition",
     "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback", "intra/feedback-list",
     "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
@@ -223,15 +223,36 @@ const ALONE = [
 
 const UNTOUCHED = ["signin", "admin", "profile-v3"]; // pages de l'intra sans le bloc commun
 const host = (name) => `https://${name}.intra.42.fr/*`;
-const block = ({ js = [], css = [] } = {}) => ({
-  css: [...COMMON.css, ...css].map((name) => `src/styles/${name}.css`),
-  js: [...COMMON.js, ...js].map((name) => `src/${name}.js`),
+
+// ---------- Ce qui attend qu'on en ait besoin ----------
+// Une page ne porte que quelques effets, et l'éditeur ne sert que sur ses propres pages : les donner à toutes coûtait plus que le reste.
+// src/core/late.js les demande. Ici, les scripts de chaque paquet, dans l'ordre des listes ci-dessus ; ses feuilles sont dans late.js.
+const PACKS = {
+  scene: /^effects\/(signature|cover|arrive|frame)\//,
+  name: /^effects\/names/,
+  bg: /^effects\/bg-/,
+  mouse: /^effects\/(mouse|clicks|cursor)/,
+  hover: /^effects\/hover/,
+  deco: /^deco\/(stickers|strokes|drawing)/,
+  editor: /^(board\/(art-|panel|gif|crop|fields|preview|presets)|deco\/panel)/,
+};
+const everyScript = [...COMMON.js, ...Object.values(SITES).flatMap(({ js = [] }) => js)];
+const packed = new Set(Object.values(PACKS).flatMap((test) => everyScript.filter((name) => test.test(name))));
+const lateSheets = new Set([...readFileSync(new URL("../src/core/late.js", import.meta.url), "utf8").matchAll(/\["([a-z]+\/[\w-]+)", "/g)].map(([, name]) => name));
+// Un paquet est un module qui importe ses fichiers : le navigateur les lit ensemble et les lance dans l'ordre.
+export const packs = () => Object.fromEntries(Object.entries(PACKS).map(([name, test]) => [`src/late/${name}.js`,
+  `// Écrit par scripts/manifeste.mjs (npm run manifeste) : ne pas modifier à la main. Demandé par src/core/late.js.\n${everyScript.filter((file) => test.test(file)).map((file) => `import "../${file}.js";\n`).join("")}`]));
+
+// whole : tout d'avance, pour Firefox (scripts/release.mjs), où ce chargement n'a pas été essayé. late.js n'y demande rien.
+const block = ({ js = [], css = [] } = {}, whole = false) => ({
+  css: [...COMMON.css, ...css].filter((name) => whole || !lateSheets.has(name)).map((name) => `src/styles/${name}.css`),
+  js: [...COMMON.js, ...js].filter((name) => whole || !packed.has(name)).map((name) => `src/${name}.js`),
   run_at: "document_start",
 });
 
-export const contentScripts = () => [
-  { matches: [host("*")], exclude_matches: [...UNTOUCHED, ...Object.keys(SITES)].map(host), ...block() },
-  ...Object.entries(SITES).map(([name, files]) => ({ matches: [host(name)], ...block(files) })),
+export const contentScripts = (whole = false) => [
+  { matches: [host("*")], exclude_matches: [...UNTOUCHED, ...Object.keys(SITES)].map(host), ...block({}, whole) },
+  ...Object.entries(SITES).map(([name, files]) => ({ matches: [host(name)], ...block(files, whole) })),
   ...ALONE,
 ];
 
@@ -239,5 +260,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const manifest = JSON.parse(readFileSync(MANIFEST, "utf8"));
   manifest.content_scripts = contentScripts();
   writeFileSync(MANIFEST, `${JSON.stringify(manifest, null, 2)}\n`);
+  mkdirSync(fileURLToPath(new URL("../src/late/", import.meta.url)), { recursive: true });
+  for (const [file, text] of Object.entries(packs())) writeFileSync(fileURLToPath(new URL(`../${file}`, import.meta.url)), text);
   console.log(`manifest.json à jour : ${manifest.content_scripts.length} blocs.`);
 }

@@ -22,6 +22,7 @@ function appels(nom) {
   const motifs = nom.endsWith(".js") ? [/^\s*import\s*["']([^"']+)["']/gm, /^\s*(?:import|export)\s[\w$*{},\s]*?\bfrom\s*["']([^"']+)["']/gm, /\bimport\(\s*["']([^"']+)["']/g]
     : nom.endsWith(".html") ? [/(?:src|href)="([^"#]+)"/g, /url\(["']?([^"')]+)/g] : nom.endsWith(".css") ? [/url\(["']?([^"')]+)/g, /@import\s+["']([^"']+)/g] : [];
   const parAdresse = nom.endsWith(".js") ? [...source.matchAll(/\bgetURL\(\s*["']([^"'?#]+)/g)].map(([, cible]) => cible) : [];
+  if (nom === "src/core/late.js") parAdresse.push(...[...source.matchAll(/\["([a-z]+\/[\w-]+)", "/g)].map(([, feuille]) => `src/styles/${feuille}.css`), ...[...source.matchAll(/\["(\w+)", "\+[^"]*"\]/g)].map(([, paquet]) => `src/late/${paquet}.js`));
   return parAdresse.concat(motifs.flatMap((motif) => [...source.matchAll(motif)].map(([, cible]) => cible)).filter((cible) => !/^(https?|data|node|mailto):/.test(cible) && !/^(#|%23)/.test(cible)).map((cible) => {
     const interne = cible.replace(/^chrome-extension:\/\/__MSG_@@extension_id__/, "").split(/[?#]/)[0];
     return interne.startsWith("/") ? interne.slice(1) : posix.normalize(posix.join(posix.dirname(nom), interne));
@@ -102,4 +103,15 @@ test("présentation : complète dans chaque langue de l'extension", () => {
   }
   const couvertes = new Set(dossiers.map((nom) => nom.split("_")[0]));
   assert.deepEqual([...couvertes].sort(), Object.keys(globalThis.I42_LANGS.NAMES).sort());
+});
+
+test("une feuille demandée par core/late.js n'est pas aussi donnée à toutes les pages, et chaque style a les siennes", () => {
+  const liste = [...lire("src/core/late.js").matchAll(/\["([a-z]+\/[\w-]+)", "([^"]+)"\]/g)].map(([, feuille, pour]) => [feuille, pour.split(" ")]);
+  const blocs = manifeste.content_scripts.filter(({ matches }) => matches.some((motif) => motif.includes(".intra.42.fr"))).flatMap(({ css = [] }) => css);
+  assert.deepEqual(liste.filter(([feuille]) => blocs.includes(`src/styles/${feuille}.css`)), []);
+  // Un style cité dans une feuille « values » ou « details » doit la demander : oubliée, il s'afficherait à moitié.
+  for (const [feuille, pour] of liste.filter(([nom]) => /^looks\/(values|details)-/.test(nom))) {
+    const cites = new Set([...lire(`src/styles/${feuille}.css`).matchAll(/data-i42-look="([a-z]+)"/g)].map(([, style]) => style));
+    assert.deepEqual([...cites].filter((style) => !pour.includes(style)), [], feuille);
+  }
 });

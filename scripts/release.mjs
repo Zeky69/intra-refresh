@@ -7,6 +7,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, 
 import { tmpdir } from "node:os";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { contentScripts } from "./manifeste.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Seuls ces éléments partent dans l'extension : un dossier ajouté au dépôt n'y entre jamais par accident.
@@ -112,6 +113,9 @@ function verifyManifestFiles(dir, manifest) {
 function toFirefox(dir, base) {
   const { minimum_chrome_version, background, ...manifest } = base;
   manifest.permissions = base.permissions.filter((name) => name !== "alarms"); // sert aux mises à jour, que Firefox gère seul
+  // Tout d'avance, au lieu d'être demandé par la page : voir scripts/manifeste.mjs.
+  const whole = contentScripts(true); // mêmes blocs, même ordre : deux d'entre eux visent la même adresse
+  manifest.content_scripts = base.content_scripts.map((block, i) => ({ ...block, ...(whole[i].js ? { js: whole[i].js } : {}), ...(whole[i].css ? { css: whole[i].css } : {}) }));
   manifest.background = { scripts: [background.service_worker], type: "module" };
   manifest.browser_specific_settings = {
     gecko: {

@@ -6,9 +6,16 @@
   const { $ } = I42.dom;
   const { state, page, html, defOf, optionsOf, shownItems, mine, container, enter } = B;
 
-  new MutationObserver((records) => { if (I42.matters(records)) I42.refresh(); }).observe(html, { childList: true, subtree: true });
-  addEventListener("resize", I42.refresh);
-  document.addEventListener("readystatechange", I42.refresh);
+  // Les cartes ne sont remesurées que si quelque chose a bougé chez elles : un menu ou une recherche en haut de la page ne les concerne pas.
+  const watcher = new MutationObserver((records) => {
+    if (!I42.matters(records)) return;
+    const root = container();
+    I42.refresh({ light: Boolean(root) && !records.some(({ target }) => root.contains(target) || target.contains(root)) });
+  });
+  watcher.observe(html, { childList: true, subtree: true });
+  B.mute = () => watcher.takeRecords(); // ce que le rendu vient de poser est déjà mesuré (render.js)
+  addEventListener("resize", () => I42.refresh());
+  document.addEventListener("readystatechange", () => I42.refresh());
   setTimeout(I42.refresh, 6100); // fin de l'attente des données
   // Horloges, minuteurs, comptes à rebours.
   setInterval(() => {
@@ -21,11 +28,11 @@
     }
   }, 1000);
   setInterval(() => { if (!document.hidden) I42.refresh(); }, 3e4);
-  document.addEventListener("visibilitychange", I42.refresh);
+  document.addEventListener("visibilitychange", () => I42.refresh());
 
   // « Personnaliser », dans la fenêtre de l'extension : ton accueil ou ton profil, au choix. panel : le panneau à ouvrir tout de suite.
   const profile = () => { const me = I42.myLogin(); return me && `/users/${encodeURIComponent(me)}`; };
-  const start = (panel) => { enter(); if (panel && state.edit) B.openPanel(panel); };
+  const start = async (panel) => { await enter(); if (panel && state.edit) B.openPanel(panel); };
   chrome.runtime.onMessage.addListener((message, sender, reply) => {
     const { customize, panel } = message ?? {};
     if (!customize) return;

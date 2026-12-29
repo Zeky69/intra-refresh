@@ -9,6 +9,8 @@ html:where(:scope):not(.i42) :is(.i42-rate, .i42-rated, .i42-eval, .i42-level, .
 html:where(:scope):not(.i42) :is(.i42-about, .i42-activity, .project-summary, .team-item).container-inner-item { margin: 0; }
 
 html:where(:scope).i42.i42.i42 {
+  /* La page attend les effets qu'elle porte avant de se montrer (core/late.js). */
+  &[data-i42-hold] body { opacity: 0 !important; }
   /* ---------- Base ---------- */
   & body {
     background: var(--i-bg) !important;

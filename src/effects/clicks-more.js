@@ -1,12 +1,12 @@
 // Clics, suite : confettis, cœurs, éclairs. Une gerbe par clic, puis plus rien. Teintes et outils : mouse.js, mouse-more.js.
 (() => {
   const { fx } = globalThis.I42;
-  const { rnd, pick } = fx;
+  const { rnd, pick, hues } = fx; // pris ici : les fonds (bg-shapes-1.js) posent d'autres outils sous ces noms
   const TAU = Math.PI * 2;
 
   function onClick(make) {
     const paper = fx.sparks("i42-mouse");
-    const off = fx.listen({ down: (x, y) => paper.push(make(x, y, fx.hues())) });
+    const off = fx.listen({ down: (x, y) => paper.push(make(x, y, hues())) });
     return () => { off(); paper.remove(); };
   }
   const times = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));

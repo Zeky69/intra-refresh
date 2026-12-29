@@ -16,7 +16,9 @@
     const nav = $(".main-navbar-user-nav");
     if (!mine()) return $(".i42-customize")?.remove();
     if (!nav || !container() || $(".i42-customize", nav)) return;
-    nav.prepend(button("i42-customize", [icon("grid")], () => (state.edit ? leave(true) : enter()), TITLE));
+    const open = button("i42-customize", [icon("grid")], () => (state.edit ? leave(true) : enter()), TITLE);
+    for (const type of ["pointerenter", "focus"]) open.addEventListener(type, () => I42.late.need("+all"), { once: true }); // d'avance : le clic répond aussitôt
+    nav.prepend(open);
   }
 
   // Appelé par account.js : null pour revenir à ta propre vue.
@@ -38,6 +40,7 @@
   });
 
   function enter() {
+    if (!I42.late.full()) return I42.late.need("+all").then(enter); // les feuilles de l'éditeur, et tout ce qu'il montre
     const root = container();
     if (state.edit || !root || !I42.state.on || !mine()) return;
     if (state.guest) { I42.setGuest(null); I42.guestLeft?.(); } // on personnalise toujours sa propre vue

@@ -49,7 +49,8 @@
     return node && canZoom(node) ? node : null;
   };
   document.addEventListener("pointerover", (event) => { const node = photoAt(event); if (node) zoomable(node); });
-  document.addEventListener("DOMContentLoaded", () => { for (const node of $$(PHOTO)) zoomable(node); });
+  // Une fois la page affichée : lire l'image de la photo avant ferait calculer toute la page d'origine, juste avant de la changer.
+  addEventListener("load", () => (globalThis.requestIdleCallback ?? setTimeout)(() => { for (const node of $$(PHOTO)) zoomable(node); }));
   document.addEventListener("click", (event) => { const node = photoAt(event); if (node) zoom(node); });
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;

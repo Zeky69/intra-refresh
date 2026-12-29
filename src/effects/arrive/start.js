@@ -14,7 +14,9 @@
   const chosen = () => (visit.guest || mine() ? I42.fx.of("arrive") : "");
   const editing = () => document.documentElement.classList.contains("i42-editing") || location.hash === "#customize";
   const paintedAt = () => performance.getEntriesByName("first-contentful-paint")[0]?.startTime;
-  const reading = (since) => performance.now() - since > tooLate() || navigator.userActivation?.hasBeenActive || scrollY > 40;
+  // Ce script lui-même n'arrive que s'il est demandé (core/late.js) : l'attendre, sur une page qui bloque, ne compte pas comme du retard.
+  const loading = Math.min(1500, performance.now() - I42.late.since("+arrive"));
+  const reading = (since) => performance.now() - since - loading > tooLate() || navigator.userActivation?.hasBeenActive || scrollY > 40;
 
   let waiting = false;
   function arrive() {

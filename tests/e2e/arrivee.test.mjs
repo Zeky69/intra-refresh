@@ -42,11 +42,10 @@ const attendre = (page) => page.waitForEvent("console", { predicate: (m) => m.te
 const vues = (page) => page.evaluate(() => window.vues);
 
 essai("chaque arrivée se joue une fois, laisse passer la souris et ne laisse rien", { sync: { fx: { arrive: "mercure", arriveSpeed: 200 } } }, async ({ ouvrir, stockage }) => {
-  const page = await ouvrir();
-  await anime(page);
+  const page = await ouvrirAnime(ouvrir, "about:blank");
   for (const [i, nom] of CHOIX.entries()) {
     await stockage.regler("sync", { fx: { arrive: nom, arriveSpeed: 200 } });
-    await page.goto(MIEN, { waitUntil: "commit" });
+    await Promise.all([attendre(page), page.goto(MIEN, { waitUntil: "commit" })]);
     await page.locator(`.i42-arrive.a-${nom} canvas`).waitFor({ state: "attached" });
     const devant = await page.evaluate(() => document.elementsFromPoint(innerWidth / 2, innerHeight / 2).some((n) => n.closest(".i42-arrive")));
     assert.equal(devant, false, `${nom} ne prend pas la souris`);
@@ -58,7 +57,7 @@ essai("chaque arrivée se joue une fois, laisse passer la souris et ne laisse ri
 });
 
 essai("cachée avant le premier affichage, un clic la termine et atteint son lien", { sync: { fx: { arrive: "mercure", arriveSpeed: 40 } } }, async ({ ouvrir, stockage }) => {
-  const page = await ouvrirAnime(ouvrir, MIEN);
+  const page = await ouvrirAnime(ouvrir, MIEN, true);
   await page.locator(".i42-arrive canvas").waitFor({ state: "attached" });
   await page.waitForLoadState("load");
   await page.evaluate(() => { const a = document.createElement("a"); a.href = "#ici"; a.textContent = "lien"; a.id = "essai"; a.style.cssText = "position:absolute;left:40px;top:300px;z-index:9"; document.querySelector(".container-item.profile-item").append(a); });
@@ -71,7 +70,7 @@ essai("cachée avant le premier affichage, un clic la termine et atteint son lie
   assert.equal((await vues(page)).length, 1, "une seule fois par ouverture");
   // Une touche et la molette aussi.
   for (const geste of [() => page.keyboard.press("j"), () => page.mouse.wheel(0, 60)]) {
-    await page.goto(`${MIEN}?${Math.random()}`, { waitUntil: "load" });
+    await Promise.all([attendre(page), page.goto(`${MIEN}?${Math.random()}`, { waitUntil: "load" })]);
     await page.locator(".i42-arrive canvas").waitFor({ state: "attached" });
     await page.waitForTimeout(200); // l'élan d'avant le chargement ne compte pas
     await geste();
@@ -80,7 +79,7 @@ essai("cachée avant le premier affichage, un clic la termine et atteint son lie
 });
 
 essai("elle part dès l'affichage, dure moins de 2 secondes, et ⌘ seule ne la coupe pas", { sync: { fx: { arrive: "mercure" } } }, async ({ ouvrir }) => {
-  const page = await ouvrirAnime(ouvrir, MIEN);
+  const page = await ouvrirAnime(ouvrir, MIEN, true);
   await couche(page).waitFor({ state: "attached" });
   const debut = Date.now();
   await page.keyboard.press("Meta");
@@ -129,7 +128,7 @@ essai("choisie bien après l'affichage, elle ne passe pas par-dessus la page", {
 });
 
 essai("au plus lent, la page est libre 4 secondes après son départ, au plus", { sync: { fx: { arrive: "reacteur", arriveSpeed: 40 } } }, async ({ ouvrir }) => {
-  const page = await ouvrirAnime(ouvrir, MIEN);
+  const page = await ouvrirAnime(ouvrir, MIEN, true);
   await couche(page).waitFor({ state: "attached" });
   await page.waitForFunction(() => document.querySelector(".i42-arrive")?.style.background === "none");
   const debut = Date.now();

@@ -28,6 +28,7 @@
 
   // ---------- Dessin ----------
   function face(item) {
+    if (item.kind === "look") I42.late.need("+mini");
     if (item.kind === "look") return globalThis.I42_MINI(item.look, item.light);
     const mark = el("span", "k-mark", [icon(item.icon)]);
     if (item.photo) {

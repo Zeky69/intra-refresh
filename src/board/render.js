@@ -5,7 +5,7 @@
   if (!B) return;
   const { $, $$, el: h } = I42.dom;
   const { CARDS } = I42;
-  const { state, grid, page, ROW, WIDE, defOf, isWidget, optionsOf, floats, grows, nameOf, container, elementOf } = B;
+  const { state, grid, page, ROW, WIDE, defOf, isWidget, optionsOf, floats, grows, nameOf, container, elementOf, switchedOff } = B;
   const { setData, setStyle, strip, paint, measureNeeds, place } = B;
   const { needs, widgets } = state;
 
@@ -25,13 +25,13 @@
   // Nouvelles cartes : créées ici, retirées dès qu'elles quittent la liste.
   function syncWidgets(root, list) {
     for (const item of list) {
-      if (!isWidget(item.id)) continue;
+      if (!isWidget(item.id) || switchedOff(item.id)) continue;
       let node = widgets.get(item.id);
       if (!node) widgets.set(item.id, node = h("section", `i42-widget${defOf(item.id).bare ? " bare" : ""}`));
       if (node.getAttribute("aria-label") !== nameOf(item)) node.setAttribute("aria-label", nameOf(item));
       if (node.parentElement !== root) root.append(node);
     }
-    for (const [id, node] of widgets) if (!list.some((item) => item.id === id)) { node.remove(); widgets.delete(id); }
+    for (const [id, node] of widgets) if (switchedOff(id) || !list.some((item) => item.id === id)) { node.remove(); widgets.delete(id); }
   }
 
   // Cartes d'origine qui ne sont pas dans la liste : masquées.
@@ -103,6 +103,9 @@
     if (!root) return;
     const list = B.shownItems();
     if (!list || !I42.state.on) return clear(root);
+    // Une carte change en cours de route : sa feuille d'abord (core/late.js), pour ne jamais la montrer à moitié.
+    const wait = I42.late.need(I42.late.cards(list));
+    if (document.readyState === "complete" && !I42.late.ready()) return void wait.then(() => I42.refresh());
     root.classList.add("i42-board");
 
     syncWidgets(root, list);
@@ -112,6 +115,7 @@
     let banner = false;
     for (const item of list) { const node = nodes.get(item.id); if (node && paint(node, item)) banner = true; }
     arrange(root, list, nodes);
+    B.mute?.();
     if (banner) I42.scanNow();
     showToday(root);
     for (const item of list) {
@@ -139,11 +143,18 @@
   }
 
   // Un seul rendu par image, quel que soit le nombre de demandes.
-  let queued = false;
-  I42.refresh = () => {
+  // light : les cartes n'ont pas bougé, seul le bouton « Customize » est peut-être à remettre.
+  let [queued, whole] = [false, false];
+  I42.refresh = ({ light = false } = {}) => {
+    if (!light) whole = true;
     if (queued) return;
     queued = true;
-    requestAnimationFrame(() => { queued = false; render(); B.addButton(); });
+    requestAnimationFrame(() => {
+      const all = whole;
+      [queued, whole] = [false, false];
+      if (all) render();
+      B.addButton();
+    });
   };
 
   I42.firstCards = render; // avant le premier affichage : core/loop.js

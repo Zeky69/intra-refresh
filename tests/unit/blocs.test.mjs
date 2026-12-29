@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { contentScripts } from "../../scripts/manifeste.mjs";
+import { contentScripts, packs } from "../../scripts/manifeste.mjs";
 
 const { content_scripts: blocs } = JSON.parse(readFileSync(new URL("../../manifest.json", import.meta.url), "utf8"));
 const convient = (motif, adresse) => new RegExp(`^${motif.replace(/[.?+^$()|[\]{}\\]/g, "\\$&").replaceAll("*", ".*")}$`).test(adresse);
@@ -11,6 +11,7 @@ const recus = (adresse) => blocs.filter(({ matches, exclude_matches: sauf = [] }
 
 test("le manifeste correspond à scripts/manifeste.mjs (sinon : npm run manifeste)", () => {
   assert.deepEqual(blocs, contentScripts());
+  for (const [fichier, texte] of Object.entries(packs())) assert.equal(readFileSync(new URL(`../../${fichier}`, import.meta.url), "utf8"), texte, fichier);
 });
 test("une page de l'intra reçoit un seul bloc, avec le socle en tête", () => {
   for (const site of ["profile", "meta", "projects", "shop", "elearning", "companies", "translate", "un-autre"]) {

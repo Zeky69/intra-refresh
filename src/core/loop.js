@@ -30,7 +30,7 @@
   const lost = new WeakSet(); // feuilles qui n'arriveront pas (bloqueur de publicité, panne)
   const styled = () => [...document.querySelectorAll('link[rel="stylesheet"]')].every((link) => link.sheet || lost.has(link)); // sans les feuilles du site, toute mesure serait fausse
   function first() {
-    if (document.readyState !== "loading") return false;
+    if (document.readyState === "complete") return false;
     const now = document.querySelectorAll(".page-content .container-item").length;
     if (now === seen || !styled()) return false;
     run(steps);

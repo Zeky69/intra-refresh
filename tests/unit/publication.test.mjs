@@ -69,3 +69,11 @@ test("un fichier cité mais absent arrête la publication", () => {
   assert.match(stderr, /Fichiers manquants/);
   assert.equal(existsSync(join(copie, "dist/intra-refresh.zip")), false);
 });
+
+// Chrome demande styles et effets quand une page en porte (core/late.js) ; Firefox les reçoit tous d'avance.
+test("Firefox reçoit d'avance tout ce que Chrome charge à la demande", () => {
+  const fichiersDe = ({ manifeste }) => new Set(manifeste.content_scripts.filter(({ matches }) => matches.some((motif) => motif.includes(".intra.42.fr"))).flatMap(({ js = [], css = [] }) => [...js, ...css]));
+  const [chrome, firefox] = [paquets.chrome, paquets.firefox].map(fichiersDe);
+  for (const nom of ["src/effects/signature/manga.js", "src/board/panel-card.js", "src/styles/looks/values-1.css", "src/styles/effects/edges-1.css"]) assert.deepEqual([chrome.has(nom), firefox.has(nom)], [false, true], nom);
+  assert.deepEqual([...chrome].filter((nom) => !firefox.has(nom)), []);
+});

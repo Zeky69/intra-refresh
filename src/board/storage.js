@@ -12,6 +12,7 @@
   }
   function receive(list) {
     state.saved = known(list);
+    I42.late.need(I42.late.cards(state.saved));
     mirror(state.saved);
   }
   function store(list) {
@@ -25,6 +26,7 @@
   }
 
   try { state.saved = known(JSON.parse(localStorage.getItem(MIRROR) || "{}")[page]); } catch {}
+  if (I42.state.on && B.mine()) I42.late.need(I42.late.cards(state.saved)); // avant le premier affichage
   chrome.storage.sync.get({ [KEY]: null }, (sync) => {
     chrome.storage.local.get({ [KEY]: null }, (local) => {
       receive(sync[KEY] ?? local[KEY]);

@@ -44,11 +44,22 @@
   const setVar = (name, value) => { if (value) root.style.setProperty(name, value); else root.style.removeProperty(name); };
   const setData = (name, value) => { if (value) root.dataset[name] = value; else delete root.dataset[name]; };
 
+  // Un style choisi en cours de route : ses feuilles d'abord (core/late.js). L'ancien reste jusque-là, rien ne se montre à moitié.
+  let queued = false;
+  function prepared(look, words) {
+    if (!state.on) return true;
+    const { late } = I42;
+    const wait = late.need(look || (words.length || apart ? "base" : ""), look || words.length || apart ? "+look" : "", late.skin({ fx: state.fx }));
+    if (late.ready() || !document.body) return true;
+    if (!queued) { queued = true; wait.then(() => { queued = false; apply(); I42.scan?.(); I42.refresh?.(); }); }
+    return false;
+  }
   function apply() {
     // Un style du site (styles/looks/) a sa version sombre ou claire à lui ; le thème habituel revient avec le style d'origine.
     const look = state.on && LOOKS[state.look]?.shade ? state.look : "";
     const theme = shadeOf(look);
     const tune = tuneOf(look);
+    if (!prepared(look, tune.words)) return;
     // « base » : le style d'origine, quand il est réglé. Les règles de styles/looks/common.css lui donnent alors la même apparence.
     setData("i42Look", look || (tune.words.length || apart ? "base" : ""));
     setData("i42Tune", tune.words.join(" "));

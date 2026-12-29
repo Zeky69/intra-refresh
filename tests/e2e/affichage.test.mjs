@@ -6,7 +6,7 @@ import { ETROIT, LARGE, META, PROFIL, PROJETS, debord, jusqua, navigateur } from
 const { essai } = navigateur();
 const fond = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
-// Note l'aspect de la page dès que <body> existe, puis à chaque image.
+// Note l'aspect de la page à chaque image montrée, dès la première.
 async function images(page, adresse) {
   await page.addInitScript(() => {
     const vues = (window.vues = []);
@@ -17,9 +17,10 @@ async function images(page, adresse) {
         if (vues.at(-1) !== vue) vues.push(vue);
       }
     };
-    const debut = new MutationObserver(() => { if (document.body) { debut.disconnect(); noter(); } });
-    debut.observe(document, { childList: true, subtree: true });
-    const suivre = () => { noter(); requestAnimationFrame(suivre); };
+    // Juste après chaque image : avant la première, le navigateur attend les feuilles du style (core/sheets.js) et ne montre rien.
+    const apres = new MessageChannel();
+    apres.port1.onmessage = noter;
+    const suivre = () => { apres.port2.postMessage(0); requestAnimationFrame(suivre); };
     requestAnimationFrame(suivre);
   });
   await page.goto(adresse);

@@ -13,7 +13,7 @@ const filmer = (page) => page.addInitScript(() => {
   window.film = [];
   const voir = () => {
     const photo = document.querySelector(".w-banner .v-photo");
-    if (photo) {
+    if (photo && !("i42Hold" in document.documentElement.dataset)) { // transparente : la page attend encore ses effets (core/late.js)
       const vu = [photo.innerText.trim() && "lettres", photo.querySelector(".i42-portrait") && "cadre", photo.querySelector("img") && "photo"].filter(Boolean).join("+");
       if (window.film.at(-1) !== vu) window.film.push(vu);
     }

@@ -40,6 +40,7 @@
     const words = FX.flatMap(({ key }) => (effectOf(key) ? [`${key}-${effectOf(key)}`] : [])).join(" ");
     if (words) { if (root.dataset.i42Fx !== words) root.dataset.i42Fx = words; } else delete root.dataset.i42Fx;
     root.toggleAttribute("data-i42-pointer", Boolean(effectOf("cursor"))); // styles/effects/mouse.css
+    if (state.on) I42.late.need(I42.late.more(elsewhere() ? visit.more : state.deco));
     const quiet = STILL.filter((key) => effectOf(key) && state.fx[`${key}Still`]).join(" ");
     if (quiet) { if (root.dataset.i42Still !== quiet) root.dataset.i42Still = quiet; } else delete root.dataset.i42Still;
     // Des cartes un peu transparentes, pour voir le fond au travers.

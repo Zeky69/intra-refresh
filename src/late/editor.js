@@ -1,0 +1,25 @@
+// Écrit par scripts/manifeste.mjs (npm run manifeste) : ne pas modifier à la main. Demandé par src/core/late.js.
+import "../board/panel.js";
+import "../board/preview.js";
+import "../board/fields.js";
+import "../board/panel-card.js";
+import "../board/panel-add.js";
+import "../board/presets.js";
+import "../board/panel-looks.js";
+import "../board/art-scenes.js";
+import "../board/art-marks.js";
+import "../board/art-bg-1.js";
+import "../board/art-bg-2.js";
+import "../board/art-covers-1.js";
+import "../board/art-covers-2.js";
+import "../board/art-signatures.js";
+import "../board/art-names.js";
+import "../board/art-bars.js";
+import "../board/art-pointer.js";
+import "../board/panel-effects.js";
+import "../board/gif.js";
+import "../board/panel-pictures.js";
+import "../board/crop.js";
+import "../board/panel-photo.js";
+import "../board/panel-banner.js";
+import "../deco/panel.js";

@@ -50,7 +50,12 @@
   function learn(next) {
     const same = JSON.stringify(next) === JSON.stringify(profile);
     profile = next;
-    if (!same) show(Boolean(profile)); else chip();
+    if (same) return chip();
+    // Ses feuilles d'abord : son style se montre d'un coup, jamais à moitié.
+    const { late } = I42;
+    const wait = profile && late.need(late.skin(profile.skin), late.cards(profile.items), late.more(profile.more));
+    if (!wait || late.ready() || !document.body) return show(Boolean(profile));
+    wait.then(() => { if (profile === next) show(true); });
   }
   // La marque à côté du login. Gardée d'une visite à l'autre, pour être là dès le premier affichage.
   function mark(on) {
