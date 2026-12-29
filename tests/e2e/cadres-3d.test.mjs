@@ -4,7 +4,7 @@ import { MOI } from "../fixtures/monde.mjs";
 import { PROFIL, carteGraphique, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
-const DESIGNS = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga", "baleine", "singularite", "mercure", "brasier", "cristal", "reacteur"];
+const DESIGNS = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga", "baleine", "phenix", "sakura", "koi", "oni", "singularite", "mercure", "brasier", "cristal", "reacteur"];
 
 essai("chaque cadre en 3D se pose, laisse passer la souris et s'enlève", async ({ ouvrir, stockage }) => {
   const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);

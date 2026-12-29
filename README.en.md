@@ -44,7 +44,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>A profile of your own, piece by piece</b><br>Click your picture, your name, your level or a card: animated frames, living banners, name effects, one style per card. Sixteen 3D designs (sky whale, anime, manga, dragon, frozen time, breaker, exo-armour, kitsune, crumpled paper, golden repair, morpho butterflies, black hole, liquid metal, blaze, crystal, reactor) dress your picture and the opening of your profile. Add a moving background, a pointer, stickers or a drawing. Your profile can look nothing like the rest of your intra.</td>
+    <td><b>A profile of your own, piece by piece</b><br>Click your picture, your name, your level or a card: animated frames, living banners, name effects, one style per card. Twenty 3D designs (sky whale, anime, manga, phoenix, sakura, koi, oni, dragon, frozen time, breaker, exo-armour, kitsune, crumpled paper, golden repair, morpho butterflies, black hole, liquid metal, blaze, crystal, reactor) dress your picture and the opening of your profile. Add a moving background, a pointer, stickers or a drawing. Your profile can look nothing like the rest of your intra.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>

@@ -4,7 +4,7 @@ import { MOI } from "../fixtures/monde.mjs";
 import { ETROIT, PROFIL, carteGraphique, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
-const BANNIERES = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga", "baleine"];
+const BANNIERES = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga", "baleine", "phenix", "sakura", "koi", "oni"];
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 
 essai("chaque bannière en 3D se dessine, laisse passer la souris et s'enlève", async ({ ouvrir, stockage }) => {

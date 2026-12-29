@@ -75,6 +75,7 @@ html:where(:scope).i42.i42.i42 {
     & .i42-board .profile-mobile-image:has(~ .profile-banner > .i42-view) { display: none !important; }
     & .w-banner.s-poster { flex-direction: column; gap: 0; padding: 0; }
     & .s-poster .v-photo { width: 100%; max-width: none; height: calc(220px * var(--ph, 1)); }
+    & .s-poster .v-photo:has(> :is(.f-sakura, .f-koi, .f-phenix, .f-oni)) { margin-top: 30px; } /* l'oiseau et les cornes dépassent au-dessus de la photo */
     & .s-poster .v-side { flex: 1 0 auto; padding: 22px 24px; }
   }
 }

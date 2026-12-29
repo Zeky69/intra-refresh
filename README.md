@@ -44,7 +44,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>Un profil à toi, morceau par morceau</b><br>Clique ta photo, ton nom, ton niveau ou une carte : cadres animés, bannières vivantes, effets de nom, un style par carte. Seize designs en 3D (baleine céleste, anime, manga, dragon, temps figé, déferlante, exo-armure, kitsune, papier froissé, réparation à l'or, papillons morpho, trou noir, métal liquide, brasier, cristal, réacteur) habillent ta photo et l'ouverture de ton profil. Ajoute un fond animé, un pointeur, des autocollants ou un dessin. Ton profil peut avoir un tout autre style que le reste de l'intra.</td>
+    <td><b>Un profil à toi, morceau par morceau</b><br>Clique ta photo, ton nom, ton niveau ou une carte : cadres animés, bannières vivantes, effets de nom, un style par carte. Vingt designs en 3D (baleine céleste, anime, manga, phénix, sakura, koï, oni, dragon, temps figé, déferlante, exo-armure, kitsune, papier froissé, réparation à l'or, papillons morpho, trou noir, métal liquide, brasier, cristal, réacteur) habillent ta photo et l'ouverture de ton profil. Ajoute un fond animé, un pointeur, des autocollants ou un dessin. Ton profil peut avoir un tout autre style que le reste de l'intra.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>
