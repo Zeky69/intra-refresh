@@ -1,0 +1,24 @@
+/* Vignettes, suite : Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga. */
+.i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; } /* leur anneau est plus petit que ceux des pages */
+.i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) circle { stroke-width: 11 !important; }
+.i42-mini[data-i42-look="dragon"] { background: var(--l-hide) 0 0 / 170px 170px, var(--i-bg); }
+.i42-mini[data-i42-look="dragon"] > div { border: 0 solid transparent; border-image: var(--l-rim) 112 / 24px / 2px round; }
+.i42-mini[data-i42-look="eclats"] svg { mask-size: 96% 96%; -webkit-mask-size: 96% 96%; }
+.i42-mini[data-i42-look="eclats"] > div { background: var(--l-coin-d) 100% 100% / 84px 23px no-repeat, linear-gradient(var(--i-card) 0 0) 0 0 / 100% calc(100% - 22.5px) no-repeat, linear-gradient(var(--i-card) 0 0) 0 100% / calc(100% - 83.5px) 23px no-repeat; box-shadow: none; }
+.i42-mini[data-i42-look="eclats"] > div + div { background: var(--l-coin-b) 100% 0 / 56px 23px no-repeat, linear-gradient(var(--i-card) 0 0) 0 100% / 100% calc(100% - 22.5px) no-repeat, linear-gradient(var(--i-card) 0 0) 0 0 / calc(100% - 55.5px) 23px no-repeat; }
+.i42-mini[data-i42-look="deferlante"] { background: var(--l-sea) 0 0 / 620px auto, var(--i-bg); }
+.i42-mini[data-i42-look="deferlante"] > div { background: var(--l-wet-b) 100% 0 / 120px auto no-repeat, var(--l-depth), var(--i-card); }
+.i42-mini[data-i42-look="armure"] { background: var(--l-hull) 30% 0 / 700px auto, var(--i-bg); }
+.i42-mini[data-i42-look="armure"] > div { border: 0 solid transparent; border-image: var(--l-rim) 134 / 30px / 4px round; }
+.i42-mini[data-i42-look="kitsune"] { background: var(--l-river) 50% 0 / 520px auto, var(--i-bg); }
+.i42-mini[data-i42-look="kitsune"] > div { background: var(--l-tail-a) 100% 0 / 120px auto no-repeat, var(--l-card); border: 0 solid transparent; border-image: var(--l-rim) 112 / 22px / 4px round; }
+.i42-mini[data-i42-look="anime"] svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; } /* son anneau est plus petit que ceux des pages */
+.i42-mini[data-i42-look="anime"] circle { stroke-width: 11 !important; }
+.i42-mini[data-i42-look="anime"] { background: var(--l-sky) -330px -150px / 760px auto, var(--i-bg); }
+.i42-mini[data-i42-look="anime"] > div { box-shadow: 3px 3px 0 rgb(3 7 17 / .6) !important; border: 0 solid transparent; border-image: var(--l-rim) 112 / 30px / 5px stretch; background: var(--l-bank-a) 100% 100% / 74px 24px no-repeat, var(--l-wash) 0 0 / 128px 128px, var(--i-card); }
+.i42-mini[data-i42-look="anime"].i42-light > div { box-shadow: 3px 3px 0 rgb(70 100 128 / .28) !important; }
+.i42-mini[data-i42-look="anime"] b i { background-size: 520px 10px, auto; -webkit-mask-size: 520px 10px, 0 0; mask-size: 520px 10px, 0 0; }
+.i42-mini[data-i42-look="manga"] svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; }
+.i42-mini[data-i42-look="manga"] circle { stroke-width: 11 !important; }
+.i42-mini[data-i42-look="manga"] { background: var(--l-fond) -40px -20px / 560px auto, var(--i-bg); }
+.i42-mini[data-i42-look="manga"] > div { border: 0 solid transparent; border-image: var(--l-rim) 112 / 34px / 6px round; background: var(--l-coin) 100% 0 / 120px 60px no-repeat, var(--i-card); }

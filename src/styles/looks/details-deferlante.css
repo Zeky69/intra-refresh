@@ -1,0 +1,25 @@
+/* Breaker : détails propres au style. Les gouttes tiennent aux angles, hors des textes, et changent de place d'une carte à l'autre. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="deferlante"] {
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-wet), var(--l-depth), var(--i-card) !important; }
+  &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { background: var(--l-depth), var(--i-card) !important; }
+  & :is([data-i42-block="agenda"], [data-i42-block="skills"], .container-fullsize > .col-lg-6:nth-child(1), [data-i42-card]:nth-child(3n + 1)) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *), & .i42-friends:not(.i42-skin, .i42-skin *) { --l-wet: var(--l-wet-c) 0 100% / 300px 34px no-repeat; }
+  @media (min-width: 768px) { & :is([data-i42-block="evals"], [data-i42-block="expertises"], .container-fullsize > .col-lg-6:nth-child(4), [data-i42-card]:nth-child(3n + 3)) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { --l-wet: var(--l-wet-a) 100% 0 / 360px 62px no-repeat, var(--l-wet-e) calc(100% - 4px) 0 / 26px 132px no-repeat; } }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { position: relative; box-shadow: var(--l-shadow) !important; }
+  /* Un texte posé à même la mer : plus franc, l'écume passe dessous. */
+  & .legal-mentions a:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; }
+  /* Un jour : une cuve. L'eau monte avec les heures, sa surface penche un peu d'un côté ou de l'autre. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { --w: calc(20% + 70% * var(--i-hours, .5)); --a: 6deg; background: linear-gradient(var(--a), color-mix(in oklab, var(--l-deep) 88%, var(--i-card)) 0, color-mix(in oklab, var(--l-water) 62%, var(--i-card)) calc(var(--w) - 2px), color-mix(in oklab, var(--l-water) 82%, var(--i-card)) calc(var(--w) - 1px), rgb(180 226 240 / .06) calc(var(--w) + .5px)), var(--l-day); box-shadow: inset 0 0 0 1px rgb(180 226 240 / .13), inset 0 1px 0 rgb(200 236 246 / .16), inset 0 -3px 4px -2px rgb(0 0 0 / .4); }
+  & .i42-days .on:nth-child(3n):not(.i42-skin, .i42-skin *) { --a: -7deg; } & .i42-days .on:nth-child(5n + 1):not(.i42-skin, .i42-skin *) { --a: 2deg; } & .i42-days .on:nth-child(7n + 2):not(.i42-skin, .i42-skin *) { --a: -3deg; }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: linear-gradient(var(--a), color-mix(in oklab, var(--l-water) 74%, var(--i-card)) 0, color-mix(in oklab, var(--l-water) 42%, var(--i-card)) calc(var(--w) - 2px), color-mix(in oklab, var(--l-water) 78%, var(--i-card)) calc(var(--w) - 1px), rgb(255 255 255 / .5) calc(var(--w) + .5px)), var(--l-day); box-shadow: inset 0 0 0 1px rgb(70 115 135 / .14), inset 0 1px 0 #fff; }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  /* Le bout de l'eau dans un tube : un ménisque clair. */
+  & :is(.i42-line i, .i42-skills i, .v-bar i):not([style*="width: 0"]):not(.i42-skin, .i42-skin *) { box-shadow: inset -1.5px 0 0 var(--l-shine), inset 0 0 0 .5px rgb(255 255 255 / .18); }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { --l-track: rgb(4 12 20 / .55); --l-bar-shadow: inset 0 1px 2px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(200 236 246 / .22); }
+  & .profile-banner :is(.i42-line, .v-bar):not(.i42-skin, .i42-skin *) { --l-fill: linear-gradient(oklch(from var(--i-seed) .74 min(c, .10) h), oklch(from var(--i-seed) .46 min(c, .09) h)); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 14px !important; background: linear-gradient(rgb(200 236 246 / .16), transparent 45%), color-mix(in oklab, currentcolor 20%, var(--i-card)) !important; box-shadow: inset 0 1px 0 rgb(200 236 246 / .28), inset 0 -2px 0 rgb(0 0 0 / .18), 0 3px 6px -2px rgb(0 0 0 / .45); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 25%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 14px; background: var(--l-day); box-shadow: inset 0 1px 0 rgb(200 236 246 / .10); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--l-water); color: var(--i-accent); }
+}
+}

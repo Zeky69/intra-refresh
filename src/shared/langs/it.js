@@ -45,7 +45,7 @@
   words: ["Per niente", "Un po'", "Così così", "Abbastanza", "Del tutto"],
   rated: (n, all) => `${n} su ${all} valutati. Senza scelta, il voto inviato è 0.`, complete: "Tutto è valutato, puoi inviare.", rate: "Da valutare",
   mark: "Voto",
-  looks: "Originale, Linea, Rilievo, Vetro, Contorno, Sfumature, Console, Svizzero, Dispositivo, Porcellana, Blocchi, Biglietto, Progetto, Crepuscolo, Matrice, Grafite, Carta, Inchiostro, Topo, Partenze, Vinile, Cucito, Pellicola, Holo, Quaderno, Riso, Finestre 1984, Brutale, Fosforo, Pixel, Neon, Schizzo, Acquerello, Giornale, Fumetto, Origami, Caramella, Velluto, Vetrata, Cosmo, Ottone, Coalizione, Pulsar, Giardino di sabbia, Kintsugi",
+  looks: "Originale, Linea, Rilievo, Vetro, Contorno, Sfumature, Console, Svizzero, Dispositivo, Porcellana, Blocchi, Biglietto, Progetto, Crepuscolo, Matrice, Grafite, Carta, Inchiostro, Topo, Partenze, Vinile, Cucito, Pellicola, Holo, Quaderno, Riso, Finestre 1984, Brutale, Fosforo, Pixel, Neon, Schizzo, Acquerello, Giornale, Fumetto, Origami, Caramella, Velluto, Vetrata, Cosmo, Ottone, Coalizione, Pulsar, Giardino di sabbia, Kintsugi, Drago, Tempo sospeso, Mareggiata, Esoarmatura, Kitsune, Anime, Manga",
   tunes: {
     cards: "Card : Piene, Contorno sottile, Contorno spesso, Ombra, Senza sfondo",
     page: "Sfondo della pagina : Tinta unita, Sfumatura, Punti, Griglia, Linee",

@@ -6,8 +6,8 @@
   // { Groupe: "nom:Name, nom:Name" } ; le choix vide vient toujours en premier.
   const list = (none, groups) => [["", none], ...Object.entries(groups).flatMap(([group, words]) => words.split(", ").map((word) => [...word.split(":"), group]))];
 
-  // Les designs en 3D (effects/signature/), chacun en cadre et en arrivée. Les trois premiers ont aussi leur bannière.
-  const THEMES = "papier:Crumpled paper, kintsugi:Golden repair, papillons:Morpho";
+  // Les designs en 3D (effects/signature/), chacun en cadre et en arrivée. Ceux de THEMES ont aussi leur bannière.
+  const THEMES = "papier:Crumpled paper, kintsugi:Golden repair, papillons:Morpho, dragon:Dragon, eclats:Frozen time, deferlante:Breaker, armure:Exo-armour, kitsune:Kitsune, anime:Anime, manga:Manga";
   const SIGNATURES = `${THEMES}, singularite:Black hole, mercure:Liquid metal, brasier:Blaze, cristal:Crystal, reacteur:Reactor`;
   globalThis.I42_FX = [
     { key: "bg", en: "Living background", hint: "Moves behind your cards and takes your colour", options: list("None", {

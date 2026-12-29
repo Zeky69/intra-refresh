@@ -4,7 +4,7 @@ import { MOI } from "../fixtures/monde.mjs";
 import { ETROIT, PROFIL, carteGraphique, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
-const BANNIERES = ["papier", "kintsugi", "papillons"];
+const BANNIERES = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga"];
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 
 essai("chaque bannière en 3D se dessine, laisse passer la souris et s'enlève", async ({ ouvrir, stockage }) => {
@@ -47,11 +47,17 @@ essai("elle bouge, se fige, change de couleur sur la même toile et suit la tail
   await jusqua(() => toile.evaluate((node) => Math.abs(node.width / node.height - node.clientWidth / node.clientHeight) < 0.05), "la toile suit la bannière");
 });
 
-essai("si la carte graphique s'arrête, un dessin simple prend la place", { sync: { fx: { cover: "kintsugi" } } }, async ({ ouvrir }) => {
-  const page = await ouvrir(MIEN);
-  if (!(await carteGraphique(page))) return;
-  await page.locator(".i42-cover-3d canvas.on").waitFor({ state: "attached" });
-  await page.evaluate(() => document.querySelector(".i42-cover-3d canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
-  await page.locator(".i42-cover-art svg path").first().waitFor({ state: "attached" });
-  assert.equal(await page.locator(".i42-cover-3d").count(), 0);
+essai("si la carte graphique s'arrête, un dessin simple prend la place", { sync: { fx: { cover: "kintsugi" } } }, async ({ ouvrir, stockage }) => {
+  for (const nom of BANNIERES) {
+    await stockage.regler("sync", { fx: { cover: nom } });
+    const page = await ouvrir(MIEN);
+    if (!(await carteGraphique(page))) return;
+    await page.locator(".i42-cover-3d canvas.on").waitFor({ state: "attached" });
+    await page.evaluate(() => document.querySelector(".i42-cover-3d canvas").getContext("webgl2").getExtension("WEBGL_lose_context").loseContext());
+    await page.locator(".i42-cover-art svg path").first().waitFor({ state: "attached" });
+    assert.equal(await page.locator(".i42-cover-3d").count(), 0, nom);
+    assert.doesNotMatch(await page.locator(".i42-cover-art").first().innerHTML(), /NaN|undefined/, nom);
+    if (process.env.PHOTOS) await page.locator(".profile-banner").first().screenshot({ path: `${process.env.PHOTOS}/secours-${nom}.png` });
+    await page.close();
+  }
 });

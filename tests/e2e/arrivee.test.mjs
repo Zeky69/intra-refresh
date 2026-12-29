@@ -13,7 +13,7 @@ essayer("sans carte graphique : la page s'affiche tout de suite, sans arrivée",
   await page.waitForTimeout(700);
   assert.deepEqual(await page.evaluate(() => [document.querySelectorAll(".i42-arrive").length, "i42Arriving" in document.documentElement.dataset, "i42Signature" in document.documentElement.dataset]), [0, false, false]);
 });
-const CHOIX = ["papier", "kintsugi", "papillons", "singularite", "mercure", "brasier", "cristal", "reacteur"];
+const CHOIX = ["papier", "kintsugi", "papillons", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga", "singularite", "mercure", "brasier", "cristal", "reacteur"];
 const MIEN = `${PROFIL}/users/${MOI.login}`;
 const couche = (page) => page.locator(".i42-arrive");
 const CARTES = ".container-item.profile-item, .boxed, .i42-track";

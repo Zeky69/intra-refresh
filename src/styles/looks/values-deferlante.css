@@ -1,0 +1,33 @@
+/* Breaker : la mer vue d'en haut, la nuit, et l'écume que la vague a laissée. Les cartes sont des vitres mouillées, les barres des tubes d'eau,
+   chaque jour du calendrier une petite cuve plus ou moins pleine. Rien ne bouge. Les matières sont calculées en relief, dans src/images/looks. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="deferlante"] {
+  --i-bg: #07131f; --i-card: #0c1b2a; --i-raise: #17293a; --i-line: #21374a; --i-ink: #f0f8fa; --i-soft: #a4bac6; --i-radius: 20px;
+  --i-accent: oklch(from var(--i-seed) max(l, .80) min(c, .11) h);
+  --l-water: oklch(from var(--i-seed) .62 min(c, .105) h); --l-deep: oklch(from var(--i-seed) .36 min(c, .075) h); --l-shine: oklch(from var(--i-seed) .90 min(c, .05) h);
+  --l-sea: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-page-nuit.webp"); --l-wet-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-haut-a-nuit.webp"); --l-wet-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-haut-b-nuit.webp"); --l-wet-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-bas-a-nuit.webp"); --l-wet-e: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-coulure-nuit.webp"); --l-tube: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-barre-nuit.webp");
+  --l-wet: var(--l-wet-b) 100% 0 / 250px 40px no-repeat; --l-depth: linear-gradient(rgb(120 190 215 / .085), transparent 130px), linear-gradient(transparent 55%, rgb(2 8 14 / .38));
+  --l-page: var(--l-sea) 0 0 / max(100%, 1600px) auto repeat-y, var(--i-bg);
+  --l-card: var(--l-wet), var(--l-depth), var(--i-card);
+  --l-shadow: inset 0 1px 0 rgb(200 236 246 / .30), inset 1px 0 0 rgb(200 236 246 / .07), inset 0 0 0 1px rgb(200 236 246 / .07), inset 0 -1px 0 rgb(0 0 0 / .5), 0 14px 26px -12px rgb(0 0 0 / .85), 0 2px 5px rgb(0 0 0 / .5); --l-edge: var(--l-shadow);
+  --l-font: "Avenir Next", Avenir, "Segoe UI Variable Display", "Nunito Sans", "Host Grotesk", sans-serif; --l-head: 17px; --l-head-w: 600; --l-num-w: 500; --l-space: -.005em; --l-title: 21px; --l-ring: 38px;
+  --l-bar-h: 12px; --l-bar-r: 12px; --l-track: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / .28)); --l-bar-shadow: inset 0 1px 2px rgb(0 0 0 / .7), inset 0 0 0 1px rgb(180 226 240 / .10), 0 1px 0 rgb(200 236 246 / .10);
+  --l-fill-over: var(--l-tube) 0 50% / 240px 12px repeat-x; --l-fill: linear-gradient(var(--l-water), var(--l-deep)); --l-fill-r: 12px 5px 5px 12px;
+  --l-ring-mask: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-anneau.webp") 50% / 100% 100% no-repeat; --l-ring-w: 5; --l-ring-on-w: 11; --l-ring-track: rgb(180 226 240 / .10); --l-ring-on: oklch(from var(--i-seed) .80 min(c, .10) h);
+  --l-top: linear-gradient(rgb(120 190 215 / .10), transparent 60%), var(--i-card); --l-top-on: var(--i-raise); --l-top-border: 1px solid rgb(200 236 246 / .10); --l-top-r: 14px; --l-top-shadow: inset 0 1px 0 rgb(200 236 246 / .22), 0 8px 16px -9px #000;
+  --l-nav: linear-gradient(rgb(120 190 215 / .16), transparent 60%), var(--i-card); --l-nav-r: 16px; --l-nav-shadow: var(--l-top-shadow);
+  --l-day: rgb(0 0 0 / .24); --l-day-r: 8px; --l-day-shadow: inset 0 0 0 1px rgb(180 226 240 / .05); --l-photo-r: 18px; --l-month: transparent; --l-item: rgb(180 226 240 / .11);
+  --l-chip: rgb(0 0 0 / .26); --l-chip-ink: var(--i-accent); --l-chip-r: 11px; --l-chip-shadow: inset 0 0 0 1px rgb(180 226 240 / .16);
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="deferlante"].i42-light {
+  --i-bg: #d3e1e7; --i-card: #fbfdfe; --i-raise: #e6eff3; --i-line: #cfdde4; --i-ink: #0c2230; --i-soft: #48606d; --i-good: #17683c; --i-bad: #ad2733;
+  --i-accent: oklch(from var(--i-seed) min(l, .45) min(c, .12) h);
+  --l-water: oklch(from var(--i-seed) .74 min(c, .095) h); --l-deep: oklch(from var(--i-seed) .55 min(c, .105) h); --l-shine: #fff;
+  --l-sea: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-page-jour.webp"); --l-wet-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-haut-a-jour.webp"); --l-wet-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-haut-b-jour.webp"); --l-wet-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-bas-a-jour.webp"); --l-wet-e: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-coulure-jour.webp"); --l-tube: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/deferlante-barre-jour.webp");
+  --l-depth: linear-gradient(rgb(150 195 212 / .16), transparent 120px), linear-gradient(transparent 60%, rgb(150 195 212 / .10));
+  --l-shadow: inset 0 1px 0 #fff, inset 0 0 0 1px rgb(255 255 255 / .8), inset 0 -2px 3px rgb(70 115 135 / .14), 0 0 0 1px rgb(70 115 135 / .10), 0 2px 4px rgb(40 80 100 / .16), 0 16px 26px -14px rgb(40 80 100 / .5);
+  --l-track: linear-gradient(rgb(70 115 135 / .24), rgb(70 115 135 / .10)); --l-bar-shadow: inset 0 1px 2px rgb(40 80 100 / .28), 0 1px 0 #fff; --l-ring-track: rgb(70 115 135 / .20); --l-ring-on: var(--l-deep);
+  --l-top: linear-gradient(#fff, #f3f8fa); --l-top-on: #fff; --l-top-border: 1px solid rgb(70 115 135 / .18); --l-top-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgb(40 80 100 / .5); --l-nav: linear-gradient(#fff, #edf4f7);
+  --l-day: rgb(70 115 135 / .08); --l-day-shadow: inset 0 0 0 1px rgb(70 115 135 / .07); --l-item: rgb(70 115 135 / .17); --l-chip: rgb(120 170 190 / .14); --l-chip-shadow: inset 0 0 0 1px rgb(70 115 135 / .20);
+}
+/* Une bannière sans image reste pleine : la mer de la page ne passe pas sous le texte. */
+:where(html.i42[data-i42-look="deferlante"]) .profile-banner.profile-banner { background-color: #0c1b2a; }

@@ -43,7 +43,7 @@
   words: ["Not at all", "A little", "Somewhat", "Mostly", "Absolutely"],
   rated: (n, all) => `${n} of ${all} rated. Without a choice, the rating sent is 0.`, complete: "Everything is rated, you can send it.",
   rate: "To rate", mark: "Rating",
-  looks: "Original, Line, Relief, Glass, Outline, Tones, Console, Swiss, Device, Porcelain, Blocks, Ticket, Blueprint, Dusk, Dot matrix, Graphite, Paper, Ink, Topo, Departures, Vinyl, Stitch, Film, Holo, Notebook, Riso, Windows 1984, Brutal, Phosphor, Pixel, Neon, Sketch, Watercolour, Newspaper, Comic, Origami, Candy, Velvet, Stained glass, Cosmos, Brass, Coalition, Pulsar, Sand garden, Kintsugi",
+  looks: "Original, Line, Relief, Glass, Outline, Tones, Console, Swiss, Device, Porcelain, Blocks, Ticket, Blueprint, Dusk, Dot matrix, Graphite, Paper, Ink, Topo, Departures, Vinyl, Stitch, Film, Holo, Notebook, Riso, Windows 1984, Brutal, Phosphor, Pixel, Neon, Sketch, Watercolour, Newspaper, Comic, Origami, Candy, Velvet, Stained glass, Cosmos, Brass, Coalition, Pulsar, Sand garden, Kintsugi, Dragon, Frozen time, Breaker, Exo-armour, Kitsune, Anime, Manga",
   tunes: {
     cards: "Cards : Filled, Thin line, Thick line, Shadow, No fill", page: "Page background : Plain, Gradient, Dots, Grid, Lines",
     text: "Font", titles: "Title font", head: "Title size : Small, Big, Huge", weight: "Title weight : Light, Medium, Bold",

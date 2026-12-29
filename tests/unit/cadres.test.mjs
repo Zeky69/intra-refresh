@@ -6,7 +6,10 @@ globalThis.I42 = { dom: { svg: (tag, attributes = {}, children = []) => ({ tag, 
 await import("../../src/effects/frame/shapes.js");
 await import("../../src/effects/frame/moving.js");
 await import("../../src/effects/signature/engine.js");
-for (const nom of ["common", "singularite", "mercure", "brasier", "cristal-glace", "cristal", "reacteur", "feuille", "papier-banniere", "papier", "kintsugi-matiere", "kintsugi-banniere", "kintsugi", "papillons-aile", "papillons-banniere", "papillons"]) await import(`../../src/effects/signature/${nom}.js`);
+for (const nom of ["common", "singularite", "mercure", "brasier", "cristal-glace", "cristal", "reacteur", "feuille", "papier-banniere", "papier", "kintsugi-matiere", "kintsugi-banniere", "kintsugi", "papillons-aile", "papillons-banniere", "papillons",
+  "dragon-matiere", "dragon-points", "dragon-corps", "dragon-oeil", "dragon-banniere", "dragon", "eclats-matiere", "eclats-banniere", "eclats", "deferlante-matiere", "deferlante-arrivee", "deferlante-banniere", "deferlante",
+  "armure-matiere", "armure-banniere", "armure", "kitsune-matiere", "kitsune-renard", "kitsune-nuit", "kitsune-banniere", "kitsune",
+  "anime-matiere", "anime-ciel", "anime-decor", "anime-ville", "anime-energie", "anime-scene", "anime-arrivee", "anime-banniere", "anime", "manga-matiere", "manga-banniere", "manga-arrivee", "manga"]) await import(`../../src/effects/signature/${nom}.js`);
 await import("../../src/shared/effects.js");
 const { SHAPES, math } = globalThis.I42.frames;
 const RIEN = { level: null, projects: null, done: null, total: null, login: "", campus: "", color: "" };

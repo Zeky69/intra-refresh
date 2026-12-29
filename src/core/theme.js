@@ -55,6 +55,7 @@
     root.classList.toggle("i42-light", state.on && theme === "light");
     root.classList.toggle("i42-apart", state.on && apart); // active styles/looks/skins.css
     root.classList.toggle("i42-gray", state.on && theme === "gray");
+    root.toggleAttribute("data-i42-own", state.accent !== "auto"); // une couleur vraiment choisie, pas celle de la coalition
     root.classList.toggle("i42-no-logtime", !state.calendar);
     root.classList.toggle("i42-no-skills", !state.skills);
     setVar("--i-radius", look ? tune.radius !== null && `${tune.radius}px` : `${state.radius}px`);

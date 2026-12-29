@@ -34,6 +34,10 @@ html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
   & .i42-cover-3d > canvas.on { opacity: 1; transition: opacity .25s; }
   & .i42-cover svg { position: absolute; inset: 0; display: block; max-width: none; fill: none; font-family: var(--i-font); }
   & .i42-cover-shade { fill: var(--cv-shade, var(--cv-base)); opacity: .77; filter: blur(14px); }
+  /* Une scène sombre et détaillée : l'ombre des textes est plus noire que la scène, et fond sans bord visible. */
+  &:is([data-i42-fx~="cover-dragon"], [data-i42-fx~="cover-eclats"], [data-i42-fx~="cover-deferlante"], [data-i42-fx~="cover-armure"], [data-i42-fx~="cover-kitsune"]) .i42-cover-shade { fill: oklch(from var(--cv-base) .10 calc(c * .5) h); opacity: .74; filter: blur(38px); }
+  &[data-i42-fx~="cover-anime"] .i42-cover-shade { fill: oklch(from var(--cv-base) .10 calc(c * .5) h); opacity: .9; filter: blur(38px); }
+  &[data-i42-fx~="cover-manga"] .i42-cover-shade { fill: #08070a; opacity: .56; filter: blur(34px); }
   & .i42-cover :is(text, tspan) { font-family: inherit !important; letter-spacing: inherit; }
   & .i42-cover-code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace !important; }
   & .i42-cover-word { font-family: var(--l-font, var(--i-font)) !important; }

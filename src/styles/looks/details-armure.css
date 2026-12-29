@@ -1,0 +1,28 @@
+/* Exo-armour : détails propres au style. Le bord d'une carte (rail, équerres, vis) est une image en neuf morceaux. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="armure"] {
+  /* Titres et barres d'une autre taille, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & .legal-mentions a { padding: 2px 7px; border-radius: 7px; background: var(--i-bg); color: var(--i-soft) !important; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; letter-spacing: 0; text-transform: none; }
+  &.i42-light .i42-plan-svg .i42-seat { fill: color-mix(in oklab, var(--i-ink) 14%, var(--i-bg)); }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 134 / 67px / 10px round !important; }
+  &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 134 / 67px / 10px round !important; }
+  & :is(.i42-customize, .i42-guest, .main-navbar-search .search-input, .main-navbar-user-nav .user-action, .main-navbar-user-nav > .dropdown > a, .help-btn-wrapper .btn) { border-image: var(--l-knob) 40 fill / 20px / 3px round !important; }
+  & .main-left-navbar li a.active::after { border: 0 solid transparent !important; border-image: var(--l-knob) 40 fill / 20px / 3px round !important; }
+  /* Sur la bannière, toujours sombre, la barre reste le même vérin. */
+  & .profile-banner:not(.i42-skin, .i42-skin *), &.i42-light .profile-banner:not(.i42-skin, .i42-skin *) { --l-track: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/armure-oeil.webp") 100% 50% / 16px 14px no-repeat, url("chrome-extension://__MSG_@@extension_id__/src/images/looks/armure-tige.webp") 0 50% / 48px 14px repeat-x; --l-fill: var(--l-ram); }
+  /* La bague usinée passe derrière l'arc, qui éclaire sa gorge. */
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *)::before { content: ""; position: absolute; inset: -7.1%; background: var(--l-collar) 50% 50% / 100% 100% no-repeat; pointer-events: none; }
+  & :is(.i42-ring, .v-ring):not(.i42-skin, .i42-skin *) { isolation: isolate; }
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: var(--l-case) 0 0 / 100% 100% no-repeat, color-mix(in oklab, var(--l-metal) calc(10% + 54% * var(--i-hours, .5)), var(--i-raise)); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: 0 0 0 1.5px var(--i-card), 0 0 0 3px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 10px !important; background: var(--l-case) 0 0 / 100% 100% no-repeat, color-mix(in oklab, currentcolor 26%, var(--i-raise)) !important; box-shadow: 0 2px 4px rgb(0 0 0 / .3); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 18%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 10px; background: var(--l-chip); box-shadow: var(--l-chip-shadow); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 9px; background: var(--l-top); box-shadow: var(--l-chip-shadow); color: var(--i-accent); }
+}
+}

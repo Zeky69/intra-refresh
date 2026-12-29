@@ -44,7 +44,7 @@
   recapTitle: "Antes de enviar", recapMain: "Parte obligatoria", recapFull: "No falta nada.", recapLeft: "se quedó en No", recapNo: "No", recapNone: "sin respuesta", recapZero: "control en 0",
   words: ["Nada", "Un poco", "Regular", "Bastante", "Totalmente"], rated: (n, all) => `${n} de ${all} puntuados. Sin elección, se envía un 0.`,
   complete: "Todo está puntuado, ya puedes enviar.", rate: "Por puntuar", mark: "Nota",
-  looks: "Original, Línea, Relieve, Cristal, Contorno, Matices, Consola, Suizo, Aparato, Porcelana, Bloques, Billete, Plano, Crepúsculo, Matriz, Grafito, Papel, Tinta, Topo, Salidas, Vinilo, Costura, Película, Holo, Cuaderno, Riso, Ventanas 1984, Brutal, Fósforo, Píxel, Neón, Boceto, Acuarela, Periódico, Cómic, Origami, Caramelo, Terciopelo, Vidriera, Cosmos, Latón, Coalición, Pulsar, Jardín de arena, Kintsugi",
+  looks: "Original, Línea, Relieve, Cristal, Contorno, Matices, Consola, Suizo, Aparato, Porcelana, Bloques, Billete, Plano, Crepúsculo, Matriz, Grafito, Papel, Tinta, Topo, Salidas, Vinilo, Costura, Película, Holo, Cuaderno, Riso, Ventanas 1984, Brutal, Fósforo, Píxel, Neón, Boceto, Acuarela, Periódico, Cómic, Origami, Caramelo, Terciopelo, Vidriera, Cosmos, Latón, Coalición, Pulsar, Jardín de arena, Kintsugi, Dragón, Tiempo congelado, Rompiente, Exoarmadura, Kitsune, Anime, Manga",
   tunes: {
     cards: "Tarjetas : Rellenas, Contorno fino, Contorno grueso, Sombra, Sin fondo",
     page: "Fondo de página : Liso, Degradado, Puntos, Cuadrícula, Líneas",

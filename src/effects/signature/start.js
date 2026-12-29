@@ -18,6 +18,9 @@
     return s;
   }
 
+  // Un design aux nombreuses pièces (run.ready) les construit un peu à chaque image. L'arrivée passe d'abord ; combien de ms pour les autres :
+  I42.signature.pace = () => (I42.arrive.waiting() ? 0 : I42.arrive.playing() ? 4 : 8);
+
   // ---------- Le cadre ----------
   const live = new Set();
   const force = () => clamp(I42.fx.more("frameSize", 100) / 100, 0.6, 1.4);
@@ -48,7 +51,7 @@
     }
     function draw(now, ms, late) {
       if (!canvas.isConnected) return;
-      if (!item.seen || item.still || !G.settled()) return;
+      if (!item.seen || item.still || !G.settled() || run.ready && !run.ready(I42.signature.pace())) return;
       measure(now);
       if (!s) return;
       // Une machine lente reçoit une image un peu moins fine, puis moins d'images.
@@ -95,6 +98,16 @@
     try { run = design.make(G, "arrive"); } catch (error) { console.debug("Intra Refresh", name, error); return null; }
     root.dataset.i42Signature = ""; // le cadre attend dessous, caché
     let scale = Math.min(devicePixelRatio || 1, 1.5, Math.sqrt(MOST / (innerWidth * innerHeight)));
+    // Les pièces se construisent dès que la page est lue : il faut savoir où est la photo.
+    const from = performance.now();
+    function ready() {
+      if (!G.settled()) return false;
+      if (!run.ready) return true;
+      if (!G.plan && document.readyState === "loading" && performance.now() - from < 120) return false;
+      const at = G.plan ? null : I42.arrive.focus();
+      G.plan ??= { w: Math.round(innerWidth * scale), h: Math.round(innerHeight * scale), spot: { x: at.x * scale, y: at.y * scale, r: at.r * scale } };
+      return run.ready(20); // l'écran est couvert : on peut avancer d'un bon pas
+    }
     function start(S) {
       let spot = S.focus(), looked = 0;
       const color = tint("arriveColor");
@@ -107,7 +120,7 @@
         s = scene(G, color, { kind: "arrive", w, h, ...aim(), length: S.length / 1000 });
       }
       size();
-      G.plan = { w: s.w, h: s.h, spot: { ...s.spot } };
+      G.plan ??= { w: s.w, h: s.h, spot: { ...s.spot } };
       let first = true;
       return (p) => {
         if (lost) throw new Error("carte graphique perdue");
@@ -130,7 +143,7 @@
         canvas.style.opacity = 1 - seg(p, 0.92, 1);
       };
     }
-    return { ready: G.settled, start, close: () => { delete root.dataset.i42Signature; G.close(); } };
+    return { ready, building: () => !!run.ready && G.settled(), start, close: () => { delete root.dataset.i42Signature; G.close(); } };
   }
   for (const [name, { time }] of Object.entries(all)) I42.arrive.add(name, { time, prepare: (layer) => prepare(name, layer) });
 

@@ -1,0 +1,36 @@
+/* Dragon : détails propres au style. Le bord d'une carte est une image en neuf morceaux, posée en bordure. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="dragon"] {
+  /* Titres et barres d'une autre taille, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & .legal-mentions a { padding: 2px 7px; border-radius: 7px; background: var(--i-bg); color: var(--i-soft) !important; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; letter-spacing: 0; }
+  &.i42-light .i42-plan-svg .i42-seat { fill: color-mix(in oklab, var(--i-ink) 14%, var(--i-bg)); }
+
+  /* Les écailles font le tour de chaque carte. */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 112 / 56px / 3px round !important; }
+  &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 112 / 56px / 3px round !important; }
+  & :is([data-i42-block="logtime"], [data-i42-card="logtime"]) { --l-card: var(--i-card); } /* le nom du mois a un fond plein */
+  /* La peau gagne quelques cartes par un angle, sous le texte. */
+  &:not([data-i42-tune*="cards-"]) :is(.i42-track, [data-i42-block="skills"] .boxed, .container-fullsize > .col-lg-6:nth-child(4) .boxed, [data-i42-card]:nth-child(4n) .boxed):not(.i42-skin, .i42-skin *) { background: var(--l-skin) 100% 100% / 250px 130px no-repeat, var(--l-card) !important; }
+
+  /* Les écailles d'une barre se lèvent l'une après l'autre, une seule fois. */
+  @media (prefers-reduced-motion: no-preference) {
+    & :is(.i42-line i, .i42-skills i, .v-bar i):not(.i42-skin, .i42-skin *) { animation: i42-dragon-rise .9s steps(24) both; }
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { box-shadow: 0 0 0 1px rgb(214 160 96 / .22), var(--l-shadow) !important; --l-track: rgb(255 255 255 / .2); --l-bar-shadow: none; }
+  &.i42-light .profile-banner:not(.i42-skin, .i42-skin *) { --l-fill: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/dragon-barre-nuit.webp") 0 0 / 240px 10px repeat-x; }
+
+  /* Un jour est une écaille : plus il y a d'heures, plus elle est chaude. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { background: var(--l-plate) 0 0 / 100% 100% no-repeat, color-mix(in oklab, var(--l-fire) calc(14% + 72% * var(--i-hours, .5)), var(--l-cold)); background-blend-mode: multiply, normal; box-shadow: inset 0 1px 0 rgb(255 240 215 / .20), inset 0 -1.5px 0 rgb(0 0 0 / .28), 0 1px 2px rgb(0 0 0 / .4); }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background-blend-mode: soft-light, normal; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(110 70 20 / .28), 0 1px 1px rgb(110 70 20 / .25); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 8px 8px 18px 18px !important; background: color-mix(in oklab, currentcolor 18%, var(--i-card)) !important; box-shadow: inset 0 1px 0 rgb(255 240 215 / .16), inset 0 -2px 0 rgb(0 0 0 / .2); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 28%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 12px; background: var(--l-day); box-shadow: var(--l-day-shadow); }
+}
+@keyframes i42-dragon-rise { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+}

@@ -3,10 +3,10 @@ import { GUIDE } from "./liens.js";
 
 export default {
   title: "Intra Refresh: 42 Intra, your way",
-  desc: "A modern look, 45 full styles, a customizable dashboard, and optional cross-browser sync for the 42 Intranet.",
+  desc: "A modern look, 52 full styles, a customizable dashboard, and optional cross-browser sync for the 42 Intranet.",
   nav: ["Styles", "Customize", "Install", "Privacy"],
   heroTitle: "42 Intra, your way.",
-  lead: "A clean modern look, 45 full styles, cards you can move, and clusters you can finally read. Without losing anything from the intra.",
+  lead: "A clean modern look, 52 full styles, cards you can move, and clusters you can finally read. Without losing anything from the intra.",
   seeds: ["Teal", "Blue", "Green", "Pink", "Red", "Orange", "Neutral"],
   seedLegend: "Pick your colour and the whole site follows. So does the extension.",
   cta: "Add to Chrome",

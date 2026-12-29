@@ -1,9 +1,9 @@
-// Pulsar, Jardin de sable et Kintsugi : leurs matières sont des images de l'extension, chargées seulement si le style est choisi.
+// Pulsar, Jardin de sable, Kintsugi et les thèmes complets (Dragon, Temps figé, Déferlante, Exo-armure, Kitsune) : leurs matières sont des images de l'extension, chargées seulement si le style est choisi.
 import assert from "node:assert/strict";
 import { ETROIT, PROFIL, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
-const STYLES = ["pulsar", "sable", "kintsugi"];
+const STYLES = ["pulsar", "sable", "kintsugi", "dragon", "eclats", "deferlante", "armure", "kitsune", "anime", "manga"];
 const COULEURS = ["#00babc", "#d4d4d8", "#3b82e0", "#e0524b", "#43a55a", "#ffe000", "#1a1a6e"];
 
 const porte = (page, look, clair) => jusqua(() => page.evaluate(([l, c]) => {
@@ -74,7 +74,7 @@ essai("chaque style ne montre que ses matières, dans la bonne teinte, et elles 
   const page = await ouvrir(PROFIL);
   await page.locator(".i42-track").waitFor();
   assert.deepEqual((await images(page)).vues, [], "sans ces styles, aucune image");
-  const debut = { pulsar: /^signal-/, sable: /^sable-/, kintsugi: /^(or|email)-/ };
+  const debut = { pulsar: /^signal-/, sable: /^sable-/, kintsugi: /^(or|email)-/, dragon: /^dragon-/, eclats: /^eclats-/, deferlante: /^deferlante-/, armure: /^armure-/, kitsune: /^kitsune-/, anime: /^anime-/, manga: /^manga-/ };
   for (const look of STYLES) for (const shade of ["dark", "light"]) {
     await stockage.regler("sync", { look, shade });
     await porte(page, look, shade === "light");

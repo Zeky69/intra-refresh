@@ -45,6 +45,13 @@ globalThis.I42_LOOKS = {
   pulsar: { en: "Pulsar", hint: "Radio signals: every card is a trace, every bar a wave", shade: "dark" },
   sable: { en: "Sand garden", hint: "Raked sand around flat stones", shade: "light" },
   kintsugi: { en: "Kintsugi", hint: "Dark glaze, broken and mended with gold", shade: "dark", seeded: true },
+  dragon: { en: "Dragon", hint: "Obsidian plates edged with scales, lit from within", shade: "dark", seeded: true },
+  eclats: { en: "Frozen time", hint: "Black glass, caught mid-explosion", shade: "dark" },
+  deferlante: { en: "Breaker", hint: "Night sea, wet glass and bars filled with water", shade: "dark", seeded: true },
+  armure: { en: "Exo-armour", hint: "Machined titanium panels, bars as pistons", shade: "dark", seeded: true },
+  kitsune: { en: "Kitsune", hint: "A nine-tailed fox: indigo night, silk threads and fur", shade: "dark" },
+  anime: { en: "Anime", hint: "A painted evening sky, ink lines and trails of light", shade: "dark", seeded: true },
+  manga: { en: "Manga", hint: "Inked panels, brush bars and screentone, one rare colour", shade: "light", seeded: true },
 };
 
 // Réglages posés par-dessus n'importe quel style. Chaque style garde les siens : state.tunes[style], « base » pour celui d'origine.

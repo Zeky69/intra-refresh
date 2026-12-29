@@ -1,0 +1,26 @@
+/* Manga : détails propres au style. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="manga"] {
+  /* Titres et barres d'une autre taille, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & .legal-mentions a { padding: 2px 7px; border-radius: 6px; background: var(--i-bg); color: var(--i-soft) !important; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; letter-spacing: 0; text-transform: none; }
+  /* La case : un trait de plume à l'épaisseur vivante, l'ombre en hachures ; en neuf morceaux. */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *), & .profile-banner:not(.i42-skin, .i42-skin *), &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 112 / 56px / 10px round !important; }
+  /* L'ombre de l'angle, à la plume, dans la marge de la carte. */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-coin) 100% 0 / 340px 170px no-repeat, var(--l-card) !important; }
+  /* Le milestone en cours : la seule barre en couleur. */
+  & .i42-step.current > i:not(.i42-skin, .i42-skin *)::before { --l-fill: var(--l-red); }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { --l-trait: #f1ece0; --l-fill: #f1ece0; --l-track: repeating-linear-gradient(115deg, rgb(241 236 224 / .5) 0 1px, transparent 1px 4px) 0 50% / 100% 5px no-repeat; }
+  /* Les jours : une trame de points, plus gros quand la journée a été longue. Aujourd'hui est cerné. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { --d: calc(.62px + 1.08px * var(--i-hours, .5)); color: var(--i-ink) !important; font-weight: 700; background: radial-gradient(circle, var(--l-point) var(--d), transparent calc(var(--d) + .45px)) 0 0 / 4px 4px, radial-gradient(circle, var(--l-point) var(--d), transparent calc(var(--d) + .45px)) 2px 2px / 4px 4px, var(--i-card); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-trait) 62%, transparent); text-shadow: 0 0 2px var(--i-card), 0 0 2px var(--i-card), 0 0 3px var(--i-card); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 2px var(--l-red); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 8px !important; background: repeating-linear-gradient(135deg, color-mix(in oklab, currentcolor 20%, transparent) 0 1px, transparent 1px 5px), var(--i-card) !important; box-shadow: inset 0 0 0 1.5px var(--l-trait); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 18%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 9px; background: var(--i-card); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--l-trait) 60%, transparent); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { background: transparent; color: var(--l-red); }
+}
+}

@@ -65,7 +65,7 @@ function rulesOf(look, body, light = "") {
 const rules = (css) => read(css).inner.flatMap(([head, body]) => (head.startsWith("@scope") ? read(body).inner : [[head, body]]));
 
 export function build() {
-  const files = readdirSync(LOOKS).filter((name) => /^(values|details)-\d\.css$/.test(name)).sort();
+  const files = readdirSync(LOOKS).filter((name) => /^(values|details)-(\d|[a-z]+)\.css$/.test(name)).sort();
   const texts = Object.fromEntries(files.map((name) => [name, bare(readFileSync(LOOKS + name, "utf8"))]));
   const vars = [...new Set([...Object.values(texts).join("\n").matchAll(/(--l-[a-z\d-]+)\s*:/g)].map(([, name]) => name))].filter((name) => name !== "--l-turn").sort();
   const out = [

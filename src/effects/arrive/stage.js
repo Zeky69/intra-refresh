@@ -8,6 +8,7 @@
   const LIMIT = 3800; // ms : passé ce temps, la page est libre, quoi qu'il arrive
   const PATIENCE = 250; // ms : attente de la page, au plus ; elle finit de se charger sous l'arrivée
   const TOO_SLOW = 600; // ms : dessin toujours pas compilé, on montre la page sans arrivée
+  const BUILDING = 1100; // ms : pareil, quand il est compilé et finit de construire ses pièces
   const NOISE = 150; // ms : l'élan du défilement d'avant ne la coupe pas
   const FADE = 170; // ms : la couche se pose en douceur sur une page déjà affichée
   const shows = {};
@@ -30,9 +31,9 @@
   // Prête : le dessin est compilé, la page est lue et les cartes ont eu trois images pour se placer.
   function ready(item) {
     const spent = performance.now() - item.from;
+    if (document.readyState !== "loading") item.frames += 1;
     if (spent < (item.soft ? FADE : 0) || !item.kit.ready()) return false;
     if (!item.wait || spent > PATIENCE) return true;
-    if (document.readyState !== "loading") item.frames += 1;
     return item.frames > 3;
   }
   function begin(item) {
@@ -47,7 +48,7 @@
     if (run !== item) return false;
     try {
       if (!item.started) {
-        if (!ready(item)) { if (performance.now() - item.from > TOO_SLOW) stop(); return true; }
+        if (!ready(item)) { if (performance.now() - item.from > (item.kit.building?.() ? BUILDING : TOO_SLOW)) stop(); return true; }
         begin(item);
       }
       // Une image en retard ralentit l'effet au lieu d'en sauter un morceau.
@@ -97,5 +98,5 @@
     document.addEventListener("visibilitychange", () => { if (!document.hidden) return; stop(); if (!item.started) item.onHidden?.(); }, quiet);
   }
 
-  I42.arrive = { add: (name, show) => { shows[name] = show; }, play, stop, playing: () => run?.name ?? "" };
+  I42.arrive = { focus, add: (name, show) => { shows[name] = show; }, play, stop, playing: () => run?.name ?? "", waiting: () => !!run && !run.started };
 })();

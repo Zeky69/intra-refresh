@@ -227,5 +227,7 @@
     in: (x) => x ** 3, out: (x) => 1 - (1 - x) ** 3, both: (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2),
     fast: (x) => (x >= 1 ? 1 : 1 - 2 ** (-10 * x)), back: (x, over = 1.7) => 1 + (over + 1) * (x - 1) ** 3 + over * (x - 1) ** 2,
   };
-  I42.signature = { all: {}, tools: { clamp, ease, seg: (p, from, to) => clamp((p - from) / (to - from)), mix: (a, b, k) => a + (b - a) * k }, add(name, design) { this.all[name] = design; } };
+  // Un long calcul coupé en étapes (une fonction génératrice) : rend une fonction qui avance pendant « ms » au plus, et dit si tout est fini.
+  const work = (steps) => { let done = false; return (ms = Infinity) => { const end = performance.now() + ms; while (!done && performance.now() < end) done = steps.next().done; return done; }; };
+  I42.signature = { all: {}, tools: { clamp, ease, work, seg: (p, from, to) => clamp((p - from) / (to - from)), mix: (a, b, k) => a + (b - a) * k }, add(name, design) { this.all[name] = design; } };
 })();

@@ -40,11 +40,11 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>45 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
+    <td><b>52 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>Un profil à toi, morceau par morceau</b><br>Clique ta photo, ton nom, ton niveau ou une carte : cadres animés, bannières vivantes, effets de nom, un style par carte. Huit designs en 3D (papier froissé, réparation à l'or, papillons morpho, trou noir, métal liquide, brasier, cristal, réacteur) habillent ta photo et l'ouverture de ton profil. Ajoute un fond animé, un pointeur, des autocollants ou un dessin. Ton profil peut avoir un tout autre style que le reste de l'intra.</td>
+    <td><b>Un profil à toi, morceau par morceau</b><br>Clique ta photo, ton nom, ton niveau ou une carte : cadres animés, bannières vivantes, effets de nom, un style par carte. Quinze designs en 3D (anime, manga, dragon, temps figé, déferlante, exo-armure, kitsune, papier froissé, réparation à l'or, papillons morpho, trou noir, métal liquide, brasier, cristal, réacteur) habillent ta photo et l'ouverture de ton profil. Ajoute un fond animé, un pointeur, des autocollants ou un dessin. Ton profil peut avoir un tout autre style que le reste de l'intra.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/board.svg" alt="" width="72"></td>
@@ -76,7 +76,7 @@
 
 ## Les styles
 
-*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre*, *Topo*, *Départs*, *Vinyle*, *Couture*, *Pellicule*, *Holo*, *Cahier*, *Riso*, *Fenêtres 1984*, *Brut*, *Phosphore*, *Pixel*, *Néon*, *Dessin*, *Aquarelle*, *Journal*, *BD*, *Origami*, *Bonbon*, *Velours*, *Vitrail*, *Cosmos*, *Cuivre* et *Coalition*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
+*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre*, *Topo*, *Départs*, *Vinyle*, *Couture*, *Pellicule*, *Holo*, *Cahier*, *Riso*, *Fenêtres 1984*, *Brut*, *Phosphore*, *Pixel*, *Néon*, *Dessin*, *Aquarelle*, *Journal*, *BD*, *Origami*, *Bonbon*, *Velours*, *Vitrail*, *Cosmos*, *Cuivre*, *Coalition*, *Pulsar*, *Jardin de sable*, *Kintsugi*, *Dragon*, *Temps figé*, *Déferlante*, *Exo-armure*, *Kitsune*, *Anime* et *Manga*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
 
 <table>
   <tr>

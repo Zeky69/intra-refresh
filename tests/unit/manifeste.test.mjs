@@ -21,10 +21,11 @@ function appels(nom) {
   const source = lire(nom).replace(/\/\*[\s\S]*?\*\//g, "");
   const motifs = nom.endsWith(".js") ? [/^\s*import\s*["']([^"']+)["']/gm, /^\s*(?:import|export)\s[\w$*{},\s]*?\bfrom\s*["']([^"']+)["']/gm, /\bimport\(\s*["']([^"']+)["']/g]
     : nom.endsWith(".html") ? [/(?:src|href)="([^"#]+)"/g, /url\(["']?([^"')]+)/g] : nom.endsWith(".css") ? [/url\(["']?([^"')]+)/g, /@import\s+["']([^"']+)/g] : [];
-  return motifs.flatMap((motif) => [...source.matchAll(motif)].map(([, cible]) => cible)).filter((cible) => !/^(https?|data|node|mailto):/.test(cible) && !/^(#|%23)/.test(cible)).map((cible) => {
+  const parAdresse = nom.endsWith(".js") ? [...source.matchAll(/\bgetURL\(\s*["']([^"'?#]+)/g)].map(([, cible]) => cible) : [];
+  return parAdresse.concat(motifs.flatMap((motif) => [...source.matchAll(motif)].map(([, cible]) => cible)).filter((cible) => !/^(https?|data|node|mailto):/.test(cible) && !/^(#|%23)/.test(cible)).map((cible) => {
     const interne = cible.replace(/^chrome-extension:\/\/__MSG_@@extension_id__/, "").split(/[?#]/)[0];
     return interne.startsWith("/") ? interne.slice(1) : posix.normalize(posix.join(posix.dirname(nom), interne));
-  });
+  }));
 }
 const atteints = new Set();
 const manquants = [];
@@ -66,7 +67,7 @@ test("skins.css suit les styles : lancer « npm run styles » après en avoir ch
 
 // Une carte gardée d'origine (i42-plain) échappe à nos styles : chaque feuille s'arrête à elle, sauf la grille et l'édition.
 test("chaque feuille est dans un bloc « @scope »", () => {
-  for (const nom of readdirSync(join(RACINE, "src/styles"), { recursive: true }).filter((n) => n.endsWith(".css") && !/(^|\/)(fonts|keyframes|mini|values)[-\d]*\.css$/.test(n))) {
+  for (const nom of readdirSync(join(RACINE, "src/styles"), { recursive: true }).filter((n) => n.endsWith(".css") && !/(^|\/)(fonts|keyframes|mini|values)[-\da-z]*\.css$/.test(n))) {
     const css = lire(`src/styles/${nom}`).replace(/\/\*[\s\S]*?\*\//g, "");
     assert.match(css, nom === "looks/skins.css" ? /@scope \(:root\.i42-apart\) to \(\.i42-plain\) \{/ : /^board\/(grid|editor|plain)/.test(nom) ? /^\s*@scope \(:root\) \{/ : /^\s*@scope \(:root\) to \(\.i42-plain\) \{/, nom);
     assert.doesNotMatch(css, /html\.i42|html:not\(\.i42/, `${nom} : écrire html:where(:scope).i42`);
