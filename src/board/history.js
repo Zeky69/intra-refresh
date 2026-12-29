@@ -16,9 +16,10 @@
     // Une image ou un autocollant ne change pas le style : le profil garde alors celui de l'intra, s'il le suivait.
     // Sur un profil, seul ton profil change, et le pointeur s'il est le même partout.
     if (JSON.stringify(look) !== JSON.stringify(before) || pointerAll !== was) chrome.storage.sync.set(I42.settings.toKeep(look, pointerAll));
-    chrome.storage.local.set({ deco, ...I42.pictures.kept(deco) }, () => {
-      if (chrome.runtime.lastError) say("Your browser has no room left for these pictures.");
-    });
+    const kept = { deco, ...I42.pictures.kept(deco) };
+    // Plus de place : les images des autres, gardées pour aller plus vite, laissent la leur.
+    chrome.storage.local.set(kept).catch(() => chrome.storage.local.remove("guestPictures").then(() => chrome.storage.local.set(kept)))
+      .catch(() => say("Your browser has no room left for these pictures."));
   }
   const snapshot = () => JSON.stringify([state.edit.items, skin()]);
 

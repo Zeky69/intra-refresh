@@ -54,7 +54,7 @@ const SITES = {
       "board/keyboard", "board/panel", "board/preview", "board/fields", "board/panel-card", "board/panel-add",
       "board/presets", "board/panel-looks", "board/art-scenes", "board/art-marks", "board/art-bg-1", "board/art-bg-2", "board/art-covers-1", "board/art-covers-2",
       "board/art-signatures", "board/art-names", "board/art-bars", "board/art-pointer",
-      "board/panel-effects", "board/panel-pictures", "board/crop", "board/panel-photo", "board/panel-banner",
+      "board/panel-effects", "board/gif", "board/panel-pictures", "board/crop", "board/panel-photo", "board/panel-banner",
       "effects/cover/data", "effects/cover/landscapes", "effects/cover/prints", "effects/cover/moving",
       "effects/cover/lands-tools", "effects/cover/lands-1", "effects/cover/lands-2", "effects/cover/lands-3", "effects/cover/lights", "effects/cover/machines",
       "effects/signature/engine", "effects/signature/common", "effects/signature/studio", "effects/signature/singularite", "effects/signature/mercure",

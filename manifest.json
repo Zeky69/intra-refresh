@@ -486,6 +486,7 @@
         "src/board/art-bars.js",
         "src/board/art-pointer.js",
         "src/board/panel-effects.js",
+        "src/board/gif.js",
         "src/board/panel-pictures.js",
         "src/board/crop.js",
         "src/board/panel-photo.js",

@@ -81,7 +81,7 @@
     const saved = I42.state.deco?.crop?.[kind];
     const start = { kind, id, zoom: source?.zoom ?? 1, ...(saved ? { x: saved[0] / 1000, y: saved[1] / 1000 } : positionOf(place)) };
     const now = draft?.kind === kind && draft.id === id ? draft : start;
-    const gif = pictures.dataOf(id).startsWith("data:image/gif");
+    const gif = globalThis.I42_CLEAN.isAnimated(pictures.dataOf(id));
     const W = (place.offsetWidth || 1) / (place.offsetHeight || 1), H = 1; // la fenêtre, en unités de sa hauteur
     const look = getComputedStyle(place);
 

@@ -57,7 +57,7 @@ const MINE = {
   "DELETE /api/account": eraseAccount,
   ...Object.fromEntries(PICTURES.flatMap((kind) => [
     [`GET /api/pictures/${kind}`, (user) => myPicture(user, kind)],
-    [`PUT /api/pictures/${kind}`, async (user, request) => keepPicture(user, kind, await bodyOf(request, 1.5e6))],
+    [`PUT /api/pictures/${kind}`, async (user, request) => keepPicture(user, kind, await bodyOf(request, 4.3e6))],
     [`DELETE /api/pictures/${kind}`, (user) => dropPicture(user, kind)],
   ])),
 };

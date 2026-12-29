@@ -3,9 +3,9 @@ import "../shared/config.js";
 
 export const SERVER = globalThis.I42_SERVER;
 
-export async function ask(method, path, { token, body } = {}) {
+export async function ask(method, path, { token, body, wait = 15000 } = {}) {
   const response = await fetch(SERVER + path, {
-    method, credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(15000),
+    method, credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(wait),
     headers: {
       ...(token ? { authorization: `Bearer ${token}` } : {}),
       ...(body ? { "content-type": "application/json" } : {}),

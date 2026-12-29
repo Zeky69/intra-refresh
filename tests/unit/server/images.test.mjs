@@ -37,10 +37,19 @@ test("seules de vraies images, pas trop grosses, sont gardées", async (t) => {
   const b = await bench(t);
   await b.start();
   const alice = await b.signIn(7, "alice");
-  for (const data of [undefined, 4, "", "data:image/svg+xml;base64,PHN2Zz4=", "data:text/html;base64,PGI+", `${GIF}"><b>`, `data:image/png;base64,${"A".repeat(1.42e6)}`]) {
+  for (const data of [undefined, 4, "", "data:image/svg+xml;base64,PHN2Zz4=", "data:text/html;base64,PGI+", `${GIF}"><b>`, `data:image/png;base64,${"A".repeat(4.22e6)}`]) {
     assert.equal((await alice.ask("PUT", "/api/pictures/photo", { data })).status, 400, String(data).slice(0, 40));
   }
   assert.equal((await alice.ask("PUT", "/api/pictures/fond", { data: GIF })).status, 404);
+});
+
+test("un GIF de 3 Mo passe, aller et retour", async (t) => {
+  const b = await bench(t);
+  await b.start();
+  const alice = await b.signIn(7, "alice");
+  const data = `data:image/gif;base64,${Buffer.alloc(3 * 1024 * 1024, 71).toString("base64")}`;
+  assert.equal((await alice.ask("PUT", "/api/pictures/banner", { data })).status, 200);
+  assert.equal((await alice.ask("GET", "/api/pictures/banner")).body.data, data);
 });
 
 test("« Tout effacer » emporte aussi les images, dans la base et les sauvegardes", async (t) => {

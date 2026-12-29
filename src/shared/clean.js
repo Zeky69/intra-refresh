@@ -71,7 +71,7 @@
     cards: one("flat", "line", "bold", "float", "clear"), page: one("plain", "gradient", "dots", "grid", "lines"), text: one(...FONT), titles: one(...FONT),
     head: one("small", "big", "huge"), weight: one("light", "medium", "bold"), bars: one("thin", "medium", "thick"), fill: one("solid", "segments", "dots", "stripes"),
     paint: one("accent", "ink", "gradient"), days: one("square", "soft", "round"),
-    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: color, motion: one("still"),
+    r: (v) => whole(v, 0, 32), tint: (v) => whole(v, 1, 100), hue: color, motion: one("still"), deco: one(true), // deco : les cartes réglées gardent les décorations du style
   };
   const readTune = picked(TUNES);
   function cleanTune(tune) {
@@ -107,9 +107,16 @@
   };
   // Une image choisie : les réglages n'ont que son empreinte, son contenu est à part, en texte. Jamais de SVG, qui peut contenir du code.
   const PICTURES = ["banner", "photo"];
-  const GIF_MAX = 1e6; // en octets
-  const PICTURE_MAX = 1.4e6; // une fois en texte
+  const GIF_MAX = 3 * 1024 * 1024; // en octets : 3 Mo
+  const PICTURE_MAX = 4.2e6; // une fois en texte : un tiers de plus. Le serveur et le stockage de Supabase ont la même limite
   const isPicture = (data) => typeof data === "string" && data.length <= PICTURE_MAX && /^data:image\/(?:webp|jpeg|png|gif);base64,[A-Za-z\d+/]+={0,2}$/.test(data);
+  // Un GIF, ou un WebP animé (un GIF allégé par gif.js) : le recadrer en zoomant le figerait.
+  function isAnimated(data) {
+    if (data.startsWith("data:image/gif")) return true;
+    if (!data.startsWith("data:image/webp")) return false;
+    const head = atob(data.slice(data.indexOf(",") + 1).slice(0, 32));
+    return head.slice(12, 16) === "VP8X" && Boolean(head.charCodeAt(20) & 2);
+  }
   async function pictureId(data) {
     const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(data)));
     return [...bytes.slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -161,5 +168,5 @@
     return { items: cleanItems(profile.items, PUBLIC), skin: cleanSkin(profile.skin), ...(Object.keys(more).length ? { more } : {}) };
   }
   // Ce qui suit « cleanProfile » sert aussi aux styles partagés par lien (stylecode.js) et aux sauvegardes (backup.js).
-  globalThis.I42_CLEAN = { cleanProfile, cleanSkin, cleanTune, cleanFx, cleanDeco, cleanItems, skinOf, profileOf, listed, picked, OPTIONS, CARDS, SINGLE, whole, one, flag, color, PICTURES, GIF_MAX, isPicture, isPictureId, pictureId };
+  globalThis.I42_CLEAN = { cleanProfile, cleanSkin, cleanTune, cleanFx, cleanDeco, cleanItems, skinOf, profileOf, listed, picked, OPTIONS, CARDS, SINGLE, whole, one, flag, color, PICTURES, GIF_MAX, PICTURE_MAX, isPicture, isAnimated, isPictureId, pictureId };
 })();

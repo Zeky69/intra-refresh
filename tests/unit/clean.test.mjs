@@ -72,3 +72,8 @@ test("chaque style et chaque réglage proposé passe le filtre", () => {
     for (const [valeur] of options.slice(1)) assert.deepEqual(cleanProfile({ skin: { tune: { [key]: valeur } } }).skin.tune, { [key]: valeur }, `${key} : ${valeur}`);
   }
 });
+
+test("décorations gardées : vrai, ou rien", () => {
+  assert.deepEqual(cleanProfile({ skin: { look: "kitsune", tune: { cards: "clear", deco: true } } }).skin.tune, { cards: "clear", deco: true });
+  assert.deepEqual(cleanProfile({ skin: { look: "kitsune", tune: { cards: "clear", deco: "oui" } } }).skin.tune, { cards: "clear" });
+});

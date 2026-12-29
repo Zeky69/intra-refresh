@@ -27,6 +27,7 @@ export async function consented() {
 export async function refused() {
   if ((await accountOf())?.token) await forget(true);
   await local.remove(["publicProfiles", "guestPictures", "marks"]);
+  await chrome.storage.session.remove("guestPictures");
 }
 
 // Appelé par src/site/connect.js, sur la page affichée après la connexion avec 42.

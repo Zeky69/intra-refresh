@@ -6,7 +6,7 @@
   const { check } = globalThis.I42_STYLE;
   const APP = "intra-refresh";
   const VERSION = 1;
-  const FILE_MAX = 7e6;
+  const FILE_MAX = 13e6;
 
   // Un nom de clé venu d'un fichier : court, et jamais celui d'un outil de JavaScript (« constructor »).
   const isName = (key) => /^[a-z]{1,16}$/i.test(key) && !(key in {});
@@ -74,7 +74,7 @@
     ...Object.fromEntries(Object.entries(SETTINGS).map(([key, read]) => [key, [read, SMALL]])),
     "board-home": [board, 1e5], "board-profile": [board, 1e5], boardNotes: [group(400, isCard, note), 2e6],
     deco: [(value) => (isGroup(value) ? cleanDeco(value) : undefined), 1e5],
-    pictureFiles: [group(2, isPictureId, (data) => (isPicture(data) ? data : undefined)), 3e6], // les images dont « deco » porte l'empreinte
+    pictureFiles: [group(2, isPictureId, (data) => (isPicture(data) ? data : undefined)), 8.6e6], // les images dont « deco » porte l'empreinte
   };
   const KEYS = Object.keys(CHECKS);
 

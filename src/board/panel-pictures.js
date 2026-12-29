@@ -7,7 +7,7 @@
   if (!B || !I42.pictures) return;
   const { el: h } = I42.dom;
   const { state, button, icon, say, optionsOf, typeOf } = B;
-  const { isPicture, pictureId, GIF_MAX } = globalThis.I42_CLEAN;
+  const { isPicture, pictureId, GIF_MAX, PICTURE_MAX } = globalThis.I42_CLEAN;
   // max : largeur et hauteur ; size : poids visé, en octets. whole : l'originale gardée ici, plus grande, pour zoomer sans flou.
   const KINDS = {
     banner: { name: "Banner picture", max: [1600, 2000], size: 16e4, whole: { max: [3200, 4000], size: 9e5 } },
@@ -15,6 +15,9 @@
   };
   // Essais, du plus beau au plus léger : [échelle, qualité].
   const TRIES = [[1, 0.8], [1, 0.68], [1, 0.55], [0.8, 0.55], [0.6, 0.5], [0.4, 0.5]];
+  const UNREADABLE = "This file cannot be used. Try a JPEG, PNG, WebP or GIF picture.";
+  const TOO_HEAVY = "This GIF is too heavy, even once reduced. Choose one under 3 MB.";
+  const VIDEO = "This file is a video, even if its name says GIF. Convert it to a real GIF first.";
   let busy = "";
   let problem = "";
 
@@ -38,11 +41,24 @@
     }
     return dataOf(blob);
   }
-  // Rend l'image à montrer et, si elle a dû être réduite, une plus grande pour la recadrer.
-  async function shrink(file, kind) {
+  // Le nom d'un fichier peut mentir : beaucoup de « GIF » pris sur le web sont des vidéos. Ses premiers octets, eux, disent vrai.
+  async function kindOf(file) {
+    const head = String.fromCharCode(...new Uint8Array(await file.slice(0, 12).arrayBuffer()));
+    if (head.startsWith("GIF8")) return "gif";
+    const video = head.startsWith("\x1aE\xdf\xa3") || (head.slice(4, 8) === "ftyp" && !/^(avi[fs]|hei|hev|mif1|msf1)/.test(head.slice(8)));
+    return video ? "video" : "";
+  }
+  // Rend l'image à montrer et, si elle a dû être réduite, une plus grande pour la recadrer. light : un GIF allégé, toujours animé.
+  async function shrink(file, kind, alive) {
+    const real = await kindOf(file);
+    if (real === "video") throw new Error(VIDEO);
     const picture = await createImageBitmap(file); // échoue si ce n'est pas une image lisible
     try {
-      if (file.type === "image/gif" && file.size <= GIF_MAX) return { data: await dataOf(file) }; // gardé tel quel : il reste animé
+      if ((real === "gif" || file.type === "image/gif") && file.size <= GIF_MAX) return { data: await dataOf(new Blob([file], { type: "image/gif" })) }; // gardé tel quel : il reste animé
+      if (real === "gif") {
+        const blob = await B.gif.lighten(file, { max: kind.max, most: GIF_MAX, alive }).catch(() => { throw new Error(TOO_HEAVY); });
+        if (blob) return { data: await dataOf(blob), light: true };
+      }
       const big = picture.width > kind.max[0] || picture.height > kind.max[1];
       const [data, whole] = await Promise.all([encode(picture, kind), big ? encode(picture, kind.whole) : ""]);
       return { data, whole };
@@ -77,8 +93,8 @@
     [busy, problem] = [kind, ""];
     B.drawPanel();
     try {
-      const [{ data, whole }] = await Promise.all([shrink(file, KINDS[kind]), I42.pictures.readSources()]);
-      if (!isPicture(data)) throw new Error("too large");
+      const [{ data, whole, light }] = await Promise.all([shrink(file, KINDS[kind], () => state.edit === edit), I42.pictures.readSources()]);
+      if (!isPicture(data)) throw new Error(data.length > PICTURE_MAX ? TOO_HEAVY : UNREADABLE);
       const id = await pictureId(data);
       if (state.edit !== edit) return; // « Customize » a été fermé entre-temps
       if (isPicture(whole)) I42.pictures.source(id, { data: whole, zoom: 1 });
@@ -86,9 +102,10 @@
       edit.tag = "";
       uncover(kind);
       wear(kind, id, TAG);
-      say(`${KINDS[kind].name} changed.`);
-    } catch {
-      problem = "This file cannot be used. Try a JPEG, PNG, WebP or GIF picture.";
+      say(`${KINDS[kind].name} changed.${light ? " The GIF was reduced to fit, and still moves." : ""}`);
+    } catch ({ message }) {
+      if (state.edit !== edit) return;
+      problem = [TOO_HEAVY, VIDEO].includes(message) ? message : UNREADABLE;
     } finally {
       busy = "";
       if (state.edit) B.drawPanel();

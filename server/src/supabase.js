@@ -4,10 +4,11 @@ import { SUPABASE_SECRET_KEY, SUPABASE_URL } from "./config.js";
 
 export const REMOTE = Boolean(SUPABASE_URL && SUPABASE_SECRET_KEY);
 const WAIT = 10000;
+const WAIT_FILE = 30000; // un GIF peut peser 3 Mo
 
-async function ask(method, path, { body, headers = {}, raw } = {}) {
+async function ask(method, path, { body, headers = {}, raw, wait = WAIT } = {}) {
   const response = await fetch(new URL(path, SUPABASE_URL), {
-    method, signal: AbortSignal.timeout(WAIT),
+    method, signal: AbortSignal.timeout(wait),
     headers: { apikey: SUPABASE_SECRET_KEY, authorization: `Bearer ${SUPABASE_SECRET_KEY}`, ...(body ? { "content-type": "application/json" } : {}), ...headers },
     body: raw ?? (body && JSON.stringify(body)),
   });
@@ -23,11 +24,11 @@ export async function call(name, body = {}) {
 
 // ---------- Images ----------
 const BUCKET = "pictures";
-export const putFile = (path, type, bytes) => ask("POST", `/storage/v1/object/${BUCKET}/${path}`, { raw: bytes, headers: { "content-type": type, "x-upsert": "true" } });
+export const putFile = (path, type, bytes) => ask("POST", `/storage/v1/object/${BUCKET}/${path}`, { raw: bytes, wait: WAIT_FILE, headers: { "content-type": type, "x-upsert": "true" } });
 // Rend { type, bytes }, ou null si le fichier n'existe pas.
 export async function getFile(path) {
   try {
-    const response = await ask("GET", `/storage/v1/object/authenticated/${BUCKET}/${path}`);
+    const response = await ask("GET", `/storage/v1/object/authenticated/${BUCKET}/${path}`, { wait: WAIT_FILE });
     return { type: response.headers.get("content-type"), bytes: Buffer.from(await response.arrayBuffer()) };
   } catch (error) { if (error.status === 404) return null; throw error; }
 }

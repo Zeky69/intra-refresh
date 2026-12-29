@@ -13,7 +13,7 @@ const pathOf = (user, kind, id) => `${user}/${kind}-${id}`;
 const rowOf = (user, kind) => sql("SELECT id, data FROM pictures WHERE user = ? AND kind = ?").get(user, kind);
 
 // Les dernières images lues restent en mémoire : un profil très visité ne redemande pas la sienne à chaque fois.
-const MOST = 16e6;
+const MOST = 32e6;
 const recent = new Map();
 let weight = 0;
 function forget(path) { weight -= recent.get(path)?.length ?? 0; recent.delete(path); }

@@ -54,7 +54,7 @@ export async function styleBack() {
 // Une sauvegarde remplace tout : le style d'avant n'a plus de sens.
 export async function restore({ values: given }) {
   const { pictureFiles, ...values } = cleanValues(given).values;
-  if (pictureFiles !== undefined) await local.set({ pictureFiles: pictureFiles ?? {} }).catch(() => { throw new Error("full"); });
+  if (pictureFiles !== undefined) await local.remove("guestPictures").then(() => local.set({ pictureFiles: pictureFiles ?? {} })).catch(() => { throw new Error("full"); });
   await put(values);
   await local.remove("styleBefore");
 }

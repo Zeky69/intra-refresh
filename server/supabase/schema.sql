@@ -83,7 +83,8 @@ revoke all on function public.i42_apply(jsonb), public.i42_dump(bigint, int), pu
 grant execute on function public.i42_apply(jsonb), public.i42_dump(bigint, int), public.i42_orphans() to service_role;
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-  values ('pictures', 'pictures', false, 1100000, array['image/webp', 'image/jpeg', 'image/png', 'image/gif']) on conflict (id) do nothing;
+  values ('pictures', 'pictures', false, 3200000, array['image/webp', 'image/jpeg', 'image/png', 'image/gif'])
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit;
 
 notify pgrst, 'reload schema';
 commit;

@@ -4,13 +4,17 @@ import "../shared/clean.js";
 import { ask } from "./api.js";
 import { allowed } from "./consent.js";
 
-const { sync, local } = chrome.storage;
+const { sync, local, session } = chrome.storage;
 const { PICTURES, cleanDeco, isPicture, pictureId } = globalThis.I42_CLEAN;
-const GUESTS = 6; // images des autres gardées ici
+const WAIT = 60000; // un GIF peut peser 3 Mo : le temps de passer sur une connexion lente
+// Images des autres gardées ici. Les lourdes ne le sont que jusqu'à la fermeture du navigateur, dans une place à part :
+// elles prendraient sinon celle de tes images (10 Mo en tout).
+const LIGHT = 2.5e5;
+const GUESTS = 6, HEAVY_GUESTS = 2;
 
 // Rend l'image reçue, ou null si ce n'est pas celle attendue.
 async function receive(path, id, options) {
-  const { data } = await ask("GET", path, options);
+  const { data } = await ask("GET", path, { ...options, wait: WAIT });
   return isPicture(data) && await pictureId(data) === id ? data : null;
 }
 
@@ -24,7 +28,7 @@ export async function syncPictures(token, there) {
     const id = worn[kind];
     const path = `/api/pictures/${kind}`;
     if (!id) { if (there[kind]) await ask("DELETE", path, { token }); continue; }
-    if (files[id]) { if (there[kind] !== id) await ask("PUT", path, { token, body: { data: files[id] } }); continue; }
+    if (files[id]) { if (there[kind] !== id) await ask("PUT", path, { token, body: { data: files[id] }, wait: WAIT }); continue; }
     const data = there[kind] === id && await receive(path, id, { token });
     if (data) got[id] = data;
   }
@@ -39,9 +43,12 @@ export async function pictureOf(login, id) {
   if (!seeOthers || !on || !await allowed(["browsingActivity"])) return null;
   const { guestPictures: kept } = await local.get({ guestPictures: {} });
   if (Object.hasOwn(kept, id)) return kept[id];
+  const { guestPictures: heavy } = await session.get({ guestPictures: {} });
+  if (Object.hasOwn(heavy, id)) return heavy[id];
   const data = await receive(`/api/profiles/${encodeURIComponent(login)}/pictures/${encodeURIComponent(id)}`, id);
   if (!data) return null;
-  const rest = Object.entries(kept).slice(1 - GUESTS);
-  await local.set({ guestPictures: Object.fromEntries([...rest, [id, data]]) }).catch(() => {}); // plus de place : elle sera redemandée
+  const light = data.length <= LIGHT;
+  const rest = light ? Object.entries(kept).filter(([, one]) => one.length <= LIGHT).slice(1 - GUESTS) : Object.entries(heavy).slice(1 - HEAVY_GUESTS);
+  await (light ? local : session).set({ guestPictures: Object.fromEntries([...rest, [id, data]]) }).catch(() => {}); // plus de place : elle sera redemandée
   return data;
 }

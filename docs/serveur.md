@@ -91,7 +91,8 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 | `GET /api/profiles/login/pictures/empreinte` | L'image d'un profil partagé, sans compte |
 
 - Les réglages (`deco.pictures`) et le profil partagé ne portent que l'empreinte de l'image. Elle n'est publique que si le profil partagé la porte ; ne plus partager la cache tout de suite.
-- WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de moins de 1 Mo part tel quel.
+- WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de 3 Mo au plus part tel quel, un plus lourd est allégé en WebP animé (`board/gif.js`).
+- La limite est à trois endroits : `PICTURE_MAX` (`shared/clean.js`), le corps accepté (`router.js`) et `file_size_limit` du stockage Supabase. Pour changer celle de Supabase, relance la fin de `schema.sql`, avant de déployer le serveur.
 - Déploie le serveur avant l'extension. Devant un ancien serveur, les images restent dans le navigateur de la personne.
 
 ## Marque à côté du login
