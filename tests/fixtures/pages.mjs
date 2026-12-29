@@ -87,18 +87,20 @@ function fenetreEvenement() {
     fenetre.onclick = (clic) => { if (clic.target === fenetre) { fenetre.style.display = "none"; fenetre.classList.remove("in"); voile.remove(); } };
   };</script>`;
 }
-const evaluation = ({ retard = 0 } = {}) => {
+const evaluation = ({ retard = 0, prete = 0 } = {}) => {
   const ligne = (phrase, dans, action = "") => `<div class="project-item reminder" data-scale-team="1"><div class="project-item-text">\n${phrase}\n</div><div class="project-item-actions">${action}<div class="time"><span class="icon-clock-3"></span><span data-long-date="${longue(new Date(Date.now() + dans * 6e4))}" data-toggle="tooltip">soon</span></div></div></div>`;
   const personne = (login, avant = "") => `<a data-user-link="${login}" data-tooltip-login="${login}" data-tooltip-url="https://profile.intra.42.fr" href="https://profile.intra.42.fr/users/${login}">${avant}${login}</a>`;
   // Une évaluation commencée : la croix du site, et sa fenêtre rangée juste avant la ligne.
   const commencee = retard && `<div class="modal modal-centered" id="missingModalContainer_2" role="dialog" style="display: none"><div class="modal-dialog"><div class="modal-content"><div class="modal-body">You're about to set the user as missing.</div><div class="modal-footer"><button class="btn btn-default" data-dismiss="modal">Close</button></div></div></div></div>${ligne(`You will be evaluated by \n${personne("pgalet", "Mastermind ")}\n on Glass Harbor`, -retard, '<a class="missing-user" data-toggle="modal" data-target="#missingModalContainer_2" title="pgalet is missing ?" href="#"><span class="iconf-delete-2-1"></span></a>')}`;
+  // Une évaluation à donner, l'heure passée : l'heure est dans la phrase, entre parenthèses, et le bouton apparaît. Relevé sur la vraie page le 29/12/2026.
+  const aDonner = prete ? `<div class="project-item reminder event" data-scale-team="3"><div class="project-item-text">\nYou are ready to evaluate\n${personne("pgalet")}\n(\n<span data-long-date="${longue(new Date(Date.now() - prete * 6e4))}" data-toggle="tooltip">26 minutes ago</span>\n) on Glass Harbor\n</div><div class="project-item-actions"><a class="missing-user" data-toggle="modal" href="#"><span class="iconf-delete-2-1"></span></a><a href="https://projects.intra.42.fr/scale_teams/3/edit"><span class="icon-flag-checkered"></span>\nBegin evaluation\n</a></div></div>` : "";
   // Comme le site : la fenêtre s'ouvre là où elle est rangée, son voile à la fin de la page.
   const ouverture = retard ? `<script>document.addEventListener("click", (e) => {
     const croix = e.target.closest("a.missing-user"), fenetre = document.querySelector("#missingModalContainer_2");
     if (croix) { e.preventDefault(); const voile = document.createElement("div"); voile.className = "modal-backdrop in"; document.body.append(voile); fenetre.style.display = "block"; fenetre.classList.add("in"); }
     if (e.target.closest("[data-dismiss=modal]")) { fenetre.style.display = "none"; fenetre.classList.remove("in"); document.querySelector(".modal-backdrop").remove(); }
   });</script>` : "";
-  return `<div class="overflowable-item"><div class="collapse in" id="collapseEvaluations">${commencee || ""}${ligne("You will be evaluated\n on Pebble Sort", 40.5)}${ligne(`You will evaluate ${personne("pgalet")}\n on Paper Boat`, 60 * 72, '<a href="#">Cancel</a>')}</div></div>${ouverture}`;
+  return `<div class="overflowable-item"><div class="collapse in" id="collapseEvaluations">${commencee || ""}${aDonner}${ligne("You will be evaluated\n on Pebble Sort", 40.5)}${ligne(`You will evaluate ${personne("pgalet")}\n on Paper Boat`, 60 * 72, '<a href="#">Cancel</a>')}</div></div>${ouverture}`;
 };
 const succes = '<div class="achievement-item"><div class="achievement-item--content"><h1>Early gull</h1><p>Arrived before sunrise.</p></div><div class="achievement-item--image"></div></div>';
 

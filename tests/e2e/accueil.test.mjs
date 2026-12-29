@@ -250,6 +250,24 @@ essai("évaluations : les variantes de la ligne disent la même chose", { ...IND
   }
 });
 
+essai("évaluation à donner maintenant : ni parenthèses vides, ni bouton rejeté sous la ligne", { ...INDEX, intra: { prete: 26.2 } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(PROFIL);
+  for (const style of ["classic", "compact", "faces", "countdown", "roles", "next", "tiles", "line"]) {
+    await stockage.regler("sync", { "board-home": [{ id: "evals", x: 0, y: 0, w: 9, h: 40, s: style }] });
+    if (style !== "classic") await page.locator(`.i42-view.s-${style}`).waitFor();
+    const ligne = style === "classic" ? page.locator("#collapseEvaluations > .project-item").first() : page.locator(`.i42-view.s-${style}`);
+    await jusqua(async () => /Glass Harbor/.test(await texte(ligne)), style);
+    assert.doesNotMatch(await texte(ligne), /[()]/, style);
+    const bouton = ligne.getByText("Begin evaluation");
+    await photographier(page, '[data-i42-card="evals"]', `prete-${style}`);
+    assert.ok((await bouton.boundingBox()).height < 32, `${style} : le bouton tient sur une ligne`);
+    if (["next", "tiles", "line"].includes(style)) continue;
+    const [quoi, cote] = [await ligne.locator(".i42-eval-what, .v-ev-what").first().boundingBox(), await bouton.boundingBox()];
+    assert.ok(cote.x >= quoi.x + quoi.width && cote.y < quoi.y + quoi.height, `${style} : le bouton est à droite du texte`);
+    assert.equal(await debord(page), 0, style);
+  }
+});
+
 essai("évaluations : la croix ouvre la fenêtre du site, visible et cliquable dans chaque style", { ...INDEX, ...RETARD }, async ({ ouvrir, stockage }) => {
   const page = await ouvrir(PROFIL);
   for (const style of ["classic", "compact", "faces", "countdown", "roles", "next", "tiles", "line"]) {

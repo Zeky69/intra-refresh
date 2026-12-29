@@ -27,8 +27,7 @@
     if (!box) return null;
     // La fenêtre « … is missing » du site est rangée entre les lignes : ce n'est pas une évaluation.
     return [...box.children].filter((item) => text(item) && !item.matches(".modal")).map((item) => {
-      const body = ($(".project-item-text", item) ?? item).cloneNode(true);
-      for (const node of $$(".i42-eval, [data-long-date], .time, .project-item-actions, .pull-right", body)) node.remove();
+      const body = I42.evals.phraseOf($(".project-item-text", item) ?? item);
       return {
         at: stampOf($("[data-long-date]", item)?.dataset.longDate), body, text: text(body), said: I42.evals.read(body),
         actions: $$(".project-item-actions a, .project-item-actions button", item),

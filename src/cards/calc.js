@@ -55,9 +55,9 @@
     return stamp ? Date.parse(`${stamp[1]}T${stamp[2]}${stamp[3]}:${stamp[4]}`) : 0;
   }
 
-  // « You will evaluate pgalet on Libft », « You will be evaluated on Libft » : est-ce la tienne, et sur quel projet. null si la phrase est autre.
+  // « You will evaluate pgalet on Libft », « You will be evaluated on Libft », et une fois l'heure venue « You are ready to evaluate pgalet (26 minutes ago) on Libft » : est-ce la tienne, et sur quel projet. null si la phrase est autre.
   function evalOf(phrase) {
-    const [, role, project] = phrase.match(/^You will (evaluate|be evaluated)\b.*? on (.+)$/i) ?? [];
+    const [, role, project] = phrase.match(/^You (?:will|are ready to) (evaluate|be evaluated)\b.*? on (.+)$/i) ?? [];
     return project ? { mine: role.toLowerCase() !== "evaluate", project } : null;
   }
 

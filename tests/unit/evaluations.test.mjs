@@ -9,6 +9,7 @@ test("évaluation : le projet est retrouvé dans la phrase", () => {
   assert.deepEqual(evalOf("You will be evaluated on Pebble Sort"), { mine: true, project: "Pebble Sort" });
   assert.deepEqual(evalOf("You will be evaluated by pgalet on Pebble Sort"), { mine: true, project: "Pebble Sort" });
   assert.deepEqual(evalOf("You will evaluate pgalet on Walk on Water"), { mine: false, project: "Walk on Water" });
+  assert.deepEqual(evalOf("You are ready to evaluate pgalet ( 26 minutes ago ) on Glass Harbor"), { mine: false, project: "Glass Harbor" });
 });
 test("évaluation : une autre phrase ne donne aucun projet", () => {
   assert.equal(evalOf("Your evaluation was cancelled"), null);

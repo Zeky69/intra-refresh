@@ -66,8 +66,10 @@
   const row = (e, content, { lead = [], foot = [] } = {}) => h("div", `v-ev${stateOf(e)}`, [
     ...lead,
     h("div", "v-ev-what", e.said ? content(e) : [evalText(e), h("span", "", when(e))]),
-    h("span", "v-ev-in", e.at ? dueText(e.at) : ""),
-    ...(e.actions.length ? [h("div", "v-actions", e.actions.map(proxy))] : []),
+    h("div", "v-ev-side", [
+      h("span", "v-ev-in", e.at ? dueText(e.at) : ""),
+      ...(e.actions.length ? [h("div", "v-actions", e.actions.map(proxy))] : []),
+    ]),
     ...foot,
   ]);
   const rows = (draw) => (d) => (d.length ? [h("div", "v-evs", d.map(draw))] : none());

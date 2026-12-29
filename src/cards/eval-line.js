@@ -35,6 +35,15 @@
     return said && { ...said, href: projectUrl(said) };
   }
 
+  // Une copie de la phrase, sans l'heure. Une fois l'évaluation prête, le site écrit l'heure au milieu, entre parenthèses : elles partent avec elle.
+  function phraseOf(phrase) {
+    const copy = phrase.cloneNode(true);
+    for (const node of $$(".i42-eval, [data-long-date], .time, .project-item-actions, .pull-right", copy)) node.remove();
+    copy.normalize();
+    for (const node of copy.childNodes) if (node.nodeType === Node.TEXT_NODE) node.data = node.data.replace(/\(\s*\)\s*/g, "");
+    return copy;
+  }
+
   // Dans une copie de la phrase, le nom du projet devient un lien.
   function linkProject(phrase, said) {
     const last = [...phrase.childNodes].findLast((node) => node.nodeType === Node.TEXT_NODE && text(node));
@@ -65,10 +74,8 @@
   const shortDay = (at) => { const name = dayTitle(at); return /^To/.test(name) ? name : day(at, { weekday: "short", day: "numeric" }); };
 
   function build(phrase, said) {
-    const copy = phrase.cloneNode(true);
-    for (const node of $$("[data-long-date], .time", copy)) node.remove();
     return h("div", "i42-eval", [
-      h("div", "i42-eval-what", [h("span", "i42-eval-say", linkProject(copy, said).childNodes), h("span", "i42-eval-at", "")]),
+      h("div", "i42-eval-what", [h("span", "i42-eval-say", linkProject(phraseOf(phrase), said).childNodes), h("span", "i42-eval-at", "")]),
       h("span", "i42-eval-in", ""),
     ]);
   }
@@ -102,7 +109,7 @@
     }
   }
 
-  I42.evals = { read, linkProject, who, askPhoto, shortDay };
+  I42.evals = { read, phraseOf, linkProject, who, askPhoto, shortDay };
   I42.onScan(draw);
   I42.settings.onChanged(draw);
   setInterval(() => { if (!document.hidden) draw(); }, 3e4);

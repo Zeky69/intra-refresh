@@ -56,9 +56,22 @@ html:where(:scope).i42.i42.i42 {
   & .v-ev-in { flex: none; color: var(--i-soft); font-size: 13.5px; white-space: nowrap; }
   & .v-ev.near .v-ev-in { color: var(--i-accent); font-weight: 600; }
   & .v-ev.late .v-ev-in { color: var(--i-bad); font-weight: 600; }
-  & .v-ev .v-actions { position: relative; z-index: 1; display: flex; gap: 6px; }
-  & .v-ev .v-actions > :not(.missing-user) { padding: 4px 10px; border-radius: var(--i-r-s); background: var(--i-raise); font-size: 13px; line-height: 20px; }
-  & .v-ev .v-actions > :not(.missing-user):hover { background: var(--i-line); }
+  /* À droite : le temps restant, et les boutons du site dessous. La croix seule reste à côté du temps. */
+  & .v-ev-side { flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-left: auto; }
+  & .v-ev-side:has(.v-actions > :not(.missing-user)) { flex-direction: column; align-items: flex-end; }
+  & :is(.v-ev, .v-eval) .v-actions { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; }
+  & .v-eval .v-actions { flex-wrap: wrap; margin-top: 8px; }
+  & .v-eval .v-actions:has(> :not(.missing-user)) > .missing-user { order: 1; margin: 0; }
+  & :is(.v-ev, .v-eval) .v-actions > :not(.missing-user) {
+    padding: 4px 10px; border-radius: var(--i-r-s); background: var(--i-raise); color: var(--i-ink) !important; font-size: 13px; font-weight: 500; line-height: 20px; white-space: nowrap;
+  }
+  & :is(.v-ev, .v-eval) .v-actions > :not(.missing-user):hover { background: var(--i-line); }
+  & .v-tiles .v-eval .v-actions > :not(.missing-user) { background: var(--i-line); }
+  /* « Begin evaluation » : ce qu'il y a à faire maintenant. */
+  & :is(.v-ev, .v-eval) .v-actions > a[href*="/scale_teams/"][href$="/edit"] {
+    background: var(--i-accent); color: var(--i-on-accent) !important; font-weight: 600;
+    &:hover { background: color-mix(in oklab, var(--i-accent) 85%, var(--i-ink)); }
+  }
   & .s-compact .v-ev { padding: 6px 0; }
   & .s-compact .v-ev::before { inset: 1px -8px; }
   & .s-compact .v-ev-what > * { display: inline; margin-right: 8px; }
