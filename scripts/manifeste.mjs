@@ -72,7 +72,7 @@ const SITES = {
       "effects/frame/shapes", "effects/frame/moving", "effects/frame/start",
       "effects/names", "effects/names-matter", "effects/names-more", "effects/name-look",
       "deco/strokes", "deco/banner", "deco/stickers-art", "deco/stickers-art-2", "deco/stickers-art-3", "deco/stickers", "deco/drawing", "deco/panel",
-      "board/start", "profile/account", "profile/transcript",
+      "board/start", "profile/account", "profile/transcript", "tour/card", "tour/start", "tour/switch",
     ],
     css: [
       "board/grid", "board/cards", "board/view-base", "board/view-parts", "board/view-milestones",
@@ -82,7 +82,7 @@ const SITES = {
       "effects/names", "effects/names-more", "effects/arrive",
       "deco/deco", "looks/skins", "board/card-look",
       "effects/edges-1", "effects/edges-2", "effects/motifs-1", "effects/motifs-2", "effects/rings", "effects/still",
-      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api", "pages/coalitions", "pages/coalitions-tables", "pages/points", "parts/transcript",
+      "board/view-goal", "board/plain", "pages/settings", "pages/settings-api", "pages/coalitions", "pages/coalitions-tables", "pages/points", "parts/transcript", "parts/tour",
     ],
   },
   meta: {
@@ -136,6 +136,29 @@ const ALONE = [
     ],
     "run_at": "document_idle",
     "all_frames": true
+  },
+  // Le tuto de la v3, à part : il ne va pas dans le cadre invisible, et ne dépend de rien du bloc au-dessus.
+  {
+    "matches": [
+      "https://profile-v3.intra.42.fr/*"
+    ],
+    "js": [
+      "src/shared/langs/fr.js",
+      "src/shared/langs/en.js",
+      "src/shared/langs/es.js",
+      "src/shared/langs/pt.js",
+      "src/shared/langs/de.js",
+      "src/shared/langs/it.js",
+      "src/shared/langs/tr.js",
+      "src/shared/langs.js",
+      "src/core/dom.js",
+      "src/tour/card.js",
+      "src/tour/v3.js"
+    ],
+    "css": [
+      "src/styles/parts/tour.css"
+    ],
+    "run_at": "document_idle"
   },
   {
     "matches": [

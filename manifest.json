@@ -330,7 +330,8 @@
         "src/styles/pages/coalitions.css",
         "src/styles/pages/coalitions-tables.css",
         "src/styles/pages/points.css",
-        "src/styles/parts/transcript.css"
+        "src/styles/parts/transcript.css",
+        "src/styles/parts/tour.css"
       ],
       "js": [
         "src/core/alone.js",
@@ -575,7 +576,10 @@
         "src/deco/panel.js",
         "src/board/start.js",
         "src/profile/account.js",
-        "src/profile/transcript.js"
+        "src/profile/transcript.js",
+        "src/tour/card.js",
+        "src/tour/start.js",
+        "src/tour/switch.js"
       ],
       "run_at": "document_start"
     },
@@ -1463,6 +1467,28 @@
       ],
       "run_at": "document_idle",
       "all_frames": true
+    },
+    {
+      "matches": [
+        "https://profile-v3.intra.42.fr/*"
+      ],
+      "js": [
+        "src/shared/langs/fr.js",
+        "src/shared/langs/en.js",
+        "src/shared/langs/es.js",
+        "src/shared/langs/pt.js",
+        "src/shared/langs/de.js",
+        "src/shared/langs/it.js",
+        "src/shared/langs/tr.js",
+        "src/shared/langs.js",
+        "src/core/dom.js",
+        "src/tour/card.js",
+        "src/tour/v3.js"
+      ],
+      "css": [
+        "src/styles/parts/tour.css"
+      ],
+      "run_at": "document_idle"
     },
     {
       "matches": [

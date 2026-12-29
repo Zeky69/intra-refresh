@@ -42,6 +42,7 @@ function adresses(reglages) {
     ["cdn", /^\/coalition\/cover\//, () => image(blocs.FOND)],
     ["profile", /^\/users\/[\w-]+\/correction_point_historics$/, () => html(pages.historique())],
     ["projects", /^\/users\/[\w-]+\/feedbacks$/, () => html(pages.feedbacks())],
+    ["profile", /^\/v3_early_access$/, () => html(pages.reglageV3(reglages))],
     ["profile", /^\/slots$/, () => html(pages.creneaux())],
     ["projects", /^\/scale_teams\/\d+\/edit$/, () => html(pages.correction())],
     ["projects", /^\/scale_teams\/1\/feedbacks\/new$/, () => html(pages.feedback())],

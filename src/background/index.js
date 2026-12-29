@@ -14,7 +14,10 @@ import { UPDATE_ALARM, checkUpdate, dismissUpdate, ensureUpdateAlarm, storeLater
 // ---------- Mises à jour ----------
 const lookForUpdate = () => { checkUpdate(false).catch(() => {}); };
 const wake = () => { ensureUpdateAlarm(); lookForUpdate(); };
-chrome.runtime.onInstalled.addListener(wake);
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") chrome.storage.local.set({ tour: { shown: 0, step: 0 } }); // le tuto de l'accueil (tour/start.js), jamais après une mise à jour
+  wake();
+});
 chrome.runtime.onStartup.addListener(wake);
 chrome.alarms?.onAlarm.addListener((alarm) => { if (alarm.name === UPDATE_ALARM) lookForUpdate(); });
 

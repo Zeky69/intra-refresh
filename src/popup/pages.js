@@ -12,6 +12,7 @@ const buttons = [...document.querySelectorAll("#customize [data-page]")];
 let shared = false; // ton profil est-il montré aux autres ?
 
 function drawPages() {
+  $("tour-again").disabled = isPlain("home");
   for (const button of buttons) {
     const { page } = button.dataset;
     button.disabled = isPlain(page); // gardée d'origine, une page ne se personnalise pas
@@ -42,6 +43,10 @@ async function customize(page, panel = "") {
 export function buildPages() {
   for (const button of buttons) button.addEventListener("click", () => customize(button.dataset.page));
   $("apart-go").addEventListener("click", () => customize("profile", "looks"));
+  $("tour-again").addEventListener("click", async () => { // sur le profil v3, l'intra redirige en gardant « #tour » : tour/v3.js prend la suite
+    await chrome.tabs.create({ url: "https://profile.intra.42.fr/#tour" });
+    window.close();
+  });
   const read = async () => {
     const { account } = await chrome.storage.local.get({ account: null });
     shared = Boolean(account?.token && account.public);

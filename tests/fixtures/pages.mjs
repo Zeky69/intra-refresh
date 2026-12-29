@@ -170,6 +170,17 @@ export function v3({ pace = "18", arrivee = ARRIVEE } = {}) {
     ${pace ? `<div><span>Pace</span><span>${pace}</span></div>` : ""}<div><p>Elapsed time</p><svg><text>30 days</text><text>54 days</text></svg></div></body>`;
 }
 
+// Le réglage « Profile V3 », relevé sur le vrai site le 29/12/2026. Sur la v3, seule la phrase en gras est supposée changer de version.
+// Le vrai lien envoie un POST : ici, un clic est seulement noté.
+export const reglageV3 = ({ surV3 = false } = {}) => coque(`<div class="container-item"><div class="container-inner-item"><h2 class="main-title">Welcome ! Profile V3 is now available for everyone.</h2>
+  <div class="container" id="profile-v3-early-access-container"><div class="flex flex-column mb-4"><span>By default, you are using the old version of profile.</span>
+    <span class="mt-4"> For the moment <span class="font-weight-bold">you are using the ${surV3 ? "new" : "old"} version</span></span></div>
+    <button class="btn btn-lg btn-primary" id="pv3-early-access-button-1">${surV3 ? "Leave" : "Join"} Profile V3</button></div></div></div>
+  <div class="modal fade" id="profile-v3-early-accessModal" style="display: none"><div class="modal-dialog"><div class="modal-content"><div class="modal-body"><h4 class="modal-title">Confirmation</h4>
+    <div class="form"><a class="btn btn-lg btn-primary" id="pv3-early-access-button-2" rel="nofollow" data-method="post" href="/v3_early_access/switch">I confirm !</a></div></div></div></div></div>`, { script: `<script>
+  document.querySelector("#pv3-early-access-button-1").onclick = () => { const m = document.querySelector("#profile-v3-early-accessModal"); m.style.display = "block"; m.classList.add("in"); };
+  document.querySelector("#pv3-early-access-button-2").onclick = (e) => { e.preventDefault(); document.documentElement.dataset.confirme = "oui"; };</script>` });
+
 // ---------- Clusters ----------
 export const clusters = () => coque(`<div class="container-item" id="cluster-map" data-campus-id="${CAMPUS}" data-profile-url="https://profile.intra.42.fr"><ul class="nav nav-pills"><li class="active"><a href="#etage-1">z1</a></li><li><a href="#etage-2">z2</a></li></ul>
   <div class="tab-content"><div class="tab-pane active" id="etage-1"><div class="map-container" data-floor="z1" data-image="https://cdn.intra.42.fr/faux/z1.svg"></div></div><div class="tab-pane" id="etage-2"><div class="map-container" data-floor="z2" data-image="https://cdn.intra.42.fr/faux/z2.svg"></div></div></div></div>`);

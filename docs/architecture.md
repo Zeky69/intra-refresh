@@ -17,6 +17,7 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 | `src/deco/` | Ce que la personne pose sur son profil : autocollants, dessin, image de bannière et photo |
 | `src/coalitions/` | Les quatre pages de coalition : toutes, une seule, tous ses points, comparer. `read.js` lit la page du site, `pages.js` et `compare.js` la redessinent, `start.js` pose notre page et cache les blocs remplacés sans les modifier |
 | `src/clusters/`, `src/projects/`, `src/graph/` | Clusters, liste et page des projets, récapitulatif avant l'envoi d'une correction (`projects/evaluation.js` : il lit, ne répond et n'envoie jamais), Holy Graph |
+| `src/tour/` | Le tuto : trois cartes à la première installation (`start.js`), et le retour à l'ancien profil pour qui est sur la v3 (`v3.js`, puis `switch.js` sur le réglage de l'intra). Il montre les boutons, il ne clique jamais |
 | `src/palette/` | Recherche rapide (Cmd+K) |
 | `src/background/` | Seul endroit qui parle au serveur : compte, synchronisation, mises à jour |
 | `src/popup/` | La fenêtre de l'extension |
