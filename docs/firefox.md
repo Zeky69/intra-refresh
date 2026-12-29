@@ -36,19 +36,19 @@ La fiche (textes et images) se change toujours à la main.
 
 **Summary** (anglais)
 
-> Make the 42 intranet yours: 52 styles, movable cards, a profile you decorate, clearer clusters and projects. Unofficial, made by a student.
+> Make the 42 intranet yours: 53 styles, movable cards, a profile you decorate, clearer clusters and projects. Unofficial, made by a student.
 
 **Summary** (français)
 
-> L'intra 42 à ta façon : 52 styles, des cartes à déplacer, un profil à décorer, des clusters et des projets plus clairs. Non officiel, fait par un étudiant.
+> L'intra 42 à ta façon : 53 styles, des cartes à déplacer, un profil à décorer, des clusters et des projets plus clairs. Non officiel, fait par un étudiant.
 
 **Description** (anglais, avec du Markdown simple)
 
 > Make the 42 intra yours.
 >
-> 42 Intra Refresh is a free extension with 52 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
+> 42 Intra Refresh is a free extension with 53 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account, and Firefox 146 or newer on a computer.
 >
-> **52 styles, one click**
+> **53 styles, one click**
 > Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 >
 > **A profile nobody else has**

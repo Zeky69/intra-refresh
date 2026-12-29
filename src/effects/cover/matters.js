@@ -7,12 +7,24 @@
   const { clamp, seedOf, randomOf, roomFor } = I42.coverMath;
   const { covers } = I42;
   const MOST = 1.3e6; // pixels : au-delà, l'œil ne voit plus la différence. En dessous, un peu plus fin que l'écran : les bords restent lisses
-  const PACE = { papier: 20, kintsugi: 24, papillons: 30, dragon: 24, eclats: 30, deferlante: 30, armure: 30, kitsune: 30, anime: 30, manga: 30 }; // images par seconde : une lumière qui glisse en demande moins qu'une aile
+  const PACE = { papier: 20, kintsugi: 24, papillons: 30, dragon: 24, eclats: 30, deferlante: 30, armure: 30, kitsune: 30, anime: 30, manga: 30, baleine: 30 }; // images par seconde : une lumière qui glisse en demande moins qu'une aile
 
   // ---------- Sans carte graphique ----------
   const n1 = (n) => n.toFixed(1), times = (n, fn) => Array.from({ length: n }, (_, i) => fn(i));
   const tone = (light, colour = "c") => `oklch(from var(--cv-accent) ${light} ${colour} h)`;
   const plain = {
+    baleine(d, { w, h }, room) {
+      const x = clamp(room.x, 0.55, 0.82) * w, sea = h * 0.70, u = h * 0.5, skin = d.accent ?? "#3b74cf", random = randomOf(`${d.login} whale`);
+      const at = (a, b) => `${n1(x + a * u)} ${n1(h * 0.36 - b * u)}`, girl = x - h * 0.62;
+      const sky = [["#1d1450", 0], ["#51297f", 0.16], ["#a13c92", 0.32], ["#f0607f", 0.46], ["#ffa27a", 0.58]].map(([fill, y]) => svg("rect", { y: n1(h * y), width: w, height: n1(h - h * y), fill }));
+      const cloud = (i) => { const a = (i < 5 ? i * 0.09 : 0.78 + (i - 5) * 0.07) * w, r = h * (0.08 + random() * 0.10); return svg("circle", { cx: n1(a), cy: n1(sea - r * 0.4), r: n1(r), fill: i % 2 ? "#7a3d8f" : "#a24f98" }); };
+      return [...sky, ...times(40, () => svg("circle", { cx: n1(random() * w), cy: n1(random() * h * 0.3), r: n1(0.6 + random()), fill: "#fff2dc" })), svg("circle", { cx: n1(x), cy: n1(h * 0.52), r: n1(h * 0.24), fill: "#ffe6b8" }), ...times(9, cloud),
+        svg("rect", { y: n1(sea), width: w, height: n1(h - sea), fill: "#5a2a72" }), ...times(16, (i) => svg("rect", { x: n1(random() * w), y: n1(sea + (h - sea) * (0.05 + i / 17)), width: n1(w * (0.03 + random() * 0.10)), height: n1(1 + i * 0.25), rx: 2, fill: i % 3 ? "#ff9a86" : "#7fd0e6", opacity: 0.7 })),
+        svg("path", { d: `M${at(-0.95, 0)}C${at(-0.70, 0.30)} ${at(-0.10, 0.40)} ${at(0.45, 0.14)}C${at(0.62, 0.06)} ${at(0.74, 0.08)} ${at(0.84, 0.16)}L${at(0.96, 0.44)}L${at(0.94, 0.14)}L${at(1.16, -0.02)}C${at(0.90, 0)} ${at(0.70, -0.08)} ${at(0.40, -0.06)}C${at(0, -0.22)} ${at(-0.60, -0.24)} ${at(-0.95, 0)}z`, fill: skin, stroke: "#0c0a30", "stroke-width": n1(h * 0.012) }),
+        svg("path", { d: `M${at(-0.92, -0.03)}C${at(-0.60, -0.08)} ${at(-0.20, -0.06)} ${at(0.20, -0.09)}C${at(-0.10, -0.21)} ${at(-0.60, -0.23)} ${at(-0.92, -0.03)}z`, fill: "#d9cdf2" }), svg("path", { d: `M${at(-0.38, -0.06)}C${at(-0.20, -0.20)} ${at(0, -0.36)} ${at(0.16, -0.44)}C${at(0.02, -0.22)} ${at(-0.10, -0.10)} ${at(-0.22, -0.04)}z`, fill: skin, stroke: "#0c0a30", "stroke-width": n1(h * 0.010) }),
+        svg("circle", { cx: n1(x - 0.56 * u), cy: n1(h * 0.36 + 0.05 * u), r: n1(h * 0.012), fill: "#0c0a30" }), ...[[-0.5, 0.12], [-0.3, 0.2], [-0.12, 0.12], [0.05, 0.18], [0.22, 0.08], [0.4, 0.07]].map(([a, b]) => svg("circle", { cx: n1(x + a * u), cy: n1(h * 0.36 - b * u), r: n1(h * 0.009), fill: "#fff2c8" })),
+        svg("path", { d: `M${n1(girl - h * 0.2)} ${n1(h * 0.79)}Q${n1(girl)} ${n1(h * 0.95)} ${n1(girl + h * 0.22)} ${n1(h * 0.77)}Q${n1(girl)} ${n1(h * 0.88)} ${n1(girl - h * 0.2)} ${n1(h * 0.79)}z`, fill: "#3b1a4c" }), svg("path", { d: `M${n1(girl - h * 0.035)} ${n1(h * 0.80)}L${n1(girl - h * 0.012)} ${n1(h * 0.68)}H${n1(girl + h * 0.014)}L${n1(girl + h * 0.032)} ${n1(h * 0.80)}zM${n1(girl - h * 0.008)} ${n1(h * 0.80)}h${n1(h * 0.016)}v${n1(h * 0.07)}h${n1(-h * 0.016)}z`, fill: "#cdb2e6" }), svg("circle", { cx: n1(girl), cy: n1(h * 0.655), r: n1(h * 0.020), fill: "#2c1c63" })];
+    },
     anime(d, { w, h }, room) {
       const random = randomOf(`${d.login} dusk`), x = clamp(room.x + 0.04, 0.5, 0.85) * w, floor = h * 0.83, u = h * 0.46, lit = d.accent ?? "#a6f0ff";
       const dome = ([a, b, r], i) => { const cx = x + a * h, cy = h - b * h, q = r * h; return svg("g", {}, [svg("circle", { cx: n1(cx), cy: n1(cy), r: n1(q), fill: i % 2 ? "#3d4a79" : "#333f6c" }), svg("path", { d: `M${n1(cx - q * 0.42)} ${n1(cy - q * 0.91)}A${n1(q)} ${n1(q)} 0 0 1 ${n1(cx + q * 0.91)} ${n1(cy + q * 0.42)}Q${n1(cx + q * 0.42)} ${n1(cy - q * 0.36)} ${n1(cx - q * 0.42)} ${n1(cy - q * 0.91)}z`, fill: "#e0b6a6" })]); };

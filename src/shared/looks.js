@@ -51,6 +51,7 @@ globalThis.I42_LOOKS = {
   armure: { en: "Exo-armour", hint: "Machined titanium panels, bars as pistons", shade: "dark", seeded: true, deco: true },
   kitsune: { en: "Kitsune", hint: "A nine-tailed fox: indigo night, silk threads and fur", shade: "dark", deco: true },
   anime: { en: "Anime", hint: "A painted evening sky, ink lines and trails of light", shade: "dark", seeded: true, deco: true },
+  baleine: { en: "Sky whale", hint: "Dusk on a mirror sea: a whale full of stars, and every card on the water", shade: "dark", deco: true },
   manga: { en: "Manga", hint: "Inked panels, brush bars and screentone, one rare colour", shade: "light", seeded: true, deco: true },
 };
 

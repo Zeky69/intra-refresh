@@ -1,0 +1,25 @@
+/* Baleine céleste : le crépuscule sur une mer miroir. Chaque carte est posée sur l’eau ; une queue y plonge, une barque y attend. Rien ne bouge. Les images sortent du moteur du thème, dans src/images/looks. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="baleine"] {
+  --i-bg: #150e36; --i-card: #1d1547; --i-raise: #2e2366; --i-line: #3a2d78; --i-ink: #faf4ff; --i-soft: #bdb0dc; --i-radius: 16px; --l-r: 16px; --l-warm: #ffb27f; --l-shade: #0a0626;
+  --i-accent: oklch(from var(--i-seed) max(l, .80) min(c, .135) h);
+  --l-sky: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-page-nuit.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-bord-nuit.webp"); --l-tail: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-queue.webp"); --l-boat: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-barque.webp");
+  --l-page: var(--l-sky) 50% 0 / max(100%, 1600px) auto repeat-y, var(--i-bg);
+  --l-card: linear-gradient(180deg, #211850, #191240 82%, #1a1a52); --l-shadow: 0 7px 0 rgb(6 3 24 / .55); --l-edge: inset 0 0 0 1px var(--i-line);
+  --l-font: "Avenir Next", "Hiragino Maru Gothic ProN", "Segoe UI Variable Display", "Segoe UI", var(--i-font); --l-head: 17px; --l-head-w: 700; --l-num-w: 700; --l-space: -.005em; --l-title: 21px; --l-ring: 36px;
+  --l-bar-h: 10px; --l-bar-r: 10px; --l-track: linear-gradient(color-mix(in oklab, var(--i-ink) 17%, transparent) 0 0); --l-fill: var(--i-accent); --l-fill-over: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-barre-nuit.webp") 100% 50% / 450px 12px repeat-x; --l-fill-r: 10px; --l-fill-shadow: inset 0 0 0 1px rgb(10 6 38 / .35);
+  --l-ring-track: color-mix(in oklab, var(--i-ink) 15%, transparent); --l-ring-w: 6; --l-ring-on-w: 7;
+  --l-top: var(--i-card); --l-top-on: var(--i-raise); --l-top-border: 1.5px solid #54418f; --l-top-r: 13px; --l-top-shadow: 0 3px 0 rgb(6 3 24 / .55);
+  --l-nav: linear-gradient(160deg, #ffb487, #f0607f 55%, #8e3a8f); --l-nav-r: 14px; --l-nav-inset: 8px; --l-nav-shadow: inset 0 0 0 1.5px #0a0626, inset 0 3px 0 rgb(255 240 210 / .55); --l-nav-ink: #1a0f3d; --l-side: #b7a9da;
+  --l-month: transparent; --l-day: rgb(190 170 255 / .08); --l-day-r: 7px; --l-photo-r: 16px; --l-item: #35296f;
+  --l-chip: #2a2060; --l-chip-ink: var(--i-ink); --l-chip-r: 10px; --l-chip-shadow: inset 0 0 0 1px #54418f;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="baleine"].i42-light {
+  --i-bg: #f6e9e7; --i-card: #fffbf8; --i-raise: #f3e6ee; --i-line: #e4d2e0; --i-ink: #2a1a4c; --i-soft: #65537f; --i-good: #17663f; --i-bad: #a92a24; --l-warm: #d9602a; --l-shade: #5c4a94;
+  --i-accent: oklch(from var(--i-seed) min(l, .47) min(c, .15) h);
+  --l-sky: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-page-jour.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-bord-jour.webp"); --l-card: linear-gradient(180deg, #fffdfa, #fff8f5 80%, #eef5fb); --l-shadow: 0 7px 0 rgb(140 100 150 / .20);
+  --l-fill-over: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/baleine-barre-jour.webp") 100% 50% / 450px 12px repeat-x; --l-fill-shadow: none; --l-top-on: #fff; --l-top-border: 1.5px solid #bda9d2; --l-top-shadow: 0 3px 0 rgb(140 100 150 / .22);
+  --l-nav: linear-gradient(160deg, #ffe0bd, #ffb0a2 60%, #e59cc0); --l-nav-shadow: inset 0 0 0 1.5px #5c4a94, inset 0 3px 0 rgb(255 255 255 / .7); --l-side: #5c4a75; --l-day: rgb(110 70 150 / .07); --l-item: #eadbe5;
+  --l-chip: #f8eef3; --l-chip-shadow: inset 0 0 0 1px #cbb8d8;
+}
+/* Une bannière sans image reste pleine : les nuages de la page ne passent pas sous le texte. */
+:where(html.i42[data-i42-look="baleine"]) .profile-banner.profile-banner { background-color: #1d1450; }

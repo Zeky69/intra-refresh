@@ -57,7 +57,7 @@
   words: ["Pas du tout", "Un peu", "Moyennement", "Plutôt", "Tout à fait"],
   rated: (n, all) => `${n} sur ${all} notés. Sans choix, la note envoyée est 0.`, complete: "Tout est noté, tu peux envoyer.", rate: "À noter",
   mark: "Note",
-  looks: "D'origine, Ligne, Relief, Verre, Contour, Nuances, Console, Suisse, Appareil, Porcelaine, Blocs, Billet, Plan, Crépuscule, Matrice, Graphite, Papier, Encre, Topo, Départs, Vinyle, Couture, Pellicule, Holo, Cahier, Riso, Fenêtres 1984, Brut, Phosphore, Pixel, Néon, Dessin, Aquarelle, Journal, BD, Origami, Bonbon, Velours, Vitrail, Cosmos, Cuivre, Coalition, Pulsar, Jardin de sable, Kintsugi, Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga",
+  looks: "D'origine, Ligne, Relief, Verre, Contour, Nuances, Console, Suisse, Appareil, Porcelaine, Blocs, Billet, Plan, Crépuscule, Matrice, Graphite, Papier, Encre, Topo, Départs, Vinyle, Couture, Pellicule, Holo, Cahier, Riso, Fenêtres 1984, Brut, Phosphore, Pixel, Néon, Dessin, Aquarelle, Journal, BD, Origami, Bonbon, Velours, Vitrail, Cosmos, Cuivre, Coalition, Pulsar, Jardin de sable, Kintsugi, Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga, Baleine céleste",
   tunes: {
     cards: "Cartes : Pleines, Contour fin, Contour épais, Ombre, Sans fond", page: "Fond de page : Uni, Dégradé, Points, Grille, Lignes",
     text: "Police", titles: "Police des titres", head: "Taille des titres : Petite, Grande, Très grande",

@@ -1,0 +1,29 @@
+/* Baleine céleste : détails propres au style. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="baleine"] {
+  /* Titres et barres d'une autre taille, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .boxed > .profile-title:not(.i42-skin, .i42-skin *) { line-height: 22.1px; }
+  & .profile-name .name:not(.i42-skin, .i42-skin *) { line-height: 28.6px !important; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & .profile-title > *:not(.i42-skin, .i42-skin *) { letter-spacing: 0; text-transform: none; }
+  &.i42-light .i42-plan-svg .i42-seat { fill: color-mix(in oklab, var(--i-ink) 14%, var(--i-bg)); }
+  & .legal-mentions a { padding: 2px 7px; border-radius: 7px; background: var(--i-bg); color: var(--i-soft) !important; }
+  & .profile-menu .nav .profile-title { font: 650 14px/18.2px var(--i-font) !important; letter-spacing: 0; text-transform: none; }
+  /* Le bord d'une carte : un trait d'encre, un liseré de couchant en haut, la mer au pied. En neuf morceaux ; les vagues se répètent. */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *), & .profile-banner:not(.i42-skin, .i42-skin *), &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 112 / 56px / 10px round !important; }
+  /* Une queue de baleine ou la barque, au pied de quatre cartes seulement, là où il n'y a pas de texte. */
+  & :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { --l-bank: linear-gradient(transparent 0 0); }
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-bank), var(--l-card) !important; }
+  & :is([data-i42-block="skills"], [data-i42-card="skills"], [data-i42-block="evals"], [data-i42-card="evals"]) :is(.container-inner-item.boxed, .scale-div, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { --l-bank: var(--l-tail) calc(100% - 14px) calc(100% + 1px) / 109px 60px no-repeat; }
+  & :is([data-i42-block="projects"], [data-i42-card="projects"], [data-i42-block="agenda"], [data-i42-card="agenda"]) :is(.container-inner-item.boxed, .scale-div, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { --l-bank: var(--l-boat) calc(100% - 20px) calc(100% - 3px) / 76px 60px no-repeat; }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { --l-track: rgb(255 255 255 / .26); }
+  /* Les jours : un aplat, un éclat à bord net, une ombre nette, comme un celluloïd. Plus vifs quand la journée a été longue. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; background: linear-gradient(172deg, rgb(255 255 255 / .20) 0 30%, transparent 31% 72%, rgb(10 6 38 / .22) 73%), color-mix(in oklab, var(--i-accent) calc(14% + 30% * var(--i-hours, .5)), var(--i-raise)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--i-accent) 42%, transparent); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { box-shadow: inset 0 0 0 1.5px var(--l-warm); }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 12px !important; background: linear-gradient(172deg, rgb(255 255 255 / .14) 0 34%, transparent 35%), color-mix(in oklab, currentcolor 18%, var(--i-card)) !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 45%, transparent); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 25%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 13px; background: var(--l-day); box-shadow: inset 0 0 0 1px var(--i-line); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--i-accent); color: var(--i-accent); }
+}
+}

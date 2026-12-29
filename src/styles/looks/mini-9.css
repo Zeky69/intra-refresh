@@ -1,4 +1,4 @@
-/* Vignettes, suite : Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga. */
+/* Vignettes, suite : Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga, Baleine céleste. */
 .i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; } /* leur anneau est plus petit que ceux des pages */
 .i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) circle { stroke-width: 11 !important; }
 .i42-mini[data-i42-look="dragon"] { background: var(--l-hide) 0 0 / 170px 170px, var(--i-bg); }
@@ -22,3 +22,6 @@
 .i42-mini[data-i42-look="manga"] circle { stroke-width: 11 !important; }
 .i42-mini[data-i42-look="manga"] { background: var(--l-fond) -40px -20px / 560px auto, var(--i-bg); }
 .i42-mini[data-i42-look="manga"] > div { border: 0 solid transparent; border-image: var(--l-rim) 112 / 34px / 6px round; background: var(--l-coin) 100% 0 / 120px 60px no-repeat, var(--i-card); }
+.i42-mini[data-i42-look="baleine"] { background: var(--l-sky) -10px -170px / 700px auto, var(--i-bg); }
+.i42-mini[data-i42-look="baleine"] > div { border: 0 solid transparent; border-image: var(--l-rim) 112 / 34px / 6px round; background: var(--l-tail) calc(100% - 4px) 100% / 54px 30px no-repeat, var(--l-card); }
+.i42-mini[data-i42-look="baleine"] b i { background-size: 300px 8px, auto; }

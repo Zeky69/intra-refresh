@@ -1,4 +1,4 @@
-// À la demande : les feuilles des 52 styles, des bords et des motifs, les effets et l'éditeur. Une page n'en porte que quelques-uns ;
+// À la demande : les feuilles des 53 styles, des bords et des motifs, les effets et l'éditeur. Une page n'en porte que quelques-uns ;
 // les donner tous à chaque page coûtait au navigateur plus que tout le reste de l'extension.
 //   I42.late.need("topo", "+edges")   ajoute les feuilles et les scripts qui manquent ; rend une promesse, tenue quand ils sont là
 //   I42.late.skin(apparence), .cards(liste de cartes), .more(ajouts)   ce que portent un style, des cartes, un profil : la liste à donner à need
@@ -17,7 +17,7 @@
     ["looks/values-7", "coalition cosmos cuivre velours vitrail +mini"],
     ["looks/values-8", "kintsugi pulsar sable +mini"],
     ["looks/values-dragon", "dragon +mini"], ["looks/values-eclats", "eclats +mini"], ["looks/values-deferlante", "deferlante +mini"],
-    ["looks/values-armure", "armure +mini"], ["looks/values-kitsune", "kitsune +mini"], ["looks/values-anime", "anime +mini"], ["looks/values-manga", "manga +mini"],
+    ["looks/values-armure", "armure +mini"], ["looks/values-kitsune", "kitsune +mini"], ["looks/values-anime", "anime +mini"], ["looks/values-baleine", "baleine +mini"], ["looks/values-manga", "manga +mini"],
     ["looks/common", "+look"],
     ["looks/details-1", "console contour ligne nuances relief suisse verre"],
     ["looks/details-2", "appareil base billet blocs crepuscule encre graphite matrice papier plan porcelaine"],
@@ -28,7 +28,7 @@
     ["looks/details-7", "coalition cosmos cuivre velours vitrail"],
     ["looks/details-8", "kintsugi pulsar sable"],
     ["looks/details-dragon", "dragon"], ["looks/details-eclats", "eclats"], ["looks/details-deferlante", "deferlante"],
-    ["looks/details-armure", "armure"], ["looks/details-kitsune", "kitsune"], ["looks/details-anime", "anime"], ["looks/details-manga", "manga"],
+    ["looks/details-armure", "armure"], ["looks/details-kitsune", "kitsune"], ["looks/details-anime", "anime"], ["looks/details-baleine", "baleine"], ["looks/details-manga", "manga"],
     ["looks/tunes", "+look"],
     ["looks/mini", "+mini"], ["looks/mini-3", "+mini"], ["looks/mini-4", "+mini"], ["looks/mini-5", "+mini"], ["looks/mini-6", "+mini"],
     ["looks/mini-7", "+mini"], ["looks/mini-8", "+mini"], ["looks/mini-9", "+mini"],

@@ -94,6 +94,7 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     }
     &[data-i42-look="kitsune"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-tail, linear-gradient(transparent 0 0)); }
     &[data-i42-look="anime"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bank, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="baleine"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bank, linear-gradient(transparent 0 0)); }
     &[data-i42-look="manga"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-coin) 100% 0 / 340px 170px no-repeat; }
     &[data-i42-look="kintsugi"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-vein); }
     &[data-i42-look="deferlante"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-wet); }

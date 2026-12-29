@@ -2,11 +2,11 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 42 intrası için 52 tema",
-  desc: "Chrome ve Firefox için ücretsiz eklenti: 52 tema, kişiselleştirilebilir profil ve ana sayfa, 42 intrasında (intra.42.fr) okunaklı cluster'lar ve Holy Graph.",
+  title: "42 Intra Refresh: 42 intrası için 53 tema",
+  desc: "Chrome ve Firefox için ücretsiz eklenti: 53 tema, kişiselleştirilebilir profil ve ana sayfa, 42 intrasında (intra.42.fr) okunaklı cluster'lar ve Holy Graph.",
   nav: ["Stiller", "Kişiselleştir", "Yükle", "Gizlilik"],
   heroTitle: "42 intrası, senin tarzınla.",
-  lead: "Modern bir tasarım, 52 eksiksiz stil, taşıyabildiğin kartlar ve sonunda okunabilen cluster haritaları. İntrandan hiçbir şey kaybetmeden.",
+  lead: "Modern bir tasarım, 53 eksiksiz stil, taşıyabildiğin kartlar ve sonunda okunabilen cluster haritaları. İntrandan hiçbir şey kaybetmeden.",
   seeds: ["Turkuaz", "Mavi", "Yeşil", "Pembe", "Kırmızı", "Turuncu", "Nötr"],
   seedLegend: "Rengini seç, tüm site sana uysun. Uzantı da.",
   cta: "Chrome’a ekle",
@@ -17,7 +17,7 @@ export default {
   warnPhone: "42 Intra Refresh bir bilgisayar uzantısıdır: yüklemek için bu sayfayı PC veya Mac’inde aç.",
   warnOther: "Safari, 42 Intra Refresh’i yükleyemez. Bu sayfayı Chrome, Brave, Edge, Opera veya Firefox’ta aç.",
   stageAlt: "42 intrasında 42 Intra Refresh önizlemesi",
-  pickTitle: "52 stil. Tek tık.",
+  pickTitle: "53 stil. Tek tık.",
   pickLegend: "Sayfan aynı bilgileri korur, görünümü tamamen değişir. On beş stili burada deneyebilirsin.",
   boardTitle: "Ana sayfan ve profilin.",
   boardText: "Bunlar iki ayrı sayfa ve her birini ayrı ayrı kişiselleştirirsin: kartlarını taşı, boyutlandır veya gizle, not, görev ya da hızlı bağlantı ekle. Profilinin kendi stili bile olabilir.",

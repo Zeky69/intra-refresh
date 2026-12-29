@@ -2,11 +2,11 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 52 temas para la intra 42",
-  desc: "Extensión gratuita para Chrome y Firefox: 52 temas, perfil e inicio a tu gusto, clusters y Holy Graph legibles en la intra 42 (intra.42.fr).",
+  title: "42 Intra Refresh: 53 temas para la intra 42",
+  desc: "Extensión gratuita para Chrome y Firefox: 53 temas, perfil e inicio a tu gusto, clusters y Holy Graph legibles en la intra 42 (intra.42.fr).",
   nav: ["Estilos", "Personalizar", "Instalar", "Privacidad"],
   heroTitle: "La intra 42, a tu manera.",
-  lead: "Un diseño moderno, 52 estilos completos, tarjetas que puedes mover y clusters que por fin se leen bien. Sin perder nada de tu intra.",
+  lead: "Un diseño moderno, 53 estilos completos, tarjetas que puedes mover y clusters que por fin se leen bien. Sin perder nada de tu intra.",
   seeds: ["Turquesa", "Azul", "Verde", "Rosa", "Rojo", "Naranja", "Neutro"],
   seedLegend: "Elige tu color y todo el sitio te sigue. La extensión también.",
   cta: "Añadir a Chrome",
@@ -17,7 +17,7 @@ export default {
   warnPhone: "42 Intra Refresh es una extensión para ordenador: abre esta página en tu PC o Mac para instalarla.",
   warnOther: "Safari no puede instalar 42 Intra Refresh. Abre esta página en Chrome, Brave, Edge, Opera o Firefox.",
   stageAlt: "Vista previa de 42 Intra Refresh en la intra 42",
-  pickTitle: "52 estilos. Un clic.",
+  pickTitle: "53 estilos. Un clic.",
   pickLegend: "Tu página conserva la misma información y cambia por completo de aspecto. Aquí puedes probar quince estilos.",
   boardTitle: "Tu inicio y tu perfil.",
   boardText: "Son dos páginas y personalizas cada una por separado: mueve, redimensiona u oculta sus tarjetas, añade notas, tareas o enlaces rápidos. Tu perfil puede incluso tener su propio estilo.",
