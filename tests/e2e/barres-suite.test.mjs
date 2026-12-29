@@ -1,6 +1,6 @@
 // Barres, anneaux et formes de jours propres à une carte (bars-more.css, rings.css) et leurs vignettes.
 import assert from "node:assert/strict";
-import { PROFIL, jusqua, navigateur } from "./lib/index.mjs";
+import { PROFIL, jusqua, navigateur, vignettes } from "./lib/index.mjs";
 
 const { essai } = navigateur();
 const BARRES = ["pixels", "sucre", "feu", "arcenciel", "neon", "eclair", "etoiles", "serpent", "fusee", "coeurs"];
@@ -72,7 +72,7 @@ essai("vignettes : anneaux et jours se choisissent en image", { sync: { "board-h
     await page.locator(`[data-i42-card="${carte}"] .i42-grip`).evaluate((node) => node.dispatchEvent(new MouseEvent("click", { bubbles: true, detail: 0 })));
     const choix = page.locator(`[data-key="${famille}-${nom}"]`);
     await choix.waitFor();
-    const images = await page.evaluate(([f, tous]) => ["", ...tous].map((n) => document.querySelector(`[data-key="${f}-${n}"] svg`).innerHTML), [famille, noms]);
+    const images = await vignettes(page, ["", ...noms].map((n) => `[data-key="${famille}-${n}"]`).join());
     assert.equal(new Set(images).size, noms.length + 1, `${famille} : une vignette par choix`);
     await choix.click();
     await page.locator(`[data-i42-card="${carte}"][data-i42-${famille === "cell" ? "days" : famille}="${nom}"]`).waitFor();

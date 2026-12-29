@@ -3,8 +3,7 @@
 (() => {
   const I42 = globalThis.I42;
   const { $, $$ } = I42.dom;
-  const root = document.documentElement;
-  // Sur <html> : ce sélecteur est-il quelque part dans la page ?
+  // Sur la bannière : ce sélecteur est-il quelque part dans la page ? Pas sur <html> : toute la page serait recalculée quand la classe change.
   const PAGE = {
     "i42-charted": ".i42-chart", // la frise du milestone est là
     "i42-goals": "#goals-container .goal-container:not(.hidden, #pace-system-container)", // un objectif est montré dans la bannière
@@ -25,7 +24,11 @@
   };
 
   I42.onScan(() => {
-    for (const name in PAGE) if (root.classList.contains(name) !== Boolean($(PAGE[name]))) root.classList.toggle(name);
+    const banners = $$(".profile-banner");
+    for (const name in PAGE) {
+      const on = banners.length > 0 && Boolean($(PAGE[name]));
+      for (const banner of banners) if (banner.classList.contains(name) !== on) banner.classList.toggle(name);
+    }
     for (const name in BLOCKS) {
       const [inside, steps] = BLOCKS[name];
       const now = new Set($$(inside).map((node) => above(node, steps)));

@@ -21,17 +21,7 @@
   // f : la description du champ ; o : les options de la carte ; key : repère pour garder le focus ;
   // set(valeur, tag, redessiner) enregistre ; label(nœud) crée le nom du champ et le relie.
   const FIELDS = {
-    choice({ f, o, key, set }) {
-      const group = h("div", `i42-choice${f.options.length > 4 ? " many" : ""}`, f.options.map(([v, text]) => {
-        const choice = button("", text, () => set(v));
-        choice.setAttribute("aria-pressed", String((o[f.key] ?? "") === v));
-        choice.dataset.key = `${key}-${v}`;
-        return choice;
-      }));
-      group.setAttribute("role", "group");
-      group.setAttribute("aria-label", f.label);
-      return h("div", "i42-field", [h("span", "", f.label), group]);
-    },
+    choice: ({ f, o, key, set }) => B.pick(key, f.label, f.options, o[f.key] ?? "", set),
 
     // Case à cocher. Seul un écart à la valeur de base est enregistré.
     check({ id, f, value, label }) {
@@ -87,20 +77,12 @@
     },
 
     color({ id, f, o, key, set }) {
-      const swatches = SWATCHES.map(([v, text]) => {
-        const dot = button("", "", () => set(v), text);
-        dot.setAttribute("aria-pressed", String((o[f.key] ?? "") === v));
-        dot.dataset.key = `${key}-${v}`;
-        dot.style.setProperty("--c", v || "var(--i-seed)");
-        return dot;
-      });
-      const custom = input("color", { value: o[f.key] || "#7c9cf0" });
-      custom.setAttribute("aria-label", "Another colour");
-      custom.dataset.key = `${key}-custom`;
-      const push = B.gentle((color) => set(color, key + id, false), VARS[f.key] && ((color) => { elementOf({ id })?.style.setProperty(VARS[f.key], color); }));
-      custom.addEventListener("input", () => push(custom.value));
-      custom.addEventListener("change", () => { push.end(); B.drawPanel(); });
-      return h("div", "i42-field", [h("span", "", f.label), h("div", "i42-dots", [...swatches, custom])]);
+      const value = o[f.key] ?? "";
+      const show = VARS[f.key] && ((color) => { elementOf({ id })?.style.setProperty(VARS[f.key], color); });
+      const one = B.keep(`color ${key}`, f.label, () => h("div", "i42-field", [h("span", "", f.label)]));
+      const row = B.dots({ name: key, key, list: SWATCHES, label: "Another colour", value, set, show, slid: (color) => set(color, key + id, false), free: value || "#7c9cf0" });
+      B.fill(one.node, [one.node.firstChild, row]);
+      return one.node;
     },
 
     // Raccourcis : une liste de [nom, adresse].

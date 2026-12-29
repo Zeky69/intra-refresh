@@ -6,7 +6,8 @@ canvas.i42-mouse {
   &.soft { opacity: .7; }
 }
 /* Forme du pointeur (effects/cursor.js). */
-html:where(:scope).i42[data-i42-fx*="cursor-"] {
+/* Son propre attribut : la règle vise tous les éléments, et lue dans data-i42-fx elle ferait recalculer toute la page au moindre effet choisi. */
+html:where(:scope).i42[data-i42-pointer] {
   &, & *:not(input, textarea, [contenteditable], .i42-tools, .i42-tools *) { cursor: var(--cur), auto !important; }
   & :is(a[href], button, [role="button"], label, select, summary, input:is([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"])):not(.i42-tools *),
   & :is(a[href], button, [role="button"], label, summary) *:not(input, .i42-tools *) { cursor: var(--cur-on), pointer !important; }

@@ -21,10 +21,13 @@
 
   function preview(item, style) {
     const def = defOf(item.id);
-    const type = typeOf(item.id);
-    const node = elementOf(item);
     const box = h("div", `i42-preview${def.wide ? " wide" : ""}`);
     box.inert = true;
+    return B.lazy(box, () => [fakeOf(item, style, def)]);
+  }
+  function fakeOf(item, style, def) {
+    const type = typeOf(item.id);
+    const node = elementOf(item);
     const fake = h("div", `i42-fake${def.bare ? " bare" : ""}`);
     dress(fake, { ...item, s: style, o: { ...optionsOf(item), size: "" } });
     delete fake.dataset.i42Card;
@@ -44,9 +47,17 @@
       }
       try { fake.append(buildView(def, type, style, data, item)); } catch {}
     }
-    box.append(fake);
-    return box;
+    return fake;
   }
 
-  Object.assign(B, { preview });
+  // Ce dont les aperçus d'une carte dépendent : ses réglages, son contenu, et l'image de la bannière. Pareil : inutile de les refaire.
+  function previewSign(item) {
+    const def = defOf(item.id);
+    const node = elementOf(item);
+    const data = node || isWidget(item.id) ? read(def, node, item) : null;
+    const banner = node && $(".profile-banner", node);
+    try { return JSON.stringify([item.id, optionsOf(item), data && def.key ? def.key(data) : data, banner?.style.cssText, banner?.className]); } catch { return `${item.id} ${performance.now()}`; }
+  }
+
+  Object.assign(B, { preview, previewSign });
 })();

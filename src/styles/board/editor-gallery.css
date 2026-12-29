@@ -2,10 +2,12 @@
 @scope (:root) {
 html:where(:scope).i42.i42.i42 {
   & .i42-styles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  /* Les vignettes hors de vue ne sont ni calculées ni dessinées : leur taille ne dépend pas de leur contenu. */
-  & .i42-panel :is(.i42-mini, .i42-preview, .i42-art) { content-visibility: auto; }
+  /* Les vignettes hors de vue ne sont ni calculées ni dessinées (board/ui.js, lazy) : leur taille ne dépend pas de leur contenu. */
+  & .i42-panel .i42-lazy { contain: layout paint style; } /* rien n'en dépasse : ni sur l'en-tête du panneau, ni sur ses voisines */
+  & .i42-panel .i42-lazy:not(.i42-seen) { content-visibility: hidden; }
   & .i42-looks > button { padding: 5px 5px 8px; }
-  & .i42-looks .i42-mini { margin-bottom: 6px; border-radius: calc(var(--i-r) - 3px); }
+  & .i42-looks > button > .i42-thumb { height: 74px; margin-bottom: 6px; aspect-ratio: auto; box-shadow: none; } /* la hauteur d'une mini-carte (looks/mini.css), connue avant de la dessiner */
+  & .i42-looks .i42-mini { border-radius: calc(var(--i-r) - 3px); }
   /* « 42's own » : les couleurs du site, sans arrondis. */
   & .i42-mini-42 { --i-bg: #fafafa; --i-accent: #00babc; --i-radius: 2px; --i-font: Helvetica, Arial, sans-serif; }
   & .i42-note { margin: 0 0 16px; color: var(--i-soft); font-size: 14px; line-height: 20px; }

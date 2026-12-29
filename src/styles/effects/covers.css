@@ -1,5 +1,7 @@
 /* Bannières dessinées : le dessin remplace la photo, sous le contenu. Posé par src/effects/cover/start.js. */
 @scope (:root) to (.i42-plain) {
+/* Hors du bloc suivant : une règle qui finit par « * » et dépend d'un attribut de <html> fait recalculer toute la page quand il change. */
+html:where(:scope).i42.i42.i42 .i42-cover-sheets > * { will-change: transform; }
 html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
   /* Le fond suit le réglage « Background » de la carte : photo (ici, le dessin sur fond sombre), couleur ou uni. */
   & .profile-banner {
@@ -28,7 +30,6 @@ html:where(:scope).i42.i42.i42[data-i42-fx*="cover-"] {
     width: auto; height: auto; overflow: hidden; pointer-events: none; user-select: none; background: none !important;
   }
   & .i42-cover-art, & .i42-cover-art > div { position: absolute; inset: 0; }
-  & .i42-cover-sheets > * { will-change: transform; }
   /* Les bannières en 3D (effects/cover/matters.js) : une toile, montrée une fois prête. */
   & .i42-cover-3d > canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; margin: 0; border: 0; background: none; opacity: 0; }
   & .i42-cover-3d > canvas.on { opacity: 1; transition: opacity .25s; }

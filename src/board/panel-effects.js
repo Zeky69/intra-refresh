@@ -5,7 +5,7 @@
   const B = I42?.board;
   if (!B) return;
   const { el: h, calm } = I42.dom;
-  const { button, section, say, wear } = B;
+  const { section, note, say, wear } = B;
   const FX = new Map(globalThis.I42_FX.map((def) => [def.key, def]));
 
   const valueOf = (key) => I42.state.fx?.[key] ?? "";
@@ -16,16 +16,14 @@
 
   // Des choix dessinés, rangés par groupe. art(valeur) rend la vignette.
   function gallery(key, label, options, now, art, set) {
-    const tile = ([value, name]) => {
-      const node = button("", [art(value), h("span", "", name)], () => { set(value); say(`${label}: ${name}.`); });
-      node.setAttribute("aria-pressed", String(value === now));
-      node.dataset.key = `${key}-${value}`;
-      return node;
-    };
-    const groups = Map.groupBy(options, ([, , group]) => group ?? "");
-    return h("div", "i42-fx-groups", [...groups].flatMap(([group, list]) => [
-      ...(group ? [h("h4", "", group)] : []), h("div", "i42-fx-grid", list.map(tile)),
-    ]), { role: "group", "aria-label": label });
+    const act = (value) => { set(value); say(`${label}: ${options.find(([one]) => one === value)[1]}.`); };
+    return B.tiles({ name: key, now, act }, (tile) => {
+      const groups = Map.groupBy(options, ([, , group]) => group ?? "");
+      const draw = ([value, name]) => tile(value, `${key}-${value}`, [B.lazy(h("div", "i42-thumb"), () => [art(value)]), h("span", "", name)]);
+      return h("div", "i42-fx-groups", [...groups].flatMap(([group, list]) => [
+        ...(group ? [h("h4", "", group)] : []), h("div", "i42-fx-grid", list.map(draw)),
+      ]), { role: "group", "aria-label": label });
+    });
   }
   const choices = (key) => {
     const { en, options } = FX.get(key);
@@ -51,8 +49,7 @@
     const now = valueOf(key) || base;
     return B.slide(`fx-${key}`, label, { min, max, value: now, text: (value) => `${value ?? now} %` }, (value) => put(key, value === base ? "" : value, key));
   }
-  const still = () => (calm() ? [h("p", "i42-note", "Your computer asks for less motion, so moving effects stay still for you.")] : []);
-  const note = (text) => h("p", "i42-note", text);
+  const still = () => (calm() ? [note("Your computer asks for less motion, so moving effects stay still for you.")] : []);
   const seen = () => note(B.page === "profile" ? "On your profile only. Everyone who opens your shared profile sees it." : "On the whole intra, except your profile, which has its own.");
 
   const backdrop = () => [
@@ -82,11 +79,10 @@
   // L'arrivée : ce que voit la personne qui ouvre ton profil. Elle se rejoue ici sans quitter « Customize ».
   function arrival() {
     const now = valueOf("arrive");
-    const again = button("i42-wide", "Play it again", () => I42.arrive?.play(valueOf("arrive")));
-    again.dataset.key = "arrive-again";
+    const again = () => B.wide("arrive-again", "Play it again", () => I42.arrive?.play(valueOf("arrive")), true).node;
     return [
       note("Plays once when someone opens your shared profile, and when you open it. A click or a scroll skips it."), ...still(), choices("arrive"),
-      ...(now ? [section("Adjust", [matter("arrive"), slider("arriveSpeed", "Speed", 40, 200)]), h("div", "i42-end", [again])] : []),
+      ...(now ? [section("Adjust", [matter("arrive"), slider("arriveSpeed", "Speed", 40, 200)]), again()] : []),
     ];
   }
 
@@ -94,12 +90,7 @@
   function effects() {
     const { edit } = B.state;
     const now = TABS.find(([key]) => key === (edit.fxTab ?? "")) ?? TABS[0];
-    const tabs = h("div", "i42-choice i42-tabs", TABS.map(([key, name]) => {
-      const node = button("", name, () => { edit.fxTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
-      node.setAttribute("aria-pressed", String(now[0] === key));
-      node.dataset.key = `fx-tab-${key}`;
-      return node;
-    }), { role: "group", "aria-label": "Effects" });
+    const tabs = B.row("fx-tab", "i42-choice i42-tabs", "Effects", TABS.map(([key, name]) => [key, name]), now[0], (key) => { edit.fxTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
     return [tabs, ...now[2]()];
   }
 

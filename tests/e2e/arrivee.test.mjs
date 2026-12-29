@@ -1,7 +1,7 @@
 // Arrivée sur un profil : jouée une fois, elle laisse passer la souris, s'arrête au premier geste et ne laisse rien derrière elle.
 import assert from "node:assert/strict";
 import { AUTRE, MOI } from "../fixtures/monde.mjs";
-import { PROFIL, carteGraphique, jusqua, navigateur } from "./lib/index.mjs";
+import { PROFIL, carteGraphique, jusqua, navigateur, vignettes } from "./lib/index.mjs";
 
 const { essai: essayer } = navigateur();
 // Sans carte graphique, aucune arrivée ne se joue : il n'y a alors rien à vérifier ici.
@@ -174,7 +174,7 @@ essai("dans « Customize » : choisir la joue, « Play it again » la rejoue", {
   await page.locator(".i42-customize").click();
   await page.locator(".i42-toolbar").getByRole("button", { name: "Effects" }).click();
   await page.locator('[data-key="fx-tab-arrive"]').click();
-  assert.equal(await page.locator('[data-key^="fx-arrive-"] svg').count(), CHOIX.length + 1);
+  assert.equal((await vignettes(page, '[data-key^="fx-arrive-"]')).length, CHOIX.length + 1);
   await page.locator('[data-key="fx-arrive-reacteur"]').click();
   await jusqua(async () => (await vues(page)).length === 1, "un aperçu");
   await couche(page).waitFor({ state: "detached", timeout: 4500 });

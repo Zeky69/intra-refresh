@@ -18,8 +18,8 @@ html:where(:scope).i42.i42.i42 {
   }
   & .i42-sticker[hidden], & .i42-none { display: none; }
   &.i42-editing .i42-stickers:not(.fixed) .i42-sticker { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
-  &.i42-editing .i42-stickers.held, &.i42-editing .i42-stickers.held * { cursor: grabbing !important; }
-  &.i42-editing.i42-dragging .i42-stickers { opacity: .35; & * { pointer-events: none !important; } }
+  & .i42-stickers.held, & .i42-stickers.held * { cursor: grabbing !important; }
+  &.i42-editing.i42-dragging .i42-stickers { opacity: .35; & :is(.i42-sticker, .i42-sticker-turn, .i42-sticker-off) { pointer-events: none !important; } }
   & .i42-sticker::after {
     content: ""; position: absolute; inset: -5px; border-radius: 10px; box-shadow: 0 0 0 2px var(--i-accent), 0 0 0 3.5px rgb(0 0 0 / .35);
     opacity: 0; pointer-events: none;
@@ -87,7 +87,7 @@ html:where(:scope).i42.i42.i42 {
   }
   & .i42-inked :is(.i42-cover, .i42-frame, .user-image, .v-photo) { text-shadow: none !important; }
   & .i42-pad-ink { position: absolute; inset: 0; z-index: 3; border-radius: var(--i-r-card); cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 2.5px var(--i-accent); }
-  &.i42-drawing .i42-stickers { opacity: .3; & * { pointer-events: none !important; } }
+  &.i42-drawing .i42-stickers { opacity: .3; & :is(.i42-sticker, .i42-sticker-turn, .i42-sticker-off) { pointer-events: none !important; } }
   & .i42-panel .i42-ink-edits { margin-top: 10px; }
   & .i42-pad-ink.rub { cursor: cell; }
   /* Bannière haute et étroite : le dessin garde à peu près ses proportions, en haut. */

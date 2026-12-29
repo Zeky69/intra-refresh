@@ -143,7 +143,7 @@
   }
 
   covers.again = () => { if (active) { active.key = "again"; later(); } };
-  I42.onScan(later);
+  I42.onScan(later, { measures: true });
   I42.fx.add("cover", Object.fromEntries(Object.keys(covers.draw).map((name) => [name, () => start(name)])), ["coverColor", "coverStill"]);
   // La couleur seule : le dessin garde sa place et son mouvement. Le drapeau, lui, prend sa couleur dans son dessin.
   I42.fx.detail("cover colour", () => (I42.fx.of("cover") && (I42.fx.more("coverColor") || I42.signature.all[I42.fx.of("cover")]?.cover)) || "", (color) => {

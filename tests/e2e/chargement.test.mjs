@@ -101,3 +101,27 @@ essai("le dessin de la bannière a sa bonne taille dès la première image", { s
   const ecarts = await page.evaluate(() => window.ecarts);
   assert.ok(ecarts.length > 10 && Math.max(...ecarts) <= 1, `écart de hauteur : ${Math.max(...ecarts)} px`);
 });
+
+// Lire la page, la nettoyer, poser les cartes : d'un coup, avant le premier affichage. Avant, elle s'affichait brute puis se refaisait trois fois.
+essai("le profil est posé avant d'être vu, et la frise garde son élément quand sa date arrive", { sync: { seeOthers: false, "board-profile": [CARTE, { id: "clock-a1", x: 0, y: 28, w: 8, h: 14 }] } }, async ({ ouvrir }) => {
+  const page = await ouvrir("");
+  await page.addInitScript(() => {
+    window.vus = [];
+    window.frises = new Set();
+    const apres = new MessageChannel(); // juste après chaque image : ce qui a vraiment été montré
+    apres.port1.onmessage = () => {
+      const contenu = document.querySelector(".page-content .container-item");
+      if (contenu && document.querySelector(".profile-banner")) window.vus.push(Boolean(document.querySelector(".i42-board [data-i42-card]")));
+      const frise = document.querySelector(".i42-track:not(.i42-wait)");
+      if (frise) window.frises.add(frise);
+    };
+    const voir = () => { apres.port2.postMessage(0); requestAnimationFrame(voir); };
+    requestAnimationFrame(voir);
+  });
+  await page.goto(`${PROFIL}/users/${MOI.login}`);
+  await page.waitForTimeout(1500);
+  const vus = await page.evaluate(() => window.vus);
+  assert.ok(vus.length > 10 && vus.every(Boolean), `les cartes sont là dès la première image (${vus.filter((vu) => !vu).length} images sans)`);
+  assert.ok(await page.evaluate(() => window.frises.size) <= 1, "une seule frise, mise à jour sur place");
+  assert.equal(await page.evaluate(() => [...document.fonts].some((face) => face.family.includes("Host Grotesk") && face.status === "loaded")), true, "la police est chargée");
+});

@@ -14,20 +14,16 @@
   function stylesOf(item) {
     const { id } = item;
     const def = defOf(id);
-    const current = styleOf(item);
-    return h("div", `i42-styles${def.wide ? " wide" : ""}`, Object.entries(def.styles).map(([style, { name }]) => {
-      const choice = button("", [preview(item, style), h("span", "", name)], () => {
-        // Certains styles ont besoin de plus (ou de bien moins) de hauteur : la carte s'y adapte.
-        const [minW, minH] = minOf({ ...item, s: style });
-        const w = Math.max(minW, item.w);
-        change(id, { s: style, h: Math.max(minH, def.styles[style].tall ?? item.h), w, x: Math.min(item.x, COLUMNS - w) });
-        B.drawPanel();
-        say(`${name} style.`);
-      });
-      choice.setAttribute("aria-pressed", String(style === current));
-      choice.dataset.key = `style-${style}`;
-      return choice;
-    }));
+    const act = (style) => {
+      // Certains styles ont besoin de plus (ou de bien moins) de hauteur : la carte s'y adapte.
+      const [minW, minH] = minOf({ ...item, s: style });
+      const w = Math.max(minW, item.w);
+      change(id, { s: style, h: Math.max(minH, def.styles[style].tall ?? item.h), w, x: Math.min(item.x, COLUMNS - w) });
+      B.drawPanel();
+      say(`${def.styles[style].name} style.`);
+    };
+    return B.tiles({ name: "layouts", sign: B.previewSign(item), now: styleOf(item), act }, (tile) => h("div", `i42-styles${def.wide ? " wide" : ""}`,
+      Object.entries(def.styles).map(([style, { name }]) => tile(style, `style-${style}`, [preview(item, style), h("span", "", name)]))));
   }
 
   // ---------- Look : le style de la carte et ses détails ----------
@@ -64,14 +60,16 @@
     const page = I42.state.look ?? "";
     // D'abord « comme la page », puis chaque style. « Original » s'enregistre « base » : le vide veut dire « comme la page ».
     const options = [["", "Same as the page", page], ...(canBePlain(item) ? [["plain", "42's own", ""]] : []), ...Object.entries(LOOKS).map(([key, { en }]) => [key || "base", en, key])];
-    return h("div", "i42-styles i42-looks i42-skins", options.map(([value, name, look]) => {
-      const mini = MINI(look, value === "plain" || light(look));
-      if (value === "plain") mini.classList.add("i42-mini-42");
-      const node = button("", [mini, h("span", "", name)], () => { wearSkin(item, value); B.drawPanel(); say(`${name}.`); });
-      node.setAttribute("aria-pressed", String(value === now));
-      node.dataset.key = `skin-${value}`;
-      return node;
-    }));
+    const lights = options.map(([value, , look]) => value === "plain" || light(look));
+    const act = (value) => { wearSkin(item, value); B.drawPanel(); say(`${options.find(([one]) => one === value)[1]}.`); };
+    return B.tiles({ name: "skins", sign: [page, options.length, lights].join(), now, act }, (tile) => h("div", "i42-styles i42-looks i42-skins", options.map(([value, name, look], i) => {
+      const draw = () => {
+        const mini = MINI(look, lights[i]);
+        if (value === "plain") mini.classList.add("i42-mini-42");
+        return [mini];
+      };
+      return tile(value, `skin-${value}`, [B.lazy(h("div", "i42-thumb"), draw), h("span", "", name)]);
+    })));
   }
   function slideOf(item, key, label, min, max, base) {
     const now = optionsOf(item)[key];
@@ -115,16 +113,15 @@
     }));
     say("Every card now has this look.");
   }
-  const KEPT = () => h("p", "i42-note", "This card is exactly as the 42 intra makes it. Choose a style to change it.");
+  const KEPT = () => B.note("This card is exactly as the 42 intra makes it. Choose a style to change it.");
   function looksOf(item) {
     const { id } = item;
     const def = defOf(id);
     const o = optionsOf(item);
     const framed = !(def.plain || def.bare);
-    const all = button("i42-wide", "Give this look to every card", () => copyLook(item));
-    all.dataset.key = "look-all";
+    const all = B.wide("look-all", "Give this look to every card", () => copyLook(item), true).node;
     const banner = B.isBanner(item);
-    if (isPlain(item)) return [section("Style of this card", [KEPT(), skins(item)]), h("div", "i42-end", [all])];
+    if (isPlain(item)) return [section("Style of this card", [KEPT(), skins(item)]), all];
     return [
       section("Style of this card", [skins(item)]),
       ...(def.bare ? [] : [section("Card", [
@@ -137,7 +134,7 @@
       ...(has("bars", item) && !banner ? [section("Bars", barFields(item))] : []),
       ...(has("rings", item) ? [section("Ring", [shapesOf(item, "ring", "Ring", RINGS), ...motionOf(item, "ring", o.ring === "lueur")])] : []),
       ...(has("days", item) ? [section("Days", [shapesOf(item, "cell", "Days", DAYS)])] : []),
-      h("div", "i42-end", [all]),
+      all,
     ];
   }
 
@@ -204,12 +201,7 @@
   function common(item) {
     const { edit } = B.state;
     const now = TABS.find(([key]) => key === (edit.cardTab ?? "")) ?? TABS[0];
-    const tabs = h("div", "i42-choice i42-tabs", TABS.map(([key, name]) => {
-      const node = button("", name, () => { edit.cardTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
-      node.setAttribute("aria-pressed", String(now[0] === key));
-      node.dataset.key = `card-tab-${key}`;
-      return node;
-    }), { role: "group", "aria-label": "Settings of this card" });
+    const tabs = B.row("card-tab", "i42-choice i42-tabs", "Settings of this card", TABS.map(([key, name]) => [key, name]), now[0], (key) => { edit.cardTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
     return [tabs, ...now[2](item)];
   }
   const settings = (item) => (B.isBanner(item) ? B.banner(item, () => common(item)) : common(item));

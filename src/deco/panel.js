@@ -8,16 +8,8 @@
     pick: (key, label, options, value, set) => B.pick(`deco-${key}`, label, options, value, set),
     redraw: () => B.drawPanel(),
   };
-  // Les blocs restent les mêmes d'un trait à l'autre : la planche d'autocollants, longue à dessiner, ne quitte pas la page.
-  const blocks = new Map(); // titre -> <section>
-  function block(title, content) {
-    if (!blocks.has(title)) blocks.set(title, B.section(title, []));
-    const node = blocks.get(title);
-    B.fill(node, [node.firstChild, ...content]);
-    return node;
-  }
   B.deco = () => [
-    h("p", "i42-note", "Everyone who opens your shared profile sees them."),
-    ...(B.decoFields ?? []).map(([title, fields]) => block(title, [fields(ui)].flat().filter(Boolean))),
+    B.note("Everyone who opens your shared profile sees them."),
+    ...(B.decoFields ?? []).map(([title, fields]) => B.section(title, [fields(ui)].flat().filter(Boolean))),
   ];
 })();

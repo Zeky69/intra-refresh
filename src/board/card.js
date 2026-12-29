@@ -160,33 +160,42 @@
       if (def.keep) remember(view);
       if (old) old.replaceWith(view);
       else mount.append(view);
-      view.scrollTop = scroll;
+      if (scroll) view.scrollTop = scroll; // le mettre à zéro pour rien ferait recalculer la page
     }
     drawn.set(mount, key);
     return type === "banner";
   }
 
-  // Rangées nécessaires pour que rien ne défile dans la carte.
-  function measureNeed(node) {
-    // Bannière : sur téléphone, l'intra ajoute la photo au-dessus.
-    const banner = $(":scope > .profile-banner", node);
-    if (banner) {
-      const photo = $(":scope > .profile-mobile-image", node)?.offsetHeight ?? 0;
-      const view = $(":scope > .i42-view", banner)?.scrollHeight ?? 0; // elle défile dans la bannière : sa vraie hauteur est la sienne
-      // La photo du site, agrandie : centrée, elle déborde aussi vers le haut, ce que scrollHeight ne compte pas.
-      const own = node.dataset.i42Sized && !view ? $(".user-image", banner) : null;
-      const image = own?.offsetHeight ? own.offsetHeight + 2 * parseFloat(getComputedStyle(own).marginTop) : 0;
-      return Math.ceil((Math.max(node.offsetHeight, photo + Math.max(banner.scrollHeight, view, image)) + gap()) / ROW);
-    }
-    // Les poignées dépassent un peu de la carte : on mesure la liste qu'elle contient, pas la carte elle-même.
-    const inside = $$(LISTS, node);
-    const lists = inside.length ? inside : [node];
-    // Sans liste (la frise des milestones), c'est la carte qu'on mesure : pendant « Customize », ses poignées et son débordement visible
-    // faussaient sa hauteur, et elle changeait de taille en sortant. Elle est mesurée comme hors de ce mode (styles/board/editor.css).
-    if (!inside.length) node.classList.add("i42-measured");
-    const extra = Math.max(0, ...lists.map((list) => list.scrollHeight - list.clientHeight));
-    node.classList.remove("i42-measured");
-    return Math.ceil((node.offsetHeight + extra + gap()) / ROW);
+  // Rangées nécessaires pour que rien ne défile dans chaque carte. Toutes à la fois : préparer, lire, remettre. Une par une, la page se recalculait pour chacune.
+  function measureNeeds(nodes) {
+    const space = gap();
+    const plans = nodes.map((node) => {
+      const banner = $(":scope > .profile-banner", node);
+      if (banner) return { node, banner };
+      // Les poignées dépassent un peu de la carte : on mesure la liste qu'elle contient, pas la carte elle-même.
+      const inside = $$(LISTS, node);
+      // Sans liste (la frise des milestones), c'est la carte qu'on mesure : pendant « Customize », ses poignées et son débordement visible
+      // faussaient sa hauteur, et elle changeait de taille en sortant. Elle est mesurée comme hors de ce mode (styles/board/editor.css).
+      return { node, lists: inside.length ? inside : [node], bare: !inside.length };
+    });
+    const bare = plans.filter((plan) => plan.bare);
+    for (const { node } of bare) node.classList.add("i42-measured");
+    const found = plans.map(({ node, banner, lists }) => {
+      if (banner) return Math.ceil((bannerNeed(node, banner) + space) / ROW);
+      const extra = Math.max(0, ...lists.map((list) => list.scrollHeight - list.clientHeight));
+      return Math.ceil((node.offsetHeight + extra + space) / ROW);
+    });
+    for (const { node } of bare) node.classList.remove("i42-measured");
+    return found;
+  }
+  // Bannière : sur téléphone, l'intra ajoute la photo au-dessus.
+  function bannerNeed(node, banner) {
+    const photo = $(":scope > .profile-mobile-image", node)?.offsetHeight ?? 0;
+    const view = $(":scope > .i42-view", banner)?.scrollHeight ?? 0; // elle défile dans la bannière : sa vraie hauteur est la sienne
+    // La photo du site, agrandie : centrée, elle déborde aussi vers le haut, ce que scrollHeight ne compte pas.
+    const own = node.dataset.i42Sized && !view ? $(".user-image", banner) : null;
+    const image = own?.offsetHeight ? own.offsetHeight + 2 * parseFloat(getComputedStyle(own).marginTop) : 0;
+    return Math.max(node.offsetHeight, photo + Math.max(banner.scrollHeight, view, image));
   }
 
   // box : place dans la grille ; null pour la retirer.
@@ -197,5 +206,5 @@
     else node.style.removeProperty("grid-area");
   }
 
-  Object.assign(B, { setData, setStyle, isApart, dress, strip, buildView, read, paint, measureNeed, place });
+  Object.assign(B, { setData, setStyle, isApart, dress, strip, buildView, read, paint, measureNeeds, place });
 })();

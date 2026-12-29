@@ -143,5 +143,5 @@
     if (!list().length && !tool.on) return;
     const root = banner();
     if (root && !ink) render(); else if (root) attach(root);
-  });
+  }, { measures: true });
 })();

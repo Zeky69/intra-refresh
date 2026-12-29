@@ -39,11 +39,11 @@ html:where(:scope).i42.i42.i42 {
   & .cursus-user-select option { background: #191a1c !important; color: #eeeeef !important; }
   & .end-goal { font-variant-numeric: tabular-nums; font-weight: 650; letter-spacing: -.01em; }
   /* Le milestone et l'ETA sont déjà dans la frise : on ne les garde dans la bannière que si elle est absente. */
-  &.i42-charted .profile-banner :is(.milestone, .eta), &.i42-charted .profile-banner #milestones-tab:not(:has(.user-inline-stat, .progress)) {
+  & .profile-banner.i42-charted :is(.milestone, .eta), & .profile-banner.i42-charted #milestones-tab:not(:has(.user-inline-stat, .progress)) {
     display: none;
   }
   /* Sans présence ni milestone, il ne reste que le poste : tout s'aligne à gauche, sans hauteur imposée. */
-  &.i42-charted:not(.i42-goals) .profile-banner #goals-container:not(#i42) { display: none; }
+  & .profile-banner.i42-charted:not(.i42-goals) #goals-container:not(#i42) { display: none; }
   & .profile-banner .user-data { height: auto; min-height: 0; margin: 0; }
   /* Où la personne est connectée : le poste et la durée, dans le même style que « Unavailable », mais le poste en vert. Toujours centré. */
   & .profile-banner .user-header-box.location {

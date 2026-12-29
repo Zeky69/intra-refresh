@@ -79,12 +79,8 @@
     if (B.isPlain(item)) { state.edit.part = "look"; return rest(); } // un autre style choisi ici ramène à l'onglet « Style »
     const list = TABS.filter(([key]) => shown(key));
     const now = list.find(([key]) => key === (state.edit.part ?? "")) ?? list[0];
-    const tabs = h("div", `i42-choice i42-tabs${list.length > 5 ? " many" : ""}`, list.map(([key, label]) => {
-      const node = button("", label, () => { state.edit.part = key; state.panel.scrollTop = 0; B.drawPanel(); B.render(); });
-      node.setAttribute("aria-pressed", String(now[0] === key));
-      node.dataset.key = `part-${key}`;
-      return node;
-    }), { role: "group", "aria-label": "Part of the profile card" });
+    const tabs = B.row("part", `i42-choice i42-tabs${list.length > 5 ? " many" : ""}`, "Part of the profile card", list.map(([key, label]) => [key, label]), now[0],
+      (key) => { state.edit.part = key; state.panel.scrollTop = 0; B.drawPanel(); B.render(); });
     return [tabs, ...now[2](item)];
   }
 

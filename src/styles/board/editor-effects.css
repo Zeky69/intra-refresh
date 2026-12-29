@@ -29,11 +29,11 @@ html:where(:scope).i42.i42.i42 {
   /* ---------- Choix dessinés ---------- */
   & .i42-fx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 8px; }
   & .i42-panel .i42-fx-grid button { min-width: 0; padding: 0; background: none; color: var(--i-soft); font-size: 13px; font-weight: 500; line-height: 17px; }
-  & .i42-fx-grid .i42-art { margin-bottom: 5px; box-shadow: 0 0 0 1px var(--i-line); }
+  & .i42-thumb { display: block; width: 100%; aspect-ratio: 96 / 60; margin-bottom: 5px; border-radius: calc(var(--i-r) - 2px); box-shadow: 0 0 0 1px var(--i-line); }
   & .i42-fx-grid button:hover { color: var(--i-ink); }
-  & .i42-fx-grid button:hover .i42-art { box-shadow: 0 0 0 1.5px var(--i-soft); }
+  & .i42-fx-grid button:hover .i42-thumb { box-shadow: 0 0 0 1.5px var(--i-soft); }
   & .i42-panel .i42-fx-grid button[aria-pressed="true"] { color: var(--i-ink); font-weight: 650; }
-  & .i42-fx-grid button[aria-pressed="true"] .i42-art { box-shadow: 0 0 0 2.5px var(--i-accent); }
+  & .i42-fx-grid button[aria-pressed="true"] .i42-thumb { box-shadow: 0 0 0 2.5px var(--i-accent); }
   & .i42-fx-groups > h4 { margin: 18px 0 8px; color: var(--i-soft); font: 600 13px/18px var(--i-font); letter-spacing: 0; text-transform: none; }
   & .i42-fx-groups + .i42-field { margin-top: 18px; }
   /* Vignettes des bords et des motifs : le vrai calque sur une petite carte. */

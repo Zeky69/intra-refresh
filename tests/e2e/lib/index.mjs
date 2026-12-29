@@ -206,4 +206,13 @@ export async function jusqua(condition, quoi, delai = 6000) {
   }
   return assert.fail(`${quoi} (attendu ${delai} ms, dernière valeur : ${JSON.stringify(dernier)})`);
 }
+// Une vignette du panneau n'est dessinée qu'en approchant de l'écran (board/ui.js, lazy). Rend le dessin de chaque choix, après y avoir défilé.
+export async function vignettes(page, choix) {
+  const dessins = [];
+  for (const lieu of await page.locator(choix).all()) {
+    await lieu.evaluate((noeud) => noeud.scrollIntoView({ block: "center" }));
+    dessins.push(await lieu.locator("svg").first().evaluate((noeud) => noeud.innerHTML));
+  }
+  return dessins;
+}
 export const texte = async (lieu) => (await lieu.innerText()).replace(/\s+/g, " ").trim();

@@ -6,7 +6,7 @@
   const { $, $$, el: h } = I42.dom;
   const { CARDS } = I42;
   const { state, grid, page, ROW, WIDE, defOf, isWidget, optionsOf, floats, grows, nameOf, container, elementOf } = B;
-  const { setData, setStyle, strip, paint, measureNeed, place } = B;
+  const { setData, setStyle, strip, paint, measureNeeds, place } = B;
   const { needs, widgets } = state;
 
   // Calendrier plus haut que sa carte : il s'ouvre sur la semaine en cours. Une seule fois par taille, pour laisser défiler.
@@ -60,13 +60,15 @@
     for (const item of measured) needs.delete(item.id);
     apply();
     if (!measured.length) return;
-    for (const item of measured) needs.set(item.id, measureNeed(nodes.get(item.id)));
+    const read = (items) => { const found = measureNeeds(items.map((item) => nodes.get(item.id))); return items.map((item, i) => [item, found[i]]); };
+    for (const [item, need] of read(measured)) needs.set(item.id, need);
     apply();
     // Un contenu qui suit la hauteur de sa carte (anneau, grand chiffre) a grandi avec elle : on regarde encore, deux fois au plus.
     const whole = measured.filter((item) => defOf(item.id).whole);
     for (let turn = 0; turn < 2; turn++) {
-      const short = whole.filter((item) => { const need = measureNeed(nodes.get(item.id)); return need > state.boxes.get(item.id).h && needs.set(item.id, need); });
+      const short = read(whole).filter(([item, need]) => need > state.boxes.get(item.id).h);
       if (!short.length) break;
+      for (const [item, need] of short) needs.set(item.id, need);
       apply();
     }
   }
@@ -144,5 +146,6 @@
     requestAnimationFrame(() => { queued = false; render(); B.addButton(); });
   };
 
+  I42.firstCards = render; // avant le premier affichage : core/loop.js
   Object.assign(B, { render, clear });
 })();

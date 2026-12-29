@@ -6,6 +6,7 @@
   const { state } = I42;
   const { visit, remember } = I42.settings;
   const root = document.documentElement;
+  const LATIN = "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"; // les mêmes lettres que dans styles/base/fonts.css
   const systemDark = matchMedia("(prefers-color-scheme: dark)");
 
   // Réglages posés sur le style porté : des mots dans data-i42-tune, et trois valeurs libres.
@@ -68,6 +69,13 @@
   }
 
   apply(); // tout de suite : avant le premier affichage
+  // La police aussi (styles/base/fonts.css) : demandée au premier texte seulement, elle arrivait après l'affichage. Les lignes bougeaient et
+  // toute la page se recalculait. Nos feuilles ne sont pas encore connues ici : document.fonts.load ne la trouverait pas.
+  if (state.on) try {
+    const face = new FontFace("Host Grotesk", `url("${chrome.runtime.getURL("fonts/host-grotesk-latin.woff2")}")`, { weight: "300 800", display: "swap", unicodeRange: LATIN });
+    document.fonts.add(face);
+    face.load().catch(() => document.fonts.delete(face));
+  } catch {}
   systemDark.addEventListener("change", apply);
 
   // Contour du clavier : visible avec Tab ou les flèches, retiré dès qu'on clique.

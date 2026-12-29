@@ -214,17 +214,12 @@
     save([...items, round({ k, x: (((left + right) / 2 + shift(67) - at.left) / root.clientWidth) * 1000, y: innerHeight * 0.4 - at.top + shift(43), r: ((items.length * 7) % 25) - 12 })]);
     say(`${nameOf(k)} sticker added.`);
   }
-  // La planche : une fois faite, elle ressert à chaque ouverture.
-  let sheet = null;
-  function book(ui) {
-    if (sheet) return sheet;
-    sheet = ui.h("div", "i42-sheet", themes.map(([title, keys]) => ui.h("section", "", [ui.h("h4", "", title), ui.h("div", "", keys.map((k) => {
+  // La planche : une fois faite, elle ressert à chaque ouverture du panneau.
+  const book = (ui) => B.keep("sticker sheet", "", () => ui.h("div", "i42-sheet", themes.map(([title, keys]) => ui.h("section", "", [ui.h("h4", "", title), ui.h("div", "", keys.map((k) => {
       const node = ui.button("", [draw(k)], () => stick(k), `Add ${nameOf(k)}`);
       node.dataset.key = `sticker-${k}`;
-      return node;
-    }))])));
-    return sheet;
-  }
+      return B.lazy(node);
+    }))])))).node;
   function fields(ui) {
     if (!onProfile) return [I42.spots.goProfile("Open your profile to place them")];
     if (container()?.clientWidth < WIDE) return [ui.h("p", "i42-note", "Widen the window to place your stickers. Here, only the ones on your banner show, where there is room.")];
@@ -254,6 +249,6 @@
     const now = `${editing()} ${root?.clientWidth} ${root?.getBoundingClientRect().left} ${root?.offsetTop} ${root?.firstElementChild?.offsetHeight}`;
     render(now !== measured);
     measured = now;
-  });
+  }, { measures: true });
   addEventListener("pointerdown", (event) => { if (selected >= 0 && !event.target.closest?.(".i42-stickers, .i42-panel, .i42-toolbar")) select(-1); }, true);
 })();

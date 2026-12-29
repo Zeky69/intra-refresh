@@ -84,6 +84,7 @@
     state.bar.remove();
     state.panel?.remove();
     state.panel = null;
+    B.forgetPanel();
     for (const node of $$(".i42-tools, .i42-slot")) node.remove();
     for (const node of $$("[inert]", container())) node.inert = false;
     render();

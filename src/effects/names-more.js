@@ -196,5 +196,5 @@
   };
   let pass = null;
   I42.fx.add("name", Object.fromEntries([...Object.keys(DECKS), ...PLAIN].map((name) => [name, start(name)])));
-  I42.onScan(() => pass?.());
+  I42.onScan(() => pass?.(), { measures: true });
 })();

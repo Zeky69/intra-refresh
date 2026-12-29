@@ -91,5 +91,5 @@
     put();
     return () => { chosen = ""; clear(); };
   }])));
-  I42.onScan(put);
+  I42.onScan(put, { measures: true });
 })();

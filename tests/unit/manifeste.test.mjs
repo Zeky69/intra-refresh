@@ -70,7 +70,9 @@ test("chaque feuille est dans un bloc « @scope »", () => {
   for (const nom of readdirSync(join(RACINE, "src/styles"), { recursive: true }).filter((n) => n.endsWith(".css") && !/(^|\/)(fonts|keyframes|mini|values)[-\da-z]*\.css$/.test(n))) {
     const css = lire(`src/styles/${nom}`).replace(/\/\*[\s\S]*?\*\//g, "");
     assert.match(css, nom === "looks/skins.css" ? /@scope \(:root\.i42-apart\) to \(\.i42-plain\) \{/ : /^board\/(grid|editor|plain)/.test(nom) ? /^\s*@scope \(:root\) \{/ : /^\s*@scope \(:root\) to \(\.i42-plain\) \{/, nom);
-    assert.doesNotMatch(css, /html\.i42|html:not\(\.i42/, `${nom} : écrire html:where(:scope).i42`);
+    // Dans skins.css, « :scope » est la carte stylée : la page s'y écrit html.i42, et chaque règle s'arrête à sa carte.
+    if (nom === "looks/skins.css") for (const regle of css.split("\n").filter((ligne) => /html\.i42/.test(ligne))) assert.match(regle, /:scope/, regle.slice(0, 200));
+    else assert.doesNotMatch(css, /html\.i42|html:not\(\.i42/, `${nom} : écrire html:where(:scope).i42`);
   }
 });
 

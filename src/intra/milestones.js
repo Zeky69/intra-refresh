@@ -118,18 +118,29 @@
     return Boolean(t) && summary(t) !== drawn;
   }
 
+  // La frise déjà en place garde son élément : l'enlever puis en remettre une autre faisait recalculer tout ce qui la suit dans la page.
+  let last = null; // { classes, children } de la dernière carte construite
+  function lay(card, old, banner) {
+    const now = { classes: [...card.classList], children: [...card.childNodes] };
+    if (!old || !last || old.previousElementSibling !== banner) { old?.remove(); banner.after(card); } else {
+      old.classList.remove(...last.classes);
+      old.classList.add(...now.classes);
+      for (const node of last.children) node.remove();
+      old.prepend(...now.children); // ce que board/ y a ajouté (vue, poignées, bord) reste
+    }
+    last = now;
+  }
   function renderTrack(force) {
     if (force) M.state.ready = true;
     const old = $(".i42-track");
     if (old && !force && !bannerMoved(shownTimeline())) return;
     const banner = $(".container-item.profile-item");
-    old?.remove();
-    if (!banner || !state.on || !state.track || !(onMyProfile() || otherLogin())) return;
+    if (!banner || !state.on || !state.track || !(onMyProfile() || otherLogin())) return void old?.remove();
     const t = shownTimeline();
     drawn = t ? summary(t) : "";
     const card = t ? buildCard(t) : state.failed ? buildFailed() : buildWait();
     if (old?.matches(".i42-wait") && !card.matches(".i42-wait")) card.classList.add("i42-in");
-    banner.after(card);
+    lay(card, old, banner);
   }
 
   Object.assign(M, { shownTimeline, renderTrack, afterFreeze });

@@ -47,17 +47,21 @@
     const scroll = scrolled;
     const item = edit.items.find((other) => other.id === edit.selected);
     if (edit.mode === "card" && !item) return openPanel("");
+    // Le panneau se met du côté où il ne cache pas la carte choisie. Mesurée d'abord : après, il faudrait recalculer la page deux fois.
+    const box = item && panel.dataset.for !== edit.selected && elementOf(item)?.getBoundingClientRect();
+    B.beginPanel();
     const [title, content] = contentOf(edit.mode, item);
-    // Le panneau se met du côté où il ne cache pas la carte choisie.
-    const box = item && elementOf(item)?.getBoundingClientRect();
     if (!panel.dataset.side || edit.mode !== "card" || panel.dataset.for !== edit.selected) {
       panel.classList.toggle("left", Boolean(box) && box.left + box.width / 2 > innerWidth / 2 && box.width < innerWidth * 0.6);
     }
     Object.assign(panel.dataset, { side: "set", for: edit.selected });
     panel.setAttribute("aria-label", title);
-    B.fill(panel, [h("header", "", [h("h2", "", title), button("i42-close", [icon("close")], closePanel, "Close")]), ...content]);
+    const head = B.keep("header", "", () => h("header", "", [h("h2", "", ""), button("i42-close", [icon("close")], closePanel, "Close")])).node;
+    if (head.firstChild.textContent !== title) head.firstChild.textContent = title;
+    B.fill(panel, [head, ...content]);
     if (scroll) panel.scrollTop = scroll; // le redire à zéro ferait recalculer la page pour rien
-    if (active) $(`[data-key="${CSS.escape(active)}"]`, panel)?.focus({ preventScroll: true });
+    const target = active && $(`[data-key="${CSS.escape(active)}"]`, panel);
+    if (target && target !== document.activeElement) target.focus({ preventScroll: true }); // resté en place : rien à refaire
   }
 
   Object.assign(B, { openPanel, closePanel, drawPanel });

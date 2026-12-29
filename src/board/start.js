@@ -6,7 +6,7 @@
   const { $ } = I42.dom;
   const { state, page, html, defOf, optionsOf, shownItems, mine, container, enter } = B;
 
-  new MutationObserver(() => I42.refresh()).observe(html, { childList: true, subtree: true });
+  new MutationObserver((records) => { if (I42.matters(records)) I42.refresh(); }).observe(html, { childList: true, subtree: true });
   addEventListener("resize", I42.refresh);
   document.addEventListener("readystatechange", I42.refresh);
   setTimeout(I42.refresh, 6100); // fin de l'attente des données

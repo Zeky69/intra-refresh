@@ -81,7 +81,7 @@
     if (!kit) return;
     const item = run = { name, layer, kit, wait, soft, onStart, onHidden, from: performance.now(), time: 0, seen: 0, calm: 0, built: false, after: [kit.close], started: false };
     root.dataset.i42Arriving = "";
-    document.body.append(layer);
+    root.append(layer); // après <body> : posée avant le contenu, son départ ferait recalculer toute la page, juste quand elle se découvre
     if (soft) layer.animate({ opacity: [0, 1] }, { duration: FADE, fill: "backwards" });
     guard(item, TOO_SLOW);
     const unloop = I42.fx.loop((_, ms) => step(item, ms));

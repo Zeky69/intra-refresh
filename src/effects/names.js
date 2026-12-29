@@ -186,7 +186,7 @@
     };
   }
   I42.fx.add("name", Object.fromEntries(["graisse", "frappe", "volets", "marqueur", "evide", "decode", "chrome", "decale", "neon", "degrade"].map((name) => [name, begins(name)])));
-  I42.onScan(() => draw?.());
+  I42.onScan(() => draw?.(), { measures: true });
 
   // Pour names-more.js : les mêmes outils. restart : l'effet recommence du début.
   I42.names = { hosts, measure, letter, wrap, unwrap, elapsed, begin, restart: () => { start = 0; } };

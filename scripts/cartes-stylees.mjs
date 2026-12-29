@@ -1,12 +1,14 @@
 // Une carte peut porter un autre style que la page (classe i42-skin). Ce script écrit styles/looks/skins.css à partir des feuilles details-*.css :
 // chaque détail d'un style y est repris pour les seules cartes qui le portent. À relancer après une modification des styles (npm run styles).
-//   html…[data-i42-look="topo"] { & .v-tiles > * { … } }   devient   … .v-tiles > *:is(.i42-skin[data-i42-look="topo"], .i42-skin[data-i42-look="topo"] *) { … }
+//   html…[data-i42-look="topo"] { & .v-tiles > * { … } }   devient   @scope (.i42-skin[data-i42-look="topo"]) { … .v-tiles > *:where(:scope, :scope *) { … } }
+// Un « @scope » par style : hors d'une carte qui le porte, le navigateur écarte ses règles aussitôt. Avec « :is(carte, carte *) » au bout de
+// chaque règle, une seule carte stylée doublait le prix de chaque calcul de styles, sur toute la page.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const LOOKS = fileURLToPath(new URL("../src/styles/looks/", import.meta.url));
 const OUT = `${LOOKS}skins.css`;
-const ROOT = `html:where(:scope)${".i42".repeat(12)}`; // devant la page, ses réglages et ses effets
+const ROOT = `html${".i42".repeat(14)}`; // devant la page, ses réglages et ses effets ; une classe de plus pour les règles propres au clair ou au sombre
 export const OUTSIDE = ":not(.i42-skin, .i42-skin *)"; // la fin de chaque règle des details-*.css : le style de la page ne touche pas ces cartes
 const PAGE_ONLY = /main-|i42-customize|i42-guest|help-btn|user-action|dropdown|i42-map|i42-plan-svg|profile-menu|search-input|\bbody\b|expertises.*none/;
 
@@ -43,20 +45,22 @@ export function read(css) {
 const tight = (text) => text.replace(/\s+/g, " ").trim();
 
 function rulesOf(look, body, light = "") {
-  const card = `.i42-skin[data-i42-look="${look}"]${light}`;
-  const out = [];
+  const card = `.i42-skin[data-i42-look="${look}"]`;
+  const out = []; // [la carte, la règle]
+  const inside = (lit, rule) => out.push([`${card}${light}${lit}`, rule]);
   const { own, inner } = read(body);
-  if (own.length) out.push(`${ROOT} ${card} { ${tight(own.join("; "))}; }`);
+  if (own.length) inside("", `${ROOT}${light && ".i42"} :scope { ${tight(own.join("; "))}; }`);
   for (const [head, content] of inner) {
-    if (head.startsWith("@media")) { const rules = rulesOf(look, content, light); if (rules.length) out.push(`${head} { ${rules.join(" ")} }`); continue; }
-    const selectors = split(head, ",").filter((part) => !PAGE_ONLY.test(part) && !/^&[^ ]*tune~/.test(part)).map((part) => {
+    if (head.startsWith("@media")) { for (const [root, rule] of rulesOf(look, content, light)) out.push([root, `${head} { ${rule} }`]); continue; }
+    const byLight = new Map(); // « .i42-light » ou son contraire : une autre carte de départ
+    for (const part of split(head, ",").filter((part) => !PAGE_ONLY.test(part) && !/^&[^ ]*tune~/.test(part))) {
       const [, own2, rest] = part.match(/^&(\S*)\s+([\s\S]+)$/) ?? [];
       if (!rest) throw new Error(`Règle non comprise : ${part}`);
       const lit = own2.includes(".i42-light") ? (own2.includes(":not(.i42-light)") ? ":not(.i42-light)" : ".i42-light") : "";
       const [, main, pseudo] = tight(rest).replaceAll(OUTSIDE, "").match(/^(.*?)(::[a-z-]+)?$/);
-      return `${ROOT} ${main || "*"}:is(${card}${lit}, ${card}${lit} *)${pseudo ?? ""}`;
-    });
-    if (selectors.length) out.push(`${selectors.join(", ")} { ${tight(content)} }`);
+      byLight.set(lit, [...(byLight.get(lit) ?? []), `${ROOT}${(light || lit) && ".i42"} ${main || "*"}:where(:scope, :scope *)${pseudo ?? ""}`]);
+    }
+    for (const [lit, selectors] of byLight) inside(lit, `${selectors.join(", ")} { ${tight(content)} }`);
   }
   return out;
 }
@@ -74,6 +78,7 @@ export function build() {
     "@scope (:root.i42-apart) to (.i42-plain) {",
     `html:where(:scope).i42.i42.i42 .i42-skin { ${vars.map((name) => `${name}: initial;`).join(" ")} }`,
   ];
+  let last = "";
   for (const name of files.filter((file) => file.startsWith("details"))) {
     for (const [head, body] of rules(texts[name])) {
       if (head.includes("data-i42-tune")) continue;
@@ -81,11 +86,15 @@ export function build() {
         const light = head.includes(".i42-light") ? ".i42-light" : "";
         // Une règle écrite pour un seul élément : html…[style] .x { … }
         const after = tight(head).match(/\] (.+)$|\]\) (.+)$/);
-        out.push(...rulesOf(look, after ? `& ${after[1] ?? after[2]} { ${body} }` : body, light));
+        for (const [root, rule] of rulesOf(look, after ? `& ${after[1] ?? after[2]} { ${body} }` : body, light)) {
+          if (root !== last) out.push(...(last ? ["}"] : []), `@scope (${root}) {`);
+          last = root;
+          out.push(rule);
+        }
       }
     }
   }
-  return `${out.join("\n")}\n}\n`;
+  return `${out.join("\n")}\n}\n}\n`;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const css = build();
