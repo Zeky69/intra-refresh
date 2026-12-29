@@ -14,7 +14,11 @@
     if (!on) return;
     const start = () => {
       const first = $("#pv3-early-access-button-1"), second = $("#pv3-early-access-button-2");
-      if (!onV3()) return T.leaving(v3) && T.goHome(texts);
+      if (!onV3()) {
+        if (T.leaving(v3)) T.goHome(texts);
+        else if (location.hash === "#tour") T.show({ words: texts.tour.already, actions: [[texts.tour.done, T.close]] }); // demandé depuis la fenêtre
+        return;
+      }
       if (!first || !second) return;
       T.note({ old: 0 });
       const { leave, confirm, skip } = texts.tour;

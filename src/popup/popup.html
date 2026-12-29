@@ -141,6 +141,14 @@
   <section role="tabpanel" id="settings" aria-labelledby="tab-settings" hidden>
     <label class="row"><i data-t="palette" id="palette-name"></i><input type="checkbox" id="palette"></label>
     <label class="row"><i data-t="language"></i><select id="lang"></select></label>
+    <details class="fold" id="tour">
+      <summary data-t="tourName"></summary>
+      <p data-t="tourText"></p>
+      <div class="pair">
+        <button type="button" id="tour-home" data-t="tourHome"></button>
+        <button type="button" id="tour-v3" data-t="tourV3"></button>
+      </div>
+    </details>
     <details class="fold" id="plain">
       <summary data-t="plainPages"></summary>
       <p data-t="plainText"></p>
@@ -167,7 +175,6 @@
     </details>
     <footer class="foot">
       <span id="version"></span>
-      <button type="button" id="tour-again" class="link-btn" data-t="tourAgain"></button>
       <button type="button" id="check-update" class="link-btn" data-t="check"></button>
     </footer>
   </section>

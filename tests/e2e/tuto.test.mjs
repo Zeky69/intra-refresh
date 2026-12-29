@@ -153,17 +153,28 @@ essai("réglage v3 : les deux boutons montrés l'un après l'autre, sans jamais 
 
 essai("réglage v3 : rien si l'ancien profil est déjà là", async ({ ouvrir }) => absente(await ouvrir(REGLAGE)));
 
-essai("fenêtre : « Tour » rouvre le tuto, et le pied de page tient dans toutes les langues", async ({ ouvrir, contexte, stockage, popup }) => {
-  for (const lang of ["de", "fr", "es", "pt", "it", "tr", "en"]) {
+essai("fenêtre : la rubrique « Tour » des Réglages rouvre le tuto ou mène au réglage v3", async ({ ouvrir, contexte, stockage, popup }) => {
+  const reglages = async (lang) => {
     await stockage.regler("sync", { lang });
     const page = await ouvrir(popup, { taille: { width: 320, height: 600 } });
     await page.locator("#tab-settings").click();
+    await page.locator("#tour summary").click();
+    return page;
+  };
+  for (const lang of ["de", "fr", "es", "pt", "it", "tr"]) {
+    const page = await reglages(lang);
+    assert.equal(await debord(page), 0, lang);
+    for (const id of ["#tour-home", "#tour-v3"]) assert.ok(await page.locator(id).evaluate((n) => n.scrollWidth <= n.clientWidth && n.scrollHeight <= n.clientHeight + 1), `${lang} : ${id} tient dans son bouton`);
+    await page.locator("#tour").scrollIntoViewIfNeeded();
     await photo(page, `9-fenetre-${lang}`);
-    const lignes = await page.locator("#settings .foot > *").evaluateAll((liste) => liste.map((n) => n.getBoundingClientRect()).map(({ height, right }) => [height, right]));
-    for (const [hauteur, droite] of lignes) assert.ok(hauteur < 30 && droite <= 320, `${lang} : sur une ligne (${JSON.stringify(lignes)})`);
-    if (lang !== "en") { await page.close(); continue; }
+    await page.close();
+  }
+  for (const [id, attendu] of [["#tour-home", /Search everything/], ["#tour-v3", /already on the old profile/]]) {
+    const page = await reglages("en");
     const nouvel = contexte.waitForEvent("page");
-    await page.locator("#tour-again").click();
-    await carte(await nouvel).waitFor();
+    await page.locator(id).click();
+    const onglet = await nouvel;
+    await carte(onglet).waitFor();
+    assert.match(await texte(carte(onglet)), attendu);
   }
 });
