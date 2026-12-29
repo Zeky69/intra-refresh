@@ -2,6 +2,7 @@ name: Tests
 
 on:
   push:
+    branches-ignore: [production] # déjà testé sur main ; site.yml refait les tests du serveur
   pull_request:
   workflow_call: # release.yml attend ces tests avant de publier
 

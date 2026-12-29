@@ -2,7 +2,25 @@
 
 Le site et l'API tournent sur le Pi, dans `~/Documents/42beauty`, lancés par pm2 sous le nom `42beauty`. Première installation : `server/installer.sh`, sur le Pi. Les commandes « sur le Pi » se tapent dans `~/Documents/42beauty`.
 
-## Déployer
+## Mettre en production
+
+| Où tu pousses | Ce qui se passe |
+| --- | --- |
+| `main` | Les tests, rien d'autre. Rien n'est mis en ligne |
+| `production` | Le site et l'API sont mis en ligne ([site.yml](../.github/workflows/site.yml)), si un de leurs fichiers a changé |
+| Une release GitHub | L'extension part au Chrome Web Store et chez Mozilla ([release.yml](../.github/workflows/release.yml)) |
+
+Le site, avec tout ce qui est sur `main` :
+
+```sh
+git push origin main:production
+```
+
+Pour relancer sans rien changer : onglet Actions → « Site en production » → Run workflow, branche `production`. Pour revenir en arrière : `git revert` sur `main`, puis la même commande.
+
+GitHub rejoint le Pi par Tailscale. À installer une fois, depuis le Mac : `scripts/installer-deploiement.sh`.
+
+## Déployer à la main
 
 Depuis le Mac, dans le dossier du projet :
 

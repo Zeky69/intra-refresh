@@ -1,0 +1,92 @@
+name: Site en production
+
+# Un push sur la branche « production » met le site et l'API en ligne. L'extension n'est pas concernée : elle part avec une release.
+# Installation, une seule fois : scripts/installer-deploiement.sh
+on:
+  push:
+    branches: [production]
+    paths: ["server/**", "src/shared/**", "scripts/deployer.sh", ".github/workflows/site.yml"]
+  workflow_dispatch: # le bouton « Run workflow », en choisissant la branche production
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-production
+  cancel-in-progress: false # un déploiement commencé va au bout : il sait revenir en arrière tout seul
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+
+  site:
+    needs: tests
+    if: github.ref == 'refs/heads/production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: # ses secrets ne s'ouvrent que pour la branche production
+      name: production
+      url: https://42intra.codeky.fr
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: "22"
+
+      - name: Vérifier que le déploiement est installé
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          TS_CLIENT: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+        run: |
+          if [ -z "$SSH_KEY" ] || [ -z "$TS_CLIENT" ]; then
+            echo "::error::Secrets absents : lancer scripts/installer-deploiement.sh sur le Mac. Rien n'a été mis en ligne."
+            exit 1
+          fi
+
+      # Le Pi n'est pas ouvert sur Internet : GitHub rejoint le réseau privé le temps du déploiement.
+      - name: Rejoindre le réseau privé (Tailscale)
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: ${{ secrets.DEPLOY_HOST }}
+
+      - name: Préparer la connexion au Pi
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          HOTE: ${{ secrets.DEPLOY_HOST }}
+          PORT: ${{ secrets.DEPLOY_PORT }}
+          COMPTE: ${{ secrets.DEPLOY_USER }}
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_KEY" > ~/.ssh/deploiement)
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          printf 'Host zekypi\n  HostName %s\n  Port %s\n  User %s\n  IdentityFile ~/.ssh/deploiement\n  IdentitiesOnly yes\n  StrictHostKeyChecking yes\n  ConnectTimeout 30\n  ServerAliveInterval 15\n' "$HOTE" "$PORT" "$COMPTE" > ~/.ssh/config
+
+      # Copie l'ancien code, envoie, sauvegarde les comptes, relance ; si le serveur ne répond pas, l'ancien code revient.
+      - name: Mettre en ligne
+        run: scripts/deployer.sh --pour-de-vrai
+
+      - name: Vérifier depuis Internet
+        run: |
+          curl -fsS --retry 5 --retry-delay 3 --retry-all-errors https://42intra.codeky.fr/health | grep '"ok":true'
+          curl -fsS https://42intra.codeky.fr/fr | grep -o '<title>[^<]*'
+
+      - name: Effacer la clé
+        if: always()
+        run: rm -f ~/.ssh/deploiement
