@@ -160,16 +160,6 @@ export const feedbacks = () => coque(`<div class="container-item add-padding"><d
   <h2>Evaluations needing your feedback</h2>${corrige("pgalet", "Paper crew", "Paper Boat", true, 91, "Clean and easy to follow.")}<br><br>
   <h2>Feedbacks you made</h2>${corrige(MOI.login, "abruine's group", "Glass Kite", true, 100, "Very good.", { note: 4, detail: "Nice: 4 / 4\nRigorous: 3 / 4", texte: "Kind and precise." })}${corrige(MOI.login, "tvague's group", "Pebble Sort", false, 42, "It does not build.\nNo error handling.")}</ul></div></div><style>.table-list li.table-item:hover{background-color:#f2f2f2}</style>`);
 
-// La V3, telle que la lit v3.js : des libellés, des largeurs et un repère.
-// Le pace n'y est que pour soi. arrivee : jours avant la fin du tronc commun.
-export const ETAPES = 5;
-export function v3({ pace = "18", arrivee = ARRIVEE } = {}) {
-  const etapes = ["✓ M.0", "✓ M.1", "Milestone 2", "M.3", "M.4"].map((nom) => `<div data-state="closed" style="width: 20%">${nom}</div>`).join("");
-  const mois = Array.from({ length: 10 }, (_, i) => `<div style="width: 10%">${jour(-90 + i * 30).toLocaleDateString("en-US", { month: "short" })}</div>`).join("");
-  return `<!doctype html><meta charset="utf-8"><body><div><div><span>Common Core ETA:</span><span>${francaise(jour(arrivee))}</span></div><div>${mois}</div><div>${etapes}</div><div style="padding-left: 45%"></div></div>
-    ${pace ? `<div><span>Pace</span><span>${pace}</span></div>` : ""}<div><p>Elapsed time</p><svg><text>30 days</text><text>54 days</text></svg></div></body>`;
-}
-
 // Le réglage « Profile V3 », relevé sur le vrai site le 29/12/2026. Sur la v3, seule la phrase en gras est supposée changer de version.
 // Le vrai lien envoie un POST : ici, un clic est seulement noté.
 export const reglageV3 = ({ surV3 = false } = {}) => coque(`<div class="container-item"><div class="container-inner-item"><h2 class="main-title">Welcome ! Profile V3 is now available for everyone.</h2>

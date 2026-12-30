@@ -1,5 +1,6 @@
 // Ce qu'un profil public a le droit de contenir. Même filtre des deux côtés : le serveur avant d'enregistrer, l'extension avant d'afficher.
-// Tout ce qui n'est pas listé ici est retiré : notes, tâches, amis, minuteur et objectif restent privés.
+// Tout ce qui est posé sur le profil est public, avec son contenu (notes, tâches, amis…). Rien d'autre : le contenu d'une carte absente est retiré ici.
+// open : la personne sait que ces cartes-là sont publiques. Sinon elles sont retirées aussi (server/src/marques.js).
 (() => {
   const CARDS = ["banner", "milestone", "projects", "logtime", "skills", "marks", "about", "countdown", "links", "level", "stats", "done", "clock", "space"];
   const SINGLE = ["banner", "milestone", "projects", "logtime", "skills", "marks"];
@@ -33,12 +34,14 @@
     shape: name, photoSize: (v) => whole(v, 50, 200), // la photo de la personne
     photo: one("color", "plain"), dim: (v) => whole(v, 0, 90), blur: (v) => whole(v, 0, 20), position: one("top", "bottom"),
     hide: (v) => (Array.isArray(v) ? [...new Set(v.filter(like(/^[a-z]{1,12}$/)))].slice(0, 16) : undefined),
-    label: words(60), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
+    label: (v) => (v === "" ? "" : words(60)(v)), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
     // le texte de la carte « About me » : taille, lignes, lettres, épaisseur, alignement, place, couleur
     tsize: (v) => whole(v, 10, 80), tline: (v) => whole(v, 90, 240), tspace: (v) => whole(v, -5, 30), tweight: one("light", "normal", "medium", "bold", "black"),
     talign: one("left", "center", "right", "justify"), tplace: one("middle", "bottom"), tcolor: color,
     links: (v) => (Array.isArray(v) ? v.slice(0, 12).map((pair) => (Array.isArray(pair) ? [words(30)(pair[0]), address(pair[1])] : [])).filter(([name, url]) => name && url) : undefined),
+    icons: one(false), // les raccourcis : la lettre plutôt que l'icône du site
     order: one("mark", "name"), tries: one(false), stars: one(false), pool: flag, failed: flag,
+    weeks: flag, dayHours: one(true), legend: flag, tabs: one("left"), // le logtime : heures par semaine, heures dans les cases, échelle des couleurs ; tabs : les onglets de « Marks »
   };
   // Une carte : sa place, son style et ses options. accepts dit quelles cartes sont permises, options ce qu'elles gardent.
   const listed = (cards, single) => (id, type) => cards.includes(type) && (single.includes(type) ? id === type : /^[a-z]+-[a-z\d]{1,16}$/.test(id));
@@ -68,7 +71,39 @@
     const items = list.slice(0, rules.max ?? 40).map((item) => cleanItem(item, rules)).filter((item) => item && !ids.has(item.id) && ids.add(item.id));
     return items.length ? items : null;
   }
-  const PUBLIC = { accepts: listed(CARDS, SINGLE), options: picked(OPTIONS) };
+  // Ce que la personne a écrit, ou qui parle d'elle : seulement sur un profil dont elle sait que tout est public.
+  const PERSONAL = ["notes", "todo", "timer", "goal", "friends"];
+  const GOAL = {
+    goal: one("week", "month", "both"), period: one("month", "both"), hours: (v) => whole(v, 1, 100), monthHours: (v) => whole(v, 1, 400),
+    days: (v) => (v === "work" ? v : Array.isArray(v) ? [...new Set(v.map((day) => whole(day, 0, 6)))].filter((day) => day !== undefined) : undefined),
+  };
+  const PUBLIC = { accepts: listed([...CARDS, "floors"], SINGLE), options: picked(OPTIONS) };
+  const OPEN = { accepts: listed([...CARDS, "floors", ...PERSONAL], SINGLE), options: picked({ ...OPTIONS, ...GOAL, minutes: (v) => whole(v, 1, 180), side: one("left") }) };
+  // Le contenu, rangé sous l'identifiant de sa carte.
+  const task = (value) => {
+    const [line, at] = [words(300)(value?.text), whole(value?.at, 0, 4e12)];
+    return line && at !== undefined ? { text: line, done: Boolean(value.done), at } : null;
+  };
+  const WRITTEN = {
+    notes: words(20000, true),
+    todo: (value) => { const list = Array.isArray(value) ? value.slice(0, 100).map(task).filter(Boolean) : []; return list.length ? list : undefined; },
+    timer: (value) => { const [end, left] = [whole(value?.end, 0, 4e12), whole(value?.left, 0, 4e12)]; return end !== undefined ? { end } : left !== undefined ? { left } : undefined; },
+  };
+  const WRITTEN_MOST = 2e5; // en tout, pour un profil
+  function writtenOf(items, { kept, friends }) {
+    const out = {};
+    let room = WRITTEN_MOST;
+    for (const { id } of items ?? []) {
+      const read = WRITTEN[id.split("-")[0]];
+      const value = read && kept && typeof kept === "object" && Object.hasOwn(kept, id) ? read(kept[id]) : undefined;
+      if (value === undefined || (room -= JSON.stringify(value).length) < 0) continue;
+      (out.kept ??= {})[id] = value;
+    }
+    if (items?.some(({ id }) => id.startsWith("friends-")) && Array.isArray(friends)) {
+      out.friends = [...new Set(friends.filter((login) => typeof login === "string" && /^[\w-]{1,40}$/.test(login)))].slice(0, 200);
+    }
+    return out;
+  }
   // Réglages du style (looks.js, I42_TUNES).
   const TUNES = {
     cards: one("flat", "line", "bold", "float", "clear"), page: one("plain", "gradient", "dots", "grid", "lines"), text: one(...FONT), titles: one(...FONT),
@@ -125,7 +160,18 @@
     return [...bytes.slice(0, 16)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   }
   const isPictureId = (id) => typeof id === "string" && /^[\da-f]{32}$/.test(id);
-  const readPictures = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (id) => (isPictureId(id) ? id : undefined)])));
+  // Ou bien un lien direct vers une image : elle reste chez le site qui l'héberge, donc sans limite de poids. En https seulement, et sans les
+  // signes qui fermeraient « url("…") » dans une feuille de style. Rend l'adresse à garder, ou rien.
+  function pictureLink(value) {
+    if (typeof value !== "string" || value.length > 1500 || !/^https:\/\//i.test(value)) return undefined;
+    try {
+      const url = new URL(value);
+      if (url.username || url.password || !url.hostname.includes(".")) return undefined;
+      return url.href.replace(/["'()\\\s]/g, (sign) => `%${sign.charCodeAt(0).toString(16).padStart(2, "0").toUpperCase()}`);
+    } catch { return undefined; }
+  }
+  const isPictureLink = (value) => Boolean(value) && pictureLink(value) === value;
+  const readPictures = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (id) => (isPictureId(id) ? id : pictureLink(id))])));
   const readCrop = picked(Object.fromEntries(PICTURES.map((kind) => [kind, (at) => {
     const spot = Array.isArray(at) && at.length === 2 ? at.map((n) => whole(n, 0, 1000)) : [undefined];
     return spot.includes(undefined) ? undefined : spot;
@@ -165,11 +211,12 @@
   }
 
   // items vaut null quand la personne garde la disposition par défaut.
-  function cleanProfile(profile) {
+  function cleanProfile(profile, { open = true } = {}) {
     if (!profile || typeof profile !== "object") return null;
     const more = profile.more && typeof profile.more === "object" ? cleanDeco(profile.more) : {};
-    return { items: cleanItems(profile.items, PUBLIC), skin: cleanSkin(profile.skin), ...(Object.keys(more).length ? { more } : {}) };
+    const items = cleanItems(profile.items, open ? OPEN : PUBLIC);
+    return { items, skin: cleanSkin(profile.skin), ...(Object.keys(more).length ? { more } : {}), ...(open ? writtenOf(items, profile) : {}) };
   }
   // Ce qui suit « cleanProfile » sert aussi aux styles partagés par lien (stylecode.js) et aux sauvegardes (backup.js).
-  globalThis.I42_CLEAN = { cleanProfile, cleanSkin, cleanTune, cleanFx, cleanDeco, cleanItems, skinOf, profileOf, listed, picked, OPTIONS, CARDS, SINGLE, whole, one, flag, color, PICTURES, GIF_MAX, PICTURE_MAX, isPicture, isAnimated, isPictureId, pictureId };
+  globalThis.I42_CLEAN = { cleanProfile, cleanSkin, cleanTune, cleanFx, cleanDeco, cleanItems, skinOf, profileOf, listed, picked, OPTIONS, CARDS, SINGLE, PERSONAL, whole, one, flag, color, PICTURES, GIF_MAX, PICTURE_MAX, isPicture, isAnimated, isPictureId, pictureId, pictureLink, isPictureLink };
 })();

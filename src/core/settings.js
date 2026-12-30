@@ -10,7 +10,7 @@
   const LOOK_KEYS = ["look", "shade", "theme", "accent", "radius", "density", "tunes", "fx"];
   const pick = (from) => Object.fromEntries(LOOK_KEYS.map((key) => [key, from[key]]));
   const SKIN = pick(DEFAULTS);
-  const onProfile = location.hostname === "profile.intra.42.fr" && /^\/users\/[^/]+\/?$/.test(location.pathname);
+  const onProfile = I42.onProfiles && /^\/users\/[^/]+\/?$/.test(location.pathname);
 
   // Copie locale : lue avant le premier affichage, pour éviter un flash de l'ancien design.
   const state = { ...DEFAULTS, deco: {}, coalition: "", timeline: null, timelines: {}, tried: 0, failed: false };
@@ -113,7 +113,7 @@
   // Rien à redessiner ici quand seules ces clés changent.
   const QUIET = [
     "palette", "paletteRecent", "projectIndex", "tried", "eventDates", "eventTitles", "friendInfos", "friends", "friendsCard", "photo", "campus", "stars", "starsRead",
-    "doneProjects", "account", "boardNotes", "publicProfiles", "marks", "errors", "styleBefore", "pictureFiles", "pictureSources", "guestPictures", "tour", "v3",
+    "doneProjects", "account", "boardNotes", "publicProfiles", "marks", "errors", "openLater", "styleBefore", "pictureFiles", "pictureSources", "guestPictures", "tour", "v3",
   ];
   chrome.storage.onChanged.addListener((changes) => {
     for (const key in changes) {

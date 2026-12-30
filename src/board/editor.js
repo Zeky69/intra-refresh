@@ -24,7 +24,7 @@
   // Appelé par account.js : null pour revenir à ta propre vue.
   I42.setGuest = (profile) => {
     if (state.edit) return false;
-    state.guest = profile && { login: profile.login, items: known(profile.items) };
+    state.guest = profile && { login: profile.login, items: known(profile.items), kept: profile.kept ?? {}, friends: profile.friends ?? [] };
     I42.dressAs(profile?.skin ?? null, profile?.more);
     I42.refresh();
     return true;
@@ -119,6 +119,7 @@
   const canShare = () => B.page === "profile" && Boolean(account?.token) && !account.pending && !isShared();
   const readShared = (now) => {
     account = now;
+    B.sharing = isShared() ? account.open : undefined; // panel-card.js : les cartes personnelles sont-elles montrées ?
     if (!state.bar) return;
     $(".i42-where span", state.bar)?.replaceChildren(seenBy());
     const node = $(".i42-share", state.bar);
@@ -143,7 +144,7 @@
     go.title = "Your changes here are kept";
     const reachable = !I42.state.plain?.[OTHER] && (OTHER === "home" || I42.myLogin()); // gardée d'origine, elle ne se personnalise pas
     const show = button("i42-share", "Show it to others", share);
-    show.title = "Your layout and pictures. Never your notes, tasks or friends";
+    show.title = "Your layout, your pictures and everything you put on your profile";
     show.hidden = !canShare();
     return h("div", "i42-where", [h("strong", "", `Your ${NAMES[B.page]}`), h("span", "", seenBy()), show, ...(reachable ? [go] : [])]);
   }

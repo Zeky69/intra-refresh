@@ -41,7 +41,11 @@
     reply(path && { path: `${path}#customize${panel ? `-${panel}` : ""}` });
   });
   // #customize ouvre cette page ; #customize-profile, à l'accueil, mène à ton profil (la fenêtre ne connaît pas toujours ton login).
+  const ready = () => Boolean(container()) && (!I42.onV3 || Boolean(I42.myLogin())); // la v3 se dessine après son chargement
+  let waiting = false;
+  if (I42.onV3) I42.onScan(() => { if (waiting && ready()) { waiting = false; fromLink(); } });
   const fromLink = () => {
+    if (I42.onV3 && location.hash.startsWith("#customize") && !ready()) { waiting = true; return; }
     const [found, toProfile, panel = ""] = location.hash.match(/^#customize(-profile)?(?:-(looks))?$/) ?? [];
     if (!found) return;
     if (toProfile && page === "home" && profile()) return location.replace(`${profile()}${found.replace(toProfile, "")}`);

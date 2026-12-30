@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Dein Konto, deine Daten.",
   privacyLead: "Die Anmeldung mit 42 ist völlig freiwillig. Sie dient dazu, deine Seite in all deinen Browsern zu haben und anderen deinen Stil zu zeigen, außer du schaltest das Teilen aus. Sobald du angemeldet bist, zeigt ein kleines Zeichen neben deinem Login anderen, dass du die Erweiterung nutzt.",
   privacy: [
-    ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest. Gespeichert wird bei Supabase in Irland, mit einer Kopie auf unserem Server."],
+    ["Was gespeichert wird", "Nur dein 42-Login und seine Nummer sowie deine Einstellungen, Layouts, Bilder (gewähltes Banner und Foto), Freunde, Notizen und Aufgaben, wenn du dich anmeldest. Gespeichert wird bei Supabase in Irland, mit einer Kopie auf unserem Server. Ein technisches Protokoll (IP-Adresse, Datum, angefragte Seite) wird aus Sicherheitsgründen höchstens eine Woche aufbewahrt."],
     ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe."],
-    ["Teilen ist deine Wahl", "Wenn du dein Konto erstellst, sehen andere den Stil, das Layout und die Bilder deines Profils. Du kannst das Teilen jederzeit ausschalten. Notizen, Aufgaben und Freunde werden nie geteilt."],
-    ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto, das Zeichen neben deinem Login und alle zugehörigen Daten vom Server."],
+    ["Teilen ist deine Wahl", "Alles, was du auf dein Profil legst, ist öffentlich, auch Notizen, Aufgaben und Freunde, solange du teilst. Was nicht darauf ist, wird nie an andere gesendet. Du kannst das Teilen jederzeit ausschalten. Die Liste der Logins, die die Erweiterung nutzen, ist ebenfalls öffentlich. Ein Bild per Link läuft über unseren Server, der es einen Tag behält: Die Website, auf der es liegt, sieht nicht, wer dein Profil ansieht."],
+    ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto, das Zeichen neben deinem Login und alle zugehörigen Daten vom Server. Das technische Protokoll löscht sich innerhalb einer Woche von selbst."],
   ],
   style: {
     title: "Ein Stil für das 42-Intra",

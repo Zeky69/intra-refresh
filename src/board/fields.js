@@ -27,7 +27,7 @@
     check({ id, f, value, label }) {
       const box = input("checkbox", { checked: Boolean(value) });
       const text = label(box);
-      box.addEventListener("change", () => setOption(id, f.key, box.checked === Boolean(f.base) ? undefined : box.checked));
+      box.addEventListener("change", () => { setOption(id, f.key, box.checked === Boolean(f.base) ? undefined : box.checked); B.drawPanel(); });
       return h("div", "i42-field row", [text, box]);
     },
     // Case cochée d'origine.
@@ -207,7 +207,7 @@
       const text = label(line);
       line.addEventListener("input", () => {
         const bounded = () => (line.value ? Math.max(f.min, Math.min(f.max, Number(line.value))) : undefined);
-        setOption(id, f.key, number ? bounded() : line.value.trimStart(), key + id);
+        setOption(id, f.key, number ? bounded() : line.value.trimStart(), key + id, f.blank);
         // Le compteur part du jour où la date est choisie : c'est ce qui remplit son anneau.
         if (f.type === "date") setOption(id, "from", new Date().setHours(0, 0, 0, 0), key + id);
       });

@@ -77,6 +77,15 @@
       <button type="button" id="mark-ok" class="primary" data-t="markOk"></button>
     </div>
   </section>
+  <!-- Des cartes personnelles sur un profil partagé avant qu'elles soient publiques : rien ne sort sans ce clic. Voir open.js. -->
+  <section class="update" id="open-card" hidden>
+    <div class="update-head"><strong data-t="openTitle"></strong></div>
+    <p data-t="openText"></p>
+    <div class="update-actions">
+      <button type="button" id="open-ok" class="primary" data-t="openOk"></button>
+      <button type="button" id="open-later" class="secondary" data-t="openLater"></button>
+    </div>
+  </section>
   <!-- Deux pages différentes, chacune avec son plan et qui la voit : voir pages.js. -->
   <section id="customize" aria-labelledby="customize-title">
     <h2 id="customize-title" data-t="customize"></h2>
@@ -140,6 +149,7 @@
     </div>
     <div class="foot" id="leave" hidden>
       <button type="button" id="signout" class="link-btn" data-t="signout"></button>
+      <button type="button" id="signout-all" class="link-btn" data-t="signoutAll"></button>
       <button type="button" id="erase" class="link-btn" data-t="erase"></button>
     </div>
   </section>

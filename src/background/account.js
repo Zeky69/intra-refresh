@@ -46,7 +46,7 @@ export async function finish(code) {
   // Compte tout neuf : son style est montré aux autres, sauf s'il le coupe (onglet Compte). L'invitation à se connecter le dit.
   // Un compte qui existait déjà garde son choix.
   if (!saved) await share(true).catch(() => {}); // sans réponse, la connexion est faite quand même
-  return { login, choose: saved && touched };
+  return { login, choose: saved && touched, fresh: !saved };
 }
 
 // Premier passage dans ce navigateur : garder la version du compte, ou celle d'ici.
@@ -71,6 +71,13 @@ export async function settle(choice) {
 export async function signOut() {
   const account = await accountOf();
   if (account?.token) await ask("POST", "/api/logout", { token: account.token }).catch(() => {});
+  await forget();
+}
+
+// Tous les navigateurs de ce compte. Sans réponse du serveur, rien ne change ici : on ne croit pas que c'est fait.
+export async function signOutAll() {
+  const account = await accountOf();
+  await ask("POST", "/api/logout/all", { token: account.token });
   await forget();
 }
 

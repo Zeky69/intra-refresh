@@ -12,12 +12,58 @@ html:where(:scope).i42.i42.i42 {
   & .v-columns .today span { color: var(--i-ink); font-weight: 700; }
   & .v-columns b { height: 20px; overflow: hidden; font-size: 12px; font-weight: 600; }
   & .v-columns > div:hover i { filter: brightness(1.2); }
-  & .v-mosaic {
-    flex: 1; display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, minmax(9px, 1fr)); grid-auto-columns: minmax(9px, 1fr); gap: 3px;
-    min-height: 90px;
+  & .v-columns .next { opacity: .45; }
+
+  /* Des jours en cases : la carte de chaleur, et les sept jours de « Week by week ». Les cinq teintes sont dans intra/logtime-math.js. */
+  & :is(.v-mosaic, .v-seven) span {
+    display: grid; place-items: center; overflow: hidden; border-radius: min(4px, var(--i-r-s)); background: color-mix(in oklab, var(--i-raise) 70%, var(--i-card));
+    color: var(--i-ink); font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: -.02em; white-space: nowrap;
   }
-  & .v-mosaic span { border-radius: min(4px, var(--i-r-s)); background: color-mix(in oklab, var(--i-raise) 70%, var(--i-card)); }
-  & .v-mosaic .on { background: color-mix(in oklab, var(--i-accent) calc(var(--p) * 100%), var(--i-raise)); }
-  & .v-mosaic span:hover { outline: 1.5px solid var(--i-ink); }
+  & :is(.v-mosaic, .v-seven) .on, & .i42-log-scale i { background: oklch(from var(--i-accent) calc(.27 + (min(l, .62) - .27) * var(--i-hours)) calc(c * (.3 + .7 * var(--i-hours))) h); }
+  &.i42-light :is(.v-mosaic, .v-seven) .on, &.i42-light .i42-log-scale i,
+  & .i42-skin.i42-light :is(.v-mosaic, .v-seven) .on, & .i42-skin.i42-light .i42-log-scale i {
+    background: oklch(from var(--i-accent) calc(.94 + (max(l, .7) - .94) * var(--i-hours)) calc(c * (.25 + .75 * var(--i-hours))) h);
+  }
+  & :is(.v-mosaic, .v-seven) .today { box-shadow: inset 0 0 0 1.5px var(--i-ink); }
+  & :is(.v-mosaic, .v-seven) span:hover { outline: 1.5px solid var(--i-ink); }
+
+  & .v-heat { flex: 1 1 0; min-height: 104px; overflow: hidden; display: grid; place-items: center; }
+  & .v-heat.upright { place-items: start center; }
+  & .v-mosaic { display: grid; gap: 3px; } /* la taille des cases : cards/site/logtime.js */
+  & .upright em { width: 44px; text-align: right; }
+  & .v-heat:not(.upright) em { height: 17px; line-height: 17px; }
+  & .v-mosaic :is(b, em) { align-self: center; color: var(--i-soft); font-size: 11px; font-weight: 500; font-style: normal; line-height: 1; white-space: nowrap; }
+  & .v-heat:not(.upright) .when { width: 0; } /* le nom du mois déborde sur les semaines suivantes */
+  & .upright b:not(.when) { text-align: center; }
+  & .v-mosaic em { justify-self: center; color: var(--i-ink); font-weight: 600; letter-spacing: -.02em; }
+  & .upright em { justify-self: end; }
+  & .v-mosaic em.now { color: color-mix(in oklab, var(--i-accent) 65%, var(--i-ink)); }
+
+  /* Une ligne par semaine. */
+  & .v-weekly { display: flex; flex-direction: column; gap: 4px; }
+  & .v-weekly > div { display: grid; grid-template-columns: 116px auto minmax(0, 1fr) 54px; align-items: center; gap: 14px; min-height: 24px; }
+  & .v-weekly > div > span { color: var(--i-soft); white-space: nowrap; }
+  & .v-weekly .now > span { color: var(--i-ink); font-weight: 600; }
+  & .v-weekly > div > strong { text-align: right; }
+  & .v-seven { display: grid; grid-template-columns: repeat(7, 16px); grid-auto-rows: 16px; gap: 3px; }
+  & .v-weekly.hours .v-seven { grid-template-columns: repeat(7, 26px); grid-auto-rows: 19px; }
+  @container (max-width: 480px) {
+    & .v-weekly > div { grid-template-columns: 104px minmax(0, 1fr) 50px; gap: 10px; }
+    & .v-weekly .v-seven { display: none; }
+    & .v-weekly.hours > div { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 10px; padding-bottom: 6px; }
+    & .v-weekly.hours .v-seven { display: grid; grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    & .v-weekly.hours .v-bar { display: none; }
+  }
+
+  /* Cinq semaines de colonnes, le total sous chacune. */
+  & .v-groups { flex: 1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 2cqw, 22px); min-height: 130px; }
+  & .v-groups > div { display: flex; flex-direction: column; min-width: 0; }
+  & .v-groups .v-columns { gap: clamp(1px, .4cqw, 5px); min-height: 70px; }
+  & .v-groups .v-columns b { height: 16px; overflow: visible; font-size: 10.5px; line-height: 16px; letter-spacing: -.04em; }
+  & .v-groups p { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--i-line); text-align: center; line-height: 17px; }
+  & .v-groups p :is(strong, span) { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  & .v-groups p span { color: var(--i-soft); font-size: 12px; }
+  @container (max-width: 560px) { & .v-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } & .v-groups > div:nth-child(-n+2) { display: none; } }
+  @container (max-width: 300px) { & .v-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } & .v-groups > div:nth-child(3) { display: none; } }
 }
 }

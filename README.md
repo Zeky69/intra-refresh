@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et montrer ton style aux autres, sauf si tu coupes le partage. Tes notes, tâches et amis restent toujours privés. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Depuis le Chrome Web Store ou le site de Firefox, les mises à jour se font toutes seules.</td>
+    <td><b>Ta page te suit</b><br>Connecte-toi avec 42 pour la retrouver sur tous tes navigateurs et montrer ton style aux autres, sauf si tu coupes le partage. Ce que tu poses sur ton profil est public ; le reste, comme ton accueil, est à toi. Ton style se partage par un lien, et tout se sauvegarde dans un fichier. Depuis le Chrome Web Store ou le site de Firefox, les mises à jour se font toutes seules.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>

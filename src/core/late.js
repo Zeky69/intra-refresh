@@ -46,7 +46,7 @@
   const PACKS = [
     ["name", "+name"], ["bg", "+bg"], ["mouse", "+mouse"], ["hover", "+hover"], ["scene", "+cover +frame +arrive"], ["deco", "+deco"], ["editor", "+editor"],
   ].map(([name, users]) => ({ name, users: new Set(users.split(" ")), asked: false }));
-  const HERE = location.hostname === "profile.intra.42.fr";
+  const HERE = I42.onProfiles;
   const PROFILE = new Set(["+cover", "+frame", "+arrive", "+name", "+deco", "+editor", "+skins", "+edges", "+motifs", "+rings"]); // rien de tout cela ailleurs que sur l'accueil et les profils
   const WHOLE = !chrome.runtime.getURL("").startsWith("chrome-extension:");
   const root = document.documentElement;

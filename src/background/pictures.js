@@ -1,11 +1,11 @@
 // Tes images (bannière, photo de profil) : les envoyer sur ton compte, les reprendre dans un autre navigateur, et recevoir celles des autres.
 // Les réglages synchronisés n'en portent que l'empreinte ; le contenu voyage à part, une fois par image.
 import "../shared/clean.js";
-import { ask } from "./api.js";
+import { SERVER, ask } from "./api.js";
 import { allowed } from "./consent.js";
 
 const { sync, local, session } = chrome.storage;
-const { PICTURES, cleanDeco, isPicture, pictureId } = globalThis.I42_CLEAN;
+const { PICTURES, cleanDeco, isPicture, isPictureLink, pictureId } = globalThis.I42_CLEAN;
 const WAIT = 60000; // un GIF peut peser 3 Mo : le temps de passer sur une connexion lente
 // Images des autres gardées ici. Les lourdes ne le sont que jusqu'à la fermeture du navigateur, dans une place à part :
 // elles prendraient sinon celle de tes images (10 Mo en tout).
@@ -25,9 +25,9 @@ export async function syncPictures(token, there) {
   const worn = cleanDeco(deco).pictures ?? {};
   const got = {};
   for (const kind of PICTURES) {
-    const id = worn[kind];
+    const id = worn[kind]; // une empreinte ; ou un lien : rien à envoyer, l'image est ailleurs
     const path = `/api/pictures/${kind}`;
-    if (!id) { if (there[kind]) await ask("DELETE", path, { token }); continue; }
+    if (!id || isPictureLink(id)) { if (there[kind]) await ask("DELETE", path, { token }); continue; }
     if (files[id]) { if (there[kind] !== id) await ask("PUT", path, { token, body: { data: files[id] }, wait: WAIT }); continue; }
     const data = there[kind] === id && await receive(path, id, { token });
     if (data) got[id] = data;
@@ -38,9 +38,15 @@ export async function syncPictures(token, there) {
 }
 
 // L'image d'un profil partagé. Gardée ici : elle n'est demandée qu'une fois.
+const seeing = async () => { const { seeOthers, on } = await sync.get({ seeOthers: true, on: true }); return seeOthers && on && await allowed(["browsingActivity"]); };
+// Une image donnée par un lien, ou l'icône d'un raccourci : c'est le serveur qui va la chercher (server/src/relais.js). Le site qui l'héberge
+// ne voit donc pas qui ouvre le profil. Rend son adresse sur le serveur, qui la reconnaît à son empreinte.
+const relayed = async (login, kind, link) => `${SERVER}/api/profiles/${encodeURIComponent(login)}/${kind}/${await pictureId(link)}`;
+export const iconOf = async (login, origin) => (await seeing() ? relayed(login, "icons", origin) : null);
+
 export async function pictureOf(login, id) {
-  const { seeOthers, on } = await sync.get({ seeOthers: true, on: true });
-  if (!seeOthers || !on || !await allowed(["browsingActivity"])) return null;
+  if (!await seeing()) return null;
+  if (isPictureLink(id)) return relayed(login, "linked", id);
   const { guestPictures: kept } = await local.get({ guestPictures: {} });
   if (Object.hasOwn(kept, id)) return kept[id];
   const { guestPictures: heavy } = await session.get({ guestPictures: {} });

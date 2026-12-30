@@ -1,6 +1,8 @@
 # Le serveur
 
-Le site et l'API tournent sur le Pi, dans `~/Documents/42beauty`, lancés par pm2 sous le nom `42beauty`. Première installation : `server/installer.sh`, sur le Pi. Les commandes « sur le Pi » se tapent dans `~/Documents/42beauty`.
+Le site et l'API tournent sur le Pi, dans `/srv/42intra/app`, avec leur propre compte `intra42` (service `42intra.service`). Les autres projets du Pi ne peuvent lire ni la base ni les clés, et le serveur ne peut pas joindre la maison. Première installation : `server/installer.sh`, puis `sudo bash server/isoler.sh`, sur le Pi. Les commandes « sur le Pi » se tapent avec ce compte : `ssh -l intra42 zekypi`, puis `cd app`, et `node` est dans `~/node/bin`.
+
+Le journal : `sudo journalctl -u 42intra.service`. Caddy garde ses propres relevés (adresses IP) sept jours au plus, dans `/var/log/caddy/`.
 
 ## Mettre en production
 
@@ -57,22 +59,22 @@ Rien à faire : le serveur s'en occupe chaque jour. Pour en faire une maintenant
 node server/outils/sauvegarder.mjs
 ```
 
-`https://42intra.codeky.fr/health` donne la date de la dernière sauvegarde réussie (`backup`). Si elle a plus d'un jour, regarde `pm2 logs 42beauty`.
+`https://42intra.codeky.fr/health` donne la date de la dernière sauvegarde réussie (`backup`). Si elle a plus d'un jour, regarde `sudo journalctl -u 42intra.service`.
 
 Les sauvegardes sont sur la même carte que la base : elles ne protègent pas d'une carte morte.
 
 ## Restaurer
 
-Si la base est abîmée ou absente au démarrage, le serveur remet tout seul la dernière sauvegarde valide et l'écrit dans son journal. Avec Supabase, elle est ensuite remplacée par ce qui est là-bas. Une base saine n'est jamais remplacée par une sauvegarde toute seule. Si elle s'abîme pendant qu'il tourne, relance-le : `pm2 restart 42beauty`.
+Si la base est abîmée ou absente au démarrage, le serveur remet tout seul la dernière sauvegarde valide et l'écrit dans son journal. Avec Supabase, elle est ensuite remplacée par ce qui est là-bas. Une base saine n'est jamais remplacée par une sauvegarde toute seule. Si elle s'abîme pendant qu'il tourne, relance-le : `sudo systemctl restart 42intra.service`.
 
 À la main, sur le Pi :
 
 ```sh
 node server/outils/restaurer.mjs             # liste les sauvegardes
-pm2 stop 42beauty
+sudo systemctl stop 42intra.service      # avec ton compte habituel
 node server/outils/restaurer.mjs <fichier>   # l'ancienne base est mise de côté
 node server/outils/vers-supabase.mjs --remplacer   # avec Supabase : met cette base à la place de ce qui est là-bas
-pm2 restart 42beauty
+sudo systemctl start 42intra.service
 ```
 
 N'écrase pas la base avec `cp` : l'outil fait aussi en sorte que les navigateurs ne reculent pas et que personne d'effacé ne revienne.
@@ -94,6 +96,25 @@ Après une restauration, chaque navigateur garde ses réglages et renvoie ce que
 - WebP, JPEG, PNG ou GIF seulement. L'extension réduit l'image avant l'envoi (160 Ko visés pour la bannière, 40 Ko pour la photo), ce qui retire aussi le lieu et la date écrits par l'appareil photo ; un GIF de 3 Mo au plus part tel quel, un plus lourd est allégé en WebP animé (`board/gif.js`).
 - La limite est à trois endroits : `PICTURE_MAX` (`shared/clean.js`), le corps accepté (`router.js`) et `file_size_limit` du stockage Supabase. Pour changer celle de Supabase, relance la fin de `schema.sql`, avant de déployer le serveur.
 - Déploie le serveur avant l'extension. Devant un ancien serveur, les images restent dans le navigateur de la personne.
+
+## Images et icônes prises ailleurs
+
+Une bannière ou une photo donnée par un lien, et l'icône d'un raccourci, sont prises chez leur hébergeur par le serveur, jamais par le visiteur du profil : l'hébergeur ne sait pas qui regarde.
+
+| Adresse | Rôle |
+| --- | --- |
+| `GET /api/profiles/login/linked/empreinte` | L'image d'un lien écrit dans ce profil partagé, 50 Mo au plus |
+| `GET /api/profiles/login/icons/empreinte` | L'icône d'un site écrit dans ses raccourcis, 1 Mo au plus |
+
+- La demande ne porte jamais d'adresse, seulement l'empreinte d'un lien qui est dans le profil partagé : le serveur ne peut pas servir à visiter n'importe quoi ([server/src/relais.js](../server/src/relais.js)).
+- Il ne va que vers une adresse publique d'Internet, en https, et le vérifie à chaque redirection : jamais vers le Pi, la maison ou Tailscale ([server/src/ailleurs.js](../server/src/ailleurs.js)).
+- Gardées une journée dans `server/data/images-liees/`, 1 Go en tout au plus. Le dossier est vidé à chaque démarrage. Un lien mort est réessayé après dix minutes.
+
+## Ce qui est public
+
+Tout ce qui est posé sur un profil partagé, avec son contenu : notes, tâches, minuteur, objectif, amis. Le contenu d'une carte absente est retiré par l'extension avant l'envoi, puis par le serveur ([src/shared/clean.js](../src/shared/clean.js), `writtenOf`).
+
+Les comptes d'avant la 2.15 avaient lu que ces cartes ne seraient jamais partagées. Tant que la personne n'a pas dit oui (`PUT /api/open`, noté `open` dans la table `saved`), le serveur les retire de son profil public.
 
 ## Marque à côté du login
 

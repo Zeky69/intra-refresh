@@ -34,17 +34,20 @@
     ? "This sign-in has expired. Start again from the extension."
     : "The server did not answer. Start again from the extension.");
   // La marque à côté du login ne se montre qu'une fois la personne informée, ici ou dans la fenêtre de l'extension (popup/mark.js).
-  const done = async () => {
+  // fresh : un compte tout neuf, partagé dès maintenant. C'est le moment de dire que tout ce qui est posé sur le profil est public.
+  const done = async (fresh = false) => {
     const { account } = await chrome.storage.local.get({ account: null });
     const told = account?.mark !== false;
-    show("You are signed in", `Your page now follows you in every browser where you sign in.${told ? "" : " A small mark next to your login tells people who have the extension that you use it too."}`, [
+    const tell = fresh && account?.open === false;
+    show("You are signed in", `Your page now follows you in every browser where you sign in.${told ? "" : " A small mark next to your login tells people who have the extension that you use it too."}${tell ? " Others can see your profile and everything you put on it, even notes, tasks and friends. You can turn this off in the extension's window." : ""}`, [
       ["Open the intra", true, open],
     ]);
+    if (tell) send({ i42: "open" }).catch(() => {});
     if (!told) send({ i42: "mark" }).catch(() => {}); // sans réponse, la fenêtre de l'extension l'en informera
   };
-  send({ i42: "finish", code }).then(({ login, choose }) => {
-    if (!choose) return done();
-    const pick = (choice) => () => send({ i42: "settle", choice }).then(done, failed);
+  send({ i42: "finish", code }).then(({ login, choose, fresh }) => {
+    if (!choose) return done(fresh);
+    const pick = (choice) => () => send({ i42: "settle", choice }).then(() => done(), failed);
     const question = "You already have a saved page, and this browser has its own. Which one do you want to keep? The other one is replaced.";
     show(`Hello ${login}`, question, [
       ["Keep my saved page", true, pick("account")],

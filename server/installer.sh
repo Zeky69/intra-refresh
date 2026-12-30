@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # À lancer sur le Pi : demande les clés de l'application 42, démarre le serveur avec pm2 et branche Caddy.
+# Ensuite, « sudo bash isoler.sh » lui donne son propre compte : c'est ainsi qu'il tourne, et que deployer.sh le trouve.
 # On peut le relancer sans risque : ce qui est déjà fait est laissé tel quel.
 set -euo pipefail
 cd "$(dirname "$0")"

@@ -8,7 +8,10 @@
   // Ton logtime par jour. null tant que la réponse n'est pas là.
   let mine = null;
   let lost = false; // le site n'a pas répondu : à ne pas confondre avec « aucune heure faite »
+  // Sur le profil de quelqu'un qui montre son objectif : son logtime à lui, celui de la page.
+  const guest = () => Boolean(I42.board?.state.guest);
   function logtimeOfMe() {
+    if (guest()) return I42.logtime ?? null;
     if (I42.onMyProfile() && I42.logtime) return I42.logtime;
     const login = I42.myLogin();
     if (mine === null && login) {
@@ -20,7 +23,7 @@
     }
     return mine || null;
   }
-  const logtimeLost = () => lost && !(I42.onMyProfile() && I42.logtime);
+  const logtimeLost = () => !guest() && lost && !(I42.onMyProfile() && I42.logtime);
 
   // Combien de personnes à chaque étage : [["k0", 14], …]. Redemandé toutes les deux minutes.
   let floors = null;

@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Senin hesabın, senin gizliliğin.",
   privacyLead: "42 ile giriş yapmak tamamen isteğe bağlıdır. Sayfanı tüm tarayıcılarında bulmana ve paylaşımı kapatmadıkça stilini başkalarına göstermene yarar. Giriş yaptığında, login’inin yanındaki küçük bir işaret başkalarına uzantıyı kullandığını gösterir.",
   privacy: [
-    ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır."],
+    ["Neler saklanır", "Giriş yaparsan yalnızca 42 login’in ve numarası ile ayarların, düzenlerin, görsellerin (seçtiğin banner ve fotoğraf), arkadaşların, notların ve görevlerin. Bunlar İrlanda’da Supabase’de tutulur, bir kopyası da sunucumuzdadır. Teknik kayıt (IP adresi, tarih, istenen sayfa) güvenlik için en fazla bir hafta tutulur."],
     ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
-    ["Paylaşım sana bağlı", "Hesabını oluşturduğunda başkaları profilinin stilini, düzenini ve görsellerini görür. Paylaşımı istediğin zaman kapatabilirsin. Notların, görevlerin ve arkadaşların asla paylaşılmaz."],
-    ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler."],
+    ["Paylaşım sana bağlı", "Paylaşım açıkken profiline koyduğun her şey herkese açıktır: notların, görevlerin ve arkadaşların da. Orada olmayan hiçbir şey başkalarına gönderilmez. Paylaşımı istediğin zaman kapatabilirsin. Uzantıyı kullanan login’lerin listesi de herkese açıktır. Bağlantıyla verilen bir görsel sunucumuzdan geçer ve orada bir gün tutulur: onu barındıran site profiline kimin baktığını görmez."],
+    ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler. Teknik kayıt bir hafta içinde kendiliğinden silinir."],
   ],
   style: {
     title: "42 intra için bir stil",

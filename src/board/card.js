@@ -7,7 +7,7 @@
   const { ROW, typeOf, defOf, isWidget, optionsOf, isPlain, styleOf, gap } = B;
   const { drawn } = B.state;
 
-  const LISTS = ".overflowable-item, .i42-friends > ul, .i42-skills, .i42-view, .tab-pane.active";
+  const LISTS = ".overflowable-item, .i42-friends > ul, .i42-skills, .i42-view, .i42-logtime, .tab-pane.active";
 
   // N'écrit que ce qui change : chaque écriture relancerait un rendu.
   function setData(node, name, value) {
@@ -58,6 +58,10 @@
     setData(node, "i42Title", o.title === false ? "off" : "");
     setData(node, "i42Nostars", o.stars === false); // la liste d'origine des notes : styles/parts/marks.css
     setData(node, "i42Tone", Boolean(o.color));
+    setData(node, "i42Weeks", o.weeks === undefined ? "" : o.weeks ? "on" : "off"); // le calendrier du logtime : styles/parts/logtime.css
+    setData(node, "i42Tabs", o.tabs); // « Marks » : styles/parts/marks.css
+    setData(node, "i42Hours", o.dayHours);
+    setData(node, "i42Legend", o.legend);
     setStyle(node, "--i-seed", o.color);
     B.decor(node, item, o);
     if (typeOf(item.id) === "banner") {
@@ -71,7 +75,7 @@
       setStyle(node, "--ph", o.photoSize === undefined ? "" : String(o.photoSize / 100));
     }
   }
-  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Still", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Nostars", "i42Tone", "i42Photo", "i42Hide", "i42Position", "i42Shape", "i42Sized", "i42Float", "i42Wait", "i42Off"];
+  const WORDS = ["i42Card", "i42Look", "i42Edge", "i42Font", "i42Bar", "i42Ring", "i42Days", "i42Still", "i42Round", "i42Barh", "i42Bg", "i42Size", "i42Title", "i42Nostars", "i42Tone", "i42Weeks", "i42Tabs", "i42Hours", "i42Legend", "i42Photo", "i42Hide", "i42Position", "i42Shape", "i42Sized", "i42Float", "i42Wait", "i42Off"];
   function strip(node) {
     for (const name of WORDS) delete node.dataset[name];
     node.classList.remove("i42-skin", "i42-light", "i42-plain");
@@ -136,7 +140,7 @@
     const mount = def.mount?.(node) ?? node;
     dress(node, item);
     def.extra?.(node, style, isPlain(item) ? {} : optionsOf(item)); // ce qu'une carte ajoute à sa vue d'origine
-    const plain = !isWidget(item.id) && style === "classic";
+    const plain = B.isNative(item.id, style);
     const data = plain ? null : read(def, node, item);
     // Donnée pas encore arrivée : on attend un peu avant de se rabattre sur la vue d'origine.
     setData(node, "i42Wait", !plain && !data && performance.now() < 6000);

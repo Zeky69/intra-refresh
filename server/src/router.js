@@ -1,18 +1,19 @@
 // Quelle adresse fait quoi.
-import { callback, claim, eraseAccount, signOut, start, userOf } from "./auth.js";
+import { callback, claim, eraseAccount, signOut, signOutAll, start, userOf } from "./auth.js";
 import { lastBackup } from "./backup.js";
 import { isOld, PUBLIC_URL, VERSION } from "./config.js";
 import { sql } from "./database.js";
 import { downloads, people } from "./compteur.js";
 import { bodyOf, json, limit, page, Refusal } from "./http.js";
 import { LANGS, preferred } from "./langues/index.js";
-import { informed, markList } from "./marques.js";
+import { informed, markList, opened } from "./marques.js";
 import { isUp, writable } from "./miroir.js";
 import { robots, sitemap } from "./moteurs.js";
 import { home } from "./pages/accueil.js";
 import { stylePage } from "./pages/style.js";
 import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
 import { profileList, profileOf, publish, unpublish } from "./profiles.js";
+import { linkedIcon, linkedPicture } from "./relais.js";
 import { downloadRedirect, firefoxDownload, knownVersion, latestRelease } from "./releases.js";
 import { storeVersion } from "./store.js";
 import { staticAsset } from "./static.js";
@@ -50,10 +51,12 @@ const SIGN_IN = new Set(["GET /auth/start", "GET /auth/callback", "POST /api/cla
 // Celles-ci demandent d'être connecté.
 const MINE = {
   "POST /api/sync": async (user, request) => sync(user, await bodyOf(request, 1e6)),
-  "PUT /api/profile": async (user, request) => publish(user, await bodyOf(request, 1e5)),
+  "PUT /api/profile": async (user, request) => publish(user, await bodyOf(request, 4e5)),
   "DELETE /api/profile": unpublish,
   "PUT /api/mark": informed,
+  "PUT /api/open": opened,
   "POST /api/logout": signOut,
+  "POST /api/logout/all": signOutAll,
   "DELETE /api/account": eraseAccount,
   ...Object.fromEntries(PICTURES.flatMap((kind) => [
     [`GET /api/pictures/${kind}`, (user) => myPicture(user, kind)],
@@ -63,6 +66,7 @@ const MINE = {
 };
 
 export async function answer(request) {
+  if (!URL.canParse(request.url, "http://local")) throw new Refusal(400, "Invalid address.");
   const url = new URL(request.url, "http://local");
   // HEAD demande la même chose que GET, sans le contenu (Node ne l'envoie pas) : le Chrome Web Store et d'autres sites
   // vérifient ainsi qu'un lien existe. Pas pour la connexion ni l'API, qui n'en ont pas besoin.
@@ -103,5 +107,10 @@ export async function answer(request) {
   const [, owner, id] = (get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})\/pictures\/([\da-f]{32})$/)) || [];
   const picture = owner && await publicPicture(owner, id);
   if (picture) return json(picture, { "cache-control": "public, max-age=3600" });
+  const [, whose, kind, print] = (get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})\/(linked|icons)\/([\da-f]{32})$/)) || [];
+  if (whose) {
+    limit(`linked ${ip}`, 600);
+    return (kind === "icons" ? linkedIcon : linkedPicture)(whose.toLowerCase(), print);
+  }
   throw new Refusal(404, "Not found.");
 }

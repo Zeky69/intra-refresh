@@ -7,10 +7,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 HOTE=zekypi
-DOSSIER=Documents/42beauty          # depuis le dossier personnel du Pi
-COPIES=Documents/42beauty-copies    # le code remplacé, à côté : les trois dernières fois
-NOM=42beauty                        # le nom dans pm2
-NODE=.nvm/versions/node/v22.23.5/bin # comme dans installer.sh
+COMPTE=intra42                      # le compte du serveur, à part des autres projets : server/isoler.sh
+DOSSIER=app                         # depuis son dossier, /srv/42intra
+COPIES=copies                       # le code remplacé, à côté : les trois dernières fois
+NOM=42intra.service
+NODE=node/bin
 
 mode=${1:---essai}
 case "$mode" in
@@ -21,9 +22,9 @@ esac
 # Seulement ce que le serveur lit : lui-même, ce qu'il partage avec l'extension, et le manifeste pour le numéro de version.
 A_ENVOYER=(manifest.json src/shared server)
 SANS=(--exclude=.env --exclude=/server/data --exclude=node_modules --exclude=.DS_Store)
-envoyer() { rsync -rlptzR "${SANS[@]}" "$@" "${A_ENVOYER[@]}" "$HOTE:$DOSSIER/"; }
-# Lance sur le Pi le script reçu en entrée. Dedans, pm2 et node reçoivent « < /dev/null » : ils pourraient sinon avaler la suite du script.
-sur_le_pi() { ssh "$HOTE" bash -s -- "$DOSSIER" "$COPIES" "$NOM" "$NODE" "$@"; }
+envoyer() { rsync -e "ssh -l $COMPTE" -rlptzR "${SANS[@]}" "$@" "${A_ENVOYER[@]}" "$HOTE:$DOSSIER/"; }
+# Lance sur le Pi le script reçu en entrée. Dedans, sudo et node reçoivent « < /dev/null » : ils pourraient sinon avaler la suite du script.
+sur_le_pi() { ssh -l "$COMPTE" "$HOTE" bash -s -- "$DOSSIER" "$COPIES" "$NOM" "$NODE" "$@"; }
 
 for fichier in "${A_ENVOYER[@]}" server/server.js; do
   [ -e "$fichier" ] || { echo "Il manque $fichier : rien n'est envoyé."; exit 1; }
@@ -41,15 +42,15 @@ fi
 relancer() {
   sur_le_pi <<'PI'
 set -euo pipefail
-cd "$HOME/$1"; export PATH="$HOME/$4:$PATH"
+cd "$HOME/$1"
 port=$(sed -n 's/^PORT=\([0-9]*\).*/\1/p' server/.env | tail -1)
 repond() { curl -fsS --max-time 5 "http://127.0.0.1:${port:-4242}/health" 2> /dev/null | grep -q '"ok":true'; }
-pm2 restart "$3" > /dev/null < /dev/null
+sudo -n /usr/bin/systemctl restart "$3" < /dev/null
 for _ in $(seq 1 20); do
   if repond; then sleep 3; repond && exit 0; fi
   sleep 1
 done
-pm2 logs "$3" --lines 20 --nostream < /dev/null || true
+sudo -n /usr/bin/journalctl -u "$3" -n 20 --no-pager < /dev/null || true
 exit 1
 PI
 }
@@ -59,7 +60,7 @@ revenir() {
 set -euo pipefail
 cp -Rp "$HOME/$2/$5/." "$HOME/$1/"
 PI
-  if relancer; then echo "L'ancien serveur tourne de nouveau. Rien n'est perdu."; else echo "L'ancien serveur ne répond pas non plus : regarde « pm2 logs $NOM » sur le Pi."; fi
+  if relancer; then echo "L'ancien serveur tourne de nouveau. Rien n'est perdu."; else echo "L'ancien serveur ne répond pas non plus : regarde « sudo journalctl -u $NOM » sur le Pi."; fi
   exit 1
 }
 
@@ -67,7 +68,7 @@ copie=$(date +%Y-%m-%d_%H-%M-%S)
 echo "1/4 Copie du code en place ($COPIES/$copie)"
 sur_le_pi "$copie" <<'PI'
 set -euo pipefail
-[ -f "$HOME/$1/server/server.js" ] || { echo "Pas de serveur dans $1 : lance d'abord installer.sh sur le Pi."; exit 1; }
+[ -f "$HOME/$1/server/server.js" ] || { echo "Pas de serveur dans $1 : lance d'abord installer.sh puis isoler.sh sur le Pi."; exit 1; }
 mkdir -p "$HOME/$2/$5"
 cd "$HOME/$1"
 tar cf - --exclude=./server/.env --exclude=./server/data --exclude=node_modules . | tar xf - -C "$HOME/$2/$5"

@@ -4,6 +4,7 @@
   const { h, link, image, empty, proxy, HOME, block, boxed } = I42.kit;
   const { readEvals } = I42.cardData;
   const { DAY, part, day, clock, minutesLate, dueText, dayTitle, byDay } = I42.cardMath;
+  const soon = (e) => (e.about ? e.about[0].toUpperCase() + e.about.slice(1) : ""); // la v3 ne dit parfois que « in about 3 hours »
   const none = () => [empty("No evaluation scheduled")];
 
   // Le texte du site, avec ses liens, et un de plus sur le projet.
@@ -23,7 +24,7 @@
     const when = (e) => (e.at ? `${day(e.at, { weekday: "short" })} ${clock(e.at)}` : "");
     return [
       h("div", "v-next", [
-        h("div", `v-big${stateOf(first)}`, first.at ? dueText(first.at) : "Next"),
+        h("div", `v-big${stateOf(first)}`, first.at ? dueText(first.at) : soon(first) || "Next"),
         evalBody(first),
         h("p", "v-sub", first.at ? `${dayTitle(first.at)} at ${clock(first.at)}` : ""),
       ]),
@@ -33,13 +34,13 @@
     ];
   }
   const tiles = (d) => (d.length ? [h("div", "v-tiles", d.map((e) => h("div", "", [
-    h("strong", "", e.at ? clock(e.at) : "Soon"),
+    h("strong", "", e.at ? clock(e.at) : soon(e) || "Soon"),
     h("span", "", e.at ? dayTitle(e.at) : ""),
     evalBody(e),
   ])))] : none());
   const line = (d) => (d.length ? byDay(d).map(([at, list]) => h("div", "v-day", [
     h("strong", "", at ? dayTitle(at) : "To plan"),
-    ...list.map((e) => h("div", "v-point", [h("span", "v-when", e.at ? clock(e.at) : ""), evalBody(e)])),
+    ...list.map((e) => h("div", "v-point", [h("span", "v-when", e.at ? clock(e.at) : soon(e)), evalBody(e)])),
   ])) : none());
 
   // ---------- Variantes de la ligne ----------
@@ -67,7 +68,7 @@
     ...lead,
     h("div", "v-ev-what", e.said ? content(e) : [evalText(e), h("span", "", when(e))]),
     h("div", "v-ev-side", [
-      h("span", "v-ev-in", e.at ? dueText(e.at) : ""),
+      h("span", "v-ev-in", e.at ? dueText(e.at) : soon(e)),
       ...(e.actions.length ? [h("div", "v-actions", e.actions.map(proxy))] : []),
     ]),
     ...foot,

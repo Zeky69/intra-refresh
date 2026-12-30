@@ -48,7 +48,7 @@
     setInterval(readSince, MINUTE);
   }
   function readSince() {
-    if (location.hostname !== "profile.intra.42.fr") return;
+    if (!I42.onProfiles) return;
     const boxes = $$(".profile-banner .location.i42-here");
     if (!boxes.length) return;
     if (begin === undefined && state.on) {

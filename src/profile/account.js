@@ -17,9 +17,9 @@
   const PLAIN = { login, items: null, skin: I42.SKIN, plain: true }; // personne sans style partagé : la vue par défaut, pas la tienne
   function clean(found) {
     if (!found) return PLAIN;
-    const { items, skin: { tune, ...skin }, more } = globalThis.I42_CLEAN.cleanProfile(found);
+    const { items, skin: { tune, ...skin }, more, kept, friends } = globalThis.I42_CLEAN.cleanProfile(found);
     // Partagé sans couleur (la sienne n'était pas encore connue) : celle de sa coalition, lue dans sa bannière.
-    return { login, items, more, skin: { ...skin, accent: skin.accent || "auto", fx: skin.fx ?? {}, tunes: tune ? { [skin.look || "base"]: tune } : {} } };
+    return { login, items, more, kept, friends, skin: { ...skin, accent: skin.accent || "auto", fx: skin.fx ?? {}, tunes: tune ? { [skin.look || "base"]: tune } : {} } };
   }
   let profile = null;
   let shown = false;
@@ -85,6 +85,11 @@
   }
   start();
   document.addEventListener("DOMContentLoaded", () => { if (isMe() && profile) { ended = true; learn(null); } else chip(); });
+  // La v3 dessine sa barre du haut après coup : c'est elle qui dit si ce profil est le tien, et qui porte le bouton.
+  if (I42.onV3) I42.onScan(() => {
+    if (ended || !profile) return;
+    if (isMe()) { ended = true; learn(null); } else if (!document.querySelector(".i42-guest")) chip();
+  });
   chrome.storage.onChanged.addListener((changes, area) => { if (area === "sync" && changes.seeOthers) { if (changes.seeOthers.newValue === false) { learn(null); mark(false); } else start(); } });
   // « Customize » revient toujours à ta propre vue.
   I42.guestLeft = () => { shown = false; chip(); };

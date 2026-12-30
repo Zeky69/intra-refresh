@@ -26,6 +26,8 @@ export const {
 } = process.env;
 export const DATA = resolve(process.env.DATA || resolve(SERVER, "data/42beauty.db"));
 export const SECURE = PUBLIC_URL.startsWith("https:");
+// Pour les tests, sur cette machine seulement : le port d'un faux site, à la place de ceux qu'ailleurs.js irait voir.
+export const ELSEWHERE_TEST = /^http:\/\/localhost:/.test(PUBLIC_URL) ? Number(process.env.ELSEWHERE_TEST) || 0 : 0;
 
 // Les extensions installées avant le changement de domaine passent encore par l'ancien : la connexion y commence et y finit.
 const OLD_URL = "https://42beauty.codeky.fr";

@@ -9,9 +9,24 @@ const carte = (id, plus = {}) => ({ id, x: 0, y: 0, w: 12, h: 10, ...plus });
 const garder = (...items) => cleanProfile({ items })?.items ?? [];
 const option = (cle, valeur) => garder(carte("about-a1", { o: { [cle]: valeur } }))[0].o?.[cle];
 
-test("les cartes privées ne sortent jamais : notes, tâches, amis, objectif, minuteur", () => {
-  const privees = ["friends", "agenda", "evals", "notes-a1", "todo-a1", "goal-a1", "timer-a1", "floors-a1", "event-a1"];
-  assert.deepEqual(garder(...privees.map((id) => carte(id)), carte("banner")).map(({ id }) => id), ["banner"]);
+test("les cartes de l'accueil ne sortent jamais, et les cartes personnelles seulement si la personne le sait", () => {
+  assert.deepEqual(garder(...["friends", "agenda", "evals", "event-a1"].map((id) => carte(id)), carte("banner")).map(({ id }) => id), ["banner"]);
+  const perso = ["friends-a1", "notes-a1", "todo-a1", "goal-a1", "timer-a1"];
+  const profil = { items: perso.map((id) => carte(id)), kept: { "notes-a1": "journal", "timer-a1": { left: 60 } }, friends: ["abruine"] };
+  assert.deepEqual(cleanProfile(profil).items.map(({ id }) => id), perso);
+  assert.deepEqual(cleanProfile(profil, { open: false }).items, null);
+  assert.doesNotMatch(JSON.stringify(cleanProfile(profil, { open: false })), /journal|abruine/);
+});
+
+test("le contenu ne sort qu'avec sa carte, et bien rangé", () => {
+  const kept = { "notes-a1": "ici", "notes-b2": "ailleurs", "todo-a1": [{ text: "Lire", done: 1, at: 5, secret: 1 }, { text: 4 }], "timer-a1": { end: "x" }, banner: "piège", constructor: "piège" };
+  const avec = (...ids) => cleanProfile({ items: ids.map((id) => carte(id)), kept, friends: ["abruine", "<b>", 4, "abruine"] });
+  assert.deepEqual(avec("notes-a1", "todo-a1", "timer-a1", "banner").kept, { "notes-a1": "ici", "todo-a1": [{ text: "Lire", done: true, at: 5 }] });
+  assert.equal(avec("notes-a1").friends, undefined);
+  assert.deepEqual(avec("friends-a1").friends, ["abruine"]);
+  assert.equal(avec("banner").kept, undefined);
+  const gros = cleanProfile({ items: Array.from({ length: 30 }, (_, i) => carte(`notes-${i}`)), kept: Object.fromEntries(Array.from({ length: 30 }, (_, i) => [`notes-${i}`, "a".repeat(5e4)])) });
+  assert.ok(JSON.stringify(gros).length < 3e5, "le serveur l'accepte toujours");
 });
 
 test("ce qui n'est pas connu est retiré, à chaque étage", () => {
@@ -43,6 +58,7 @@ test("liens : seulement http et https, sans identifiants cachés", () => {
 test("textes : sans caractères de contrôle ni sens de lecture retourné, et pas trop longs", () => {
   assert.equal(option("text", "Bon\u202ejour\u0007\nle phare"), "Bonjour\nle phare");
   assert.equal(option("label", "Deux\nlignes"), "Deuxlignes");
+  assert.equal(option("label", ""), "", "un titre vidé est un choix");
   assert.equal(option("text", "a".repeat(5000)).length, 600);
   assert.equal(option("text", "   "), undefined);
   assert.equal(option("text", { toString: () => "piège" }), undefined);

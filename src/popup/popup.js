@@ -4,6 +4,7 @@ import "./language.js";
 import "./tabs.js";
 import "./account.js";
 import "./mark.js";
+import "./open.js";
 import "./updates.js";
 import { buildAppearance, showWorn } from "./appearance.js";
 import { buildGive } from "./give.js";

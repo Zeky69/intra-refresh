@@ -19,6 +19,8 @@
   const awake = () => I42.state.on && !document.hidden;
   const slugOf = (p) => p.href.match(/\/projects\/([\w.-]+)\/projects_users\/\d+/)?.[1];
   const stateOf = (p) => `${p.mark}@${p.at}`; // un projet refait change de note ou de date : il est relu
+  // La v3 ne donne pas la date de la note, seulement « 8 months ago » : là, la note suffit à le reconnaître.
+  const isRead = (known, p) => (I42.onV3 ? Boolean(known?.startsWith(`${p.mark}@`)) : known === stateOf(p));
   // Les examens n'ont pas de correction. Le cursus avant la piscine, et le plus récent d'abord.
   const worth = (p) => p.good && p.id && slugOf(p) && !/exam/i.test(slugOf(p));
   const inOrder = (a, b) => (a.pool - b.pool) || (b.at ?? 0) - (a.at ?? 0);
@@ -52,7 +54,7 @@
     const keep = (later = 0) => chrome.storage.local.set({ starsRead: { done, next: later } });
     let failed = 0; // de suite
     let missed = false;
-    for (const p of list.filter((one) => worth(one) && done[one.id] !== stateOf(one)).sort(inOrder)) {
+    for (const p of list.filter((one) => worth(one) && !isRead(done[one.id], one)).sort(inOrder)) {
       if (!awake()) return; // la suite au retour sur la page
       try {
         const stars = await starsOf(p);

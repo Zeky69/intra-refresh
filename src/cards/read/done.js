@@ -31,8 +31,8 @@
     if (!login || document.hidden || Date.now() - own.asked < 6e5) return;
     own.asked = Date.now();
     if (own.login && own.login !== login) own.list = null;
-    fetch(`/users/${encodeURIComponent(login)}`, {
-      credentials: "same-origin", headers: { Accept: "text/html" }, signal: AbortSignal.timeout(20000),
+    fetch(`${I42.PROFILE}/users/${encodeURIComponent(login)}`, {
+      credentials: "include", headers: { Accept: "text/html" }, signal: AbortSignal.timeout(20000),
     })
       .then((answer) => (answer.ok ? answer.text() : Promise.reject(answer.status)))
       .then((page) => {

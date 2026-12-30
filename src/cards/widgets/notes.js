@@ -8,7 +8,7 @@
   I42.WIDGETS.notes = {
     name: "Notes", hint: "A place to write things down", min: [5, 9], size: [8, 22],
     // La note n'est pas dans la donnée lue : la carte ne se redessine pas pendant qu'on écrit.
-    read: () => kept.ready,
+    read: (o, id) => (kept.guest() ? { text: kept.valueOf(id) ?? "" } : kept.ready),
     styles: {
       plain: { name: "Plain", draw: titled },
       paper: { name: "Sticky note", draw: (d, o, id) => [kept.noteArea(id)] },

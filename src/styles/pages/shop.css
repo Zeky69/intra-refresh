@@ -11,7 +11,7 @@ html:where(:scope).i42.i42.i42.i42 {
   --s-edge: var(--t-edge, var(--l-shadow, inset 0 0 0 1px var(--i-line)));
   &.i42-light { --s-tile: oklch(from var(--i-ink) .955 min(c, .008) h); }
   &[data-i42-look] { --s-edge: var(--t-edge, var(--l-shadow, none)); }
-  &[data-i42-tune*="cards-"] { --s-face: var(--t-card); }
+  &:is([data-i42-tune*="cards-"], [data-i42-tune~="tint"]) { --s-face: var(--t-card); }
   &[data-i42-tune~="cards-clear"] { --s-face: transparent; }
 
   /* ---------- Page ---------- */

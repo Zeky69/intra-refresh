@@ -51,7 +51,7 @@ test("limites : trop de demandes, corps trop gros, mauvais type", async (t) => {
   for (let i = 0; i < 120; i++) assert.equal((await sync(alice)).status, 200);
   assert.equal((await sync(alice)).status, 429);
   assert.equal((await sync(bob)).status, 200, "les autres comptes continuent");
-  assert.equal((await bob.ask("PUT", "/api/profile", { x: "x".repeat(100001) })).status, 413);
+  assert.equal((await bob.ask("PUT", "/api/profile", { x: "x".repeat(400001) })).status, 413);
   assert.equal((await bob.ask("PUT", "/api/profile", "pas du JSON")).status, 400);
   const token = { authorization: "Bearer x", "content-type": "text/plain" };
   assert.equal((await b.call("PUT", "/api/profile", { headers: token, body: "{}" })).status, 401);

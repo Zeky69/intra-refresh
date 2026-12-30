@@ -142,6 +142,12 @@
     state.boxes = new Map();
   }
 
+  // Une carte qui a une hauteur à elle : ni téléphone, ni carte qui grandit avec son contenu.
+  function fixed(node) {
+    const item = B.shownItems()?.find(({ id }) => id === node.dataset.i42Card);
+    return Boolean(item) && !grows(item) && (container()?.clientWidth ?? 0) >= WIDE;
+  }
+
   // Un seul rendu par image, quel que soit le nombre de demandes.
   // light : les cartes n'ont pas bougé, seul le bouton « Customize » est peut-être à remettre.
   let [queued, whole] = [false, false];
@@ -158,5 +164,5 @@
   };
 
   I42.firstCards = render; // avant le premier affichage : core/loop.js
-  Object.assign(B, { render, clear });
+  Object.assign(B, { render, clear, fixed });
 })();

@@ -16,10 +16,26 @@
 
   // Une demande par personne, au premier besoin. Un échec est oublié : on réessaiera.
   const users = new Map(); // login -> { login, usual_full_name, location, image, cursus, groups }
-  function user(login) {
-    if (!users.has(login)) {
-      users.set(login, quiet(json(`${pathOf(login)}?ams=true`)).then((found) => { if (!found) users.delete(login); return found; }));
+  // Pour un compte passé en v3, le site renvoie cette adresse vers la v3, qui refuse de la donner. Restent la recherche du site (login et photo)
+  // et la liste des clusters (la place). brief : le nom et le niveau manquent.
+  let moved = false;
+  async function brief(login) {
+    const list = await quiet(json(`${PROFILE}/searches/search.json?query=${encodeURIComponent(login)}`));
+    const found = Array.isArray(list) && list.find((one) => one?.login === login);
+    if (!found) return null;
+    const seat = (await quiet(seats()))?.find((p) => p.login === login && !p.end_at);
+    return { login, brief: true, location: seat?.host ?? "", image: { versions: { small: found.cdn_uri ?? "" } }, cursus: [], groups: [] };
+  }
+  async function record(login) {
+    if (!moved) {
+      try { return await json(`${pathOf(login)}?ams=true`); } catch (error) { if (typeof error === "number") return null; } // une vraie réponse : la personne n'existe pas, ou le site est en panne
     }
+    const found = await brief(login);
+    if (found) moved = true;
+    return found;
+  }
+  function user(login) {
+    if (!users.has(login)) users.set(login, quiet(record(login)).then((found) => { if (!found) users.delete(login); return found; }));
     return users.get(login);
   }
   const profiles = new Map(); // login -> { user, goals, coalition }
@@ -36,9 +52,12 @@
   }
   // Depuis quand la personne est à cette place. Seules celles de ton campus sont dans la liste.
   let seated = { at: 0, list: null };
-  async function beginOf(login, host) {
+  function seats() {
     if (Date.now() - seated.at > MINUTE) seated = { at: Date.now(), list: quiet(json(`${I42.page.CLUSTERS}.json`)) };
-    const list = await seated.list;
+    return seated.list;
+  }
+  async function beginOf(login, host) {
+    const list = await seats();
     if (!Array.isArray(list)) { seated.at = 0; return ""; }
     return list.find((p) => p.login === login && p.host === host && !p.end_at)?.begin_at ?? "";
   }
@@ -134,7 +153,7 @@
   // Sur un login, la place occupée n'est connue qu'avec la réponse du site.
   const personOf = (seat) => seat.person ?? { login: seat.dataset.tooltipLogin };
   async function locate(person, found) {
-    if (person.host === undefined) person.host = found ? found.location || "" : null;
+    if (person.host === undefined) person.host = found && (found.location || !found.brief) ? found.location || "" : null; // null : on ne sait pas
     person.begin_at ??= person.host ? await beginOf(person.login, person.host) : "";
   }
   // seat : une place du plan ou un visage d'une zone, qui portent leur personne, ou un login du site.

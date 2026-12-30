@@ -13,8 +13,8 @@ const COMMON = {
   js: [
     "core/alone", "core/errors", "shared/looks", "shared/effects", "shared/langs/fr", "shared/langs/en", "shared/langs/es", "shared/langs/pt", "shared/langs/de",
     "shared/langs/it", "shared/langs/tr", "shared/langs", "shared/defaults", "core/dom", "core/late", "core/settings",
-    "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/navigation", "intra/coalition",
-    "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime", "intra/level", "intra/feedback", "intra/feedback-list",
+    "core/theme", "core/format", "core/page", "core/campuses", "core/loop", "core/live", "core/pace", "intra/agenda", "intra/icons", "intra/navigation", "intra/coalition",
+    "intra/place", "intra/person", "intra/search", "intra/notifications", "intra/logtime-math", "intra/logtime", "intra/level", "intra/feedback", "intra/feedback-list",
     "intra/milestones-info", "intra/milestones", "intra/milestones-v3", "core/flags", "intra/skills", "intra/menus",
     "palette/match", "palette/people", "palette/sources", "palette/looks", "palette/window",
     "effects/bg-math", "effects/bg-lines", "effects/bg-points", "effects/bg-scenes", "effects/bg-nature-1", "effects/bg-nature-2", "effects/bg-nature-3",
@@ -47,7 +47,7 @@ const SITES = {
       "cards/site/agenda", "cards/site/evals", "cards/site/projects", "cards/site/friends", "cards/site/logtime",
       "cards/site/wins", "cards/site/skills", "cards/site/expertises", "cards/site/marks", "cards/widgets/clock",
       "cards/widgets/countdown", "cards/widgets/notes", "cards/widgets/todo", "cards/widgets/about",
-      "cards/widgets/links", "cards/widgets/floors", "cards/widgets/goal", "cards/widgets/level",
+      "cards/site-icons", "cards/widgets/links", "cards/widgets/floors", "cards/widgets/goal", "cards/widgets/level",
       "cards/widgets/stats", "cards/widgets/next", "cards/widgets/timer", "cards/widgets/done",
       "cards/widgets/space", "board/grid", "board/state", "board/card-decor", "board/card", "board/render", "board/storage", "board/ui",
       "board/gentle", "board/history", "board/editor", "board/default-view", "board/handles", "board/drag", "board/resize",
@@ -129,6 +129,16 @@ const SITES = {
   },
 };
 
+// Le profil v3 : les cartes, « Customize » et les effets de l'ancien profil, sur une page faite autrement par le site.
+// « v3/tag » passe avant tout le reste : il pose sur la page les repères que les autres fichiers cherchent. « v3/read » lit ce que la v3 écrit autrement.
+const ONLY_OLD = /^(coalitions\/|profile\/transcript|tour\/)/;
+SITES["profile-v3"] = {
+  early: ["v3/tag"],
+  without: ["parts/profile-grid", "parts/home", "parts/home-blocks"], // la mise en page de l'ancien profil : la v3 a la sienne
+  js: SITES.profile.js.filter((name) => !ONLY_OLD.test(name)).flatMap((name) => (name === "cards/read/live" ? [name, "v3/read"] : name === "cards/site/marks" ? [name, "v3/cards"] : [name])).concat("tour/card", "tour/v3"),
+  css: [...SITES.profile.css.filter((name) => !/^(pages|parts)\//.test(name)), "parts/tour", "pages/v3"],
+};
+
 // Pages à part : elles n'ont besoin de rien d'autre.
 const ALONE = [
   {
@@ -141,29 +151,6 @@ const ALONE = [
     ],
     "run_at": "document_idle",
     "all_frames": true
-  },
-  // Le tuto de la v3, à part : il ne va pas dans le cadre invisible, et ne dépend de rien du bloc au-dessus.
-  {
-    "matches": [
-      "https://profile-v3.intra.42.fr/*"
-    ],
-    "js": [
-      "src/shared/langs/fr.js",
-      "src/shared/langs/en.js",
-      "src/shared/langs/es.js",
-      "src/shared/langs/pt.js",
-      "src/shared/langs/de.js",
-      "src/shared/langs/it.js",
-      "src/shared/langs/tr.js",
-      "src/shared/langs.js",
-      "src/core/dom.js",
-      "src/tour/card.js",
-      "src/tour/v3.js"
-    ],
-    "css": [
-      "src/styles/parts/tour.css"
-    ],
-    "run_at": "document_idle"
   },
   {
     "matches": [
@@ -231,7 +218,7 @@ const ALONE = [
   }
 ];
 
-const UNTOUCHED = ["signin", "admin", "profile-v3"]; // pages de l'intra sans le bloc commun
+const UNTOUCHED = ["signin", "admin"]; // pages de l'intra sans le bloc commun
 const host = (name) => `https://${name}.intra.42.fr/*`;
 
 // ---------- Ce qui attend qu'on en ait besoin ----------
@@ -246,7 +233,7 @@ const PACKS = {
   deco: /^deco\/(stickers|strokes|drawing)/,
   editor: /^(board\/(art-|panel|gif|crop|fields|preview|presets)|deco\/panel)/,
 };
-const everyScript = [...COMMON.js, ...Object.values(SITES).flatMap(({ js = [] }) => js)];
+const everyScript = [...new Set([...COMMON.js, ...Object.values(SITES).flatMap(({ js = [] }) => js)])];
 const packed = new Set(Object.values(PACKS).flatMap((test) => everyScript.filter((name) => test.test(name))));
 const lateSheets = new Set([...readFileSync(new URL("../src/core/late.js", import.meta.url), "utf8").matchAll(/\["([a-z]+\/[\w-]+)", "/g)].map(([, name]) => name));
 // Un paquet est un module qui importe ses fichiers : le navigateur les lit ensemble et les lance dans l'ordre.
@@ -254,9 +241,11 @@ export const packs = () => Object.fromEntries(Object.entries(PACKS).map(([name, 
   `// Écrit par scripts/manifeste.mjs (npm run manifeste) : ne pas modifier à la main. Demandé par src/core/late.js.\n${everyScript.filter((file) => test.test(file)).map((file) => `import "../${file}.js";\n`).join("")}`]));
 
 // whole : tout d'avance, pour Firefox (scripts/release.mjs), où ce chargement n'a pas été essayé. late.js n'y demande rien.
-const block = ({ js = [], css = [] } = {}, whole = false) => ({
-  css: [...COMMON.css, ...css].filter((name) => whole || !lateSheets.has(name)).map((name) => `src/styles/${name}.css`),
-  js: [...COMMON.js, ...js].filter((name) => whole || !packed.has(name)).map((name) => `src/${name}.js`),
+// early : passe juste après la boucle de rendu, avant tout ce qui lit la page.
+const withEarly = (early) => COMMON.js.flatMap((name) => (name === "core/loop" ? [name, ...early] : [name]));
+const block = ({ js = [], css = [], early = [], without = [] } = {}, whole = false) => ({
+  css: [...COMMON.css, ...css].filter((name) => !without.includes(name)).filter((name) => whole || !lateSheets.has(name)).map((name) => `src/styles/${name}.css`),
+  js: [...withEarly(early), ...js].filter((name) => whole || !packed.has(name)).map((name) => `src/${name}.js`),
   run_at: "document_start",
 });
 

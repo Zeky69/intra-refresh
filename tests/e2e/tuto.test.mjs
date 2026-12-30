@@ -99,25 +99,25 @@ essai("tuto : sur téléphone, il tient dans l'écran", { local: NEUF, sync: { l
 essai("v3 : la carte mène au réglage de l'intra", async ({ ouvrir }) => {
   const page = await ouvrir(V3);
   await carte(page).waitFor();
-  assert.match(await texte(carte(page)), /You are on profile v3/);
+  assert.match(await texte(carte(page)), /Profile v3 works too/);
   await bienPlacee(page);
   await photo(page, "5-v3");
-  await bouton(page, "Show me").click();
+  await bouton(page, "Leave profile v3").click();
   await page.waitForURL(REGLAGE);
 });
 
-essai("v3 : « Stay on v3 » n'est demandé qu'une fois", async ({ ouvrir, stockage }) => {
+essai("v3 : la carte ne se montre qu'une fois, quel que soit le choix", async ({ ouvrir, stockage }) => {
   const page = await ouvrir(V3);
   await bouton(page, "Stay on v3").click();
-  await jusqua(async () => (await stockage.lire("local")).v3?.stay, "le choix est gardé");
+  assert.equal(await carte(page).count(), 0);
+  await jusqua(async () => (await stockage.lire("local")).v3?.stay, "la carte est notée comme vue");
   await page.reload();
   await absente(page);
   await page.goto("about:blank");
   await page.goto(`${V3}#tour`); // redemandé depuis la fenêtre
   await carte(page).waitFor();
-  await jusqua(async () => (await stockage.lire("local")).v3?.stay === false, "le « rester » est oublié");
   await page.reload();
-  await carte(page).waitFor();
+  await absente(page);
 });
 
 essai("v3 : rien pour qui se sert de l'ancien profil, ni extension éteinte", async ({ ouvrir, stockage }) => {

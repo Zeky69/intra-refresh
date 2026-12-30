@@ -1,7 +1,7 @@
 // Accueil et profils : ce qui est là dès l'installation, sans rien régler.
 import assert from "node:assert/strict";
 import { AMIS, AUTRE, ARRIVEE, ECHEANCE, MOI, cle, jour, presences } from "../fixtures/monde.mjs";
-import { ETAPES } from "../fixtures/pages.mjs";
+import { ETAPES } from "../fixtures/v3.mjs";
 import { LARGE, PROFIL, PROJETS, aspect, debord, jusqua, navigateur, sansExtension, texte } from "./lib/index.mjs";
 
 const { essai } = navigateur();
@@ -324,7 +324,7 @@ essai("amis : la carte peut être mise deux fois, chacune son style", { sync: { 
   await double.locator("li").nth(2).waitFor();
   assert.equal(await page.locator('[data-i42-card="friends"] li').count(), 3, "la première reste");
   await photographier(page, "body", "amis-deux-fois");
-  const postes = await page.locator(".i42-friend-state a").evaluateAll((liste) => liste.map((lien) => getComputedStyle(lien)).map(({ color, fontSize }) => color + fontSize));
+  const postes = await page.locator(".i42-board .i42-friend-state a").evaluateAll((liste) => liste.map((lien) => getComputedStyle(lien)).map(({ color, fontSize }) => color + fontSize));
   assert.equal(postes.length, 2);
   assert.equal(postes[0], postes[1], "le double ressemble à l'original");
   await page.getByRole("button", { name: "Done", exact: true }).click();

@@ -64,7 +64,7 @@
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/sync.svg" alt="" width="72"></td>
-    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and show your style to others, unless you turn sharing off. Your notes, tasks and friends always stay private. From the Chrome Web Store or the Firefox add-ons site, updates install by themselves.</td>
+    <td><b>Your page follows you</b><br>Sign in with 42 to find it in all your browsers and show your style to others, unless you turn sharing off. What you put on your profile is public; the rest, like your home page, stays yours. From the Chrome Web Store or the Firefox add-ons site, updates install by themselves.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/play.svg" alt="" width="72"></td>

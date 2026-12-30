@@ -7,8 +7,8 @@
 
   async function askSkills(login, cursus) {
     try {
-      const url = `/users/${encodeURIComponent(login)}/skills?cursus=${encodeURIComponent(cursus)}`;
-      const answer = await fetch(url, { credentials: "same-origin", headers: { Accept: "application/json" } });
+      const url = `${I42.PROFILE}/users/${encodeURIComponent(login)}/skills?cursus=${encodeURIComponent(cursus)}`;
+      const answer = await fetch(url, { credentials: "include", headers: { Accept: "application/json" } });
       if (answer.ok) return parseSkills(await answer.json()).filter(([, level]) => level > 0).sort((a, b) => b[1] - a[1]);
     } catch {}
     return [];

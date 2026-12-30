@@ -42,6 +42,8 @@ $("share").addEventListener("change", async ({ target }) => {
 });
 $("signout").addEventListener("click", () => ask({ i42: "signout" }).catch(() => {}));
 
+$("signout-all").addEventListener("click", () => ask({ i42: "signoutAll" }).catch(() => { $("when").textContent = T.offline; }));
+
 // Deux clics : la suppression est définitive.
 let sure = 0;
 $("erase").addEventListener("click", async () => {

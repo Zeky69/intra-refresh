@@ -4,7 +4,7 @@
   const { $, button } = I42.dom;
   const F = I42.friendList;
   const { state } = F;
-  const me = () => $(".main-navbar-user-nav .dropdown > a > span")?.textContent.trim() ?? "";
+  const me = () => I42.myLogin();
 
   async function toggle(node, login) {
     if (state.friends.includes(login)) return F.remove(login);

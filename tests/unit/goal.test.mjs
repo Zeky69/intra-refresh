@@ -127,12 +127,13 @@ test("les durées se lisent d'un coup d'œil", () => {
   assert.deepEqual([0, 45, 60, 200, 840, 605].map(span), ["0h", "45\u00a0min", "1h", "3h20", "14h", "10h05"]);
 });
 
-test("l'objectif reste privé : ni la carte, ni les options du calendrier ne sortent dans un profil public", () => {
+test("l'objectif ne sort que si la personne sait que son profil est public", () => {
   const { cleanProfile } = globalThis.I42_CLEAN;
   const place = { x: 0, y: 0, w: 12, h: 20 };
   const o = { goal: "both", hours: 41, monthHours: 163, days: "work", period: "both" };
-  const { items } = cleanProfile({ items: [
+  const profil = { items: [
     { id: "goal-a1", ...place, s: "number", o }, { id: "logtime", ...place, s: "classic", o: { ...o, bg: "tint" } }, { id: "logtime-a1", ...place, o },
-  ] });
-  assert.deepEqual(items, [{ id: "logtime", ...place, s: "classic", o: { bg: "tint" } }]);
+  ] };
+  assert.deepEqual(cleanProfile(profil, { open: false }).items, [{ id: "logtime", ...place, s: "classic", o: { bg: "tint" } }]);
+  assert.deepEqual(cleanProfile(profil).items.map((item) => [item.id, item.o]), [["goal-a1", o], ["logtime", { ...o, bg: "tint" }]]);
 });

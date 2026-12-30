@@ -197,12 +197,28 @@
     ];
   }
 
+  // Une carte personnelle sur un profil partagé : dire qui la voit. Un compte d'avant doit d'abord dire oui (popup/open.js).
+  const PERSONAL = ["notes", "todo", "timer", "goal", "friends"]; // comme dans shared/clean.js
+  function seen(item) {
+    if (B.page !== "profile" || B.sharing === undefined || !PERSONAL.includes(typeOf(item.id))) return [];
+    if (B.sharing) return [h("p", "i42-note", "Everyone who opens your profile sees this card and what is in it.")];
+    const show = button("", "Show them to others", async () => {
+      show.disabled = true;
+      const answer = await chrome.runtime.sendMessage({ i42: "open" }).catch(() => null);
+      show.disabled = false;
+      if (!answer || answer.error) return say("The server did not answer. Try again.");
+      say("Others see everything you put on your profile.");
+      B.drawPanel();
+    });
+    return [h("p", "i42-note", "Only you see this card for now. On your profile, notes, tasks, friends, timers and goals are shown to others once you agree."), show];
+  }
+
   const TABS = [["", "Look", looksOf], ["view", "View", viewOf], ["place", "Place", placeOf]];
   function common(item) {
     const { edit } = B.state;
     const now = TABS.find(([key]) => key === (edit.cardTab ?? "")) ?? TABS[0];
     const tabs = B.row("card-tab", "i42-choice i42-tabs", "Settings of this card", TABS.map(([key, name]) => [key, name]), now[0], (key) => { edit.cardTab = key; B.state.panel.scrollTop = 0; B.drawPanel(); });
-    return [tabs, ...now[2](item)];
+    return [tabs, ...seen(item), ...now[2](item)];
   }
   const settings = (item) => (B.isBanner(item) ? B.banner(item, () => common(item)) : common(item));
 

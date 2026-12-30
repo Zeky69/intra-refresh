@@ -65,7 +65,8 @@ test("« Tout effacer » emporte aussi les images, dans la base et les sauvegard
   }
 });
 
-test("dans un profil, seules des empreintes passent", () => {
-  assert.deepEqual(cleanProfile({ skin: {}, more: { pictures: { banner: ID, photo: "https://x.invalid/a.png", fond: ID } } }).more, { pictures: { banner: ID } });
+test("dans un profil, seules des empreintes et des liens directs en https passent", () => {
+  assert.deepEqual(cleanProfile({ skin: {}, more: { pictures: { banner: ID, photo: "https://x.invalid/a.png", fond: ID } } }).more, { pictures: { banner: ID, photo: "https://x.invalid/a.png" } });
+  assert.deepEqual(cleanProfile({ skin: {}, more: { pictures: { banner: ID, photo: "http://x.invalid/a.png" } } }).more, { pictures: { banner: ID } });
   assert.equal(cleanProfile({ skin: {}, more: { pictures: { banner: "url(x)" } } }).more, undefined);
 });

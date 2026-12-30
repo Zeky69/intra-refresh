@@ -74,9 +74,9 @@
   }
 
   const change = (id, patch, tag) => commit(state.edit.items.map((item) => (item.id === id ? { ...item, ...patch } : item)), tag);
-  function setOption(id, key, value, tag) {
+  function setOption(id, key, value, tag, blank = false) { // blank : un champ vidé est un choix, il se garde
     const o = { ...optionsOf(state.edit.items.find((item) => item.id === id)) };
-    if (value === undefined || value === "" || (Array.isArray(value) && !value.length && key !== "links")) delete o[key];
+    if (value === undefined || (value === "" && !blank) || (Array.isArray(value) && !value.length && key !== "links")) delete o[key];
     else o[key] = value;
     change(id, { o: Object.keys(o).length ? o : undefined }, tag);
   }

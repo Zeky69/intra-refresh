@@ -63,7 +63,7 @@
     };
   }
   function readMarks(root) {
-    const list = $$("#marks .main-project-item:not(.hidden)", root).map(readMark).filter((p) => p.name);
+    const list = $$("#marks .main-project-item:not(.hidden)", root).map((item) => D.readMark(item)).filter((p) => p.name);
     if (!list.length) return null;
     if (!I42.onMyProfile()) return list;
     return list.map((p) => ({ ...p, stars: Math.max(p.stars, D.own.stars[p.id] || 0) }));

@@ -1,4 +1,5 @@
 // Ce que toutes les adresses partagent : refus, limites, lecture du corps, en-têtes des réponses.
+import { pipeline } from "node:stream";
 import { SECURE } from "./config.js";
 
 export class Refusal extends Error { constructor(status, message) { super(message); this.status = status; } }
@@ -40,8 +41,10 @@ const [html, data] = [typed("text/html"), typed("application/json")];
 export const page = (status, body, headers = {}) => ({ status, body, headers: html(headers) });
 export const json = (value, headers = {}) => ({ status: 200, body: JSON.stringify(value), headers: data(headers) });
 
-export function send(response, { status, body, headers }) {
+// stream : un fichier du disque, envoyé au fur et à mesure.
+export function send(response, { status, body, headers, stream }) {
   response.writeHead(status, { ...SAFE, ...headers });
+  if (stream) return void pipeline(stream, response, () => {}); // la personne est partie avant la fin : rien à faire
   response.end(body);
 }
 export function sendError(response, error) {

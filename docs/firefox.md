@@ -78,7 +78,7 @@ La fiche (textes et images) se change toujours à la main.
 >
 > - No ads, no third-party tracking
 > - Your password and 42 access token are never stored
-> - When you create an account, others see your profile's style. You can turn this off at any time. Notes, tasks and friends are never shared
+> - When you create an account, others see your profile and everything you put on it, even notes, tasks and friends. What is not on it stays private, and you can turn sharing off at any time
 > - Once you sign in, a small mark next to your login tells other users that you use 42 Intra Refresh
 > - "Erase everything" deletes your account and its data from the server
 >
@@ -107,7 +107,9 @@ La fiche (textes et images) se change toujours à la main.
 >
 > If you sign in with 42, the server stores your 42 login and its numeric ID, your settings and layouts, the banner and profile pictures you chose, your friends list, your notes and your tasks, so you can get them back in another browser. This data is hosted by Supabase in Ireland (European Union), with a working copy on our own server. Your 42 password is never seen by the add-on or the server, and the 42 access token is not kept.
 >
-> When you create an account, sharing is on: the sign-in invitation in the add-on says so, and you can turn it off at any time. While it is on, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on. Notes, tasks and friends are never shared.
+> When you create an account, sharing is on: the sign-in invitation in the add-on says so, and you can turn it off at any time. While it is on, your style, your chosen pictures and your profile layout, including the "About me" text, become visible to other users of the add-on, together with the content of every card you put on your profile: notes, tasks, timer, goal and friends list included. The content of a card that is not on your profile is never sent to others. Accounts created before version 2.15 are asked first: until they agree, those cards stay private.
+>
+> If your shared profile uses a picture or a website icon given by a link, our server fetches it (50 MB at most) and keeps it for a day. The website that hosts it does not learn who opens your profile. On your own pages, your browser loads it directly from that website.
 >
 > If you sign in, a small mark next to your login tells other users of the add-on that you use it too. The add-on says so before and after you sign in, and nothing is shown before that. Your login is then in a list that anyone can request from the server. Deleting your account ("Tout effacer") removes it.
 >
@@ -117,7 +119,7 @@ La fiche (textes et images) se change toujours à la main.
 >
 > The add-on keeps its own last 5 errors in your browser, without addresses or logins. They are never sent automatically. "Signaler un problème" (report a problem) first shows you a text (add-on version, browser, system, language, style, kind of page, last errors). If you choose to continue, it opens a pre-filled GitHub form with that text. GitHub receives the text when the form opens, and nothing is published until you confirm on GitHub.
 >
-> The server keeps a technical log of requests (IP address, date and address requested, which can include the login of a shared profile). It is used only for security and troubleshooting. Data is not sold, it is shared with no one except our hosting provider Supabase, and there are no ads or trackers.
+> The server keeps a technical log of requests (IP address, date and address requested, which can include the login of a shared profile). It is kept for one week at most and used only for security and troubleshooting. Data is not sold, it is shared with no one except our hosting provider Supabase, and there are no ads or trackers.
 >
 > "Tout effacer" in the add-on deletes your account and everything saved on the server. Questions: https://github.com/Zeky69/intra-refresh/issues
 

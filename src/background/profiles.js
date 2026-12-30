@@ -9,7 +9,7 @@ const { cleanProfile, profileOf: worn, skinOf } = globalThis.I42_CLEAN;
 
 export async function publish(account) {
   const [values, { coalition }] = await Promise.all([current(), local.get({ coalition: "" })]);
-  const profile = cleanProfile({ items: values["board-profile"], skin: skinOf(worn(values), coalition), more: values.deco });
+  const profile = cleanProfile({ items: values["board-profile"], skin: skinOf(worn(values), coalition), more: values.deco, kept: values.boardNotes, friends: values.friends }, { open: account.open === true });
   const body = JSON.stringify(profile);
   if (body === account.published) return;
   await ask("PUT", "/api/profile", { token: account.token, body: profile });
@@ -32,6 +32,14 @@ export async function informed() {
   if (!account?.token || !await allowed()) throw new Error("Signed out");
   const { mark } = await ask("PUT", "/api/mark", { token: account.token });
   await keep({ mark });
+}
+// La personne sait que tout ce qu'elle pose sur son profil partagé est public : ses notes, tâches et amis peuvent y être envoyés.
+export async function opened() {
+  const account = await accountOf();
+  if (!account?.token || !await allowed()) throw new Error("Signed out");
+  const { open } = await ask("PUT", "/api/open", { token: account.token });
+  const now = await keep({ open });
+  if (now.public) await publish({ ...now, published: "" });
 }
 // La liste entière aussi, redemandée toutes les dix minutes au plus. Serveur absent ou plus ancien : on garde ce qu'on connaît.
 const MARKS_LIFE = 10 * 6e4;

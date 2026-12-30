@@ -100,10 +100,24 @@
     return [h("div", "v-row", [p.photo, h("div", "", [p.name, p.title]), p.stats, p.coalition, p.place, p.actions]), p.level];
   }
 
+  // La carte de l'ancien profil, redessinée pour la v3 (v3/cards.js) : là-bas, c'est le site qui la fait. La photo n'y est que sur les profils.
+  function classic(d) {
+    const p = parts(d);
+    const home = location.pathname === "/";
+    return [
+      h("div", "v-body", [
+        ...(home ? [] : [p.photo]),
+        h("div", "v-who", [h("div", "v-top", [p.coalition, p.actions]), h("div", "v-line", [p.name, p.title]), h("div", "v-line v-facts", [p.stats, p.place])]),
+        ...(home ? [] : [p.contact]),
+      ]),
+      p.level,
+    ];
+  }
+
   // lacks : ce que cette disposition ne montre jamais, donc rien à régler.
   const onPhoto = (o) => !o.photo;
   I42.CARDS.banner = {
-    name: "Profile card", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true, keep: true,
+    name: "Profile card", pages: BOTH, min: [10, 7], own: true, wide: true, plain: true, keep: true, drawClassic: classic,
     find: () => $(".container-item.profile-item"),
     mount: (root) => $(".profile-banner", root),
     read: readBanner,

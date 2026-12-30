@@ -76,10 +76,9 @@
 
   // Renvoie vrai si la personne est ajoutée.
   async function add(login) {
-    try {
-      const user = await json(`/users/${encodeURIComponent(login)}?ams=true`);
-      state.infos[login] = { photo: user.image?.versions?.small ?? "" };
-    } catch { return false; }
+    const user = await I42.person.user(login);
+    if (!user) return false;
+    state.infos[login] = { photo: user.image?.versions?.small ?? "" };
     state.friends = [...state.friends, login];
     saveInfos();
     chrome.storage.sync.set({ friends: state.friends });
@@ -110,5 +109,21 @@
     };
   });
 
-  Object.assign(F, { CLUSTERS, state, refresh, add, remove, known, awayText, sorted });
+  // Les amis montrés sur le profil de quelqu'un : qui est connecté, demandé une fois par page à la liste des clusters. Rien n'est enregistré.
+  let seats = null;
+  function theirs(logins) {
+    if (!seats) {
+      seats = new Map();
+      json(`${CLUSTERS}.json`).then((list) => {
+        for (const p of list) if (!p.end_at && !(seats.get(p.login)?.begin > p.begin_at)) seats.set(p.login, { photo: p.cdn_uri ?? "", host: p.host, begin: p.begin_at });
+        I42.refresh?.();
+      }).catch(() => {});
+    }
+    return logins.map((login) => {
+      const seat = seats.get(login);
+      return { login, photo: seat?.photo ?? "", online: Boolean(seat), host: seat?.host ?? "", since: seat ? F.since(seat) : "", text: seat ? "" : "Offline" };
+    }).sort((a, b) => Number(b.online) - Number(a.online) || a.login.localeCompare(b.login));
+  }
+
+  Object.assign(F, { theirs, CLUSTERS, state, refresh, add, remove, known, awayText, sorted });
 })();

@@ -1,6 +1,7 @@
 // « Customize », morceau par morceau : la photo, le nom, le niveau, une carte, le fond et le pointeur. Et le profil qui a son propre style.
 import assert from "node:assert/strict";
 import { AUTRE, MOI, PARTAGE } from "../fixtures/monde.mjs";
+import { coque } from "../fixtures/pages.mjs";
 import { ETROIT, META, PROFIL, PROJETS, debord, jusqua, navigateur } from "./lib/index.mjs";
 
 const { essai } = navigateur();
@@ -225,4 +226,14 @@ essai("Adjust : la teinte prend les cartes dont la matière est peinte par le st
     await stockage.regler("sync", { tunes: { [look]: { tint: 60, hue: "#00aa44" } } });
     await jusqua(async () => (await fonds()).every((fond, i) => fond !== avant[i]), `${look} : les cartes sont teintées`);
   }
+});
+
+// La page « Settings » de l'intra, réduite à ce que styles/pages/settings.css vise.
+const REGLAGES = coque(`<div class="container-item"><div class="row"><div class="col-sm-2"><ul class="nav nav-pills nav-stacked"><li>SETTINGS</li><hr><li class="active"><a href="#">Information</a></li></ul></div>
+  <div class="col-sm-10"><form class="edit_user"><div class="col-sm-4"><a data-toggle="collapse"><h4>Contact</h4></a><div class="collapse in"><div class="form-group"><label class="control-label">Email</label><input class="form-control" value="a@exemple.invalid"></div></div><input type="submit" class="btn btn-primary" value="Save"></div></form></div></div></div>`);
+essai("page « Settings » : la couleur et la teinte choisies colorent le bloc, les champs et le bouton", { local: { coalition: "rgb(32, 163, 158)" }, sync: { accent: "#d1579b", tunes: { base: { tint: 80 } } } }, async ({ ouvrir, intra }) => {
+  intra.repondre(`/${MOI.login}/edit`, { contentType: "text/html", body: REGLAGES });
+  const page = await ouvrir(`${PROFIL}/users/${MOI.login}/edit`);
+  const teintes = () => page.evaluate(() => [".edit_user .collapse", ".form-control", ".btn-primary"].map((s) => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = getComputedStyle(document.querySelector(s)).backgroundColor; c.fillRect(0, 0, 1, 1); const [r, g] = c.getImageData(0, 0, 1, 1).data; return r - g; }));
+  await jusqua(async () => (await teintes()).every((ecart) => ecart > 12), "partout, plus de rouge que de vert");
 });

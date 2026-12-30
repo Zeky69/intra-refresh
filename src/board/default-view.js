@@ -11,10 +11,16 @@
   // Vue par défaut → liste de cartes, d'après ce qui est à l'écran.
   function measure() {
     const root = container();
-    const origin = root.getBoundingClientRect();
+    const frame = root.getBoundingClientRect();
+    // Sur la v3, la page garde en marge intérieure la place du menu et de la barre du haut. En grille, cette place est dehors : on ne la compte pas.
+    const inner = I42.onV3 ? getComputedStyle(root) : null;
+    const [left, up] = inner ? [parseFloat(inner.paddingLeft), parseFloat(inner.paddingTop)] : [0, 0];
+    const origin = { left: frame.left + left, top: frame.top + up };
+    const room = root.clientWidth - left;
     const g = gap();
-    if (root.clientWidth < WIDE) return copy(B.PRESETS[page][0].items);
-    const unit = (root.clientWidth - g) / COLUMNS;
+    const native = (item) => (defOf(item.id).native ? { ...item, s: defOf(item.id).native } : item); // écrit en clair : sans style, c'est la carte de l'ancien profil
+    if (room < WIDE) return copy(B.PRESETS[page][0].items).map(native);
+    const unit = (room - g) / COLUMNS;
     const list = [];
     for (const [type, def] of Object.entries(CARDS)) {
       if (!def.pages.includes(page) || switchedOff(type)) continue;
@@ -32,7 +38,7 @@
       if (!last || px - last.px > 4) lines.push({ px, row: last ? last.row + Math.max(1, Math.ceil((px - last.px - 1) / ROW)) : 0 });
     }
     const rowOf = (px) => lines.reduce((best, line) => (Math.abs(line.px - px) < Math.abs(best.px - px) ? line : best)).row;
-    const items = list.map(({ top, bottom, ...item }) => ({ ...item, y: rowOf(top), h: rowOf(bottom) - rowOf(top) }));
+    const items = list.map(({ top, bottom, ...item }) => native({ ...item, y: rowOf(top), h: rowOf(bottom) - rowOf(top) }));
     return grid.settle(grid.inOrder(items));
   }
 

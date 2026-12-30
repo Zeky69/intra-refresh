@@ -72,22 +72,22 @@
     return copy;
   }
 
-  // Une colonne par jour. label : « week » écrit les heures et le nom des jours, « month » une date sur cinq.
+  // Une colonne par jour. label : « week » écrit les heures et le nom des jours, « letters » leur initiale, « month » une date sur cinq.
+  // dayHours : les heures au-dessus de chaque colonne. top : la hauteur commune à plusieurs groupes de colonnes.
   const dayHint = (date, minutes) =>
     `${day(date, { weekday: "long", day: "numeric", month: "short" })}: ${minutes ? I42.hours(minutes) : "no logtime"}`;
-  function columns(days, label) {
-    const top = Math.max(60, ...days.map((d) => d.minutes));
+  function columns(days, label, { dayHours = false, top = Math.max(60, ...days.map((d) => d.minutes)) } = {}) {
     const week = label === "week";
     return h("div", "v-columns", days.map((d) => {
       const fill = h("i", d.minutes ? "on" : "");
       fill.style.height = `${d.minutes ? Math.max(4, (d.minutes / top) * 100) : 0}%`;
       const date = d.date.getDate() % 5 === 0 || d.today ? String(d.date.getDate()) : "";
       const column = h("div", d.today ? "today" : "", [
-        ...(week ? [h("b", "", d.minutes ? I42.hours(d.minutes) : "")] : []),
+        ...(week ? [h("b", "", d.minutes ? I42.hours(d.minutes) : "")] : dayHours ? [h("b", "", I42.logtimeMath.shortHours(d.minutes))] : []),
         h("div", "", [fill]),
-        h("span", "", week ? day(d.date, { weekday: "short" }) : date),
+        h("span", "", week ? day(d.date, { weekday: "short" }) : label === "letters" ? day(d.date, { weekday: "narrow" }) : date),
       ]);
-      column.title = dayHint(d.date, d.minutes);
+      if (d.next) column.classList.add("next"); else column.title = dayHint(d.date, d.minutes);
       return column;
     }));
   }

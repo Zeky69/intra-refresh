@@ -33,6 +33,12 @@ revoke all on public.i42_users, public.i42_sessions, public.i42_saved, public.i4
 grant select, insert, update, delete on public.i42_users, public.i42_sessions, public.i42_saved, public.i42_profiles, public.i42_pictures,
   public.i42_restored, public.i42_returned, public.i42_counts to service_role;
 
+-- Une table ou une fonction ajoutée plus tard ne sera pas ouverte au public par défaut.
+alter default privileges for role postgres in schema public revoke all on tables from anon, authenticated;
+alter default privileges for role postgres in schema public revoke all on sequences from anon, authenticated;
+alter default privileges for role postgres in schema public revoke execute on functions from anon, authenticated;
+alter default privileges for role postgres revoke execute on functions from public;
+
 -- Applique une liste de changements, dans l'ordre, tout ou rien. Un changement : { t : table, k : clé, row : la ligne entière, ou null pour l'effacer }.
 create or replace function public.i42_apply(ops jsonb) returns void language plpgsql security invoker set search_path = '' as $$
 declare

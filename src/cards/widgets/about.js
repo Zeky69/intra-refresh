@@ -23,13 +23,17 @@
     return node;
   }
 
+  // Jamais touché : « About me ». Vidé : pas de titre du tout, comme avec la case « Show the title » décochée.
+  const TITLE = "About me";
+  const titleOf = (o) => (o.title === false ? "" : (o.label ?? TITLE).trim());
+
   I42.WIDGETS.about = {
     name: "About me", hint: "A few words, shown to others if you share your profile",
     grow: true, min: [5, 7], size: [8, 16],
     sample: () => "Hello! I like graphics and compilers. Ask me about Fly-in.",
     read: (o) => o.text || "Write a few words about you in the settings of this card.",
     fields: [
-      { key: "label", label: "Title", type: "text", placeholder: "About me" },
+      { key: "label", label: "Title", type: "text", base: TITLE, placeholder: "No title", blank: true },
       { key: "text", label: "Text", type: "rich", max: 600, placeholder: "Write a few words" },
       ...Object.entries(SIZE).map(([style, base]) => range("tsize", "Text size", 10, 80, base, "px", { when: (o, now) => now === style })),
       { key: "font", label: "Font", type: "choice", get options() { return I42.board.FONTS; } },
@@ -41,10 +45,10 @@
       { key: "tcolor", label: "Text colour", type: "color" },
     ],
     styles: {
-      text: { name: "Text", draw: (d, o) => [head(o.label || "About me"), words(d, o)] },
+      text: { name: "Text", draw: (d, o) => [titleOf(o) && head(titleOf(o)), words(d, o)] },
       quote: { name: "Large", draw: (d, o) => [words(d, o, "big")] },
       center: { name: "Centred", draw: (d, o) => [
-        h("div", "v-center", [h("strong", "v-title", o.label || "About me"), words(d, o)]),
+        h("div", "v-center", [titleOf(o) && h("strong", "v-title", titleOf(o)), words(d, o)].filter(Boolean)),
       ] },
     },
   };

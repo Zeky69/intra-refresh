@@ -32,7 +32,7 @@ essai("deuxième visite : son style est là avant la réponse du serveur", async
 essai("ce qui est privé ou dangereux n'est jamais affiché", async ({ ouvrir, serveur }) => {
   serveur.partager(AUTRE.login, {
     skin: { ...PARTAGE.skin, look: 'x"><img src=x>' },
-    items: [...PARTAGE.items, { id: "notes-fx1", x: 0, y: 60, w: 12, h: 10, o: { label: "Journal secret" } }, { id: "links-fx1", x: 0, y: 70, w: 12, h: 10, o: { links: [["Piège", "javascript:alert(1)"], ["Phare", "https://phare.invalid/"]] } }],
+    items: [...PARTAGE.items, { id: "agenda", x: 0, y: 60, w: 12, h: 10, o: { label: "Journal secret" } }, { id: "links-fx1", x: 0, y: 70, w: 12, h: 10, o: { links: [["Piège", "javascript:alert(1)"], ["Phare", "https://phare.invalid/"]] } }],
   });
   const page = await ouvrir(SIEN);
   await page.getByText("Gardien du phare").waitFor();

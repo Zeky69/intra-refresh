@@ -12,7 +12,7 @@ html:where(:scope).i42.i42.i42.i42.i42.i42 {
   --c-link: color-mix(in oklab, var(--i-accent) 72%, var(--i-ink));
   --c-ok: color-mix(in oklab, var(--i-good) 62%, var(--i-ink));
   &[data-i42-look] { --c-edge: var(--t-edge, var(--l-shadow, none)); }
-  &[data-i42-tune*="cards-"] { --c-face: var(--t-card); }
+  &:is([data-i42-tune*="cards-"], [data-i42-tune~="tint"]) { --c-face: var(--t-card); }
   &[data-i42-tune~="cards-clear"] { --c-face: transparent; }
 
   /* ---------- Page et titres ---------- */

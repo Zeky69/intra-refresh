@@ -1,5 +1,5 @@
 // Lit la frise affichée sur un profil V3 et la garde dans le stockage local de l'extension :
-// la tienne, ou celle d'une personne dont tu ouvres le profil (lue dans le cadre invisible de src/intra/milestones-v3.js).
+// la tienne, ou celle d'une personne dont tu ouvres le profil. Sur la v3 elle-même, ou dans le cadre invisible de src/intra/milestones-v3.js.
 // Rien n'est envoyé, et aucun jeton de connexion n'est lu.
 (() => {
   const text = (el) => el?.textContent.trim() ?? "";
@@ -31,18 +31,21 @@
     };
   }
 
+  // La page elle-même est redessinée par src/v3/ : tout ce qui est lu ici reste à sa place dans la page, même caché.
+  const me = () => text(document.querySelector(".App .dropdown > span")).toLowerCase();
   let last = "";
   let timer;
   function save() {
     const login = location.pathname.match(/^\/users\/([\w-]+)\/?$/)?.[1];
-    if (location.pathname !== "/" && !(login && window !== top)) return;
+    if (location.pathname !== "/" && !login) return;
+    if (login && window === top && !me()) return; // pas encore de quoi savoir si c'est toi
     const data = read();
     if (!data) return;
     const key = JSON.stringify(data);
     if (key === last) return;
     last = key;
     const entry = { ...data, at: Date.now() };
-    if (!login) return chrome.storage.local.set({ timeline: entry });
+    if (!login || login.toLowerCase() === me()) return chrome.storage.local.set({ timeline: entry });
     chrome.storage.local.get({ timelines: {} }, ({ timelines }) => {
       // On ne garde que les 20 derniers profils.
       const recent = Object.entries({ ...timelines, [login]: entry }).sort((a, b) => b[1].at - a[1].at).slice(0, 20);

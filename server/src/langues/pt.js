@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Sua conta, sua privacidade.",
   privacyLead: "Entrar com a 42 é totalmente opcional. Serve para ter a sua página em todos os seus navegadores e mostrar o seu estilo aos outros, a menos que você desative o compartilhamento. Assim que você entra, uma pequena marca ao lado do seu login diz aos outros que você usa a extensão.",
   privacy: [
-    ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar. Fica guardado no Supabase, na Irlanda, com uma cópia no nosso servidor."],
+    ["O que é guardado", "Apenas o seu login da 42 e o número dele, além dos seus ajustes, layouts, imagens (banner e foto escolhidos), amigos, notas e tarefas se você entrar. Fica guardado no Supabase, na Irlanda, com uma cópia no nosso servidor. Um registro técnico (endereço IP, data, página pedida) fica guardado por no máximo uma semana, por segurança."],
     ["O que nunca é guardado", "A sua senha e o seu token de acesso da 42 nunca são guardados. Sem anúncios, sem rastreadores de terceiros. O número de pessoas mostrado neste site é só um total."],
-    ["Compartilhar é escolha sua", "Quando você cria a sua conta, os outros veem o estilo, o layout e as imagens do seu perfil. Você pode desativar o compartilhamento a qualquer momento. Suas notas, tarefas e amigos nunca são compartilhados."],
-    ["Apagar tudo com um clique", "Na extensão, “Apagar tudo” remove na hora a sua conta, a marca ao lado do seu login e todos os dados dela no servidor."],
+    ["Compartilhar é escolha sua", "Tudo o que você põe no seu perfil é público, até as suas notas, tarefas e amigos, enquanto o compartilhamento estiver ativo. O que não está nele nunca é enviado aos outros. Você pode desativar a qualquer momento. A lista de logins que usam a extensão também é pública. Uma imagem dada por um link passa pelo nosso servidor, que a guarda por um dia: o site que a hospeda não vê quem olha o seu perfil."],
+    ["Apagar tudo com um clique", "Na extensão, “Apagar tudo” remove na hora a sua conta, a marca ao lado do seu login e todos os dados dela no servidor. O registro técnico se apaga sozinho em uma semana."],
   ],
   style: {
     title: "Um estilo para a intra 42",

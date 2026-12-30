@@ -1,11 +1,11 @@
 // Fond de l'extension, seul endroit qui parle au serveur : les déclencheurs et la table des messages.
 // Tous les écouteurs sont posés ici, tout de suite : un service worker réveillé par un événement perd ceux posés plus tard.
 import "../core/errors.js"; // en premier : il note aussi les erreurs des fichiers suivants
-import { consented, erase, finish, refused, settle, signIn, signOut } from "./account.js";
+import { consented, erase, finish, refused, settle, signIn, signOut, signOutAll } from "./account.js";
 import { paintBadge } from "./badge.js";
 import { FIREFOX } from "./consent.js";
-import { pictureOf } from "./pictures.js";
-import { informed, profileOf, share } from "./profiles.js";
+import { iconOf, pictureOf } from "./pictures.js";
+import { informed, opened, profileOf, share } from "./profiles.js";
 import { BOARDS, KEYS, NEAR, accountOf, inLine } from "./store.js";
 import { readStyle, restore, styleBack, wearStyle } from "./style.js";
 import { syncNow } from "./sync.js";
@@ -55,6 +55,7 @@ async function hello() {
 const TASKS = {
   profile: ({ login }) => profileOf(String(login).toLowerCase()), // ne touche pas au compte : pas besoin d'attendre son tour
   picture: ({ login, id }) => pictureOf(String(login).toLowerCase(), String(id)),
+  icon: ({ login, origin }) => iconOf(String(login).toLowerCase(), String(origin)),
   hello,
   checkUpdate: ({ force } = {}) => checkUpdate(Boolean(force)),
   dismissUpdate: ({ version } = {}) => dismissUpdate(version),
@@ -67,7 +68,9 @@ const TASKS = {
   settle: ({ choice }) => inLine(() => settle(choice)),
   share: ({ on }) => inLine(() => share(on)),
   mark: () => inLine(informed),
+  open: () => inLine(opened),
   signout: () => inLine(signOut),
+  signoutAll: () => inLine(signOutAll),
   erase: () => inLine(erase),
   readStyle,
   wearStyle: (wanted) => inLine(() => wearStyle(wanted)),

@@ -74,18 +74,19 @@
   // ---------- Dans le panneau ----------
   function crop(kind) {
     const id = pictures.ids()[kind];
-    const place = id && pictures.dataOf(id) && !hidden(kind) && placeOf(kind);
+    const linked = pictures.isLink(id);
+    const place = id && (linked ? pictures.urlOf(id) : pictures.dataOf(id)) && !hidden(kind) && placeOf(kind);
     if (!place) return [];
     if (!pictures.sourcesRead()) { pictures.readSources().then(() => { if (state.edit) B.drawPanel(); }); return []; }
     const source = pictures.sourceOf(id);
     const saved = I42.state.deco?.crop?.[kind];
     const start = { kind, id, zoom: source?.zoom ?? 1, ...(saved ? { x: saved[0] / 1000, y: saved[1] / 1000 } : positionOf(place)) };
     const now = draft?.kind === kind && draft.id === id ? draft : start;
-    const gif = globalThis.I42_CLEAN.isAnimated(pictures.dataOf(id));
+    const gif = linked || globalThis.I42_CLEAN.isAnimated(pictures.dataOf(id)); // un lien se déplace, mais ne se zoome pas : l'image n'est pas ici
     const W = (place.offsetWidth || 1) / (place.offsetHeight || 1), H = 1; // la fenêtre, en unités de sa hauteur
     const look = getComputedStyle(place);
 
-    const url = pictures.urlOfData(source?.data ?? pictures.dataOf(id));
+    const url = linked ? pictures.urlOf(id) : pictures.urlOfData(source?.data ?? pictures.dataOf(id));
     const images = ["back", "front"].map((name) => Object.assign(h("img", name), { src: url, alt: "", draggable: false }));
     const clip = h("div", "clip", [images[1]]);
     Object.assign(clip.style, { borderRadius: look.borderRadius, clipPath: look.clipPath });
@@ -179,7 +180,7 @@
     const reset = button("", "Reset", () => { draft = { ...now, x: 0.5, y: 0.5, zoom: 1 }; commit(undefined); say("Picture back to its whole size."); });
     reset.dataset.key = `crop-reset-${kind}`;
     reset.disabled = !saved && now.zoom === 1;
-    const help = h("p", "i42-pics-note", gif ? "Drag the picture to move it. An animated picture cannot be zoomed: it would stop moving." : "Drag the picture to choose what shows.");
+    const help = h("p", "i42-pics-note", linked ? "Drag the picture to move it. A picture from a link cannot be zoomed." : gif ? "Drag the picture to move it. An animated picture cannot be zoomed: it would stop moving." : "Drag the picture to choose what shows.");
     return [stage, ...field, h("div", "i42-crop-end", [help, reset])];
   }
   B.crop = crop;

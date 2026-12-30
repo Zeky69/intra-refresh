@@ -7,7 +7,7 @@
   if (!B || !I42.pictures) return;
   const { el: h } = I42.dom;
   const { state, button, icon, say, optionsOf, typeOf } = B;
-  const { isPicture, pictureId, GIF_MAX, PICTURE_MAX } = globalThis.I42_CLEAN;
+  const { isPicture, pictureId, pictureLink, GIF_MAX, PICTURE_MAX } = globalThis.I42_CLEAN;
   // max : largeur et hauteur ; size : poids visé, en octets. whole : l'originale gardée ici, plus grande, pour zoomer sans flou.
   const KINDS = {
     banner: { name: "Banner picture", max: [1600, 2000], size: 16e4, whole: { max: [3200, 4000], size: 9e5 } },
@@ -18,6 +18,7 @@
   const UNREADABLE = "This file cannot be used. Try a JPEG, PNG, WebP or GIF picture.";
   const TOO_HEAVY = "This GIF is too heavy, even once reduced. Choose one under 3 MB.";
   const VIDEO = "This file is a video, even if its name says GIF. Convert it to a real GIF first.";
+  const NO_LINK = "This link does not lead to a picture. Open the picture alone in a tab, then copy its address: it starts with https://.";
   let busy = "";
   let problem = "";
 
@@ -112,6 +113,49 @@
     }
   }
 
+  // Un lien : rien n'est copié ici, l'image vient du site à chaque visite. On la charge une fois avant de la poser, pour ne pas garder un lien mort.
+  const loads = (url) => new Promise((done, fail) => {
+    const picture = new Image();
+    const late = setTimeout(() => { picture.src = ""; fail(); }, 20000);
+    picture.onload = () => { clearTimeout(late); if (picture.naturalWidth) done(); else fail(); };
+    picture.onerror = () => { clearTimeout(late); fail(); };
+    picture.src = url;
+  });
+  async function link(kind, words) {
+    const { edit } = state;
+    const url = pictureLink(words.trim().replace(/^http:/i, "https:"));
+    if (url && url === I42.pictures.ids()[kind]) return;
+    [busy, problem] = [kind, ""];
+    B.drawPanel();
+    try {
+      if (!url) throw new Error();
+      await loads(url);
+      if (state.edit !== edit) return;
+      edit.tag = "";
+      uncover(kind);
+      wear(kind, url, TAG);
+      say(`${KINDS[kind].name} changed.`);
+    } catch { if (state.edit === edit) problem = NO_LINK; } finally {
+      busy = "";
+      if (state.edit) B.drawPanel();
+    }
+  }
+  function linkRow(kind) {
+    const id = I42.pictures.ids()[kind];
+    const input = Object.assign(h("input", ""), { type: "url", placeholder: "https://", maxLength: 1500, value: I42.pictures.isLink(id) ? id : "", id: `i42-picture-link-${kind}` });
+    input.dataset.key = `picture-link-${kind}`;
+    const use = button("", "Use this link", () => link(kind, input.value));
+    use.dataset.key = `picture-link-${kind}-use`;
+    const ready = () => { use.disabled = Boolean(busy) || !input.value.trim(); };
+    input.addEventListener("input", ready);
+    input.addEventListener("keydown", (event) => { if (event.key === "Enter") { event.preventDefault(); if (!use.disabled) use.click(); } });
+    ready();
+    const name = h("label", "", "Or paste the link of a picture or GIF");
+    name.htmlFor = input.id;
+    return h("div", "i42-field i42-pic-link", [name, h("div", "", [input, use]),
+      ...(I42.pictures.isLink(id) ? [h("p", "i42-pics-note", "Up to 50 MB: over that, only you see it. Others get it from the 42 Intra Refresh server, so the website that hosts it does not see who opens your profile. If it is removed there, it goes away here too.")] : [])]);
+  }
+
   function row(kind) {
     const { name } = KINDS[kind];
     const id = I42.pictures.ids()[kind];
@@ -133,7 +177,7 @@
   // kind : « photo » dans l'onglet « Picture » (panel-photo.js), « banner » dans l'onglet « Banner » (panel-banner.js).
   B.pictureTools = { encode, wear, KINDS };
   B.pictures = (kind) => [
-    h("div", "i42-pics", [row(kind)]), ...(busy ? [] : B.crop(kind)),
+    h("div", "i42-pics", [row(kind)]), linkRow(kind), ...(busy ? [] : B.crop(kind)),
     problem ? h("p", "i42-pics-note", problem, { role: "alert" })
       : h("p", "i42-pics-note", "Only people with 42 Intra Refresh can see it, and only if you share your profile."),
   ];

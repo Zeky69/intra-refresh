@@ -7,6 +7,7 @@ import { finishErasures, noteErasure } from "./effacements.js";
 import { bodyOf, limit, page, Refusal } from "./http.js";
 import { saved, writable } from "./miroir.js";
 import { filesOf } from "./pictures.js";
+import { forgetLinked } from "./relais.js";
 import { signedIn } from "./pages/connexion.js";
 import { problem } from "./pages/erreurs.js";
 
@@ -126,12 +127,18 @@ export async function claim(request) {
   const token = secret();
   sql("INSERT INTO sessions (hash, user, seen) VALUES (?, ?, ?)").run(hash(token), found.user, Date.now());
   await saved();
-  return { token, login: found.login, saved: Boolean(sql("SELECT 1 FROM saved WHERE user = ? AND key <> 'mark' LIMIT 1").get(found.user)) };
+  return { token, login: found.login, saved: Boolean(sql("SELECT 1 FROM saved WHERE user = ? AND key NOT IN ('mark', 'open') LIMIT 1").get(found.user)) };
 }
 
 // ---------- Fin ----------
 export async function signOut(user) {
   sql("DELETE FROM sessions WHERE hash = ?").run(user.hash);
+  await saved();
+  return { ok: true };
+}
+// Partout à la fois : un ordinateur perdu ou resté ouvert.
+export async function signOutAll(user) {
+  sql("DELETE FROM sessions WHERE user = ?").run(user.id);
   await saved();
   return { ok: true };
 }
@@ -147,6 +154,7 @@ export async function eraseEverywhere(what, user, work) {
 }
 export async function eraseAccount(user) {
   const dropFiles = filesOf(user);
+  await forgetLinked(user.id);
   await eraseEverywhere("account", user, () => sql("DELETE FROM users WHERE id = ?").run(user.id));
   dropFiles();
   return { ok: true };

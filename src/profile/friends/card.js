@@ -61,10 +61,10 @@
     return fresh ? `${friends.filter((login) => infos[login]?.online).length} online` : "";
   }
   function drawCard() {
-    const grid = location.pathname === "/" && document.querySelector(".container-fullsize > .row");
+    const grid = location.pathname === "/" && document.querySelector(I42.onV3 ? ".container-fullsize" : ".container-fullsize > .row");
     if (!grid || !state.shown || !state.on || !state.friends) { card?.node.remove(); return; }
     card ??= buildCard();
-    if (!card.node.isConnected) grid.prepend(card.node);
+    if (!card.node.isConnected) { if (I42.onV3) grid.append(card.node); else grid.prepend(card.node); } // la v3 garde l'ordre de ses blocs
     for (const login of rows.keys()) {
       if (!state.friends.includes(login)) { rows.get(login).node.remove(); rows.delete(login); }
     }

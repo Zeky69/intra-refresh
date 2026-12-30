@@ -16,7 +16,7 @@
   function showStars() {
     if (!I42.onMyProfile()) return;
     for (const mark of $$("#marks .main-project-item .pull-right.text-success")) {
-      const id = $(".marked-title a", mark.closest(".main-project-item"))?.getAttribute("href")?.match(/projects_users\/(\d+)/)?.[1];
+      const { id } = D.readMark(mark.closest(".main-project-item"));
       const stars = Math.min(3, D.own.stars[id] ?? 0);
       if (!stars || mark.dataset.i42Stars === String(stars)) continue;
       mark.dataset.i42Stars = stars;
@@ -29,7 +29,8 @@
   I42.CARDS.marks = {
     name: "Marks", pages: ["profile"], min: [7, 14], site: [12, 40],
     find: column("#marks"), mount: (root) => $("#marks", root),
-    read: D.readMarks, fields: [STARS],
+    read: D.readMarks,
+    fields: [STARS, { key: "tabs", label: "Tabs", type: "choice", options: [["", "On top"], ["left", "On the left"]] }],
     styles: {
       classic: { name: "List" },
       tiles: { name: "Tiles", draw: (d, o) => [markTiles(withStars(d, o))] },

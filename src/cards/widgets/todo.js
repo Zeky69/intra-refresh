@@ -23,7 +23,7 @@
       h("div", "v-focus", [
         h("span", "", d.length ? `${d.length - doneIn(d)} left` : "Nothing to do"),
         h("strong", "v-big", task?.text ?? "All done"),
-        ...(task ? [action("v-button", "Mark as done", () => checkTask(id, task.at, true))] : []),
+        ...(task && !I42.kept.guest() ? [action("v-button", "Mark as done", () => checkTask(id, task.at, true))] : []),
       ]),
       taskForm(id),
     ];

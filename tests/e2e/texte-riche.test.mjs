@@ -70,3 +70,25 @@ essai("chez les autres : même mise en forme, aucun code, et rien ne dépasse su
   assert.deepEqual(await page.locator(TEXTE).evaluate((n) => [n.querySelectorAll("img, a, script").length, n.querySelector("p").textContent.includes("<img"), getComputedStyle(n).color, n.querySelector(".title").textContent]), [0, true, "rgb(224, 87, 79)", "Bonjour"]);
   assert.ok(await debord(page) <= 0);
 });
+
+for (const [s, titre] of [["text", ".v-head"], ["center", ".v-title"]]) essai(`titre, disposition « ${s} » : masqué par la case, et vide s'il est vidé`, { sync: { "board-profile": [{ id: "about-a1", x: 0, y: 0, w: 12, h: 20, s, o: { text: "Hello there" } }] } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
+  const vu = page.locator(`[data-i42-card="about-a1"] ${titre}`);
+  await vu.waitFor();
+  assert.equal(await vu.innerText(), "About me", "jamais touché");
+  await page.locator(".i42-customize").click();
+  await page.locator('[data-i42-card="about-a1"] .i42-grip').press("Enter");
+  await page.locator('[data-key="card-tab-view"]').click();
+  const montrer = page.getByRole("checkbox", { name: "Show the title", exact: true });
+  await montrer.click();
+  await vu.waitFor({ state: "hidden" });
+  await montrer.click();
+  await vu.waitFor();
+  await page.locator('[data-key="field-label"]').fill("");
+  await vu.waitFor({ state: "hidden" });
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await jusqua(async () => (await stockage.lire("sync"))["board-profile"]?.[0].o.label === "", "le titre vide est gardé");
+  await page.reload();
+  await page.locator('[data-i42-card="about-a1"]').getByText("Hello there").waitFor();
+  assert.equal(await vu.count(), 0, "« About me » ne revient pas");
+});

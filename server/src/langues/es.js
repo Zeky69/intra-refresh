@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Tu cuenta, tu privacidad.",
   privacyLead: "Iniciar sesión con 42 es totalmente opcional. Sirve para tener tu página en todos tus navegadores y mostrar tu estilo a los demás, salvo que dejes de compartirlo. En cuanto inicias sesión, una pequeña marca junto a tu login indica a los demás que usas la extensión.",
   privacy: [
-    ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión. Se guarda en Supabase, en Irlanda, con una copia en nuestro servidor."],
+    ["Lo que se guarda", "Solo tu login de 42 y su número, además de tus ajustes, diseños, imágenes (banner y foto elegidos), amigos, notas y tareas si inicias sesión. Se guarda en Supabase, en Irlanda, con una copia en nuestro servidor. Un registro técnico (dirección IP, fecha, página pedida) se guarda una semana como máximo, por seguridad."],
     ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total."],
-    ["Compartir es tu decisión", "Al crear tu cuenta, los demás ven el estilo, el diseño y las imágenes de tu perfil. Puedes dejar de compartirlo en cualquier momento. Tus notas, tareas y amigos nunca se comparten."],
-    ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta, la marca junto a tu login y todos sus datos del servidor."],
+    ["Compartir es tu decisión", "Todo lo que pones en tu perfil es público, incluso tus notas, tareas y amigos, mientras lo compartas. Lo que no está ahí nunca se envía a los demás. Puedes dejar de compartirlo en cualquier momento. La lista de logins que usan la extensión también es pública. Una imagen dada por un enlace pasa por nuestro servidor, que la guarda un día: el sitio que la aloja no ve quién mira tu perfil."],
+    ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta, la marca junto a tu login y todos sus datos del servidor. El registro técnico se borra solo en una semana."],
   ],
   style: {
     title: "Un estilo para la intra 42",

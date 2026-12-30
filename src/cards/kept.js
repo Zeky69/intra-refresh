@@ -12,9 +12,19 @@
     I42.refresh?.();
   });
 
+  // Sur le profil de quelqu'un d'autre : ce que cette personne y montre, à lire seulement. Ce qui est à toi n'y est ni lu ni changé.
+  const guest = () => I42.board?.state.guest ?? null;
+  const valueOf = (id) => { const from = guest()?.kept ?? kept.data; return Object.hasOwn(from, id) ? from[id] : undefined; };
+
   // ---------- Notes ----------
   function noteArea(id) {
     const area = h("textarea", "v-note");
+    if (guest()) {
+      area.readOnly = true;
+      area.setAttribute("aria-label", "Note");
+      area.value = valueOf(id) ?? "";
+      return area;
+    }
     area.placeholder = "Write something";
     area.setAttribute("aria-label", "Note");
     area.value = kept.data[id] ?? "";
@@ -29,7 +39,7 @@
   }
 
   // ---------- Tâches ----------
-  const tasksOf = (id) => (Array.isArray(kept.data[id]) ? kept.data[id] : []);
+  const tasksOf = (id) => (Array.isArray(valueOf(id)) ? valueOf(id) : []);
   function setTasks(id, tasks) {
     kept.data[id] = tasks;
     kept.save();
@@ -38,19 +48,22 @@
   const checkTask = (id, at, done) => setTasks(id, tasksOf(id).map((t) => (t.at === at ? { ...t, done } : t)));
   function taskList(id, tasks) {
     if (!tasks.length) return empty("Nothing to do yet");
+    const theirs = Boolean(guest());
     return h("ul", "v-tasks", tasks.map((task) => {
       const box = h("input", "");
       box.type = "checkbox";
       box.checked = task.done;
+      box.disabled = theirs;
       box.addEventListener("change", () => checkTask(id, task.at, box.checked));
       const erase = () => setTasks(id, tasksOf(id).filter((t) => t.at !== task.at));
       return h("li", task.done ? "done" : "", [
         h("label", "", [box, h("span", "", task.text)]),
-        action("v-x", "×", erase, `Delete ${task.text}`),
+        ...(theirs ? [] : [action("v-x", "×", erase, `Delete ${task.text}`)]),
       ]);
     }));
   }
   function taskForm(id) {
+    if (guest()) return "";
     const input = h("input", "");
     Object.assign(input, { type: "text", placeholder: "Add a task", maxLength: 140 });
     input.setAttribute("aria-label", "New task");
@@ -65,8 +78,9 @@
   }
 
   // ---------- Minuteur ----------
-  const timerState = (id, options) => timerOf(kept.data[id], options);
+  const timerState = (id, options) => timerOf(valueOf(id), options);
   function timerButtons(id, options) {
+    if (guest()) return "";
     const state = timerState(id, options);
     const set = (value) => {
       if (value) kept.data[id] = value;
@@ -84,6 +98,6 @@
     ]);
   }
 
-  Object.assign(kept, { noteArea, tasksOf, checkTask, taskList, taskForm, timerState, timerButtons });
+  Object.assign(kept, { guest, valueOf, noteArea, tasksOf, checkTask, taskList, taskForm, timerState, timerButtons });
   I42.kept = kept;
 })();

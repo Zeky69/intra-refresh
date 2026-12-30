@@ -95,5 +95,20 @@ html:where(:scope).i42.i42.i42 {
   & .i42-view .v-about > * + * { margin-top: .4em; }
   & .i42-view .v-about > * + .v-line { margin-top: .75em; }
   & .v-center .v-about ul { display: inline-block; text-align: left; }
+  /* « Shortcuts » : l'icône de chaque lien (cards/site-icons.js), ou la lettre du nom. */
+  & .w-links i { overflow: hidden; }
+  & .w-links i.drawn .i42-glyph { color: inherit; font-size: 20px; }
+  & .w-links i.site { background: color-mix(in oklab, #fff 92%, var(--i-accent)); } /* beaucoup d'icônes sont dessinées pour un fond clair */
+  & .w-links i.site img { display: block; width: 66%; height: 66%; object-fit: contain; }
+  & .w-links :is(.v-friend, .v-chips) i {
+    flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: min(7px, var(--i-r)); background: var(--i-raise); color: var(--i-accent);
+    font-size: 13px; font-style: normal; font-weight: 700; line-height: 1;
+  }
+  & .w-links .v-friend i.site, & .w-links .v-chips i.site { background: color-mix(in oklab, #fff 92%, var(--i-accent)); }
+  & .w-links a.v-friend strong { color: var(--i-ink) !important; }
+  & .w-links .v-chips a { display: inline-flex; align-items: center; gap: 7px; }
+  & .w-links .v-chips i { width: 20px; height: 20px; background: transparent; font-size: 12px; }
+  & .w-links .v-friend i.drawn .i42-glyph { font-size: 17px; }
+  & .w-links .v-chips i.drawn .i42-glyph { font-size: 18px; }
 }
 }

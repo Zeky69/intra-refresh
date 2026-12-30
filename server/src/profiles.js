@@ -2,11 +2,13 @@
 import { eraseEverywhere } from "./auth.js";
 import { sql } from "./database.js";
 import { Refusal } from "./http.js";
+import { isOpen } from "./marques.js";
 import { saved } from "./miroir.js";
 import { cleanProfile } from "./partage.js";
+import { forgetLinked } from "./relais.js";
 
 export async function publish(user, body) {
-  const profile = cleanProfile(body);
+  const profile = cleanProfile(body, { open: isOpen(user) });
   if (!profile) throw new Refusal(400, "Invalid profile.");
   sql(`INSERT INTO profiles (user, body, rev) VALUES (?, ?, ?)
     ON CONFLICT (user) DO UPDATE SET body = excluded.body, rev = excluded.rev WHERE body <> excluded.body`)
@@ -15,6 +17,7 @@ export async function publish(user, body) {
   return { public: true };
 }
 export async function unpublish(user) {
+  await forgetLinked(user.id);
   await eraseEverywhere("profile", user, () => sql("DELETE FROM profiles WHERE user = ?").run(user.id));
   return { public: false };
 }

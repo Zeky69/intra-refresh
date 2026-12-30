@@ -6,8 +6,8 @@
 
   // La fiche que le site donne d'une personne, avec les adresses de ses photos. null si le site refuse.
   const userOf = (login, signal) =>
-    fetch(`/users/${encodeURIComponent(login)}?ams=true`, {
-      credentials: "same-origin", headers: { Accept: "application/json" }, signal,
+    fetch(`${I42.PROFILE}/users/${encodeURIComponent(login)}?ams=true`, {
+      credentials: "include", headers: { Accept: "application/json" }, signal,
     }).then((answer) => (answer.ok ? answer.json() : null));
   // La personne dont la page est ouverte.
   const loginHere = () => (location.pathname === "/" ? I42.myLogin() : location.pathname.split("/")[2]);
@@ -79,5 +79,5 @@
     };
   }
 
-  Object.assign(D, { userOf, loginHere, pickTitle, readBanner });
+  Object.assign(D, { userOf, loginHere, photoOf, pickTitle, readBanner });
 })();

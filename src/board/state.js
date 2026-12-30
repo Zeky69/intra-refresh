@@ -49,7 +49,12 @@
     return [Math.max(own[0], def.min[0]), Math.max(own[1], def.min[1])];
   }
   const allowed = (item) => item && defOf(item.id) && (defOf(item.id).pages ?? [page]).includes(page);
-  const known = (list) => (Array.isArray(list) ? list.filter(allowed) : null);
+  // Une disposition faite sur l'ancien profil : sa carte de profil d'origine y est « Classic », écrite ou non. Sur la v3, elle le reste ;
+  // les panneaux de la v3 sont un choix à part (native : v3/cards.js).
+  const kept = (item) => (defOf(item.id).native && !item.s && optionsOf(item).skin !== "plain" ? { ...item, s: "classic" } : item);
+  const known = (list) => (Array.isArray(list) ? list.filter(allowed).map(kept) : null);
+  // Le style que le site dessine lui-même : rien n'est redessiné.
+  const isNative = (id, style) => !isWidget(id) && style === (defOf(id).native ?? "classic");
 
   // ---------- À qui est la page ----------
   // Ta disposition ne vaut que sur ton accueil et ton profil.
@@ -84,7 +89,7 @@
 
   I42.board = {
     state, grid, page, html, copy, COLUMNS: grid.COLUMNS, ROW, WIDE,
-    typeOf, defOf, isWidget, optionsOf, firstStyle, canBePlain, isPlain, styleOf, floats, grows, nameOf, minOf, known,
+    typeOf, defOf, isWidget, optionsOf, firstStyle, canBePlain, isPlain, styleOf, floats, grows, nameOf, minOf, known, isNative,
     mine, shownItems, container, switchedOff, elementOf, gap, withRows,
   };
 })();

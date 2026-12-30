@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Your account, your privacy.",
   privacyLead: "Signing in with 42 is completely optional. It keeps your 42 Intra Refresh page the same in every browser, and lets others see your profile the way you styled it, unless you turn sharing off. Once you are signed in, a small mark next to your login tells others that you use the extension.",
   privacy: [
-    ["What is kept", "Your 42 login and its numeric ID, plus your settings, layouts, pictures (chosen banner and photo), friends list, notes, and tasks if you sign in. It is kept with Supabase, in Ireland, with a copy on our server."],
+    ["What is kept", "Your 42 login and its numeric ID, plus your settings, layouts, pictures (chosen banner and photo), friends list, notes, and tasks if you sign in. It is kept with Supabase, in Ireland, with a copy on our server. A technical log (IP address, date, page requested) is kept for a week at most, for security."],
     ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total."],
-    ["Sharing is your choice", "When you create your account, others see your profile's style, layout and pictures. You can turn sharing off at any time. Notes, tasks, and friends are never part of it."],
-    ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once."],
+    ["Sharing is your choice", "Everything you put on your profile is public, even your notes, tasks and friends, while sharing is on. What is not on it is never sent to others. You can turn sharing off at any time. The list of logins using the extension is public too. A picture given by a link goes through our server, which keeps it for a day: the website that hosts it does not see who looks at your profile."],
+    ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once. The technical log clears itself within a week."],
   ],
   style: {
     title: "A style for the 42 intra",

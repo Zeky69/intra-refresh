@@ -27,6 +27,7 @@
   }
 
   function refreshTrack() {
+    if (I42.onV3) return; // la frise est déjà sur la page : profile/v3.js la lit
     if (!M.state.ready || frame || !state.on || !state.track || document.hidden) return;
     const mine = onMyProfile();
     if (!mine && !otherLogin()) return;

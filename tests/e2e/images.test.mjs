@@ -199,3 +199,36 @@ essai("avec le vrai serveur : envoyées, reprises dans un autre navigateur, publ
   await stockage.regler("local", { deco: {}, pictureFiles: {} });
   await jusqua(async () => !Object.keys(await gardees()).length, "plus rien sur le compte");
 });
+
+const LIEN = "https://images.exemple.com/phare.gif";
+essai("par un lien : bannière et photo, sans rien copier, et un lien qui n'est pas une image est refusé", async ({ ouvrir, stockage }) => {
+  const page = await regler(ouvrir);
+  const origine = await banniere(page);
+  const champ = (genre) => page.locator(`[data-key="picture-link-${genre}"]`);
+  await champ("banner").fill("https://images.exemple.com/une-page");
+  await champ("banner").press("Enter");
+  await page.getByRole("alert").getByText(/does not lead to a picture/).waitFor();
+  assert.equal(await banniere(page), origine);
+  await champ("banner").fill(LIEN);
+  await page.getByRole("button", { name: "Use this link" }).click();
+  await jusqua(async () => (await banniere(page)).includes(LIEN), "la bannière est posée");
+  await page.locator(".i42-crop.banner").waitFor(); // elle se déplace, sans zoom
+  assert.equal(await page.locator('[data-key="crop-zoom-banner"]').count(), 0);
+  await page.getByRole("group", { name: "Part of the profile card" }).getByRole("button", { name: "Picture", exact: true }).click();
+  await champ("photo").fill(LIEN);
+  await champ("photo").press("Enter");
+  await jusqua(async () => (await photo(page)).includes(LIEN), "la photo est posée");
+  await finir(page);
+  const garde = await jusqua(async () => { const s = await stockage.lire("local"); return s.deco?.pictures && s; }, "les liens sont enregistrés");
+  assert.deepEqual(garde.deco.pictures, { banner: LIEN, photo: LIEN });
+  assert.deepEqual(garde.pictureFiles ?? {}, {}, "aucune image n'est copiée");
+  await page.reload();
+  await jusqua(async () => (await banniere(page)).includes(LIEN) && (await photo(page)).includes(LIEN), "toujours là après un rechargement");
+  const projets = await ouvrir("https://projects.intra.42.fr/");
+  await jusqua(async () => (await fond(projets, ".main-navbar .user-profile-picture")).includes(LIEN), "la barre du haut des autres sites aussi");
+});
+essai("un lien mort : l'image du site revient", { local: { deco: { pictures: { banner: "https://images.exemple.com/disparue", photo: "https://images.exemple.com/disparue" } } } }, async ({ ouvrir }) => {
+  const page = await ouvrir(MIEN);
+  await page.locator(".i42-level").first().waitFor({ state: "attached" });
+  await jusqua(async () => !/disparue/.test(await banniere(page) + await photo(page)), "les images d'origine");
+});

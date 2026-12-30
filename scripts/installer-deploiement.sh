@@ -13,10 +13,10 @@ HOTE=zekypi # le nom de scripts/deployer.sh
 NOTE=github-actions-42intra
 DEPOT=$(gh repo view --json nameWithOwner -q .nameWithOwner)
 lire() { ssh -G "$HOTE" 2> /dev/null | awk -v cle="$1" '$1 == cle { print $2; exit }'; }
-ADRESSE=$(lire hostname) PORT=$(lire port) COMPTE=$(lire user)
+ADRESSE=$(lire hostname) PORT=$(lire port) COMPTE=intra42 # le compte du serveur : server/isoler.sh
 
 [[ "$ADRESSE" =~ ^100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\. || "$ADRESSE" == *.ts.net ]] || { echo "$HOTE pointe vers $ADRESSE, qui n'est pas une adresse Tailscale."; exit 1; }
-ssh -o ConnectTimeout=10 "$HOTE" true 2> /dev/null || { echo "Le Pi ne répond pas : Tailscale est-il connecté sur ce Mac ?"; exit 1; }
+ssh -l "$COMPTE" -o ConnectTimeout=10 "$HOTE" true 2> /dev/null || { echo "Le Pi ne répond pas au compte $COMPTE : Tailscale est-il connecté sur ce Mac, et isoler.sh a-t-il été lancé sur le Pi ?"; exit 1; }
 # L'empreinte que ce Mac connaît déjà : en demander une nouvelle ferait confiance à n'importe qui.
 CIBLE=$ADRESSE; [ "$PORT" = 22 ] || CIBLE="[$ADRESSE]:$PORT"
 EMPREINTE=$(ssh-keygen -F "$CIBLE" | grep -v '^#' || true)
@@ -36,7 +36,7 @@ gh api "repos/$DEPOT/environments/production/deployment-branch-policies" --jq '.
 echo "2/3 La clé de GitHub, autorisée sur le Pi (ni terminal, ni redirection)"
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 ssh-keygen -t ed25519 -N '' -C "$NOTE" -f "$TMP/cle" -q
-ssh "$HOTE" "set -e; f=~/.ssh/authorized_keys; cp -p \$f \$f.avant-$NOTE; { grep -v ' $NOTE\$' \$f.avant-$NOTE || true; printf 'restrict '; cat; } > \$f.neuf; chmod 600 \$f.neuf; mv \$f.neuf \$f" < "$TMP/cle.pub" 2> /dev/null
+ssh -l "$COMPTE" "$HOTE" "set -e; f=~/.ssh/authorized_keys; cp -p \$f \$f.avant-$NOTE; { grep -v ' $NOTE\$' \$f.avant-$NOTE || true; printf 'restrict '; cat; } > \$f.neuf; chmod 600 \$f.neuf; mv \$f.neuf \$f" < "$TMP/cle.pub" 2> /dev/null
 ssh -i "$TMP/cle" -o IdentitiesOnly=yes -o IdentityAgent=none -p "$PORT" "$COMPTE@$ADRESSE" true 2> /dev/null || { echo "La nouvelle clé n'ouvre pas le Pi. Tes accès habituels n'ont pas changé."; exit 1; }
 
 echo "3/3 Les secrets, dans l'environnement « production »"

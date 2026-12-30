@@ -122,7 +122,7 @@ body:not(.importing) > #style { margin-left: -5px; padding-left: 5px; } /* le co
 .who b { color: var(--ink); font-size: 15px; font-weight: 600; }
 .who span { text-align: right; }
 #share-text, #mark-text { margin-bottom: 8px; }
-.update:not([hidden]) ~ #mark-card { display: none; } /* un seul encart à la fois */
+.update:not([hidden]) ~ :is(#mark-card, #open-card) { display: none; } /* un seul encart à la fois */
 #settings .foot { margin-top: 0; }
 .part { margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
 .part h2 { margin: 0 0 4px; font-size: 14px; font-weight: 550; }

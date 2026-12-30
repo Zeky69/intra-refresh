@@ -17,7 +17,8 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 | `src/deco/` | Ce que la personne pose sur son profil : autocollants, dessin, image de bannière et photo |
 | `src/coalitions/` | Les quatre pages de coalition : toutes, une seule, tous ses points, comparer. `read.js` lit la page du site, `pages.js` et `compare.js` la redessinent, `start.js` pose notre page et cache les blocs remplacés sans les modifier |
 | `src/clusters/`, `src/projects/`, `src/graph/` | Clusters, liste et page des projets, récapitulatif avant l'envoi d'une correction (`projects/evaluation.js` : il lit, ne répond et n'envoie jamais), Holy Graph |
-| `src/tour/` | Le tuto : trois cartes à la première installation (`start.js`), et le retour à l'ancien profil pour qui est sur la v3 (`v3.js`, puis `switch.js` sur le réglage de l'intra). Il montre les boutons, il ne clique jamais |
+| `src/v3/` | Le profil v3. `tag.js` pose sur les blocs du site les repères de l'ancien profil, `read.js` lit ce que la v3 écrit autrement, `cards.js` ajuste quelques cartes |
+| `src/tour/` | Le tuto : trois cartes à la première installation (`start.js`), et une carte montrée une fois sur la v3 (`v3.js`), qui mène aussi au retour à l'ancien profil (`switch.js` sur le réglage de l'intra). Il montre les boutons, il ne clique jamais |
 | `src/palette/` | Recherche rapide (Cmd+K) |
 | `src/background/` | Seul endroit qui parle au serveur : compte, synchronisation, mises à jour |
 | `src/popup/` | La fenêtre de l'extension |
@@ -64,6 +65,23 @@ Pas d'étape de construction : le dossier du dépôt se charge tel quel dans le 
 - **Carte `whole: true`** : toujours montrée en entier, elle prend la hauteur de son contenu et ne défile pas (Milestones).
 - **Arrivée sur un profil** : la couche se pose tout de suite, puis l'arrivée attend que la page soit calme (chargée, 8 images de suite à l'heure ; 3,5 s au plus) pour ne jamais saccader (`src/effects/arrive/stage.js`). Elle ne passe jamais par-dessus une page qu'on lit déjà.
 - **CSS : tout est dans `@scope (:root) to (.i42-plain) { … }`**, pour s'arrêter aux cartes gardées d'origine. La racine s'y écrit `html:where(:scope).i42`, jamais `html.i42`. Les `@keyframes` restent dehors. Seules la grille, l'édition et `board/plain.css` entrent dans ces cartes. C'est ce qui demande Firefox 146 (`scripts/release.mjs`).
+
+## Le profil v3
+
+- `profile-v3.intra.42.fr` reçoit presque les mêmes fichiers que l'ancien profil (`SITES["profile-v3"]` dans `scripts/manifeste.mjs`). `I42.onV3` dit qu'on y est, `I42.onProfiles` qu'on est sur l'un des deux.
+- **C'est une application React** : ne jamais déplacer, remplacer ni retirer un de ses éléments. On ajoute des classes, des attributs, et nos éléments (`i42-v3-add`) à la fin d'un bloc. Tout se refait à chaque passage de `onScan`, sans rien écrire si c'est déjà en place.
+- Les blocs d'origine sont ceux de la v3, habillés par `styles/pages/v3.css`. La disposition, les styles et les effets enregistrés sont **les mêmes** que sur l'ancien profil : une nouvelle carte doit marcher sur les deux.
+- Une carte qui lit la page a sa lecture v3 dans `src/v3/read.js` (mêmes données rendues). Une donnée absente de la v3 se demande à `I42.PROFILE`, avec `credentials: "include"`.
+- Compétences et expertises n'existent pas sur la v3 : ces cartes sont posées par `tag.js`, et ne se voient qu'ajoutées à la page.
+- La v3 change de page sans recharger : `tag.js` recharge alors.
+- **Compte passé en v3** : l'ancien accueil et `/users/<login>` (page et `?ams=true`) renvoient vers la v3, et une demande faite depuis une page échoue. `/skills`, `/goals`, `/coalitions`, `/searches/search.json`, `/events/<id>`, le logtime et les clusters répondent toujours. `I42.person.user` se rabat sur la recherche : login, photo et place, sans nom ni niveau.
+- La carte de profil a deux versions d'origine : « Profile v3 » (`s: "panels"`, les blocs du site) et « Classic » (redessinée). Une disposition sans style écrit vient de l'ancien profil : elle s'ouvre en « Classic » (`kept`, dans `board/state.js`).
+- `tests/fixtures/v3.mjs` et `v3.css` recopient sa structure et ses classes, relevées le 30/12/2026. `tests/e2e/profil-v3.test.mjs` la vérifie.
+
+## Images et icônes venues d'ailleurs
+
+- `deco.pictures` porte une empreinte (l'image est gardée ici et sur le compte) **ou un lien https** (`pictureLink`, dans `shared/clean.js`) : rien n'est copié, l'hébergeur voit les visiteurs du profil, et un lien mort rend l'image du site. Le serveur et l'extension doivent avoir le même `clean.js` pour que les autres voient ces liens.
+- « Shortcuts » demande l'icône d'un site au site lui-même (`cards/site-icons.js`), jamais à un service tiers. Une page de 42 a son icône, prise dans la police d'icônes de 42 (`intra/icons.js`) : jamais un dessin inventé.
 
 ## Garder l'intra d'origine
 

@@ -1,0 +1,257 @@
+/* Profil v3 : ses blocs gardent leur forme et leur place, avec les couleurs, les coins, la police et le style choisis. Les repères (i42-v3-…,
+   et les noms de l'ancien profil) sont posés par src/v3/tag.js. Ses couleurs passent par des variables : les changer suffit pour presque tout. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42 {
+  /* « from couleur h s l » : la v3 écrit hsl(var(--…)), avec ou sans transparence. Ses variables acceptent donc n'importe quelle couleur. */
+  &, & body {
+    --background: from var(--i-bg) h s l; --foreground: from var(--i-ink) h s l; --card: from var(--i-card) h s l; --card-foreground: from var(--i-ink) h s l;
+    --popover: from var(--i-raise) h s l; --popover-foreground: from var(--i-ink) h s l; --muted: from var(--i-raise) h s l; --muted-foreground: from var(--i-soft) h s l;
+    --secondary: from var(--i-raise) h s l; --secondary-foreground: from var(--i-ink) h s l; --accent: from var(--i-raise) h s l; --accent-foreground: from var(--i-ink) h s l;
+    --border: from var(--i-line) h s l; --input: from var(--i-line) h s l;
+    --legacy-main: from var(--i-accent) h s l; --legacy-main-border: from var(--i-line) h s l;
+    --legacy-main-muted: from color-mix(in oklab, var(--i-accent) 34%, var(--i-raise)) h s l;
+  }
+  & body { font-size: 14px; }
+  & #root { background: transparent !important; }
+  /* La barre du haut se place d'après ce bloc, et sa marge du haut n'en sort pas. Sinon, un menu ouvert, qui passe <body> en position
+     relative, faisait descendre toute la barre. */
+  & .App { position: relative; display: flow-root; }
+
+  /* ---------- Barre du haut et menu ---------- */
+  /* Les mêmes tailles que sur les pages classiques (base/topbar.css, base/sidebar.css) : passer d'un site à l'autre ne fait rien bouger. */
+  & .App > .fixed.w-full, & .App > .fixed.w-full .h-16, & .App > .fixed.w-20 > .h-16 { height: 60px; }
+  & .App > .fixed.w-full { z-index: 45; }
+  & .App > .fixed.w-full > .bg-white, & .App .sidebar-animation > div, & .App > .fixed.w-20 > a { background: var(--i-bg) !important; }
+  & .App > .i42-v3-content { padding-top: 60px; }
+  /* La v3 écrit ces dessins en noir ou en blanc : ils prennent la couleur du texte. */
+  & .App > .fixed :is(svg, path):is([stroke="#000"], [stroke="#fff"]) { stroke: currentColor; }
+  &.i42-light .App > .fixed.w-20 > a svg { filter: invert(1); }
+  & .App .sidebar-animation a {
+    position: relative; isolation: isolate; flex: none; align-items: center; height: min(65px, 11vh); padding: 0; color: var(--l-side, var(--i-soft)) !important; opacity: 1;
+  }
+  & .App .sidebar-animation a::after { content: ""; position: absolute; inset: 5px 12px; z-index: -1; border-radius: var(--i-r); transition: background-color .15s; }
+  & .App .sidebar-animation a:hover { color: var(--i-ink) !important; }
+  & .App .sidebar-animation a:hover::after { background: var(--i-raise); }
+  & .App .sidebar-animation a[href="https://profile-v3.intra.42.fr"] { color: var(--l-nav-ink, var(--i-accent)) !important; }
+  & .App .sidebar-animation a[href="https://profile-v3.intra.42.fr"]::after {
+    inset: var(--l-nav-inset, 5px 12px); border: var(--l-nav-border, 0); border-radius: var(--l-nav-r, var(--i-r)); background: var(--l-nav, var(--i-raise)); box-shadow: var(--l-nav-shadow, none);
+  }
+  & .App > .fixed.w-full { color: var(--i-ink); }
+  & .App > .fixed.w-full input { background: transparent !important; color: var(--i-ink) !important; font: 500 14px/20px var(--i-font); }
+  & .App > .fixed.w-full input::placeholder { color: var(--i-soft) !important; opacity: 1; }
+  @media (min-width: 768px) {
+    /* Elle défile avec la page, comme ailleurs : le fond du style se voit derrière. */
+    & .App > .fixed.w-full { position: absolute; }
+    & .App > .fixed.w-full > .bg-white, & .App .sidebar-animation > div, & .App > .fixed.w-20 > a { background: transparent !important; }
+    & .App > .fixed.w-full .relative > .h-16 { gap: 0; }
+    & .App > .fixed.w-full .relative > .h-16 > :first-child { z-index: 1; flex: none; width: 16px; margin: 0 -30px 0 14px; color: var(--i-soft); pointer-events: none; }
+    & .App > .fixed.w-full .relative > .h-16 > :last-child { align-items: center; }
+    & .App > .fixed.w-full input {
+      width: min(480px, 100%); height: 38px; padding: 0 14px 0 40px; border: var(--l-top-border, 1px solid var(--i-line)) !important; border-radius: var(--l-top-r, var(--i-r)) !important;
+      background: var(--l-search, var(--l-top, var(--i-card))) !important; box-shadow: var(--l-search-shadow, var(--l-top-shadow, none)) !important;
+    }
+    & .App > .fixed.w-full input:focus { border-color: var(--i-accent) !important; }
+  }
+  /* Résultats de la recherche */
+  & .App > .fixed.w-full .max-w-lg {
+    flex: none; /* sinon la barre, haute de 60 px, l'écrase */
+    overflow: hidden; width: min(480px, 100%); margin: 0; border: 1px solid var(--i-line); border-radius: var(--i-r); box-shadow: 0 16px 40px rgb(0 0 0 / .28); filter: none;
+    background: linear-gradient(var(--i-card) 0 0) var(--i-bg); /* opaque, même avec un style de cartes translucides */
+  }
+  & .App > .fixed.w-full .max-w-lg .bg-white { width: 100%; background: transparent !important; }
+  & .App > .fixed.w-full .max-w-lg h3 { margin: 10px 14px 4px; color: var(--i-soft) !important; font-size: 13px; font-weight: 500; }
+  & .App > .fixed.w-full .max-w-lg .border-t { border: 0; padding: 0 6px 6px; }
+  & .App > .fixed.w-full .max-w-lg a { border-radius: var(--i-r-s); }
+  & .App > .fixed.w-full .max-w-lg a:hover { background: var(--i-raise); }
+  & .App > .fixed.w-full .max-w-lg a p { color: var(--i-ink); font-size: 15px; }
+  & .App .user-action-count { color: var(--i-on-accent) !important; }
+  /* Ce que la v3 pose par-dessus la page : menus, fenêtres, bulles. */
+  & :is([data-radix-popper-content-wrapper] > *, [role="dialog"], [role="listbox"]) {
+    border-color: var(--i-line) !important; border-radius: var(--i-r) !important; background: var(--i-card) !important; color: var(--i-ink) !important;
+  }
+  & :is([role="option"], [role="menuitem"]):is(:hover, [data-highlighted]) { background: var(--i-raise) !important; color: var(--i-ink) !important; }
+  & [role="dialog"] :is(.bg-white, .text-black) { background: transparent; color: var(--i-ink) !important; }
+
+  /* La cloche et le compte, comme les boutons des pages classiques. */
+  & .main-navbar-user-nav { gap: 8px; padding-right: 0; }
+  & .main-navbar-user-nav button[aria-haspopup="menu"] {
+    position: relative; display: flex; align-items: center; height: 38px; border: var(--l-top-border, 1px solid var(--i-line)); border-radius: var(--l-top-r, var(--i-r));
+    background: var(--l-top, var(--i-card)); box-shadow: var(--l-top-shadow, none); color: var(--i-ink); transition: background-color .15s;
+  }
+  & .main-navbar-user-nav button[aria-haspopup="menu"]:is(:hover, [data-state="open"]) { background: var(--l-top-on, var(--i-raise)); }
+  & .main-navbar-user-nav button:has(> .dropdown) { padding: 0 32px 0 5px; }
+  & .main-navbar-user-nav button:has(> .dropdown)::after { content: ""; position: absolute; right: 14px; top: 14px; width: 6px; height: 6px; border: solid var(--i-soft); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
+  & .main-navbar-user-nav .dropdown { flex-direction: row-reverse; gap: 9px; color: var(--i-ink) !important; }
+  & .main-navbar-user-nav .dropdown > span:first-child { margin: 0 0 0 5px; font-size: 14px; font-weight: 600; }
+  & .main-navbar-user-nav .dropdown > span:last-child { width: 28px; height: 28px; }
+  & .main-navbar-user-nav button:has(.user-action-count) { justify-content: center; width: 38px; padding: 0; }
+  & .main-navbar-user-nav button:has(.user-action-count) svg { width: 19px; height: 21px; }
+  & .App .user-action-count { inset: -13px -14px auto auto; width: auto; min-width: 18px; height: 18px; margin: 0; padding: 0 5px; border-radius: 9px; background: var(--i-accent); color: var(--i-on-accent) !important; }
+  & .App .user-action-count span { font-size: 11px; font-weight: 700; line-height: 18px; }
+  & .App .user-action-count.bg-stone-300 { display: none; } /* rien de nouveau : pas de pastille */
+
+  /* Les notifications : la même fenêtre que sur l'ancien profil (base/notifications.css). */
+  & .i42-v3-notifs { width: min(380px, 100vw - 24px); margin: 0; padding: 0; }
+  & .i42-v3-notifs > [role="menuitem"]:first-child { justify-content: space-between; padding: 14px 18px 10px; background: none !important; }
+  & .i42-v3-notifs > [role="menuitem"]:first-child::before { content: "Notifications"; color: var(--i-ink); font-size: 16px; font-weight: 650; letter-spacing: -.01em; line-height: 20px; }
+  & .i42-v3-notifs > [role="menuitem"] > a { color: var(--i-soft) !important; font-size: 0; font-weight: 500; }
+  & .i42-v3-notifs > [role="menuitem"] > a::before { content: "See all"; font-size: 13px; line-height: 20px; }
+  & .i42-v3-notifs > [role="menuitem"] > a:hover { color: var(--i-ink) !important; text-decoration: none; }
+  & .i42-v3-notifs > [role="separator"] { display: none; }
+  & .i42-v3-notifs > .overflow-hidden { height: auto; }
+  & .i42-v3-notifs [data-radix-scroll-area-viewport] { box-sizing: border-box; height: auto; max-height: min(440px, 70vh); padding: 0 6px 6px; }
+  & .i42-v3-notifs [data-radix-scroll-area-viewport] > div { display: block !important; }
+  & .i42-v3-notifs .overflow-hidden [role="menuitem"] { padding: 0; border-radius: var(--i-r-s); }
+  & .i42-v3-notifs .overflow-hidden [role="menuitem"] > a { padding: 9px 12px; color: var(--i-ink) !important; }
+  & .i42-v3-notifs .i42-glyph { color: inherit; font-size: 21px; }
+  & .i42-v3-notifs a:has(> .i42-notif) > :not(.i42-notif) { display: none; }
+
+  /* ---------- La page ---------- */
+  & .i42-v3-content > .bg-zinc-50, & .i42-v3-content { background: transparent !important; }
+  & .i42-v3-grid { gap: var(--i-gap) !important; padding: var(--i-gap) !important; }
+  & .i42-v3-content > :not(.i42-v3-grid, .profile-item, .i42-track, .i42-widget) a { color: var(--i-soft) !important; }
+  & .i42-v3-content > .i42-track:not([data-i42-card]) { margin: var(--i-gap) var(--i-gap) 0; }
+  & .i42-v3-tracked > .i42-v3-track { display: none; }
+  & .i42-v3-track { padding-top: var(--i-gap); }
+  & .i42-v3-track > .h-36 { overflow: hidden; border-radius: var(--i-r-card); }
+  /* En grille, la place du menu et de la barre du haut reste libre. */
+  & .i42-v3-content.i42-board { width: auto; margin: 60px 0 0; }
+  @media (min-width: 768px) { & .i42-v3-content.i42-board { margin-left: 80px; } }
+
+  &.i42-editing .i42-v3-content { padding-bottom: 170px !important; } /* la barre du bas ne cache pas la dernière rangée */
+
+  /* ---------- Les blocs ---------- */
+  & .i42-v3-grid > .col-lg-6:not(.i42-v3-tabs) { height: 384px; padding: 0; overflow: visible; border-radius: 0; background: none !important; filter: none; }
+  & .i42-v3-grid > .col-lg-6:not(.i42-v3-tabs) > .boxed { box-sizing: border-box; display: flex; flex-direction: column; height: 100%; padding: var(--i-pad) 24px; overflow: hidden; }
+  & .i42-v3-grid .boxed > .overflowable-item { flex: 1 1 0; height: auto; min-height: 0; overflow: hidden auto; }
+  & .i42-v3-grid .i42-log-head { line-height: 28px; }
+  & .i42-v3-grid .boxed > .i42-logtime { flex: 1 1 0; min-height: 0; overflow: hidden auto; }
+  & .i42-v3-head { flex: none; gap: 8px 12px; margin-bottom: 12px; }
+  & .i42-v3-head > .profile-title { margin: 0; line-height: 28px; }
+  & .i42-v3-head :is(a, .cursor-pointer).border {
+    padding: 6px 12px; border: 0; border-radius: var(--i-r); background: var(--i-raise) !important; color: var(--i-ink) !important; font-size: 12.5px; font-weight: 600; line-height: 1.3;
+    text-transform: none;
+  }
+  & .i42-v3-head :is(a, .cursor-pointer).border:hover { background: var(--i-line) !important; }
+  & .i42-v3-head :is(a, .cursor-pointer).border::first-letter { text-transform: uppercase; }
+  & [data-i42-title="off"] .i42-v3-head { display: none; }
+  & .i42-v3-grid :is(.text-black, .text-neutral-400) { color: inherit; }
+  & .i42-v3-grid .text-neutral-400 { color: var(--i-soft); }
+  /* agenda */
+  & [data-i42-block="agenda"] .overflowable-item [style*="border-color"] { margin: 0 0 6px; overflow: hidden; border-radius: var(--i-r); }
+  & [data-i42-block="agenda"] b { font-size: 16px; line-height: 24px; }
+  /* succès, projets, notes */
+  & :is([data-i42-block="wins"], .i42-v3-tabs) .border-2 { overflow: hidden; border: 1px solid var(--i-line); border-radius: var(--i-r); }
+  & :is([data-i42-block="wins"], .i42-v3-tabs) h1 { font-size: 15px; font-weight: 600; }
+  & :is([data-i42-block="wins"], .i42-v3-tabs) .bg-zinc-100 { background: var(--i-raise) !important; }
+  & [data-i42-block="projects"] li { border-radius: var(--i-r); }
+  & .i42-v3-grid :is([class*="hover:bg-"]) { border-radius: var(--i-r); }
+  & .i42-v3-grid :is([class*="hover:bg-"]):hover { background: var(--i-raise) !important; }
+  & [data-i42-block="projects"] li a { padding: 8px 10px; font-size: 14px; line-height: 20px; }
+  /* notes et succès : les onglets en puces au-dessus de la liste, comme sur l'ancien profil (parts/marks.css), ou à gauche au choix */
+  & .i42-v3-tabs { box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; min-width: 0; height: 384px; padding: var(--i-pad) 24px; overflow: hidden; filter: none; }
+  & .i42-v3-menu { flex: none; flex-direction: row; align-self: flex-start; gap: 2px; padding: 4px; border: 0; border-radius: var(--i-r); background: var(--i-raise); }
+  & .i42-v3-menu > div {
+    padding: 6px 14px; border-radius: calc(var(--i-r) - 2px); color: var(--i-soft) !important; font-size: 14px; font-weight: 650; line-height: 1.3; text-transform: none;
+  }
+  & .i42-v3-menu > div:hover { color: var(--i-ink) !important; }
+  & .i42-v3-menu > div.text-legacy-main { background: var(--i-card); color: var(--i-ink) !important; }
+  & [data-i42-tabs="left"].i42-v3-tabs { flex-direction: row; gap: 20px; }
+  & [data-i42-tabs="left"] > .i42-v3-menu { flex-direction: column; }
+  & .i42-v3-tabs > #marks { flex: 1; display: flex; flex-direction: column; width: auto; min-width: 0; min-height: 0; }
+  & .i42-v3-tabs > #marks:not([data-i42-view]) > div { flex: 1; min-height: 0; }
+  & .i42-v3-tabs .bg-white { box-sizing: border-box; height: 100%; padding: 0; border-radius: 0; background: none !important; }
+  /* l'onglet choisi donne déjà le titre ; « See all achievements » reste */
+  & .i42-v3-tabs :is(.i42-v3-head:not(:has(a)), .i42-v3-head > .profile-title) { display: none; }
+  & .i42-v3-tabs .i42-v3-head { justify-content: flex-end; }
+  & .i42-v3-tabs .grid { gap: 10px; margin-top: 0; }
+  & .i42-v3-tabs .overflowable-item { padding-right: 6px; }
+  & .i42-v3-tabs .overflowable-item .gap-2 { gap: 0; }
+  & .i42-v3-tabs .project-item { align-items: center; }
+  & .i42-v3-tabs .main-project-item { border-radius: 0 !important; }
+  & .i42-v3-tabs .project-item > :first-child { align-items: baseline; gap: 8px; }
+  & .i42-v3-tabs .i42-v3-tries { gap: 0; padding: 0; border: 0; }
+  & .i42-v3-tabs .i42-v3-try > :first-child { display: flex; margin: 0; font-size: 13px; }
+  & .i42-v3-tabs .lucide-chevron-down { align-self: center; width: 16px; height: 16px; color: var(--i-soft); transition: rotate .15s; }
+  & .i42-v3-tabs [aria-expanded="true"] .lucide-chevron-down { rotate: 180deg; }
+  & .i42-v3-tabs [aria-expanded="true"] .main-project-item { border-bottom-color: transparent !important; }
+  & .i42-v3-tabs button:hover .marked-title { color: var(--i-accent) !important; }
+  & .i42-v3-tabs .pull-right { align-items: center; gap: 6px; white-space: nowrap; }
+  & .i42-v3-tabs .pull-right > div { color: inherit !important; }
+  & .i42-v3-tabs .pull-right svg { width: 16px; height: 16px; }
+  /* une étoile prend la place de la coche ; masquées sur cette carte, la coche revient */
+  & .i42-v3-tabs:not([data-i42-nostars]) .pull-right[data-i42-stars] > div { display: none; }
+  & .i42-v3-tabs[data-i42-nostars] .pull-right[data-i42-stars] { display: flex; &::before { content: none; } }
+  /* les cartes que la v3 n'a pas : seulement une fois posées sur la page */
+  & .i42-v3-extra:not([data-i42-card]) { display: none; }
+  & .i42-v3-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 14px; }
+  & .i42-v3-line .v-stars { color: var(--i-accent); letter-spacing: .05em; }
+
+  /* ---------- La bannière ---------- */
+  & .i42-v3-content > .profile-item { padding: var(--i-gap) var(--i-gap) 0; }
+  & .profile-banner.w-full { width: auto; height: auto; min-height: 288px; }
+  & .i42-v3-panels { box-sizing: border-box; min-height: inherit; }
+  & .i42-v3-panels > div { height: auto; }
+  & .i42-v3-panels .bg-ft-gray\/50 { border-color: rgb(255 255 255 / .14); border-radius: var(--i-r-card); background: rgb(20 20 22 / .5); }
+  & .i42-v3-panels .bg-ft-gray { border-color: rgb(255 255 255 / .14); background: rgb(255 255 255 / .09); }
+  & .i42-v3-panels :is(.border-neutral-600, .border-ft-gray-border, .border-dotted) { border-color: rgb(255 255 255 / .16); }
+  & .i42-v3-panels .bg-legacy-main-muted { background: color-mix(in oklab, var(--i-accent) 45%, transparent); }
+  & .i42-v3-panels .bg-legacy-main-muted:hover { background: var(--i-accent); }
+  & .i42-v3-panels .stroke-legacy-main { stroke: var(--i-accent); }
+  & .i42-v3-panels .fill-legacy-main { fill: var(--i-ink); }
+  & .i42-v3-panels circle[class*="stroke-"] { stroke: rgb(255 255 255 / .16); }
+  & .i42-v3-numbers > div { border-radius: 0 0 var(--i-r-card) var(--i-r-card); }
+  /* la photo garde sa taille sur la v3, multipliée par le réglage */
+  & .profile-banner .i42-v3-photo { padding: 0 6px 6px 0; }
+  & .profile-banner .i42-v3-photo > .user-image { width: calc(112px * var(--ph, 1)); height: calc(112px * var(--ph, 1)); margin: 0; border-radius: 50% !important; }
+  & .i42-v3-person .profile-name { flex: 1; min-width: 0; padding: 16px 16px 0 0; }
+  & .profile-banner .i42-v3-person .profile-name .name { overflow: hidden; font-size: 24px; line-height: 32px; text-overflow: ellipsis; }
+  & .i42-v3-person p { color: var(--i-soft); font-size: 14px; }
+  & .i42-v3-person p > button, & .i42-v3-person p > span { max-width: 260px; }
+  & .i42-v3-person p.login { display: inline-block; }
+  & .i42-v3-person .login ~ .i42-uses { margin: 0 auto 0 6px; }
+  /* le niveau : notre barre à la place de celle de la v3 */
+  & .i42-v3-level h1 { color: var(--i-ink) !important; }
+  & .i42-v3-level a:has(> .progress > .i42-level) > :not(.progress) { display: none; }
+  & .i42-v3-level .progress { height: auto; background: none; box-shadow: none; }
+  & .i42-v3-level .on-progress { display: none; }
+  & .i42-v3-level .i42-level { position: static; padding: 0; }
+  & .i42-v3-level .i42-level > p { display: none; }
+  /* le poste, et depuis quand */
+  & .profile-banner .i42-v3-seat, & .profile-banner .i42-v3-seat.i42-here { position: absolute; border-radius: 99px !important; }
+  & .profile-banner .i42-v3-seat .user-poste-infos, & .profile-banner .i42-v3-seat.location.i42-here .user-poste-infos { display: block; color: var(--i-good) !important; font-size: 13px; font-weight: 600; line-height: 20px; }
+  & .profile-banner .i42-v3-seat.i42-here .user-poste-status { display: inline; order: 0; }
+  & .profile-banner .i42-v3-seat.i42-here .user-poste-status[data-i42-since]:not([data-i42-since=""])::after { min-width: 0; margin-left: 4px; font-size: 13px; line-height: 20px; }
+  & .profile-banner .i42-v3-seat.i42-asking .user-poste-status::after { display: none; }
+  & .i42-v3-side .button-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; border: 1px solid rgb(255 255 255 / .14) !important; background: rgb(20 20 22 / .5) !important; }
+  & .i42-v3-side .button-actions a:hover svg { fill: var(--i-accent); stroke: var(--i-accent); }
+  & .i42-v3-contact a { color: var(--i-ink) !important; }
+  & .profile-infos-item { font-size: 14px; }
+
+  /* La carte de l'ancien profil, au choix (cards/site/banner.js, classic). */
+  & .s-classic .v-body { flex: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; }
+  & .s-classic .v-who { flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  & .s-classic .v-photo { width: calc(168px * var(--ph, 1)); height: calc(168px * var(--ph, 1)); }
+  & .s-classic .v-line { align-items: baseline; }
+  & .s-classic .v-facts { justify-content: space-between; margin-top: 10px; gap: 12px 40px; }
+  & .s-classic .v-place { font-size: 21px; }
+  & .s-classic .v-contact { flex: none; flex-direction: column; gap: 8px; max-width: 100%; padding-left: 32px; border-left: 1px solid var(--i-line); }
+  @media (max-width: 1100px) { & .s-classic .v-contact { flex: 1 1 100%; flex-flow: row wrap; padding: 0; border: 0; } }
+
+  /* Un autre style de la bannière, ou une carte de la v3 redessinée. */
+  & .profile-banner[data-i42-view] { display: block; min-height: 0; }
+  & .i42-board .profile-item[data-i42-card] { display: flex; flex-direction: column; }
+  & .i42-board .profile-item[data-i42-card] > .profile-banner { flex: 1 0 auto; height: auto; }
+  & .i42-board .profile-item[data-i42-card] > .i42-v3-track { flex: none; }
+  & .i42-board .i42-v3-grid > .col-lg-6:not(.i42-v3-tabs), & .i42-board .i42-v3-tabs { height: auto; }
+  @media (max-width: 1023px) {
+    & .i42-v3-person .profile-name { padding: 0; text-align: center; }
+    & .i42-v3-person p > button { margin-inline: auto; }
+  }
+}
+}
+
+/* Nos ajouts ne se voient ni extension éteinte, ni dans une carte gardée telle que la v3 la fait. */
+@scope (:root) {
+html:where(:scope):not(.i42) .i42-v3-add, html:where(:scope) :is(.i42-plain .i42-v3-add, .i42-v3-add[hidden]) { display: none; }
+}

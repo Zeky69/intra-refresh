@@ -28,6 +28,10 @@ async function brancher(contexte, intra, serveur) {
     const { hostname } = new URL(route.request().url());
     if (hostname.endsWith(".intra.42.fr")) return intra.traiter(route);
     if (hostname === "42intra.codeky.fr" || hostname === "localhost") return serveur.traiter(route);
+    // Les icônes des raccourcis : seul GitHub en a une. Et un hébergeur d'images, pour les photos et bannières données par un lien.
+    const { pathname } = new URL(route.request().url());
+    if (hostname === "images.exemple.com") return pathname.endsWith(".gif") ? route.fulfill({ contentType: "image/gif", body: Buffer.from("R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7", "base64") }) : route.fulfill({ contentType: "text/html", body: "<title>Une page</title>" });
+    if (/^\/(favicon|icon|apple-touch-icon|apple-icon)\.\w+$/.test(pathname) && !/codeky\.fr$/.test(hostname)) return (hostname === "github.com" && pathname === "/favicon.svg") || (hostname === "recent.exemple.com" && pathname === "/icon.svg") /* l'outil de test bloque /favicon.ico */ ? route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><circle cx="16" cy="16" r="15" fill="#24292f"/></svg>' }) : route.fulfill({ status: 404, body: "" });
     if (hostname === "github.com") return route.fulfill({ contentType: "text/html", body: "<!DOCTYPE html><title>GitHub</title>" });
     if (hostname === "api.github.com") return route.fulfill({ status: 404, body: "{}" });
     intra.inconnues.push(`${route.request().method()} ${route.request().url()}`);
@@ -160,7 +164,8 @@ export function navigateur({ taille = LARGE, seconde } = {}) {
 }
 
 // Le même intra, dans un navigateur sans l'extension : la page d'origine, pour comparer.
-export async function sansExtension(adresse, reglages = {}, taille = LARGE) {
+// attendre : un élément que la page pose après coup.
+export async function sansExtension(adresse, reglages = {}, taille = LARGE, attendre = "") {
   const nu = await chromium.launch({ channel: "chromium", headless: true, args: [SANS_RESEAU] });
   try {
     const contexte = await nu.newContext({ viewport: taille, reducedMotion: "reduce", colorScheme: "dark" });
@@ -169,6 +174,7 @@ export async function sansExtension(adresse, reglages = {}, taille = LARGE) {
     await brancher(contexte, intra, fauxServeur());
     const page = await contexte.newPage();
     await page.goto(adresse);
+    if (attendre) await page.locator(attendre).waitFor();
     return await aspect(page);
   } finally {
     await nu.close();

@@ -4,22 +4,49 @@ html:where(:scope).i42.i42.i42 {
   & .container-inner-item.i42-of-logtime > :not(.i42-logtime, .i42-view) { display: none !important; }
   &.i42-no-logtime .i42-logtime { display: none; }
   & .i42-logtime { container-type: inline-size; color: var(--i-ink); font-family: var(--i-font); }
-  & .i42-log-head { display: block; margin-bottom: 10px; font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; }
+  & .i42-log-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; margin-bottom: 10px; }
+  & .i42-log-head { display: block; font-size: 16px; font-weight: 650; line-height: 24px; letter-spacing: -.01em; }
   /* Un calendrier classique : petites cases carrées, collées par mois, titre centré comme sur le site. */
-  & .i42-log-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  & .i42-month { width: 100%; max-width: 250px; margin: 0 auto; }
+  /* Combien de mois, sur combien de colonnes et de quelle largeur : intra/logtime.js, d'après la largeur et la hauteur de la carte. */
+  & .i42-log-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  & .i42-month { width: 100%; max-width: 290px; margin: 0 auto; }
+  & .i42-month.old { display: none; }
   & .i42-month > div:first-child {
     display: flex; justify-content: center; gap: 8px; margin-bottom: 8px; font-size: 13px; line-height: 20px; white-space: nowrap;
   }
   & .i42-month > div:first-child strong { font-weight: 600; }
   & .i42-month > div:first-child span { color: var(--i-soft); font-variant-numeric: tabular-nums; }
   & .i42-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+  & .weeks .i42-days { grid-template-columns: repeat(7, minmax(0, 1fr)) 40px; }
+  /* Le total de chaque semaine, au bout de sa ligne. */
+  & .i42-days > .i42-week {
+    grid-column: 8; align-self: center; color: var(--i-soft); font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: -.02em; text-align: right; white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  & .i42-days > .i42-week.now { color: var(--i-ink); font-weight: 700; }
+  & .i42-logtime:not(.weeks) .i42-days > .i42-week { display: none; }
+  & .i42-days > .i42-week.next { visibility: hidden; }
   & .i42-days span {
     position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: min(5px, var(--i-r-s));
     background: color-mix(in oklab, var(--i-raise) 60%, var(--i-card)); color: color-mix(in oklab, var(--i-ink) 85%, transparent); font-size: 11px;
     font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums;
   }
-  /* Dégradé progressif comme sur le site. Il s'arrête avant les teintes trop vives : les chiffres restent tous de la même couleur. */
+  /* « Hours in each day » : les heures à la place du numéro ; les deux quand la case est assez grande. */
+  & .i42-days span > b { font: inherit; }
+  & .i42-days small { display: none; font-size: 10.5px; font-weight: 700; line-height: 1; letter-spacing: -.03em; color: inherit !important; }
+  & [data-i42-hours] .i42-days .on > small { display: block; }
+  & [data-i42-hours] .i42-log-months:not(.large) .on > b { display: none; }
+  & [data-i42-hours] .i42-days span:not(.on) { color: var(--i-soft); font-weight: 400; }
+  & [data-i42-hours] .large .on { align-content: center; gap: 3px; }
+  & [data-i42-hours] .large .on > b { font-size: 9.5px; font-weight: 500; opacity: .8; }
+  & [data-i42-hours] .large small { font-size: 12px; }
+  /* L'échelle des teintes. */
+  & .i42-log-scale { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; color: var(--i-soft); font: 500 11px/16px var(--i-font); }
+  & .i42-log-scale span { display: flex; align-items: center; gap: 4px; color: inherit; font-size: 11px; line-height: 16px; white-space: nowrap; }
+  & .i42-log-scale i { width: 11px; height: 11px; border-radius: min(3px, var(--i-r-s)); }
+  & .i42-view > .i42-log-scale { flex: none; justify-content: flex-end; padding-top: 8px; }
+  & :not([data-i42-legend] *) > .i42-log-scale { display: none; } /* au choix, éteinte au départ */
+  /* Cinq teintes (intra/logtime-math.js). La plus forte s'arrête avant les teintes trop vives : les chiffres restent tous de la même couleur. */
   & .i42-days .on { background: oklch(from var(--i-accent) calc(.27 + (min(l, .62) - .27) * var(--i-hours)) calc(c * (.3 + .7 * var(--i-hours))) h); }
   &.i42-light .i42-days .on {
     background: oklch(from var(--i-accent) calc(.94 + (max(l, .7) - .94) * var(--i-hours)) calc(c * (.25 + .75 * var(--i-hours))) h);
@@ -34,21 +61,8 @@ html:where(:scope).i42.i42.i42 {
   & .i42-days .left[data-tip]:hover::after { left: 0; translate: 0 0; }
   & .i42-days .right[data-tip]:hover::after { left: auto; right: 0; translate: 0 0; }
   & .i42-logtime.i42-asking .i42-month > div:first-child span { border-radius: 4px; background: var(--i-raise); color: transparent; }
+  & .i42-asking .i42-log-scale { visibility: hidden; }
   & .i42-logtime.i42-asking .i42-log-months { animation: i42-wait 1.4s ease-in-out infinite alternate; }
-  @container (min-width: 900px) {
-    & .i42-log-months { gap: 24px; }
-    & .i42-days { gap: 3px; }
-    & .i42-days span { font-size: 12px; }
-  }
-  /* Demi-largeur (accueil) : 3 mois, avec des cases assez grandes pour remplir la carte. Plus étroit : 2 mois. */
-  @container (max-width: 899px) {
-    & .i42-log-months { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    & .i42-month:nth-child(1) { display: none; }
-  }
-  @container (max-width: 540px) {
-    & .i42-log-months { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    & .i42-month:nth-child(2) { display: none; }
-  }
   /* Calendrier d'origine : visible seulement si les données n'ont pas pu être lues. */
   & .container-fullsize > .col-lg-6 .tab-content:has(> #locations)::before {
     content: "Logtime"; display: block; font-size: 16px; font-weight: 650; letter-spacing: -.01em; margin: 4px 0 14px;

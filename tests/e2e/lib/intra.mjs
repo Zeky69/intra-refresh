@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import * as blocs from "../../fixtures/coalitions.mjs";
 import * as monde from "../../fixtures/monde.mjs";
 import * as pages from "../../fixtures/pages.mjs";
+import { v3 } from "../../fixtures/v3.mjs";
 
 const CSS = readFileSync(new URL("../../fixtures/site.css", import.meta.url), "utf8");
+const CSS_V3 = readFileSync(new URL("../../fixtures/v3.css", import.meta.url), "utf8");
 const html = (body) => ({ contentType: "text/html; charset=utf-8", body });
 const json = (valeur) => ({ contentType: "application/json", body: JSON.stringify(valeur) });
 const image = (body) => ({ contentType: "image/svg+xml", body });
@@ -22,7 +24,10 @@ function adresses(reglages) {
   const { MOI, AUTRE } = monde;
   const personne = (login) => [...monde.PERSONNES, ...monde.ANNUAIRE].find((p) => p.login === login) ?? { ...AUTRE, login, nom: login };
   return [
+    // reglages.compteV3 : le compte est passé en v3. L'ancien accueil et les profils y renvoient, ce qu'une demande faite depuis une page ne peut pas suivre.
+    ...(["/", "/users/x"].map((chemin) => ["profile", chemin === "/" ? /^\/$/ : /^\/users\/[\w-]+\/?$/, () => ({ refus: true }), () => reglages.compteV3])),
     ["*", /^\/faux\/site\.css$/, () => ({ contentType: "text/css", body: CSS })],
+    ["profile", /^\/assets\/streamline-30px-.*\.woff$/, () => ({ contentType: "application/font-woff", body: readFileSync(new URL("../../../fonts/host-grotesk-latin.woff2", import.meta.url)) })], // n'importe quelle police : seul son chargement compte
     ["*", /^\/favicon\.ico$/, () => ({ status: 204, body: "" })],
     ["profile", /^\/$/, () => html(pages.accueil(reglages))],
     ["profile", /^\/users\/([\w-]+)\/skills$/, () => json(monde.SKILLS)],
@@ -46,8 +51,9 @@ function adresses(reglages) {
     ["profile", /^\/slots$/, () => html(pages.creneaux())],
     ["projects", /^\/scale_teams\/\d+\/edit$/, () => html(pages.correction())],
     ["projects", /^\/scale_teams\/1\/feedbacks\/new$/, () => html(pages.feedback())],
-    ["profile-v3", /^\/users\//, () => html(pages.v3({ pace: "", arrivee: reglages.arrivee }))],
-    ["profile-v3", /^\//, () => html(pages.v3())],
+    ["profile-v3", /^\/assets\/v3\.css$/, () => ({ contentType: "text/css", body: CSS_V3 })],
+    ["profile-v3", /^\/users\/([\w-]+)\/?$/, ([, login]) => html(v3({ pace: login === MOI.login ? "18" : "", arrivee: reglages.arrivee, qui: { ...AUTRE, ...personne(login) }, accueil: false }))],
+    ["profile-v3", /^\/$/, () => html(v3({ dernier: reglages.dernierPace, evaluations: reglages.evaluations, qui: { ...MOI, poste: reglages.place } }))],
     ["translate", /^\/users\/([\w-]+)\/locations_stats\.json$/, ([, login]) => json(monde.presences(login))],
     ["meta", /^\/clusters$/, () => html(pages.clusters())],
     ["meta", /^\/clusters\.json$/, () => json(reglages.place ? [...monde.CONNECTES, { login: MOI.login, host: reglages.place, begin_at: monde.ilYa(84), end_at: null, campus_id: Number(monde.CAMPUS) }] : monde.CONNECTES)],
@@ -98,8 +104,9 @@ export function fauxIntra() {
       const speciale = autres.find(([morceau]) => url.href.includes(morceau))?.[1];
       if (speciale) return route.fulfill({ body: "", ...(typeof speciale === "function" ? speciale(url) : speciale), headers });
       const hote = url.hostname.replace(/\.intra\.42\.fr$/, "");
-      for (const [nom, chemin, reponse] of table) {
-        const trouve = (nom === "*" || nom === hote) && url.pathname.match(chemin);
+      for (const [nom, chemin, reponse, si] of table) {
+        const trouve = (nom === "*" || nom === hote) && (!si || si()) && url.pathname.match(chemin);
+        if (trouve && si) return route.abort("failed");
         if (trouve) return route.fulfill({ ...reponse(trouve, url), headers });
       }
       intra.inconnues.push(ligne);

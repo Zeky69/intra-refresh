@@ -208,3 +208,12 @@ essai("étoiles : la carte « Finished projects » les a aussi à l'accueil", { 
   const page = await ouvrir(PROFIL);
   await jusqua(async () => (await page.locator(".v-done .v-stars").allInnerTexts()).join() === "★★★,★", "les deux projets étoilés");
 });
+
+essai("« Marks » : les onglets au-dessus, ou à gauche au choix", { sync: { "board-profile": [{ id: "marks", x: 0, y: 0, w: 12, h: 46, o: { tabs: "left" } }] } }, async ({ ouvrir, stockage }) => {
+  const page = await ouvrir(`${PROFIL}/users/${MOI.login}`);
+  const places = () => page.evaluate(() => { const [menu, liste] = [".profile-menu", ".boxed:has(> .profile-menu) > .tab-content"].map((s) => document.querySelector(s).getBoundingClientRect()); return { dessus: menu.bottom <= liste.top, gauche: menu.right <= liste.left }; });
+  await page.locator('[data-i42-card="marks"]').waitFor();
+  await jusqua(async () => (await places()).gauche, "à gauche");
+  await stockage.regler("sync", { "board-profile": [{ id: "marks", x: 0, y: 0, w: 12, h: 46 }] });
+  await jusqua(async () => (await places()).dessus, "au-dessus");
+});

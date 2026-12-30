@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Ton compte, ta vie privée.",
   privacyLead: "La connexion avec 42 est entièrement facultative. Elle sert à retrouver ta page sur tous tes navigateurs et à montrer ton style aux autres, sauf si tu coupes le partage. Dès que tu es connecté, une petite marque à côté de ton login dit aux autres que tu utilises l'extension.",
   privacy: [
-    ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur."],
+    ["Ce qui est conservé", "Uniquement ton login 42 et son numéro, ainsi que tes réglages, dispositions, images (bannière et photo choisies), amis, notes et tâches si tu te connectes. C'est gardé chez Supabase, en Irlande, avec une copie sur notre serveur. Un relevé technique (adresse IP, date, page demandée) est gardé une semaine au plus, pour la sécurité."],
     ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
-    ["Partage au choix", "Quand tu crées ton compte, les autres voient le style, la mise en page et les images de ton profil. Tu peux couper ce partage à tout moment. Tes notes, tâches et amis ne sont jamais partagés."],
-    ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur."],
+    ["Partage au choix", "Tout ce que tu poses sur ton profil est public, même tes notes, tâches et amis, tant que le partage est actif. Ce qui n'y est pas n'est jamais envoyé aux autres. Tu peux couper ce partage à tout moment. La liste des logins qui utilisent l'extension est publique elle aussi. Une image donnée par un lien passe par notre serveur, qui la garde une journée : le site qui l'héberge ne voit pas qui regarde ton profil."],
+    ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur. Le relevé technique, lui, s'efface de lui-même en une semaine."],
   ],
   style: {
     title: "Un style pour l'intra 42",

@@ -33,4 +33,10 @@
 
   I42.dom = { $, $$, el, svg, button, calm };
   I42.el = el;
+
+  // L'accueil et les profils existent sur deux sites : l'ancien, et la v3 (src/v3/). Les données, elles, viennent toujours de l'ancien.
+  const host = globalThis.location?.hostname;
+  I42.PROFILE = "https://profile.intra.42.fr";
+  I42.onV3 = host === "profile-v3.intra.42.fr";
+  I42.onProfiles = I42.onV3 || host === "profile.intra.42.fr";
 })();

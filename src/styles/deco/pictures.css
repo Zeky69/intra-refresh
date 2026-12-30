@@ -20,6 +20,12 @@ html:where(:scope).i42.i42.i42 {
   & .i42-panel .i42-pics button { height: 34px; padding: 0 14px; background: var(--i-raise); }
   & .i42-panel .i42-pics button:hover { background: var(--i-line); }
   & .i42-panel .i42-pics button:disabled { opacity: .5; cursor: default; }
+  & .i42-panel .i42-pic-link { margin: 14px 0 0; }
+  & .i42-pic-link > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+  & .i42-panel .i42-pic-link button { height: 100%; padding: 0 14px; border-radius: var(--i-r); background: var(--i-raise); }
+  & .i42-panel .i42-pic-link button:hover { background: var(--i-line); }
+  & .i42-panel .i42-pic-link button:disabled { opacity: .5; cursor: default; }
+  & .i42-panel .i42-pic-link .i42-pics-note { margin: 8px 0 0; }
   & .i42-panel .i42-pics-note { margin: 12px 0 20px; color: var(--i-soft); font-size: 13px; line-height: 18px; }
 
   /* Recadrer : la fenêtre a la forme de l'image sur la page ; ce qui en dépasse reste visible, en pâle. */

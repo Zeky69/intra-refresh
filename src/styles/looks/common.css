@@ -69,7 +69,7 @@ html:where(:scope).i42.i42.i42.i42.i42[data-i42-look] {
   & .main-left-navbar li a:not(.active, :hover) { color: var(--l-side, var(--i-soft)) !important; }
   & .main-left-navbar li a.active { color: var(--l-nav-ink, var(--i-accent)) !important; }
   & .main-left-navbar li a.active::after {
-    inset: var(--l-nav-inset, 9px); border: var(--l-nav-border, 0); border-radius: var(--l-nav-r, var(--i-r)) !important;
+    inset: var(--l-nav-inset, 5px 12px); border: var(--l-nav-border, 0); border-radius: var(--l-nav-r, var(--i-r)) !important;
     background: var(--l-nav, var(--i-raise)) !important; box-shadow: var(--l-nav-shadow, none);
   }
   & .main-left-navbar:has(.i42-nav .active) li:not(.i42-nav) a.active { color: var(--l-side, var(--i-soft)) !important; }

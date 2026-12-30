@@ -75,10 +75,10 @@ export default {
   privacyTitle: "Il tuo account, la tua privacy.",
   privacyLead: "L'accesso con 42 è del tutto facoltativo. Serve a ritrovare la tua pagina in tutti i tuoi browser e a mostrare il tuo stile agli altri, a meno che tu non disattivi la condivisione. Una volta fatto l'accesso, un piccolo segno accanto al tuo login dice agli altri che usi l'estensione.",
   privacy: [
-    ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi. È conservato da Supabase, in Irlanda, con una copia sul nostro server."],
+    ["Cosa viene conservato", "Solo il tuo login 42 e il suo numero, più impostazioni, layout, immagini (banner e foto scelti), amici, note e attività se accedi. È conservato da Supabase, in Irlanda, con una copia sul nostro server. Un registro tecnico (indirizzo IP, data, pagina richiesta) è conservato al massimo una settimana, per sicurezza."],
     ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale."],
-    ["Condividere è una tua scelta", "Quando crei il tuo account, gli altri vedono lo stile, il layout e le immagini del tuo profilo. Puoi disattivare la condivisione in qualsiasi momento. Note, attività e amici non vengono mai condivisi."],
-    ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account, il segno accanto al tuo login e tutti i suoi dati dal server."],
+    ["Condividere è una tua scelta", "Tutto ciò che metti sul tuo profilo è pubblico, anche note, attività e amici, finché la condivisione è attiva. Ciò che non c'è non viene mai inviato agli altri. Puoi disattivarla in qualsiasi momento. Anche l'elenco dei login che usano l'estensione è pubblico. Un'immagine data da un link passa dal nostro server, che la tiene un giorno: il sito che la ospita non vede chi guarda il tuo profilo."],
+    ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account, il segno accanto al tuo login e tutti i suoi dati dal server. Il registro tecnico si cancella da solo entro una settimana."],
   ],
   style: {
     title: "Uno stile per l'intra 42",

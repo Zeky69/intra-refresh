@@ -1,7 +1,7 @@
 // Carte « Friends » : les autres styles de la liste d'amis. Les données viennent de profile/friends/.
 (() => {
   const I42 = globalThis.I42;
-  const { $, h, link, action, image, head, empty, HOME } = I42.kit;
+  const { $, h, link, action, image, head, empty, BOTH } = I42.kit;
 
   function friendLink(f, className, content) {
     const node = link(`/users/${encodeURIComponent(f.login)}`, className, content);
@@ -13,7 +13,8 @@
     node.title = "Show on the map";
     return node;
   }
-  const noFriends = () => empty("Open someone's profile and click “Add friend” to see them here.");
+  const guest = () => I42.board?.state.guest ?? null;
+  const noFriends = () => empty(guest() ? "No friends here yet." : "Open someone's profile and click “Add friend” to see them here.");
   const online = (list) => `${list.filter((f) => f.online).length} online`;
   // « Offline for 3 h » devient « for 3 h » : la place manque dans ces styles.
   const away = (f) => f.text.replace(/^Offline(, here)? ?/, "") || "Offline";
@@ -51,7 +52,7 @@
       const photo = h("span", "i42-friend-photo", f.login.slice(0, 2));
       if (f.photo) { const picture = new Image(); Object.assign(picture, { alt: "", src: f.photo, onerror: () => picture.remove() }); photo.append(picture); }
       const status = h("span", "i42-friend-state", f.online ? [seatLink(f, ""), ` ${f.since}`] : f.text);
-      return h("li", f.online ? "online" : "", [photo, h("div", "", [link(`/users/${encodeURIComponent(f.login)}`, "i42-friend-name", f.login), status]), cross]);
+      return h("li", f.online ? "online" : "", [photo, h("div", "", [link(`/users/${encodeURIComponent(f.login)}`, "i42-friend-name", f.login), status]), ...(guest() ? [] : [cross])]);
     };
     return [h("div", "i42-friends-head", [h("strong", "", "Friends"), h("span", "", d.length ? online(d) : "")]), d.length ? h("ul", "", d.map(row)) : noFriends()];
   }
@@ -81,7 +82,7 @@
   ));
 
   I42.CARDS.friends = {
-    name: "Friends", pages: HOME, min: [4, 9], own: true, ours: true, setting: "friendsCard",
+    name: "Friends", pages: BOTH, min: [4, 9], own: true, ours: true, setting: "friendsCard",
     twice: true, hint: "One more list of your friends", // peut être mise plusieurs fois
     fields: [{
       key: "side", label: "Corner", type: "choice", options: [["", "Right"], ["left", "Left"]],
@@ -89,7 +90,7 @@
     }],
     find: () => $(".i42-friends"),
     sample,
-    read: () => I42.friends?.() ?? null,
+    read: () => (guest() ? I42.friendList?.theirs(guest().friends) : I42.friends?.()) ?? null,
     styles: {
       classic: { name: "List", draw: classic },
       faces: { name: "Faces", draw: faces },

@@ -4,6 +4,7 @@
 // tout va bien : deux écouteurs, et aucune lecture.
 (() => {
   const I42 = (globalThis.I42 ??= {});
+  if (I42.errors) return; // profil v3 : deux blocs de scripts sur la même page
   const KEEP = 5;
   const PER_PAGE = 5; // une erreur qui se répète ne doit pas écrire sans fin
 
@@ -54,7 +55,7 @@
   ].slice(0, KEEP);
 
   // Les pages que l'extension redessine, donc celles qu'on peut garder d'origine. « intra » : toutes les autres.
-  const PAGES = ["home", "profile", "clusters", "graph", "projects", "list", "project", "slots", "coalitions", "articles", "shop", "elearning", "companies", "intra"];
+  const PAGES = ["home", "profile", "v3", "clusters", "graph", "projects", "list", "project", "slots", "coalitions", "articles", "shop", "elearning", "companies", "intra"];
   Object.assign(I42, { errors: { pageType, PAGES, scrub, describe, merge } });
   const runtime = globalThis.chrome?.runtime;
   if (!runtime?.id) return; // tests
@@ -69,7 +70,7 @@
     const near = await chrome.storage.local.get({ friendInfos: {}, account: null, publicProfiles: null, marks: null, doneProjects: null });
     const { friends } = await chrome.storage.sync.get({ friends: [] });
     const here = [
-      globalThis.document?.querySelector(".main-navbar-user-nav .dropdown > a > span")?.textContent.trim(),
+      globalThis.document?.querySelector(".main-navbar-user-nav .dropdown > a > span, .App .dropdown > span")?.textContent.trim(),
       globalThis.location?.pathname.match(/^\/users\/([\w-]+)/)?.[1],
     ];
     return [

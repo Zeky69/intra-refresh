@@ -1,12 +1,17 @@
-/* Barre d'icônes de gauche. Les menus de côté sont dans parts/menus.css. */
+/* Barre d'icônes de gauche. La même taille que sur le profil v3 (pages/v3.css) : 80 px de large, une entrée tous les 65 px, des icônes de 25 px.
+   Le site, lui, étire chaque entrée selon la hauteur de la fenêtre : le menu changeait de taille d'une page à l'autre. Les menus de côté sont dans parts/menus.css. */
 @scope (:root) to (.i42-plain) {
 html:where(:scope).i42.i42.i42 {
+  /* Une icône de 42 posée par l'extension (intra/icons.js). */
+  & .i42-glyph { display: inline-block; font-size: 25px; line-height: 1; }
+  & .i42-glyph::before { content: attr(data-glyph); display: block; font: normal 400 1em/1 "streamline-30px" !important; -webkit-font-smoothing: antialiased; }
   & .main-left-navbar { background: var(--i-bg) !important; box-shadow: none !important; }
   & .main-left-navbar li a { color: var(--i-soft) !important; opacity: 1; position: relative; isolation: isolate; }
+  @media (min-width: 768px) { & .main-left-navbar li a { flex: none; height: min(65px, 11vh) !important; max-height: none; } }
   & .main-left-navbar li a::after {
-    content: ""; position: absolute; inset: 9px; border-radius: var(--i-r) !important; z-index: -1; transition: background-color .15s;
+    content: ""; position: absolute; inset: 5px 12px; border-radius: var(--i-r) !important; z-index: -1; transition: background-color .15s;
   }
-  & .main-left-navbar li a > span[class*="icon"] { font-size: 21px; color: inherit !important; opacity: 1; }
+  & .main-left-navbar li a > span[class*="icon"] { font-size: 25px; color: inherit !important; opacity: 1; }
   & .main-left-navbar li a:hover { color: var(--i-ink) !important; background: transparent !important; }
   & .main-left-navbar li a:hover::after { background: var(--i-raise) !important; }
   & .main-left-navbar li a.active { color: var(--i-accent) !important; }

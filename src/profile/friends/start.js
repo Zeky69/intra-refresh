@@ -23,7 +23,7 @@
     if (changed || changes.on || changes.plain) refresh();
   });
   document.addEventListener("visibilitychange", refresh);
-  setInterval(() => { if (location.pathname === "/") refresh(); }, 6e4);
+  setInterval(() => { if (location.pathname === "/" || document.querySelector('[data-i42-card^="friends-"]')) refresh(); }, 6e4);
 
   let queued = false;
   new MutationObserver(() => {

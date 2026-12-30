@@ -9,6 +9,8 @@
 
   const present = (type) => state.edit.items.some((item) => item.id === type && (elementOf(item) || !CARDS[type].setting));
 
+  // Une carte que le site n'a pas sur cette page (les amis, sur le profil) n'y vit que comme une carte ajoutée.
+  const extra = (type) => Boolean(CARDS[type]?.twice) && page === "profile";
   function gallery() {
     const entry = (type, hint, text) => {
       const item = { id: type };
@@ -18,13 +20,13 @@
       node.dataset.key = `add-${type}`;
       return node;
     };
-    const gone = Object.keys(CARDS).filter((type) => CARDS[type].pages.includes(page) && !present(type));
+    const gone = Object.keys(CARDS).filter((type) => CARDS[type].pages.includes(page) && !extra(type) && !present(type));
     const fresh = Object.keys(WIDGETS).filter((type) => (WIDGETS[type].pages ?? [page]).includes(page));
-    const again = Object.keys(CARDS).filter((type) => CARDS[type].twice && CARDS[type].pages.includes(page) && present(type)); // déjà là : une de plus
+    const again = Object.keys(CARDS).filter((type) => CARDS[type].twice && CARDS[type].pages.includes(page) && (extra(type) || present(type))); // déjà là : une de plus
     const hidden = () => section("Hidden cards", [h("div", "i42-gallery", gone.map((type) => entry(type, "Put it back on the page", "Show")))]);
     return [
       ...(gone.length ? [hidden()] : []),
-      section("New cards", [h("div", "i42-gallery", [...again, ...fresh].map((type) => entry(type, defOf(type).hint, "Add")))]),
+      section("New cards", [h("div", "i42-gallery", [...again, ...fresh].map((type) => entry(type, extra(type) ? "Your friends, shown to the people who see your profile" : defOf(type).hint, "Add")))]),
     ];
   }
 
@@ -46,7 +48,7 @@
   function add(type, like = null) {
     const { edit } = state;
     const def = defOf(type);
-    const id = isWidget(type) || (def.twice && present(type)) ? `${type}-${Date.now().toString(36)}` : type;
+    const id = isWidget(type) || extra(type) || (def.twice && present(type)) ? `${type}-${Date.now().toString(36)}` : type;
     if (def.setting) switchOn(def.setting);
     const [w, height] = like ? [like.w, like.h] : def.size ?? SIZES[type];
     const base = withRows(edit.items).filter((item) => item.id !== id);

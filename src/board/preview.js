@@ -33,7 +33,7 @@
     delete fake.dataset.i42Card;
     let data = node || isWidget(item.id) ? read(def, node, item) : null;
     if (def.sample && isEmpty(data)) data = def.sample();
-    if (!isWidget(item.id) && style === "classic") {
+    if (B.isNative(item.id, style)) {
       if (node) { fake.classList.add("bare"); fake.append(copyOf(node)); }
     } else if (data) {
       const banner = type === "banner" && node && $(".profile-banner", node);
