@@ -89,9 +89,12 @@
   }
 
   // Rien n'est encore affiché : la page attend ses effets, transparente (styles/base/base.css), pour se montrer d'un coup.
+  let holds = 0; // plusieurs attentes à la fois : la dernière finie montre la page
   function hold(loads) {
     root.dataset.i42Hold = "";
-    const free = () => delete root.dataset.i42Hold;
+    holds += 1;
+    let held = true;
+    const free = () => { if (held && (held = false, holds -= 1) === 0) delete root.dataset.i42Hold; };
     Promise.all(loads).then(free);
     setTimeout(free, HOLD);
   }
@@ -118,5 +121,5 @@
   const cards = (items) => (items ?? []).flatMap(card);
   const more = (added) => (Object.keys(added ?? {}).some((key) => !["pictures", "crop"].includes(key)) ? ["+deco"] : []);
 
-  I42.late = { need, since: (name) => asked.get(name) ?? performance.now(), skin, cards, card, more, ready: () => !coming.size, full: () => WHOLE || (asked.has("+all") && !coming.size) };
+  I42.late = { need, hold, since: (name) => asked.get(name) ?? performance.now(), skin, cards, card, more, ready: () => !coming.size, full: () => WHOLE || (asked.has("+all") && !coming.size) };
 })();

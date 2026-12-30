@@ -111,13 +111,15 @@ essai("le profil est posé avant d'être vu, et la frise garde son élément qua
     const apres = new MessageChannel(); // juste après chaque image : ce qui a vraiment été montré
     apres.port1.onmessage = () => {
       const contenu = document.querySelector(".page-content .container-item");
-      if (contenu && document.querySelector(".profile-banner")) window.vus.push(Boolean(document.querySelector(".i42-board [data-i42-card]")));
+      if (contenu && document.querySelector(".profile-banner") && !("i42Hold" in document.documentElement.dataset)) window.vus.push(Boolean(document.querySelector(".i42-board [data-i42-card]")));
       const frise = document.querySelector(".i42-track:not(.i42-wait)");
       if (frise) window.frises.add(frise);
     };
     const voir = () => { apres.port2.postMessage(0); requestAnimationFrame(voir); };
     requestAnimationFrame(voir);
   });
+  // Au ralenti, comme sur une petite machine : la réponse du stockage de l'extension arrive alors après la page.
+  await (await page.context().newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: 3 });
   await page.goto(`${PROFIL}/users/${MOI.login}`);
   await page.waitForTimeout(1500);
   const vus = await page.evaluate(() => window.vus);

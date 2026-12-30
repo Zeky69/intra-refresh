@@ -25,12 +25,20 @@
     });
   }
 
-  try { state.saved = known(JSON.parse(localStorage.getItem(MIRROR) || "{}")[page]); } catch {}
+  let first = true; // première visite dans ce navigateur : pas encore de copie
+  try { const kept = JSON.parse(localStorage.getItem(MIRROR) || "{}"); first = !(page in kept); state.saved = known(kept[page]); } catch {}
   if (I42.state.on && B.mine()) I42.late.need(I42.late.cards(state.saved)); // avant le premier affichage
+  // Sans copie, la page passait parfois une image avec les cartes du site avant les siennes : elle attend la réponse, déjà posée, pour se montrer.
+  let answered = () => {};
+  // Sur un profil aussi, même sans savoir si c'est le tien : à la première visite, ton login n'est pas encore connu.
+  if (first && I42.state.on && !document.body) {
+    I42.late.hold([new Promise((done) => { answered = done; }).then(() => I42.late.need()).then(() => B.render())]);
+  }
   chrome.storage.sync.get({ [KEY]: null }, (sync) => {
     chrome.storage.local.get({ [KEY]: null }, (local) => {
       receive(sync[KEY] ?? local[KEY]);
       I42.refresh();
+      answered();
     });
   });
   chrome.storage.onChanged.addListener((changes, area) => {
