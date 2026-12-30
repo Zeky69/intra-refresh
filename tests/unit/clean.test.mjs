@@ -77,3 +77,8 @@ test("décorations gardées : vrai, ou rien", () => {
   assert.deepEqual(cleanProfile({ skin: { look: "kitsune", tune: { cards: "clear", deco: true } } }).skin.tune, { cards: "clear", deco: true });
   assert.deepEqual(cleanProfile({ skin: { look: "kitsune", tune: { cards: "clear", deco: "oui" } } }).skin.tune, { cards: "clear" });
 });
+
+test("le texte de « About me » garde ses réglages, dans leurs limites", () => {
+  for (const [cle, bon, trop, garde] of [["tsize", 32, 900, 80], ["tline", 120, 5, 90], ["tspace", -3, 99, 30]]) assert.deepEqual([option(cle, bon), option(cle, trop), option(cle, "12px")], [bon, garde, undefined], cle);
+  for (const [cle, bon] of [["tweight", "black"], ["talign", "justify"], ["tplace", "bottom"], ["tcolor", "#aabbcc"]]) assert.deepEqual([option(cle, bon), option(cle, "url(x)")], [bon, undefined], cle);
+});

@@ -41,9 +41,11 @@
     range({ id, f, key, value, set, label }) {
       const range = input("range", { min: f.min, max: f.max, value });
       const text = label(range);
-      const shown = h("span", "", `${value} ${f.unit}`);
-      const push = B.gentle((next) => set(next, key + id, false));
-      range.addEventListener("input", () => { shown.textContent = `${range.value} ${f.unit}`; push(Number(range.value)); });
+      // « auto » : revenu à la valeur de base, plus rien n'est enregistré, et la carte reprend sa taille d'origine.
+      const say = (next) => (f.auto && next === f.base ? "Layout's own" : `${next} ${f.unit}`);
+      const shown = h("span", "", say(Number(value)));
+      const push = B.gentle((next) => set(f.auto && next === f.base ? undefined : next, key + id, false));
+      range.addEventListener("input", () => { shown.textContent = say(Number(range.value)); push(Number(range.value)); });
       range.addEventListener("change", push.end);
       return h("div", "i42-field", [h("div", "i42-field row", [text, shown]), range]);
     },
@@ -120,6 +122,77 @@
       name.htmlFor = area.id;
       area.addEventListener("input", () => setOption(id, f.key, area.value.trim() ? area.value : undefined, key + id));
       return h("div", "i42-field", [name, area]);
+    },
+
+    // Un texte à mettre en forme : les boutons entourent les mots choisis avec les signes de cards/rich.js.
+    rich(at) {
+      const { id, f } = at;
+      const field = FIELDS.area(at);
+      const area = field.querySelector("textarea");
+      const count = h("span", "i42-count");
+      const tell = () => { count.textContent = `${area.value.length} / ${f.max}`; };
+      // Remplace un morceau et garde les mots choisis. Le Ctrl+Z du champ marche encore.
+      function put(from, to, text, start, end) {
+        if (area.value.length - (to - from) + text.length > f.max) return B.say("The text is too long for that.");
+        area.focus();
+        area.setSelectionRange(from, to);
+        if (!document.execCommand("insertText", false, text)) { area.setRangeText(text, from, to, "end"); area.dispatchEvent(new Event("input")); }
+        area.setSelectionRange(start, end);
+      }
+      function wrap(sign, sample) {
+        const { value } = area;
+        let [from, to] = [area.selectionStart, area.selectionEnd];
+        while (from < to && /\s/.test(value[from])) from++;
+        while (to > from && /\s/.test(value[to - 1])) to--;
+        const n = sign.length;
+        // « * » est aussi la moitié de « ** » : on compte les étoiles qui touchent les mots.
+        const run = (step, i) => { let k = 0; while (value[i + k * step] === sign[0]) k++; return k; };
+        const around = Math.min(run(-1, from - 1), run(1, to));
+        const worn = sign === "*" ? around % 2 === 1 : around >= n;
+        if (to > from && worn) return put(from - n, to + n, value.slice(from, to), from - n, to - n);
+        if (to === from) return put(from, to, sign + sample + sign, from + n, from + n + sample.length);
+        const lines = value.slice(from, to).split("\n").map((line) => { const [, a, b, c] = line.match(/^(\s*(?:(?:##?|[-*•])\s+)?)(.*?)(\s*)$/); return b ? a + sign + b + sign + c : line; });
+        const text = lines.join("\n");
+        put(from, to, text, lines.length > 1 ? from : from + text.indexOf(sign) + n, lines.length > 1 ? from + text.length : from + text.lastIndexOf(sign));
+      }
+      // Au début de chaque ligne choisie : titre, petit titre, liste. Le même signe partout : il s'enlève.
+      function start(sign) {
+        const { value } = area;
+        const from = value.lastIndexOf("\n", area.selectionStart - 1) + 1;
+        const next = value.indexOf("\n", area.selectionEnd), to = next < 0 ? value.length : next;
+        const lines = value.slice(from, to).split("\n");
+        const worn = lines.every((line) => !line.trim() || line.startsWith(`${sign} `));
+        const text = lines.map((line) => (line.trim() || lines.length === 1 ? (worn && line.trim() ? "" : `${sign} `) + line.replace(/^(?:##?|[-*•])\s+/, "") : line)).join("\n");
+        put(from, to, text, lines.length > 1 ? from : from + text.length, from + text.length);
+      }
+      function link() {
+        const [from, to] = [area.selectionStart, area.selectionEnd];
+        const text = area.value.slice(from, to).trim().replace(/[[\]\n]/g, " ") || "my link";
+        const at = from + text.length + 3; // l'adresse est choisie : il n'y a plus qu'à la coller
+        put(from, to, `[${text}](https://)`, at, at + 8);
+      }
+      const tools = [
+        ["title", "Title", () => start("#")], ["small", "Small title", () => start("##")], ["bold", "Bold", () => wrap("**", "bold")], ["italic", "Italic", () => wrap("*", "italic")],
+        ["strike", "Crossed out", () => wrap("~~", "crossed out")], ["mark", "Highlight", () => wrap("==", "highlighted")], ["list", "List", () => start("-")], ["link", "Link", link],
+      ];
+      const faces = { title: "H", small: "h", bold: "B", italic: "I", strike: "S", mark: "A", list: [icon("list")], link: [icon("link")] };
+      const bar = h("div", "i42-rich", tools.map(([name, label, act]) => {
+        const node = button(`r-${name}`, faces[name], act, label);
+        node.dataset.key = `rich-${name}`;
+        node.addEventListener("pointerdown", (event) => event.preventDefault()); // le clic ne vide pas la sélection du champ
+        return node;
+      }), { role: "group", "aria-label": "Format the text" });
+      area.addEventListener("keydown", (event) => {
+        if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey) return;
+        const act = { b: () => wrap("**", "bold"), i: () => wrap("*", "italic") }[event.key.toLowerCase()];
+        if (act) { event.preventDefault(); event.stopPropagation(); act(); }
+      });
+      area.addEventListener("input", tell);
+      tell();
+      field.insertBefore(bar, area);
+      field.firstChild.after(count);
+      field.classList.add("rich");
+      return field;
     },
 
     // Texte, nombre ou date : un champ simple.

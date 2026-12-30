@@ -1,0 +1,53 @@
+/* Sakura : détails propres au style. */
+@scope (:root) to (.i42-plain) {
+html:where(:scope).i42.i42.i42.i42.i42[data-i42-look="sakura"] {
+  /* Titres et barres d'une autre taille, mais les cartes gardent leur hauteur. */
+  & .i42-title:not(.i42-skin, .i42-skin *) { line-height: 25px; }
+  & .i42-step > i:not(.i42-skin, .i42-skin *) { margin-block: calc((8px - var(--l-bar-h, 8px)) / 2); }
+  & :is(.i42-line, .v-bar, .i42-skills div):not(.i42-skin, .i42-skin *) { margin-block: -3px; }
+  & .legal-mentions a { padding: 2px 7px; border-radius: 7px; background: var(--i-bg); color: var(--i-soft) !important; }
+  /* Le bord d'une carte : un trait indigo et, en haut, un filet de lune au pinceau. En neuf morceaux. */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *), & .profile-banner:not(.i42-skin, .i42-skin *), &:not([data-i42-tune*="cards-"]) .container-item:not(.profile-item, .scale-team-container, .container-item *):not(.i42-skin, .i42-skin *) { border: 0 solid transparent !important; border-image: var(--l-rim) 48 / 24px stretch !important; }
+  /* La branche : sous le texte dans la carte, et devant son bord dehors (même image, découpée le long du bord). */
+  &:not([data-i42-tune*="cards-"]) :is(.container-inner-item.boxed, .scale-div, .i42-track, .i42-friends, .i42-widget:not(.bare), .i42-fake:not(.bare)):not([data-i42-bg], [data-i42-bg] > *):not(.i42-skin, .i42-skin *) { background: var(--l-bough, linear-gradient(transparent 0 0)), var(--l-card) !important; }
+  /* Chaque carte ornée connaît sa largeur : la branche change de taille, ou s'en va, avant de gêner le texte. */
+  & .i42-board [data-i42-card]:is([data-i42-card="projects"], [data-i42-card="skills"], [data-i42-card="agenda"], [data-i42-card="evals"]) { z-index: 1; container-type: inline-size; }
+  @container (min-width: 300px) {
+    & .i42-board [data-i42-card="projects"] > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-f) right -12px top -12px / 184px 92px no-repeat; }
+    &:not([data-i42-tune*="cards-"]) .i42-board [data-i42-card="projects"]:not([data-i42-bg], .i42-skin, :has(> :is([data-i42-bg], .i42-skin)))::after { content: ""; position: absolute; inset: -12px -12px auto auto; width: 184px; height: 92px; pointer-events: none; background: var(--l-bough-f) 0 0 / 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 13.5px) 100%, calc(100% - 13.5px) 30px, calc(100% - 14.8px) 23.6px, calc(100% - 18.3px) 18.3px, calc(100% - 23.6px) 14.8px, calc(100% - 30px) 13.5px, 0 13.5px); }
+    & .i42-board [data-i42-card="skills"] > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-c) right -12px top -12px / 214px 88px no-repeat; }
+    &:not([data-i42-tune*="cards-"]) .i42-board [data-i42-card="skills"]:not([data-i42-bg], .i42-skin, :has(> :is([data-i42-bg], .i42-skin)))::after { content: ""; position: absolute; inset: -12px -12px auto auto; width: 214px; height: 88px; pointer-events: none; background: var(--l-bough-c) 0 0 / 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 13.5px) 100%, calc(100% - 13.5px) 30px, calc(100% - 14.8px) 23.6px, calc(100% - 18.3px) 18.3px, calc(100% - 23.6px) 14.8px, calc(100% - 30px) 13.5px, 0 13.5px); }
+  }
+  @container (min-width: 480px) {
+    & .i42-board [data-i42-card="skills"] > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-b) right -12px top -12px / 372px 104px no-repeat; }
+    &:not([data-i42-tune*="cards-"]) .i42-board [data-i42-card="skills"]:not([data-i42-bg], .i42-skin, :has(> :is([data-i42-bg], .i42-skin)))::after { content: ""; position: absolute; inset: -12px -12px auto auto; width: 372px; height: 104px; pointer-events: none; background: var(--l-bough-b) 0 0 / 100% 100%; clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 13.5px) 100%, calc(100% - 13.5px) 30px, calc(100% - 14.8px) 23.6px, calc(100% - 18.3px) 18.3px, calc(100% - 23.6px) 14.8px, calc(100% - 30px) 13.5px, 0 13.5px); }
+    & .i42-board [data-i42-card="agenda"]:not(:has(.event-item ~ .event-item ~ .event-item)) > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-d) left -12px bottom -12px / 372px 140px no-repeat; }
+    &:not([data-i42-tune*="cards-"]) .i42-board [data-i42-card="agenda"]:not(:has(.event-item ~ .event-item ~ .event-item)):not([data-i42-bg], .i42-skin, :has(> :is([data-i42-bg], .i42-skin)))::after { content: ""; position: absolute; inset: auto auto -12px -12px; width: 372px; height: 140px; pointer-events: none; background: var(--l-bough-d) 0 0 / 100% 100%; clip-path: polygon(100% 100%, 0 100%, 0 0, 13.5px 0, 13.5px calc(100% - 30px), 14.8px calc(100% - 23.6px), 18.3px calc(100% - 18.3px), 23.6px calc(100% - 14.8px), 30px calc(100% - 13.5px), 100% calc(100% - 13.5px)); }
+  }
+  /* Évaluations : un rameau dressé dans le coin, tant qu'il y en a deux au plus. */
+  @container (min-width: 380px) {
+    & .i42-board [data-i42-card="evals"]:not(:has(.project-item ~ .project-item ~ .project-item)) > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-e) 100% 100% / 236px 156px no-repeat; }
+  }
+  /* Projets : la grande branche jusqu'à trois lignes ; au-delà, le petit bouquet du titre. Les traits s'effacent avant les fleurs. */
+  @container (min-width: 580px) {
+    & .i42-board [data-i42-card="projects"]:not(:has(.project-item ~ .project-item ~ .project-item ~ .project-item)) > :is(.container-inner-item.boxed, .i42-widget:not(.bare)):not(.i42-skin, .i42-skin *) { --l-bough: var(--l-bough-a) right -12px bottom -12px / 452px 214px no-repeat; }
+    &:not([data-i42-tune*="cards-"]) .i42-board [data-i42-card="projects"]:not(:has(.project-item ~ .project-item ~ .project-item ~ .project-item)):not([data-i42-bg], .i42-skin, :has(> :is([data-i42-bg], .i42-skin)))::after { content: ""; position: absolute; inset: auto -12px -12px auto; width: 452px; height: 214px; pointer-events: none; background: var(--l-bough-a) 0 0 / 100% 100%; clip-path: polygon(0 100%, 100% 100%, 100% 0, calc(100% - 13.5px) 0, calc(100% - 13.5px) calc(100% - 30px), calc(100% - 14.8px) calc(100% - 23.6px), calc(100% - 18.3px) calc(100% - 18.3px), calc(100% - 23.6px) calc(100% - 14.8px), calc(100% - 30px) calc(100% - 13.5px), 0 calc(100% - 13.5px)); }
+    & .i42-board [data-i42-card="projects"]:not(:has(.project-item ~ .project-item ~ .project-item ~ .project-item)) .project-item:has(~ .project-item):not(.i42-skin, .i42-skin *) { border-image: linear-gradient(90deg, var(--l-item), transparent 44%) 1 !important; }
+  }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { --l-track: linear-gradient(rgb(255 255 255 / .34) 0 0) 50% 50% / 100% 4px no-repeat; }
+  & .profile-banner:not(.i42-skin, .i42-skin *) { border-image: none !important; box-shadow: 0 0 0 1px #2c376f, 0 -1px 0 0 #4c5b9f !important; }
+  /* L'anneau part d'une fleur. */
+  & .i42-ring:not(.i42-skin, .i42-skin *)::after { content: ""; position: absolute; left: calc(50% - 13px); top: -9px; width: 26px; height: 26px; background: var(--l-flower) 0 0 / 100% 100%; pointer-events: none; }
+  /* Les jours : des aplats doux, plus clairs quand la journée a été longue. Aujourd'hui porte le rouge de l'ombrelle. */
+  & .i42-days .on:not(.i42-skin, .i42-skin *) { color: var(--i-ink) !important; background: color-mix(in oklab, var(--i-accent) calc(8% + 25% * var(--i-hours, .5)), var(--i-raise)); }
+  &.i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: color-mix(in oklab, var(--i-accent) calc(12% + 15% * var(--i-hours, .5)), var(--i-raise)); }
+  /* Une couleur choisie se voit aussi sur les jours : plus franche qu'un mélange. */
+  &[data-i42-own] .i42-days .on:not(.i42-skin, .i42-skin *) { background: color-mix(in oklab, oklch(from var(--i-seed) .50 min(c, .13) h) calc(34% + 50% * var(--i-hours, .5)), var(--i-raise)); }
+  &[data-i42-own].i42-light .i42-days .on:not(.i42-skin, .i42-skin *) { background: color-mix(in oklab, oklch(from var(--i-seed) .80 min(c, .13) h) calc(30% + 50% * var(--i-hours, .5)), var(--i-card)); }
+  & .i42-days span.today.today:not(.i42-skin, .i42-skin *) { color: #fff !important; background: linear-gradient(118deg, #d62c44 0 46%, var(--l-red) 46%); box-shadow: none; }
+  & [data-i42-block="agenda"] .event-left:not(.i42-skin, .i42-skin *) { border-radius: 12px !important; background: color-mix(in oklab, currentcolor 18%, var(--i-card)) !important; box-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 40%, transparent); }
+  & [data-i42-block="agenda"] .event-left > *:not(.i42-skin, .i42-skin *) { color: color-mix(in oklab, currentcolor 25%, var(--i-ink)) !important; }
+  & .v-tiles > *:not(.i42-skin, .i42-skin *) { border-radius: 13px; background: var(--l-day); box-shadow: inset 0 0 0 1px var(--i-line); }
+  & .v-tiles i:not(.i42-skin, .i42-skin *) { border-radius: 50%; background: transparent; box-shadow: inset 0 0 0 1.5px var(--l-pink); color: var(--l-pink); }
+}
+}

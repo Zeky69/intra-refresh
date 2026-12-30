@@ -2,11 +2,11 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 53 themes for the 42 school intra",
-  desc: "Free Chrome and Firefox extension: 53 themes, a profile and home you customize, readable clusters and Holy Graph on the 42 intranet (intra.42.fr).",
+  title: "42 Intra Refresh: 57 themes for the 42 school intra",
+  desc: "Free Chrome and Firefox extension: 57 themes, a profile and home you customize, readable clusters and Holy Graph on the 42 intranet (intra.42.fr).",
   nav: ["Styles", "Customize", "Install", "Privacy"],
   heroTitle: "42 Intra, your way.",
-  lead: "A clean modern look, 53 full styles, cards you can move, and clusters you can finally read. Without losing anything from the intra.",
+  lead: "A clean modern look, 57 full styles, cards you can move, and clusters you can finally read. Without losing anything from the intra.",
   seeds: ["Teal", "Blue", "Green", "Pink", "Red", "Orange", "Neutral"],
   seedLegend: "Pick your colour and the whole site follows. So does the extension.",
   cta: "Add to Chrome",
@@ -17,7 +17,7 @@ export default {
   warnPhone: "42 Intra Refresh is a desktop browser extension: open this page on your computer to install it.",
   warnOther: "Safari cannot install 42 Intra Refresh. Open this page in Chrome, Brave, Edge, Opera or Firefox.",
   stageAlt: "42 Intra Refresh preview on the 42 Intranet",
-  pickTitle: "53 styles. One click.",
+  pickTitle: "57 styles. One click.",
   pickLegend: "Your page keeps the same information and changes its look completely. Fifteen styles are here to try.",
   boardTitle: "Your home page and your profile.",
   boardText: "They are two pages, and you customize each one on its own: move, resize, or hide their cards, add notes, tasks, or quick links. Your profile can even have its own style.",

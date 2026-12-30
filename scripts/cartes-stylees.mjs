@@ -51,14 +51,15 @@ function rulesOf(look, body, light = "") {
   const { own, inner } = read(body);
   if (own.length) inside("", `${ROOT}${light && ".i42"} :scope { ${tight(own.join("; "))}; }`);
   for (const [head, content] of inner) {
-    if (head.startsWith("@media")) { for (const [root, rule] of rulesOf(look, content, light)) out.push([root, `${head} { ${rule} }`]); continue; }
+    if (/^@(media|container)/.test(head)) { for (const [root, rule] of rulesOf(look, content, light)) out.push([root, `${head} { ${rule} }`]); continue; }
     const byLight = new Map(); // « .i42-light » ou son contraire : une autre carte de départ
     for (const part of split(head, ",").filter((part) => !PAGE_ONLY.test(part) && !/^&[^ ]*tune~/.test(part))) {
       const [, own2, rest] = part.match(/^&(\S*)\s+([\s\S]+)$/) ?? [];
       if (!rest) throw new Error(`Règle non comprise : ${part}`);
       const lit = own2.includes(".i42-light") ? (own2.includes(":not(.i42-light)") ? ":not(.i42-light)" : ".i42-light") : "";
+      const chosen = /\[data-i42-own\]/.test(own2) ? "[data-i42-own]" : ""; // une couleur vraiment choisie : elle se lit sur la page
       const [, main, pseudo] = tight(rest).replaceAll(OUTSIDE, "").match(/^(.*?)(::[a-z-]+)?$/);
-      byLight.set(lit, [...(byLight.get(lit) ?? []), `${ROOT}${(light || lit) && ".i42"} ${main || "*"}:where(:scope, :scope *)${pseudo ?? ""}`]);
+      byLight.set(lit, [...(byLight.get(lit) ?? []), `${ROOT}${chosen}${(light || lit) && ".i42"} ${main || "*"}:where(:scope, :scope *)${pseudo ?? ""}`]);
     }
     for (const [lit, selectors] of byLight) inside(lit, `${selectors.join(", ")} { ${tight(content)} }`);
   }

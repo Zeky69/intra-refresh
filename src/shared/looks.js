@@ -52,6 +52,10 @@ globalThis.I42_LOOKS = {
   kitsune: { en: "Kitsune", hint: "A nine-tailed fox: indigo night, silk threads and fur", shade: "dark", deco: true },
   anime: { en: "Anime", hint: "A painted evening sky, ink lines and trails of light", shade: "dark", seeded: true, deco: true },
   baleine: { en: "Sky whale", hint: "Dusk on a mirror sea: a whale full of stars, and every card on the water", shade: "dark", deco: true },
+  phenix: { en: "Phoenix", hint: "Ember in the night: scorched paper, burnt ridges and a feather still alight", shade: "dark", deco: true },
+  sakura: { en: "Sakura", hint: "Cherry branches over a moonlit lake, lacquer cards, ribbons that end in a petal", shade: "dark", deco: true },
+  koi: { en: "Koi", hint: "A moonlit pond: silk tails, lotus leaves and bars of running water", shade: "dark", deco: true },
+  oni: { en: "Oni", hint: "Black lacquer edged in red and gold, a mask horn, a lock of mane and a braided cord", shade: "dark", deco: true },
   manga: { en: "Manga", hint: "Inked panels, brush bars and screentone, one rare colour", shade: "light", seeded: true, deco: true },
 };
 

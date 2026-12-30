@@ -40,7 +40,7 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>53 full styles, dark or light</b><br>Each one can be adjusted: cards, background, tint, fonts, titles, corners, bars and calendar. Every style keeps its own settings. The colour follows your coalition, or the one you pick.</td>
+    <td><b>57 full styles, dark or light</b><br>Each one can be adjusted: cards, background, tint, fonts, titles, corners, bars and calendar. Every style keeps its own settings. The colour follows your coalition, or the one you pick.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
@@ -78,7 +78,7 @@ The website and the extension are available in English, French, Spanish, Portugu
 
 ## Styles
 
-*Original*, *Line*, *Relief*, *Glass*, *Outline*, *Tones*, *Console*, *Swiss*, *Device*, *Porcelain*, *Blocks*, *Ticket*, *Blueprint*, *Dusk*, *Dot matrix*, *Graphite*, *Paper*, *Ink*, *Topo*, *Departures*, *Vinyl*, *Stitch*, *Film*, *Holo*, *Notebook*, *Riso*, *Windows 1984*, *Brutal*, *Phosphor*, *Pixel*, *Neon*, *Sketch*, *Watercolour*, *Newspaper*, *Comic*, *Origami*, *Candy*, *Velvet*, *Stained glass*, *Cosmos*, *Brass*, *Coalition*, *Pulsar*, *Sand garden*, *Kintsugi*, *Dragon*, *Frozen time*, *Breaker*, *Exo-armour*, *Kitsune*, *Anime* and *Manga*. You can try fifteen of them live on [42intra.codeky.fr](https://42intra.codeky.fr/en#styles).
+*Original*, *Line*, *Relief*, *Glass*, *Outline*, *Tones*, *Console*, *Swiss*, *Device*, *Porcelain*, *Blocks*, *Ticket*, *Blueprint*, *Dusk*, *Dot matrix*, *Graphite*, *Paper*, *Ink*, *Topo*, *Departures*, *Vinyl*, *Stitch*, *Film*, *Holo*, *Notebook*, *Riso*, *Windows 1984*, *Brutal*, *Phosphor*, *Pixel*, *Neon*, *Sketch*, *Watercolour*, *Newspaper*, *Comic*, *Origami*, *Candy*, *Velvet*, *Stained glass*, *Cosmos*, *Brass*, *Coalition*, *Pulsar*, *Sand garden*, *Kintsugi*, *Dragon*, *Frozen time*, *Breaker*, *Exo-armour*, *Kitsune*, *Anime*, *Manga*, *Sky whale*, *Phoenix*, *Sakura*, *Koi* and *Oni*. You can try fifteen of them live on [42intra.codeky.fr](https://42intra.codeky.fr/en#styles).
 
 <table>
   <tr>

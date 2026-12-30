@@ -64,13 +64,13 @@ La fiche : <https://chromewebstore.google.com/detail/intra-refresh/kghacgoengjdf
 ```text
 Make the 42 intra yours.
 
-42 Intra Refresh is a free extension with 53 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
+42 Intra Refresh is a free extension with 57 themes for the 42 school intranet. It gives intra.42.fr a clean, modern look, then lets you change almost everything about it. Nothing you use on the intra is removed. You need a 42 account.
 
-53 STYLES, ONE CLICK
+57 STYLES, ONE CLICK
 Glass, neon, paper, comic, pixel, stained glass, deep space… dark or light, in any colour. Fine-tune each one: cards, background, fonts, titles, corners and bars.
 
 A PROFILE NOBODY ELSE HAS
-• Full themes with their own opening, picture frame, banner and page: anime, manga, dragon, kitsune, exo-armour, breaking wave, frozen time
+• Full themes with their own opening, picture frame, banner and page: anime, manga, sakura, koi, phoenix, oni, sky whale, dragon, kitsune, exo-armour, breaking wave, frozen time
 • 3D designs for your picture and your banner: crumpled paper, golden repair, morpho butterflies, black hole, liquid metal…
 • Living banners: planets, a volcano, mountains, an arcade game…
 • Name effects: gold, chrome, ice, fire, neon

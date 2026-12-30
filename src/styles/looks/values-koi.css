@@ -1,0 +1,33 @@
+/* Koï : un bassin la nuit, vu de dessus. Chaque carte est une plaque d'eau calme, bordée d'un trait de lune ; une carpe glisse derrière un coin. Rien ne bouge. Les images sortent du moteur du thème (sources/matieres.mjs), dans src/images/looks. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="koi"] {
+  --i-bg: #060d1d; --i-card: #0b1730; --i-raise: #1a2f55; --i-line: #203a66; --i-ink: #f1f4f8; --i-soft: #b1bfd9; --i-radius: 18px; --l-r: 18px; --l-red: #e63c1f; --l-gold: #e2ad4e; --l-moon: #dfe9f7;
+  --i-accent: #a0c4f7; --i-on-accent: #0a1730;
+  --l-water: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-page-nuit.webp"); --l-deep: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-ombre-nuit.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-bord-nuit.webp");
+  --l-white: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-queue-blanche-nuit.webp"); --l-black: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-queue-noire-nuit.webp"); --l-lotus: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-lotus-nuit.webp");
+  --l-page: var(--l-deep) 2px 560px / 72px auto no-repeat, var(--l-water) 50% 0 / max(100%, 1600px) auto repeat-y, var(--i-bg);
+  --l-card: linear-gradient(176deg, #0f2042, #0a162e 46%, #091329); --l-shadow: none; --l-edge: inset 0 0 0 1px var(--i-line);
+  --l-head: 17px; --l-head-w: 650; --l-num-w: 600; --l-space: -.012em;
+  --l-bar-h: 10px; --l-bar-r: 10px; --l-track: linear-gradient(rgb(150 190 240 / .17) 0 0); --l-tint: var(--i-accent); --l-fill: var(--l-tint); --l-ring-on: var(--l-tint); --l-fill-r: 10px;
+  --l-stream: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-barre.webp"); --l-fill-over: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-bout.webp") 100% 50% / min(30px, 70%) 10px no-repeat, var(--l-stream) 0 50% / 240px 10px repeat-x;
+  --l-ring-track: rgb(150 190 240 / .17); --l-ring-w: 8; --l-ring-on-w: 9; --l-ring-mask: radial-gradient(circle at 48.6% 51.8%, transparent 61.5%, #000 62.3%);
+  --l-top: linear-gradient(176deg, #0f2042, #0a162e); --l-top-on: var(--i-raise); --l-top-border: 1px solid #2c4d80; --l-top-r: 14px;
+  --l-nav: linear-gradient(165deg, #d93a1e 0 26%, #c42f1a 27% 74%, #9c221d 75%); --l-nav-r: 14px; --l-nav-inset: 8px; --l-nav-ink: #fff; --l-side: #b1bfd9;
+  --l-month: transparent; --l-day: rgb(150 190 240 / .07); --l-day-r: 7px; --l-photo-r: 16px; --l-item: #1b3158;
+  --l-chip: #142647; --l-chip-ink: var(--i-ink); --l-chip-r: 10px; --l-chip-shadow: inset 0 0 0 1px #2f5288;
+}
+/* Le jour : le même bassin en plein soleil. Une eau vert d'eau, le trait d'encre au lieu du trait de lune, et l'ombre des carpes posée net sur le fond. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="koi"].i42-light {
+  --i-bg: #e0f0ea; --i-card: #fbfefc; --i-raise: #e2f0ec; --i-line: #c3ddd7; --i-ink: #0f2b33; --i-soft: #41606a; --i-good: #17663f; --i-bad: #a92a24; --i-accent: #14606e; --i-on-accent: #fff; --l-gold: #c98a1e; --l-moon: #fff;
+  --l-water: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-page-jour.webp"); --l-deep: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-ombre-jour.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-bord-jour.webp");
+  --l-white: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-queue-blanche-jour.webp"); --l-black: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-queue-noire-jour.webp"); --l-lotus: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/koi-lotus-jour.webp");
+  --l-card: linear-gradient(176deg, #fff, #fbfefc 55%, #f1faf6); --l-track: linear-gradient(rgb(20 96 110 / .14) 0 0); --l-ring-track: rgb(20 96 110 / .15);
+  --l-top: linear-gradient(176deg, #fff, #f6fcf9); --l-top-on: #e8f5f0; --l-top-border: 1px solid #8fc4be; --l-side: #35545e; --l-day: rgb(20 96 110 / .06); --l-item: #d5e8e3; --l-pool: #d8eee9; --l-day-low: 10%; --l-day-span: 38%;
+  --l-chip: #e9f5f1; --l-chip-shadow: inset 0 0 0 1px #a5d0c9;
+}
+/* Au téléphone, il n'y a pas de marge : la carpe du fond passerait en morceaux entre les cartes. */
+@media (max-width: 767px) { :is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="koi"] { --l-page: var(--l-water) 50% 0 / max(100%, 1600px) auto repeat-y, var(--i-bg); } }
+/* Une couleur choisie remplace le bleu de l'eau, assez claire ou assez foncée pour rester lisible. */
+html.i42.i42.i42.i42[data-i42-look="koi"][data-i42-own] { --i-accent: oklch(from var(--i-seed) max(l, .80) min(c, .15) h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h); --l-tint: oklch(from var(--i-seed) clamp(.66, l, .88) min(c, .17) h); --l-pool: oklch(from var(--i-seed) .30 min(c, .06) h); --l-day-span: 24%; }
+html.i42.i42.i42.i42[data-i42-look="koi"][data-i42-own].i42-light { --i-accent: oklch(from var(--i-seed) min(l, .46) min(c, .17) h); --i-on-accent: #fff; --l-tint: oklch(from var(--i-seed) clamp(.34, l, .70) min(c, .17) h); --l-pool: oklch(from var(--i-seed) .93 min(c, .05) h); --l-day-span: 30%; }
+/* Une bannière sans image reste pleine : l'eau de la page ne passe pas sous le texte. */
+:where(html.i42[data-i42-look="koi"]) .profile-banner.profile-banner { background-color: #0a1730; }

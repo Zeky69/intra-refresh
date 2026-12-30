@@ -73,5 +73,27 @@ html:where(:scope).i42.i42.i42 {
   & .w-next.s-countdown .v-center > .v-big { color: var(--i-accent); }
   & .v-rule { width: 100%; margin: auto 0; border: 0; border-top: 1px solid var(--i-line); }
   & .i42-view .v-section { margin: auto 0 0; padding: 0 2px 4px; color: var(--i-ink) !important; font-size: 21px; font-weight: 650; line-height: 28px; }
+  /* « About me » : ses réglages sont écrits sur l'élément (cards/widgets/about.js). */
+  & .v-about { margin: 0; color: var(--i-ink); font-size: 1em; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
+  & .v-about.big { font-size: 1.4em; line-height: 1.4; font-weight: 600; text-wrap: pretty; }
+  & .v-center .v-about { text-align: center; }
+  & .v-about { flex: none; max-width: 100%;
+    & p { white-space: inherit; }
+    & strong { font-weight: 700; }
+    & em { font-style: italic; }
+    & s { opacity: .7; }
+    & mark { padding: 0 .26em; border-radius: .3em; background: linear-gradient(color-mix(in oklab, var(--i-accent) 32%, transparent) 0 0) 0 56% / 100% 84% no-repeat; color: inherit; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    & a { text-decoration: underline; text-decoration-color: var(--i-accent); text-underline-offset: .18em; }
+    & a:hover { color: var(--i-accent) !important; }
+    & .v-line { display: block; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+    & .v-line.title { font-size: 1.6em; }
+    & .v-line.small { font-size: 1.2em; }
+    & li { position: relative; padding-left: 1.15em; }
+    & li + li { margin-top: .2em; }
+    & li::before { content: ""; position: absolute; left: .2em; top: calc(.5lh - .16em); width: .32em; height: .32em; border-radius: 50%; background: var(--i-accent); }
+  }
+  & .i42-view .v-about > * + * { margin-top: .4em; }
+  & .i42-view .v-about > * + .v-line { margin-top: .75em; }
+  & .v-center .v-about ul { display: inline-block; text-align: left; }
 }
 }

@@ -16,6 +16,8 @@
     grid: "M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z", close: "M6 6l12 12M18 6L6 18", plus: "M12 5v14M5 12h14",
     undo: "M8 5L4 9l4 4M4 9h10a6 6 0 010 12h-4", redo: "M16 5l4 4-4 4M20 9H10a6 6 0 000 12h4",
     left: "M14 6l-6 6 6 6", right: "M10 6l6 6-6 6", up: "M6 14l6-6 6 6", down: "M6 10l6 6 6-6",
+    list: "M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01",
+    link: "M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1",
   };
   const icon = (name) => svg("svg", { class: "i42-icon", viewBox: "0 0 24 24", "aria-hidden": "true" }, [svg("path", { d: ICONS[name] })]);
 

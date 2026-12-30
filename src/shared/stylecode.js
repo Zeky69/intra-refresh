@@ -12,7 +12,8 @@
   const typeOf = (id) => String(id).split("-")[0];
 
   // ---------- Le filtre ----------
-  const WORN = ["skin", "light", "edge", "round", "font", "bar", "barh", "ring", "cell", "bg", "size", "color", "title", "grow", "photo", "dim", "blur", "position", "hide", "order", "tries", "stars", "pool", "failed"];
+  const WORN = ["skin", "light", "edge", "round", "font", "bar", "barh", "ring", "cell", "bg", "size", "color", "title", "grow", "photo", "dim", "blur", "position", "hide", "order", "tries", "stars", "pool", "failed",
+    "tsize", "tline", "tspace", "tweight", "talign", "tplace", "tcolor"];
   const options = picked({ ...Object.fromEntries(WORN.map((key) => [key, OPTIONS[key]])), side: one("left") });
   const isWorn = (key) => key === "side" || WORN.includes(key);
   // L'accueil n'est jamais montré aux autres : ses cartes privées (notes, tâches, amis…) peuvent dire où elles sont, pas ce qu'elles contiennent.

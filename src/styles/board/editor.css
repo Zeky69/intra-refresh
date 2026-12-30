@@ -14,9 +14,6 @@ html:where(:scope).i42.i42.i42 {
   }
   & .i42-guest:hover { background: var(--i-raise); }
   & .i42-guest:focus-visible { outline: 2px solid var(--i-accent); outline-offset: 2px; }
-  & .v-about { margin: 0; color: var(--i-ink); font-size: 1em; line-height: 1.55; white-space: pre-line; overflow-wrap: anywhere; }
-  & .v-about.big { font-size: 1.4em; line-height: 1.4; font-weight: 600; text-wrap: pretty; }
-  & .v-center .v-about { text-align: center; }
   & .i42-panel textarea {
     box-sizing: border-box; display: block; width: 100%; min-height: 120px; margin: 0; padding: 10px 12px; border: 0 !important;
     border-radius: var(--i-r) !important; background: var(--i-raise) !important; color: var(--i-ink) !important; font: 400 14px/1.5 var(--i-font);

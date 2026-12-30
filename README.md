@@ -40,7 +40,7 @@
 <table>
   <tr>
     <td width="96" align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
-    <td><b>53 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
+    <td><b>57 styles complets, en sombre ou en clair</b><br>Chacun se règle : cartes, fond, teinte, polices, titres, arrondis, barres et calendrier. Chaque style garde ses propres réglages. La couleur suit ta coalition ou celle que tu choisis.</td>
   </tr>
   <tr>
     <td align="center"><img src="docs/assets/pictos/styles.svg" alt="" width="72"></td>
@@ -76,7 +76,7 @@
 
 ## Les styles
 
-*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre*, *Topo*, *Départs*, *Vinyle*, *Couture*, *Pellicule*, *Holo*, *Cahier*, *Riso*, *Fenêtres 1984*, *Brut*, *Phosphore*, *Pixel*, *Néon*, *Dessin*, *Aquarelle*, *Journal*, *BD*, *Origami*, *Bonbon*, *Velours*, *Vitrail*, *Cosmos*, *Cuivre*, *Coalition*, *Pulsar*, *Jardin de sable*, *Kintsugi*, *Dragon*, *Temps figé*, *Déferlante*, *Exo-armure*, *Kitsune*, *Anime* et *Manga*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
+*D'origine*, *Ligne*, *Relief*, *Verre*, *Contour*, *Nuances*, *Console*, *Suisse*, *Appareil*, *Porcelaine*, *Blocs*, *Billet*, *Plan*, *Crépuscule*, *Matrice*, *Graphite*, *Papier*, *Encre*, *Topo*, *Départs*, *Vinyle*, *Couture*, *Pellicule*, *Holo*, *Cahier*, *Riso*, *Fenêtres 1984*, *Brut*, *Phosphore*, *Pixel*, *Néon*, *Dessin*, *Aquarelle*, *Journal*, *BD*, *Origami*, *Bonbon*, *Velours*, *Vitrail*, *Cosmos*, *Cuivre*, *Coalition*, *Pulsar*, *Jardin de sable*, *Kintsugi*, *Dragon*, *Temps figé*, *Déferlante*, *Exo-armure*, *Kitsune*, *Anime*, *Manga*, *Baleine céleste*, *Phénix*, *Sakura*, *Koï* et *Oni*. Quinze d'entre eux s'essaient en direct sur [42intra.codeky.fr](https://42intra.codeky.fr/#styles).
 
 <table>
   <tr>

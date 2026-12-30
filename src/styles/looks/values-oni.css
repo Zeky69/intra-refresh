@@ -1,0 +1,36 @@
+/* Oni : le masque laqué. Une laque à l’arête noire, rouge et or, un reflet net ; un coin de masque, une mèche de crin et une corde, une seule fois chacun. Rien ne bouge. Images : sources/matieres.mjs, tirées du moteur du thème. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="oni"] {
+  --i-bg: #060609; --i-card: #0d0d13; --i-raise: #1d1d27; --i-line: #2a2a36; --i-ink: #f7f0e6; --i-soft: #b4aeac; --i-radius: 14px; --l-r: 14px; --i-good: #7fd6a2; --i-bad: #ff9a86;
+  --i-accent: #e9bb62; --i-on-accent: #1a0f04; --l-gold: #e0a94e; --l-g1: #fadb85; --l-g2: #c78f38; --l-g3: #8f5a22; --l-plaque: #7d8399; --l-base: #15151d; --l-rail: #20202b;
+  --l-ombre: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-page-nuit.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-nuit.webp"); --l-rouge: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-rouge-nuit.webp"); --l-corne: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-corne-nuit.webp"); --l-crin: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-crin-nuit.webp"); --l-corde: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-corde-nuit.webp");
+  --l-page: var(--l-ombre) 50% 0 / max(100%, 1440px) auto no-repeat, var(--i-bg);
+  --l-card: linear-gradient(transparent, #0c0c12 150px), linear-gradient(118deg, rgb(158 173 200 / .12) 0 168px, transparent 168.7px 182px, rgb(158 173 200 / .09) 182.7px 194px, transparent 194.7px), #0c0c12; --l-shadow: none; --l-edge: inset 0 0 0 1px var(--i-line);
+  --l-head: 17px; --l-head-w: 750; --l-num-w: 700; --l-space: -.01em; --l-title: 21px; --l-ring: 38px;
+  --l-bar-h: 10px; --l-bar-r: 0; --l-track: var(--l-rail); --l-bar-mask: linear-gradient(118deg, transparent 4px, #000 4.7px calc(100% - 4.7px), transparent calc(100% - 4px));
+  --l-fill: var(--l-gold); --l-fill-over: linear-gradient(var(--l-g1) 0 3px, var(--l-g2) 3px 7px, var(--l-g3) 7px); --l-fill-r: 0; --l-fill-mask: linear-gradient(118deg, #000 calc(100% - 4.7px), transparent calc(100% - 4px));
+  --l-ring-track: var(--l-rail); --l-ring-on: var(--l-gold); --l-ring-w: 6; --l-ring-on-w: 6; --l-ring-cap: butt;
+  --l-top: linear-gradient(118deg, rgb(158 173 200 / .10) 0 34px, transparent 34.7px), #101017; --l-top-on: var(--i-raise); --l-top-border: 1px solid #34343f; --l-top-r: 11px;
+  --l-nav: linear-gradient(118deg, rgb(255 190 160 / .16) 0 38%, transparent 39%), linear-gradient(#a5191c, #6d0d13); --l-nav-r: 11px; --l-nav-inset: 8px; --l-nav-shadow: inset 0 0 0 1px #d4463a, inset 0 -3px 0 #4d090e; --l-nav-ink: #fff3e4; --l-side: #b4aeac;
+  --l-month: transparent; --l-day: #13131a; --l-day-r: 5px; --l-photo-r: 14px; --l-item: #24242e;
+  --l-chip: #1a1a23; --l-chip-ink: var(--i-ink); --l-chip-r: 9px; --l-chip-shadow: inset 0 0 0 1px #3a3a47;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="oni"].i42-light {
+  --i-bg: #e8dfce; --i-card: #fbf5e9; --i-raise: #efe6d4; --i-line: #d9cdb8; --i-ink: #17151b; --i-soft: #59524c; --i-good: #17663f; --i-bad: #ad3a0a;
+  --i-accent: #7d5210; --i-on-accent: #fff; --l-gold: #b67f26; --l-g1: #efc667; --l-g2: #b47d24; --l-g3: #7f4f17; --l-plaque: #16151b; --l-base: #5b5661; --l-rail: #ddd2be;
+  --l-ombre: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-page-jour.webp"); --l-rim: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-jour.webp"); --l-rouge: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-rouge-jour.webp"); --l-corne: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-corne-jour.webp"); --l-crin: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-crin-jour.webp"); --l-corde: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/oni-bord-corde-jour.webp");
+  --l-card: linear-gradient(#fbf5e900, #fbf5e9 170px), linear-gradient(118deg, #fff 0 168px, transparent 168.7px 182px, #fffdf8 182.7px 194px, transparent 194.7px), #f7eedd;
+  --l-top: linear-gradient(118deg, #fff 0 34px, transparent 34.7px), #f8f0e1; --l-top-on: #fff; --l-top-border: 1.5px solid #17151b;
+  --l-side: #4c4641; --l-day: #efe5d3; --l-item: #e2d7c4; --l-chip: #f4ecde; --l-chip-shadow: inset 0 0 0 1px #17151b;
+}
+/* Une couleur vraiment choisie teinte la laque : barres, anneau, jours. L'or, le noir et le rouge restent aux cartes. */
+html.i42.i42.i42.i42[data-i42-look="oni"][data-i42-own] {
+  --i-accent: oklch(from var(--i-seed) max(l, .80) min(c, .14) h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+  --l-gold: oklch(from var(--i-seed) clamp(.66, l, .84) min(c, .19) h); --l-g1: oklch(from var(--l-gold) calc(l + .11) calc(c * .7) h); --l-g2: oklch(from var(--l-gold) calc(l - .06) c h); --l-g3: oklch(from var(--l-gold) calc(l - .24) calc(c * .8) h);
+  --l-plaque: oklch(from var(--i-seed) .62 min(c, .17) h);
+}
+html.i42.i42.i42.i42[data-i42-look="oni"][data-i42-own].i42-light {
+  --i-accent: oklch(from var(--i-seed) min(l, .44) min(c, .15) h); --i-on-accent: #fff; --l-gold: oklch(from var(--i-seed) clamp(.40, l, .64) min(c, .19) h);
+  --l-plaque: oklch(from var(--i-seed) .32 min(c, .12) h); --l-base: oklch(from var(--i-seed) .47 min(c, .10) h);
+}
+/* Une bannière sans image reste pleine. */
+:where(html.i42[data-i42-look="oni"]) .profile-banner.profile-banner { background-color: #0a0a10; }

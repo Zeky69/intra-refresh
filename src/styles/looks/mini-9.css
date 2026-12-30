@@ -1,4 +1,4 @@
-/* Vignettes, suite : Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga, Baleine céleste. */
+/* Vignettes, suite : Dragon, Temps figé, Déferlante, Exo-armure, Kitsune, Anime, Manga, Baleine céleste, Phénix, Sakura, Koï, Oni. */
 .i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) svg { mask-size: 87% 87%; mask-position: center; mask-repeat: no-repeat; -webkit-mask-size: 87% 87%; -webkit-mask-position: center; -webkit-mask-repeat: no-repeat; } /* leur anneau est plus petit que ceux des pages */
 .i42-mini:is([data-i42-look="dragon"], [data-i42-look="eclats"], [data-i42-look="kitsune"]) circle { stroke-width: 11 !important; }
 .i42-mini[data-i42-look="dragon"] { background: var(--l-hide) 0 0 / 170px 170px, var(--i-bg); }
@@ -25,3 +25,24 @@
 .i42-mini[data-i42-look="baleine"] { background: var(--l-sky) -10px -170px / 700px auto, var(--i-bg); }
 .i42-mini[data-i42-look="baleine"] > div { border: 0 solid transparent; border-image: var(--l-rim) 112 / 34px / 6px round; background: var(--l-tail) calc(100% - 4px) 100% / 54px 30px no-repeat, var(--l-card); }
 .i42-mini[data-i42-look="baleine"] b i { background-size: 300px 8px, auto; }
+.i42-mini[data-i42-look="phenix"] { background: var(--l-land) 40% 100% / 520px auto no-repeat, var(--i-bg); }
+.i42-mini[data-i42-look="phenix"] > div { border: 0 solid transparent; border-image: var(--l-rim-a) 112 / 30px / 5px repeat; background: var(--l-plume-a) 100% 100% / 46px auto no-repeat, var(--l-card); }
+.i42-mini[data-i42-look="phenix"] > div + div { background: var(--l-card); }
+.i42-mini[data-i42-look="phenix"] b i { background-size: auto, 300px 8px, auto; }
+.i42-mini[data-i42-look="sakura"] { background: linear-gradient(#060919, #0b132e); }
+.i42-mini[data-i42-look="sakura"].i42-light { background: linear-gradient(#eeeff2, #e4ecef); }
+.i42-mini[data-i42-look="sakura"] > div { border: 0 solid transparent; border-image: var(--l-rim) 48 / 16px stretch; }
+.i42-mini[data-i42-look="sakura"] > div:first-child { background: var(--l-bough-c) calc(100% + 5px) -5px / 46px auto no-repeat, var(--l-card); }
+.i42-mini[data-i42-look="sakura"] b i { background-size: 16px 10px, 100% 6px; -webkit-mask-size: 16px 10px, 3px 6px, calc(100% - 13px) 6px; mask-size: 16px 10px, 3px 6px, calc(100% - 13px) 6px; }
+.i42-mini[data-i42-look="koi"] { background: var(--l-water) 50% -60px / 620px auto, var(--i-bg); }
+.i42-mini[data-i42-look="koi"] > div { border: 0 solid transparent; border-image: var(--l-rim) 120 / 26px / 5px stretch; background: var(--l-white) 100% 100% / 42px auto no-repeat, var(--l-card); }
+.i42-mini[data-i42-look="koi"] > div + div { background: var(--l-card); }
+.i42-mini[data-i42-look="koi"] b i { background-size: min(20px, 70%) 100%, 160px 100%, auto; }
+.i42-mini[data-i42-look="koi"] svg { mask-image: radial-gradient(circle at 48.6% 51.8%, transparent 46.5%, #000 48.5%); -webkit-mask-image: radial-gradient(circle at 48.6% 51.8%, transparent 46.5%, #000 48.5%); } /* son anneau est plus petit que ceux des pages */
+.i42-mini[data-i42-look="koi"] circle { stroke-width: 10 !important; }
+.i42-mini[data-i42-look="oni"] { background: var(--l-ombre) -14px -6px / 420px auto no-repeat, var(--i-bg); }
+.i42-mini[data-i42-look="oni"] > div { border: 0 solid transparent; border-image: var(--l-rouge) 148 276 / 26px 48px / 3px stretch; }
+.i42-mini[data-i42-look="oni"] > div + div { border-image: var(--l-corne) 208 276 148 / 44px 58px 26px / 9px 3px 3px stretch; }
+.i42-mini[data-i42-look="oni"] b i { background: linear-gradient(var(--l-g1) 0 2px, var(--l-g2) 2px 5px, var(--l-g3) 5px); }
+.i42-mini[data-i42-look="oni"] > div { border-radius: 6px; background: linear-gradient(118deg, rgb(158 173 200 / .14) 0 44px, transparent 44.5px 50px, rgb(158 173 200 / .10) 50.5px 55px, transparent 55.5px), var(--i-card); }
+.i42-mini[data-i42-look="oni"].i42-light > div { background: linear-gradient(118deg, #fff 0 44px, transparent 44.5px 50px, #fffdf8 50.5px 55px, transparent 55.5px), #f7eedd; }

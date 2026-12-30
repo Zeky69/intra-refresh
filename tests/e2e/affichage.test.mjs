@@ -70,31 +70,32 @@ essai("réglages changés à chaud : la page suit sans être rechargée", async 
 
 // Une page de chaque sorte reste ouverte ; on passe d'un style à l'autre.
 const VUES = [["accueil", PROFIL], ["profil", `${PROFIL}/users/${AUTRE.login}`], ["clusters", `${META}/clusters`], ["liste des projets", `${PROJETS}/#projects`], ["Holy Graph", `${PROJETS}/projects/graph`]];
-for (const taille of [LARGE, ETROIT]) {
-  essai(`tous les styles à ${taille.width} px : aucune erreur, rien ne dépasse`, { sync: { seeOthers: false, friends: ["abruine", "vtalus"] } }, async ({ ouvrir, stockage, popup }) => {
-    const reglages = await ouvrir(popup);
-    await reglages.locator("[data-look]").nth(17).waitFor({ state: "attached" });
-    const styles = await reglages.locator("[data-look]").evaluateAll((boutons) => boutons.map((bouton) => bouton.dataset.look));
-    await reglages.close();
-    assert.ok(styles.length >= 18, `${styles.length} styles`);
-    const pages = await Promise.all(VUES.map(async ([nom, adresse]) => [nom, await ouvrir(adresse, { taille })]));
-    await pages[4][1].locator(".i42-node").first().waitFor();
-    const apparences = new Map();
-    const soucis = [];
-    for (const look of styles) {
-      await stockage.regler("sync", { look });
-      for (const [nom, page] of pages) {
-        await jusqua(() => page.evaluate((voulu) => (document.documentElement.dataset.i42Look ?? "") === voulu, look), `le style « ${look} » arrive sur ${nom}`);
-        const trop = await debord(page);
-        if (trop > 0) soucis.push(`${look || "origine"}, ${nom} : ${trop} px`);
-      }
+// Les deux tailles ensemble : le navigateur refuse plus de 120 enregistrements par minute, et chaque style en demande un.
+essai("tous les styles, sur grand écran et sur téléphone : aucune erreur, rien ne dépasse", { sync: { seeOthers: false, friends: ["abruine", "vtalus"] } }, async ({ ouvrir, stockage, popup }) => {
+  const reglages = await ouvrir(popup);
+  await reglages.locator("[data-look]").nth(17).waitFor({ state: "attached" });
+  const styles = await reglages.locator("[data-look]").evaluateAll((boutons) => boutons.map((bouton) => bouton.dataset.look));
+  await reglages.close();
+  assert.ok(styles.length >= 18, `${styles.length} styles`);
+  const tailles = await Promise.all([LARGE, ETROIT].map((taille) => Promise.all(VUES.map(async ([nom, adresse]) => [`${nom} (${taille.width} px)`, await ouvrir(adresse, { taille })]))));
+  for (const pages of tailles) await pages[4][1].locator(".i42-node").first().waitFor();
+  const apparences = tailles.map(() => new Map());
+  const soucis = [];
+  for (const look of styles) {
+    await stockage.regler("sync", { look });
+    for (const [nom, page] of tailles.flat()) {
+      await jusqua(() => page.evaluate((voulu) => (document.documentElement.dataset.i42Look ?? "") === voulu, look), `le style « ${look} » arrive sur ${nom}`);
+      const trop = await debord(page);
+      if (trop > 0) soucis.push(`${look || "origine"}, ${nom} : ${trop} px`);
+    }
+    for (const [i, pages] of tailles.entries()) {
       const apparence = await pages[0][1].evaluate(() => {
         const vue = (selecteur) => { const { background, borderRadius, boxShadow, border, font, clipPath, maskImage } = getComputedStyle(document.querySelector(selecteur)); return [background, borderRadius, boxShadow, border, font, clipPath, maskImage]; };
         return ["body", ".i42-track", ".i42-title", ".i42-step i", ".i42-friends", ".boxed"].map(vue).join();
       });
-      if (apparences.has(apparence)) soucis.push(`${look || "origine"} ressemble à ${apparences.get(apparence) || "origine"}`);
-      apparences.set(apparence, look);
+      if (apparences[i].has(apparence)) soucis.push(`${look || "origine"} ressemble à ${apparences[i].get(apparence) || "origine"}`);
+      apparences[i].set(apparence, look);
     }
-    assert.deepEqual(soucis, []);
-  });
-}
+  }
+  assert.deepEqual(soucis, []);
+});

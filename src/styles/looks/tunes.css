@@ -29,7 +29,7 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     }
     /* Même chose pour les cartes de ces styles : leur matière est peinte dans --l-card. */
     --t-paint: var(--l-card);
-    &:is([data-i42-look="kitsune"], [data-i42-look="pulsar"], [data-i42-look="sable"]) body { --l-card: linear-gradient(var(--t-veil) 0 0), var(--t-paint); }
+    &:is([data-i42-look="kitsune"], [data-i42-look="pulsar"], [data-i42-look="sable"], [data-i42-look="phenix"], [data-i42-look="sakura"], [data-i42-look="koi"], [data-i42-look="oni"]) body { --l-card: linear-gradient(var(--t-veil) 0 0), var(--t-paint); }
     &[data-i42-look="origami"] body { /* son coin plié reste transparent */
       --l-top: linear-gradient(225deg, transparent 8px, var(--t-card) 8.5px); --l-top-on: linear-gradient(225deg, transparent 8px, var(--t-raise) 8.5px);
     }
@@ -95,6 +95,9 @@ html:where(:scope).i42.i42.i42.i42.i42.i42.i42.i42[data-i42-tune] {
     &[data-i42-look="kitsune"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-tail, linear-gradient(transparent 0 0)); }
     &[data-i42-look="anime"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bank, linear-gradient(transparent 0 0)); }
     &[data-i42-look="baleine"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bank, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="phenix"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-plume, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="sakura"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-bough, linear-gradient(transparent 0 0)); }
+    &[data-i42-look="koi"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-guest, linear-gradient(transparent 0 0)); }
     &[data-i42-look="manga"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-coin) 100% 0 / 340px 170px no-repeat; }
     &[data-i42-look="kintsugi"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-vein); }
     &[data-i42-look="deferlante"] :is(.i42-track, .i42-friends, .boxed, .scale-div, .i42-widget) { --t-deco: var(--l-wet); }

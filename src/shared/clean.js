@@ -34,6 +34,9 @@
     photo: one("color", "plain"), dim: (v) => whole(v, 0, 90), blur: (v) => whole(v, 0, 20), position: one("top", "bottom"),
     hide: (v) => (Array.isArray(v) ? [...new Set(v.filter(like(/^[a-z]{1,12}$/)))].slice(0, 16) : undefined),
     label: words(60), text: words(600, true), date: like(/^\d{4}-\d\d-\d\d$/), from: (v) => whole(v, 0, 4e12),
+    // le texte de la carte « About me » : taille, lignes, lettres, épaisseur, alignement, place, couleur
+    tsize: (v) => whole(v, 10, 80), tline: (v) => whole(v, 90, 240), tspace: (v) => whole(v, -5, 30), tweight: one("light", "normal", "medium", "bold", "black"),
+    talign: one("left", "center", "right", "justify"), tplace: one("middle", "bottom"), tcolor: color,
     links: (v) => (Array.isArray(v) ? v.slice(0, 12).map((pair) => (Array.isArray(pair) ? [words(30)(pair[0]), address(pair[1])] : [])).filter(([name, url]) => name && url) : undefined),
     order: one("mark", "name"), tries: one(false), stars: one(false), pool: flag, failed: flag,
   };

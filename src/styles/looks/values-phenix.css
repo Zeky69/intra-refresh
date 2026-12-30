@@ -1,0 +1,39 @@
+/* Phénix : la braise dans la nuit ; le jour, la cendre et le papier. Bord du haut brûlé, crêtes calcinées au bas de la page ; le feu reste rare. Rien ne bouge. Les images sont calculées (matieres.mjs), les plumes sortent du moteur du thème, dans src/images/looks. */
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="phenix"] {
+  --i-bg: #0a0706; --i-card: #16110f; --i-raise: #2a1f1a; --i-line: #32251f; --i-ink: #f8efe6; --i-soft: #bba99d; --i-radius: 16px; --l-r: 16px; --i-good: #7fcf95; --i-bad: #ff7d95;
+  --i-accent: #f6b765; --i-on-accent: #1c0d05; --l-ember: #e2571a; --l-hot: #ffb14e; --l-white: #ffecc0; --l-coal: #3a1009; --l-burn: #6a1606; --l-char: #2b1c17; --l-gold: #efc064;
+  --l-land: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-page-nuit.webp"); --l-rim-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-a-nuit.webp"); --l-rim-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-b-nuit.webp"); --l-crust: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-barre.webp"); --l-plume-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-plume-a-nuit.webp"); --l-plume-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-plume-c-nuit.webp");
+  --l-page: var(--l-land) 50% 100% / max(100%, 1600px) auto no-repeat, var(--i-bg);
+  --l-card: linear-gradient(180deg, #1a1311, #15100e 130px); --l-shadow: none; --l-edge: inset 0 0 0 1px var(--i-line);
+  --l-head: 17px; --l-head-w: 650; --l-num-w: 650; --l-space: -.012em; --l-title: 21px; --l-ring: 37px;
+  --l-bar-h: 8px; --l-bar-r: 8px; --l-track: #2f2520;
+  --l-fill: linear-gradient(90deg, var(--l-coal), var(--l-ember) 62%, var(--l-hot) calc(100% - 9px), var(--l-white)); --l-fill-over: linear-gradient(90deg, transparent calc(100% - 46px), var(--l-hot) calc(100% - 8px), var(--l-white)), var(--l-crust) 0 50% / 600px 8px repeat-x;
+  --l-ring-track: #3a2d27; --l-ring-on: var(--l-hot); --l-ring-w: 6; --l-ring-on-w: 6;
+  --l-top: #16110f; --l-top-on: var(--i-raise); --l-top-border: 1px solid #45332a; --l-top-r: 13px;
+  --l-nav: linear-gradient(180deg, #57401a, #38270f); --l-nav-r: 13px; --l-nav-inset: 8px; --l-nav-shadow: inset 0 0 0 1px #96702f; --l-nav-ink: #ffe3ab; --l-side: #b3a094;
+  --l-month: transparent; --l-day: #201916; --l-day-r: 7px; --l-photo-r: 16px; --l-item: #30241e;
+  --l-chip: #261b16; --l-chip-ink: var(--i-ink); --l-chip-r: 10px; --l-chip-shadow: inset 0 0 0 1px #4d3829;
+}
+:is(html.i42.i42.i42.i42, .i42-mini, .i42-skin)[data-i42-look="phenix"].i42-light {
+  --i-bg: #ebe7e3; --i-card: #fcf8f4; --i-raise: #f1e8df; --i-line: #e0d4c9; --i-ink: #2a1610; --i-soft: #6a5146; --i-good: #1b6b3e; --i-bad: #ae1748;
+  --i-accent: #9c3708; --i-on-accent: #fff; --l-ember: #e4581a; --l-hot: #ff9c2b; --l-white: #ffc25a; --l-coal: #b9340f; --l-burn: #ffb27a; --l-char: #f4e4d5; --l-gold: #b3730e;
+  --l-land: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-page-jour.webp"); --l-rim-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-a-jour.webp"); --l-rim-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-b-jour.webp"); --l-plume-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-plume-a-jour.webp"); --l-plume-c: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-plume-c-jour.webp");
+  --l-card: linear-gradient(180deg, #fffdfa, #fcf8f4 130px); --l-track: #ebdfd4; --l-ring-track: #e6d9cd; --l-ring-on: #e8641c;
+  --l-top: #fcf8f4; --l-top-on: #fff; --l-top-border: 1px solid #d3c3b6; --l-nav: linear-gradient(180deg, #ffe2ac, #f7c878); --l-nav-shadow: inset 0 0 0 1px #cf9440; --l-nav-ink: #4a2605; --l-side: #654d42;
+  --l-day: #f5eee6; --l-item: #e8dcd1; --l-chip: #f4eae0; --l-chip-shadow: inset 0 0 0 1px #d8c5b4;
+}
+/* Une couleur vraiment choisie devient celle de la braise. Plus elle est froide, plus le feu autour d'elle s'éteint (--l-calm) ; au bord des cartes, la braise blanchit. */
+html.i42.i42.i42.i42[data-i42-look="phenix"][data-i42-own] {
+  --i-accent: oklch(from var(--i-seed) max(l, .80) min(c, .14) h); --i-on-accent: oklch(from var(--i-seed) .18 min(c, .04) h);
+  --l-ember: oklch(from var(--i-seed) .58 min(c, .19) h); --l-hot: oklch(from var(--i-seed) .82 min(c, .14) h); --l-white: oklch(from var(--i-seed) .95 min(c, .05) h); --l-coal: oklch(from var(--i-seed) .26 min(c, .07) h); --l-burn: oklch(from var(--i-seed) .34 min(c, .13) h); --l-char: oklch(from var(--i-seed) .24 min(c, .018) h);
+  --l-gold: #e9d3b4; --l-day: oklch(from var(--i-seed) .215 min(c, .010) h); --l-track: oklch(from var(--i-seed) .27 min(c, .014) h); --l-ring-track: oklch(from var(--i-seed) .30 min(c, .014) h); --l-rim-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-a-pale-nuit.webp"); --l-rim-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-b-pale-nuit.webp");
+  --l-calm: oklch(from var(--i-seed) .6 min(c, .016) h / calc(.62 * min(1, c / .05) * (.5 - .5 * cos((h - 50) * 1deg))));
+  --l-page: linear-gradient(var(--l-calm) 0 0), var(--l-land) 50% 100% / max(100%, 1600px) auto no-repeat, var(--i-bg); --l-blend: color, normal, normal;
+}
+html.i42.i42.i42.i42[data-i42-look="phenix"][data-i42-own].i42-light {
+  --i-accent: oklch(from var(--i-seed) min(l, .45) min(c, .16) h); --i-on-accent: #fff;
+  --l-ember: oklch(from var(--i-seed) .60 min(c, .18) h); --l-hot: oklch(from var(--i-seed) .74 min(c, .16) h); --l-white: oklch(from var(--i-seed) .82 min(c, .12) h); --l-coal: oklch(from var(--i-seed) .40 min(c, .13) h); --l-burn: oklch(from var(--i-seed) .84 min(c, .10) h); --l-char: oklch(from var(--i-seed) .93 min(c, .02) h);
+  --l-gold: #8a6a45; --l-calm: oklch(from var(--i-seed) .6 min(c, .016) h / calc(.40 * min(1, c / .05) * (.5 - .5 * cos((h - 50) * 1deg)))); --l-day: oklch(from var(--i-seed) .955 min(c, .008) h); --l-track: oklch(from var(--i-seed) .90 min(c, .016) h); --l-ring-track: oklch(from var(--i-seed) .89 min(c, .016) h); --l-ring-on: var(--l-ember); --l-rim-a: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-a-pale-jour.webp"); --l-rim-b: url("chrome-extension://__MSG_@@extension_id__/src/images/looks/phenix-bord-b-pale-jour.webp");
+}
+/* Une bannière sans image reste pleine. */
+:where(html.i42[data-i42-look="phenix"]) .profile-banner.profile-banner { background-color: #1a0a0a; }
