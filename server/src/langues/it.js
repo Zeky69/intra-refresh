@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 57 temi per l'intra 42",
+  title: "42 Intra Refresh: estensione e 57 temi per l'intra 42",
   desc: "Estensione gratuita per Chrome e Firefox: 57 temi, profilo e home da personalizzare, cluster e Holy Graph leggibili sull'intra 42 (intra.42.fr).",
   nav: ["Stili", "Personalizza", "Installa", "Privacy"],
   heroTitle: "L'intra 42, a\u00a0modo\u00a0tuo.",
@@ -79,6 +79,15 @@ export default {
     ["Cosa non viene mai conservato", "La tua password e il tuo token di accesso 42 non vengono mai salvati. Niente pubblicità, nessun tracker di terzi. Il numero di persone mostrato su questo sito è solo un totale."],
     ["Condividere è una tua scelta", "Tutto ciò che metti sul tuo profilo è pubblico, anche note, attività e amici, finché la condivisione è attiva. Ciò che non c'è non viene mai inviato agli altri. Puoi disattivarla in qualsiasi momento. Anche l'elenco dei login che usano l'estensione è pubblico. Un'immagine data da un link passa dal nostro server, che la tiene un giorno: il sito che la ospita non vede chi guarda il tuo profilo."],
     ["Cancella tutto con un clic", "Nell'estensione, «Cancella tutto» elimina subito il tuo account, il segno accanto al tuo login e tutti i suoi dati dal server. Il registro tecnico si cancella da solo entro una settimana."],
+  ],
+  faqTitle: "Domande frequenti",
+  faq: [
+    ["È un'estensione ufficiale di 42?", "No. 42 Intra Refresh è fatta da uno studente, senza legami con 42. Cambia l'aspetto dell'intra nel tuo browser, non il sito stesso."],
+    ["È gratuita?", "Sì, del tutto e senza pubblicità. Il codice è pubblico su GitHub, con licenza MIT."],
+    ["Funziona con il profilo v3?", "Sì, sul vecchio profilo e sulla v3, dalla versione 2.15. Stili e disposizione sono gli stessi su entrambi."],
+    ["Posso tenere Improved Intra 42?", "Sì, le due possono funzionare insieme. Tieni attivo un solo tema di colori, così le pagine restano leggibili."],
+    ["Posso tornare all'intra originale?", "In qualsiasi momento: pagina per pagina nelle impostazioni, o disattivando l'estensione. Nulla cambia sul tuo account 42."],
+    ["Funziona sul telefono?", "No, è fatta per i browser da computer: Chrome, Brave, Edge, Opera e Firefox."],
   ],
   style: {
     title: "Uno stile per l'intra 42",

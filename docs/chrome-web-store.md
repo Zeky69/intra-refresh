@@ -107,7 +107,8 @@ Le résumé court vient du paquet (`_locales/en/messages.json`), déjà en angla
 | Champ du tableau de bord | Fichier |
 | --- | --- |
 | Store icon | [icon-128.png](store/icon-128.png) |
-| Screenshots, dans cet ordre | [1-hero](store/1-hero.png), [2-styles](store/2-styles.png), [3-profile](store/3-profile.png), [4-editor](store/4-editor.png), [5-home](store/5-home.png) |
+| Screenshots, dans cet ordre | [1-hero](store/1-hero.png), [2-openings](store/2-openings.png), [3-profile](store/3-profile.png), [4-styles](store/4-styles.png), [5-editor](store/5-editor.png) (cinq au plus) |
+| Global promo video | un lien YouTube : le Store n'accepte aucune image animée |
 | Small promo tile | [promo-440x280.png](store/promo-440x280.png) |
 | Marquee promo tile | [marquee-1400x560.png](store/marquee-1400x560.png) |
 

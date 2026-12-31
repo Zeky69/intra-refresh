@@ -29,7 +29,7 @@
 
 <br>
 
-<img src="server/public/img/origine.webp" alt="Aperçu de 42 Intra Refresh sur l'intra 42" width="100%">
+<img src="docs/assets/arrivees.webp" alt="Les arrivées des thèmes Sakura, Anime, Baleine céleste et Dragon" width="100%">
 
 </div>
 
@@ -97,6 +97,18 @@
 <img src="server/public/img/clusters.webp" alt="Vue Clusters" width="70%"><br>
 <sub><b>Clusters</b> : la carte des postes repensée</sub>
 </div>
+
+<img src="docs/assets/trait.svg" alt="" width="100%">
+
+## Guides de l'intra 42
+
+- [Intra 42 : adresses et connexion](https://42intra.codeky.fr/fr/intra-42)
+- [Les extensions pour l'intra 42](https://42intra.codeky.fr/fr/extensions-intra-42)
+- [Thèmes et mode sombre](https://42intra.codeky.fr/fr/theme-intra-42)
+- [Le profil v3](https://42intra.codeky.fr/fr/intra-42-v3)
+- [Le logtime](https://42intra.codeky.fr/fr/logtime-42)
+- [Le Holy Graph](https://42intra.codeky.fr/fr/holy-graph-42)
+- [Les clusters](https://42intra.codeky.fr/fr/clusters-42)
 
 <img src="docs/assets/trait.svg" alt="" width="100%">
 

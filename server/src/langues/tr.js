@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 42 intrası için 57 tema",
+  title: "42 Intra Refresh: 42 intrası için eklenti ve 57 tema",
   desc: "Chrome ve Firefox için ücretsiz eklenti: 57 tema, kişiselleştirilebilir profil ve ana sayfa, 42 intrasında (intra.42.fr) okunaklı cluster'lar ve Holy Graph.",
   nav: ["Stiller", "Kişiselleştir", "Yükle", "Gizlilik"],
   heroTitle: "42 intrası, senin tarzınla.",
@@ -79,6 +79,15 @@ export default {
     ["Neler asla saklanmaz", "Parolan ve 42 erişim anahtarın asla kaydedilmez. Reklam yok, üçüncü taraf izleyici yok. Bu sitede görünen kişi sayısı yalnızca bir toplamdır."],
     ["Paylaşım sana bağlı", "Paylaşım açıkken profiline koyduğun her şey herkese açıktır: notların, görevlerin ve arkadaşların da. Orada olmayan hiçbir şey başkalarına gönderilmez. Paylaşımı istediğin zaman kapatabilirsin. Uzantıyı kullanan login’lerin listesi de herkese açıktır. Bağlantıyla verilen bir görsel sunucumuzdan geçer ve orada bir gün tutulur: onu barındıran site profiline kimin baktığını görmez."],
     ["Tek tıkla her şeyi sil", "Uzantıdaki “Her şeyi sil” düğmesi hesabını, login’inin yanındaki işareti ve ona bağlı tüm verileri sunucudan hemen siler. Teknik kayıt bir hafta içinde kendiliğinden silinir."],
+  ],
+  faqTitle: "Sık sorulan sorular",
+  faq: [
+    ["Bu, 42'nin resmî eklentisi mi?", "Hayır. 42 Intra Refresh bir öğrenci tarafından yapılır ve 42 ile bağlantısı yoktur. Sitenin kendisini değil, intranın tarayıcındaki görünümünü değiştirir."],
+    ["Ücretsiz mi?", "Evet, tamamen ücretsiz ve reklamsız. Kodu GitHub'da MIT lisansıyla herkese açık."],
+    ["v3 profiliyle çalışıyor mu?", "Evet, 2.15 sürümünden beri hem eski profilde hem v3'te çalışır. Stillerin ve düzenin ikisinde de aynıdır."],
+    ["Improved Intra 42'yi kullanmaya devam edebilir miyim?", "Evet, ikisi birlikte çalışabilir. Sayfaların okunaklı kalması için yalnızca bir renk temasını açık tut."],
+    ["İntranın orijinal hâline dönebilir miyim?", "İstediğin zaman: ayarlardan sayfa sayfa ya da eklentiyi kapatarak. 42 hesabında hiçbir şey değişmez."],
+    ["Telefonda çalışıyor mu?", "Hayır, bilgisayar tarayıcıları için yapıldı: Chrome, Brave, Edge, Opera ve Firefox."],
   ],
   style: {
     title: "42 intra için bir stil",

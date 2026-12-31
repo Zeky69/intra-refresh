@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 57 temas para la intra 42",
+  title: "42 Intra Refresh: extensión y 57 temas para la intra 42",
   desc: "Extensión gratuita para Chrome y Firefox: 57 temas, perfil e inicio a tu gusto, clusters y Holy Graph legibles en la intra 42 (intra.42.fr).",
   nav: ["Estilos", "Personalizar", "Instalar", "Privacidad"],
   heroTitle: "La intra 42, a tu manera.",
@@ -79,6 +79,15 @@ export default {
     ["Lo que nunca se guarda", "Tu contraseña y tu token de acceso de 42 nunca se guardan. Sin publicidad ni rastreadores de terceros. El número de personas que muestra este sitio es solo un total."],
     ["Compartir es tu decisión", "Todo lo que pones en tu perfil es público, incluso tus notas, tareas y amigos, mientras lo compartas. Lo que no está ahí nunca se envía a los demás. Puedes dejar de compartirlo en cualquier momento. La lista de logins que usan la extensión también es pública. Una imagen dada por un enlace pasa por nuestro servidor, que la guarda un día: el sitio que la aloja no ve quién mira tu perfil."],
     ["Borrarlo todo con un clic", "En la extensión, «Borrar todo» elimina al momento tu cuenta, la marca junto a tu login y todos sus datos del servidor. El registro técnico se borra solo en una semana."],
+  ],
+  faqTitle: "Preguntas frecuentes",
+  faq: [
+    ["¿Es una extensión oficial de 42?", "No. 42 Intra Refresh la hace un estudiante, sin relación con 42. Cambia cómo se ve la intra en tu navegador, no el sitio en sí."],
+    ["¿Es gratis?", "Sí, del todo y sin publicidad. El código es público en GitHub, con licencia MIT."],
+    ["¿Funciona con el perfil v3?", "Sí, en el perfil antiguo y en la v3, desde la versión 2.15. Tus estilos y tu disposición son los mismos en ambos."],
+    ["¿Puedo conservar Improved Intra 42?", "Sí, las dos pueden funcionar juntas. Deja activo un solo tema de colores para que las páginas sigan siendo legibles."],
+    ["¿Puedo volver a la intra original?", "Cuando quieras: página por página en los ajustes, o desactivando la extensión. Nada cambia en tu cuenta de 42."],
+    ["¿Funciona en el móvil?", "No, está hecha para navegadores de ordenador: Chrome, Brave, Edge, Opera y Firefox."],
   ],
   style: {
     title: "Un estilo para la intra 42",

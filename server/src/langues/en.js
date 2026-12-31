@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 57 themes for the 42 school intra",
+  title: "42 Intra Refresh: extension and 57 themes for the 42 intra",
   desc: "Free Chrome and Firefox extension: 57 themes, a profile and home you customize, readable clusters and Holy Graph on the 42 intranet (intra.42.fr).",
   nav: ["Styles", "Customize", "Install", "Privacy"],
   heroTitle: "42 Intra, your way.",
@@ -79,6 +79,15 @@ export default {
     ["Never kept", "Your password and your 42 access token are never stored. No ads, no third-party tracking. The number of people shown on this site is only a total."],
     ["Sharing is your choice", "Everything you put on your profile is public, even your notes, tasks and friends, while sharing is on. What is not on it is never sent to others. You can turn sharing off at any time. The list of logins using the extension is public too. A picture given by a link goes through our server, which keeps it for a day: the website that hosts it does not see who looks at your profile."],
     ["Leaving", "“Erase everything” in the extension deletes your account, the mark next to your login, and all saved data on the server at once. The technical log clears itself within a week."],
+  ],
+  faqTitle: "Common questions",
+  faq: [
+    ["Is this an official 42 extension?", "No. 42 Intra Refresh is made by a student and is not affiliated with 42. It changes how the intra looks in your browser, not the site itself."],
+    ["Is it free?", "Yes, completely, with no ads. The code is public on GitHub under the MIT licence."],
+    ["Does it work with the v3 profile?", "Yes, on both the old profile and v3, since version 2.15. Your styles and layout are the same on both."],
+    ["Can I keep Improved Intra 42?", "Yes, the two can run together. Keep only one colour theme on so that pages stay readable."],
+    ["Can I go back to the original intra?", "At any time: page by page in the settings, or by turning the extension off. Nothing changes on your 42 account."],
+    ["Does it work on a phone?", "No, it is made for desktop browsers: Chrome, Brave, Edge, Opera and Firefox."],
   ],
   style: {
     title: "A style for the 42 intra",

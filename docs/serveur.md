@@ -143,3 +143,8 @@ Elle dit, sur un profil, que la personne utilise 42 Intra Refresh. Elle vaut pou
 ```sh
 node --test "tests/unit/server/*.test.mjs"
 ```
+
+## Référencement
+
+- Les guides (`server/src/guides/`) répondent chacun à une recherche, en français et en anglais. Ils sont ajoutés tout seuls à l'accueil, au plan du site et aux tests. En changeant un texte, changer aussi `UPDATED`.
+- `scripts/annoncer.mjs` annonce les pages à Bing et aux autres moteurs IndexNow après chaque mise en ligne. Google lit le plan du site : `https://42intra.codeky.fr/sitemap.xml`, à déclarer une fois dans Search Console.

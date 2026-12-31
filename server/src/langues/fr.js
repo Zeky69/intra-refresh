@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh : 57 thèmes pour l'intra 42",
+  title: "42 Intra Refresh : extension et 57 thèmes pour l'intra 42",
   desc: "Extension gratuite pour Chrome et Firefox : 57 thèmes, profil et accueil à personnaliser, clusters et Holy Graph lisibles sur l'intra 42 (intra.42.fr).",
   nav: ["Styles", "Personnaliser", "Installer", "Vie privée"],
   heroTitle: "L'intra 42, à ta façon.",
@@ -79,6 +79,15 @@ export default {
     ["Jamais conservé", "Ton mot de passe et ton jeton d'accès 42 ne sont jamais enregistrés. Aucune publicité, aucun traceur tiers. Le nombre de personnes affiché sur ce site n'est qu'un total."],
     ["Partage au choix", "Tout ce que tu poses sur ton profil est public, même tes notes, tâches et amis, tant que le partage est actif. Ce qui n'y est pas n'est jamais envoyé aux autres. Tu peux couper ce partage à tout moment. La liste des logins qui utilisent l'extension est publique elle aussi. Une image donnée par un lien passe par notre serveur, qui la garde une journée : le site qui l'héberge ne voit pas qui regarde ton profil."],
     ["Tout effacer en un clic", "Dans l'extension, « Tout effacer » supprime instantanément ton compte, la marque à côté de ton login et toutes les données associées sur le serveur. Le relevé technique, lui, s'efface de lui-même en une semaine."],
+  ],
+  faqTitle: "Questions fréquentes",
+  faq: [
+    ["Est-ce une extension officielle de 42 ?", "Non. 42 Intra Refresh est faite par un étudiant, sans lien avec l'école 42. Elle change l'affichage de l'intra dans ton navigateur, pas le site lui-même."],
+    ["Est-ce gratuit ?", "Oui, entièrement, sans publicité. Le code est public sur GitHub, sous licence MIT."],
+    ["Marche-t-elle avec le profil v3 ?", "Oui, sur l'ancien profil et sur la v3, depuis la version 2.15. Tes styles et ta disposition sont les mêmes sur les deux."],
+    ["Puis-je garder Improved Intra 42 ?", "Oui, les deux peuvent tourner ensemble. Garde un seul thème de couleurs actif pour que les pages restent lisibles."],
+    ["Puis-je revenir à l'intra d'origine ?", "À tout moment : page par page dans les réglages, ou en désactivant l'extension. Rien n'est modifié sur ton compte 42."],
+    ["Marche-t-elle sur téléphone ?", "Non, elle est faite pour les navigateurs d'ordinateur : Chrome, Brave, Edge, Opera et Firefox."],
   ],
   style: {
     title: "Un style pour l'intra 42",

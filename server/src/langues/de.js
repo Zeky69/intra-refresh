@@ -2,7 +2,7 @@
 import { GUIDE } from "./liens.js";
 
 export default {
-  title: "42 Intra Refresh: 57 Themes für das 42-Intra",
+  title: "42 Intra Refresh: Erweiterung, 57 Themes fürs 42-Intra",
   desc: "Kostenlose Erweiterung für Chrome und Firefox: 57 Themes, Profil und Startseite zum Anpassen, lesbare Cluster und Holy Graph im 42-Intra (intra.42.fr).",
   nav: ["Stile", "Anpassen", "Installieren", "Datenschutz"],
   heroTitle: "Das 42-Intra, auf deine Art.",
@@ -79,6 +79,15 @@ export default {
     ["Was nie gespeichert wird", "Dein Passwort und dein 42-Zugriffstoken werden nie gespeichert. Keine Werbung, keine Tracker von Dritten. Die Personenzahl auf dieser Seite ist nur eine Summe."],
     ["Teilen ist deine Wahl", "Alles, was du auf dein Profil legst, ist öffentlich, auch Notizen, Aufgaben und Freunde, solange du teilst. Was nicht darauf ist, wird nie an andere gesendet. Du kannst das Teilen jederzeit ausschalten. Die Liste der Logins, die die Erweiterung nutzen, ist ebenfalls öffentlich. Ein Bild per Link läuft über unseren Server, der es einen Tag behält: Die Website, auf der es liegt, sieht nicht, wer dein Profil ansieht."],
     ["Alles mit einem Klick löschen", "In der Erweiterung entfernt „Alles löschen“ sofort dein Konto, das Zeichen neben deinem Login und alle zugehörigen Daten vom Server. Das technische Protokoll löscht sich innerhalb einer Woche von selbst."],
+  ],
+  faqTitle: "Häufige Fragen",
+  faq: [
+    ["Ist das eine offizielle Erweiterung von 42?", "Nein. 42 Intra Refresh stammt von einem Studenten und gehört nicht zu 42. Sie ändert, wie das Intra in deinem Browser aussieht, nicht die Website selbst."],
+    ["Ist sie kostenlos?", "Ja, vollständig und ohne Werbung. Der Code ist öffentlich auf GitHub, unter MIT-Lizenz."],
+    ["Funktioniert sie mit dem v3-Profil?", "Ja, seit Version 2.15 auf dem alten Profil und auf v3. Deine Stile und deine Anordnung sind auf beiden gleich."],
+    ["Kann ich Improved Intra 42 behalten?", "Ja, beide können zusammen laufen. Lass nur ein Farbschema aktiv, damit die Seiten lesbar bleiben."],
+    ["Kann ich zum ursprünglichen Intra zurück?", "Jederzeit: Seite für Seite in den Einstellungen oder indem du die Erweiterung ausschaltest. An deinem 42-Konto ändert sich nichts."],
+    ["Funktioniert sie auf dem Handy?", "Nein, sie ist für Desktop-Browser gemacht: Chrome, Brave, Edge, Opera und Firefox."],
   ],
   style: {
     title: "Ein Stil für das 42-Intra",

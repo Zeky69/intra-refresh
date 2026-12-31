@@ -2,7 +2,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LANGS } from "../../../server/src/langues/index.js";
+import { INDEX_KEY, KEY_PATH } from "../../../server/src/moteurs.js";
+import { filled, findGuide, GUIDE_LANGS, guideOf, IDS, pathOf } from "../../../server/src/guides/index.js";
 import { home } from "../../../server/src/pages/accueil.js";
+import { guidePage } from "../../../server/src/pages/guide.js";
 import { bench } from "./banc.mjs";
 
 const SITE = "https://exemple.test";
@@ -26,7 +29,7 @@ test("chaque langue a son titre, sa description et un seul h1 au nom de l'extens
 
 test("les données de l'extension sont lisibles et vraies : gratuite, bonne version, aucune note", () => {
   for (const lang of LANGS) {
-    const data = JSON.parse(un(home(lang, "9.8.7", SITE), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+    const data = JSON.parse(un(home(lang, "9.8.7", SITE), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g))["@graph"].find((one) => one["@type"] === "SoftwareApplication");
     assert.deepEqual([data["@type"], data.name, data.softwareVersion, data.url, data.offers.price], ["SoftwareApplication", "42 Intra Refresh", "9.8.7", `${SITE}/${lang}`, 0]);
     assert.ok(!("aggregateRating" in data) && !("review" in data));
   }
@@ -40,6 +43,43 @@ test("robots.txt ouvre le site et mène au plan, qui liste chaque langue", async
   assert.match(robots.body, /^User-agent: \*/);
   assert.doesNotMatch(robots.body, /^Disallow: \/(?:style)?$/m, "ni tout le site, ni /style, dont la balise noindex doit être lue");
   const adresse = robots.body.match(/^Sitemap: (.+)\/sitemap\.xml$/m)[1];
-  assert.deepEqual([...plan.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), LANGS.map((lang) => `${adresse}/${lang}`));
+  assert.deepEqual([...plan.body.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url), [...LANGS.map((lang) => `/${lang}`), ...IDS.flatMap((id) => GUIDE_LANGS.map((lang) => pathOf(lang, id)))].map((path) => adresse + path));
   for (const lang of LANGS) assert.equal((await b.call("GET", `/${lang}`)).status, 200, lang);
+});
+
+test("chaque guide existe dans chaque langue de guides, avec ses propres textes et des liens qui mènent quelque part", () => {
+  const vus = new Set();
+  for (const lang of GUIDE_LANGS) {
+    assert.deepEqual(IDS.filter((id) => !guideOf(lang, id)), [], lang);
+    for (const id of IDS) {
+      const page = guidePage(lang, id, SITE), ou = `${lang} ${id}`;
+      const titre = un(page, /<title>([^<]+)<\/title>/g).replace(/&#39;/g, "'"), texte = un(page, /<meta name="description" content="([^"]+)"/g).replace(/&#39;/g, "'");
+      assert.ok(titre.length <= 60, `${ou} : titre coupé (${titre.length})`);
+      assert.ok(texte.length <= 160, `${ou} : description coupée (${texte.length})`);
+      un(page, /<h1>([^<]+)<\/h1>/g);
+      assert.equal(un(page, /<link rel="canonical" href="([^"]+)"/g), SITE + pathOf(lang, id));
+      assert.deepEqual(findGuide(pathOf(lang, id)), { lang, id });
+      assert.doesNotMatch(page, /undefined|\{n\}|href="@/, ou);
+      JSON.parse(un(page, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g));
+      for (const [, path] of page.matchAll(/href="(\/[a-z]{2}(?:\/[^"#]+)?)(?:#[^"]*)?"/g)) assert.ok(LANGS.includes(path.slice(1)) || findGuide(path), `${ou} : ${path}`);
+      vus.add(titre).add(texte);
+    }
+    for (const id of IDS) assert.ok(home(lang, "", SITE).includes(`href="${pathOf(lang, id)}"`), `l'accueil mène à ${id}`);
+  }
+  assert.equal(vus.size, IDS.length * GUIDE_LANGS.length * 2);
+  assert.equal(filled("fr", 'href="@home"'), 'href="/fr"');
+});
+
+test("les guides, la clé IndexNow et les adresses finies par « / » répondent", async (t) => {
+  const b = await bench(t);
+  await b.start();
+  for (const lang of GUIDE_LANGS) for (const id of IDS) assert.equal((await b.call("GET", pathOf(lang, id))).status, 200);
+  const cle = await b.call("GET", KEY_PATH);
+  assert.deepEqual([cle.status, cle.body], [200, INDEX_KEY]);
+  for (const path of ["/fr", pathOf("fr", "v3")]) {
+    const { status, headers } = await b.call("GET", `${path}/`);
+    assert.equal(status, 301);
+    assert.ok(headers.location.endsWith(path));
+  }
+  for (const path of ["/fr/rien", "/es/logtime-42", "/xx/"]) assert.equal((await b.call("GET", path)).status, 404, path);
 });

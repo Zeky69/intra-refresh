@@ -97,7 +97,7 @@ La fiche (textes et images) se change toujours à la main.
 
 **Icône** : [icons/128.png](../icons/128.png)
 
-**Captures** : [1-hero](store/1-hero.png), [2-styles](store/2-styles.png), [3-profile](store/3-profile.png), [4-editor](store/4-editor.png) et [5-home](store/5-home.png), les mêmes que sur le Chrome Web Store, avec des personnes inventées.
+**Captures** : [1-hero](store/1-hero.png), [2-openings](store/2-openings.png), [3-profile](store/3-profile.png), [4-styles](store/4-styles.png), [5-editor](store/5-editor.png) et [6-home](store/6-home.png) : celles du Chrome Web Store, plus l'accueil, avec des personnes inventées.
 
 **Privacy policy** : cocher la case et coller ceci.
 

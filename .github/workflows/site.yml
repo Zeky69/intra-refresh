@@ -87,6 +87,11 @@ jobs:
           curl -fsS --retry 5 --retry-delay 3 --retry-all-errors https://42intra.codeky.fr/health | grep '"ok":true'
           curl -fsS https://42intra.codeky.fr/fr | grep -o '<title>[^<]*'
 
+      # Bing et d'autres relisent les pages plus vite. Un refus de leur part n'annule pas la mise en ligne.
+      - name: Annoncer les pages aux moteurs (IndexNow)
+        continue-on-error: true
+        run: node scripts/annoncer.mjs --envoyer
+
       - name: Effacer la clé
         if: always()
         run: rm -f ~/.ssh/deploiement

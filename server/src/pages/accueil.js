@@ -3,7 +3,9 @@ import { flow, graph, lip, mark, signature, tile } from "../../marque.js";
 import { LANGS, NAMES, textsOf } from "../langues/index.js";
 import { MOZILLA, STORE } from "../langues/liens.js";
 import { older } from "../store.js";
+import { GUIDE_LANGS, wordsOf } from "../guides/index.js";
 import { safe } from "./gabarit.js";
+import { guideList } from "./guide.js";
 import { showcase } from "./vitrine.js";
 
 // Les styles à essayer sur la page (les captures sont dans public/img).
@@ -60,18 +62,29 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
   const stepsFirefox = stepsOf([...t.stepsFirefox, t.steps[2]], [get(MOZILLA, t.ctaFirefox)]);
   const more = t.more.map(([title, text], i) => point(["sync", "projects", "play", "update"][i], title, text)).join("");
   const privacy = t.privacy.map(([dt, dd]) => `<div><dt>${safe(dt)}</dt><dd>${safe(dd)}</dd></div>`).join("");
+  const faq = t.faq.map(([question, reply]) => `<div><dt>${safe(question)}</dt><dd>${safe(reply)}</dd></div>`).join("");
+  // Les guides n'existent que dans certaines langues ; ailleurs, la partie n'est pas montrée.
+  const guides = GUIDE_LANGS.includes(lang) ? `
+  <section class="night" id="guides">
+    <div class="wrap">
+      <h2>${safe(wordsOf(lang).title)}</h2>
+      <p class="intro">${safe(wordsOf(lang).intro)}</p>
+      <ul class="guides">${guideList(lang)}</ul>
+    </div>
+  </section>` : "";
   const footerLinks = FOOTER.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   const here = (code) => (code === lang ? ` aria-current="page"` : "");
   const langs = LANGS.map((code) => `<a href="/${code}" lang="${code}" hreflang="${code}"${here(code)}>${NAMES[code]}</a>`).join("");
   const share = `${site}/partage${lang === "fr" ? "" : `-${lang}`}.png`;
 
   // Ce que lisent les moteurs de recherche : une extension gratuite, ses navigateurs, sa version. Rien d'inventé, pas de note.
-  const facts = JSON.stringify({
-    "@context": "https://schema.org", "@type": "SoftwareApplication", name: NAME, alternateName: "Intra Refresh", description: t.desc, url: `${site}/${lang}`, image: share,
+  // WebSite donne à Google le nom à écrire au-dessus des résultats, à la place du domaine.
+  const facts = JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: NAME, alternateName: ["Intra Refresh", "42intra.codeky.fr"], url: `${site}/` }, {
+    "@type": "SoftwareApplication", name: NAME, alternateName: "Intra Refresh", description: t.desc, url: `${site}/${lang}`, image: share,
     applicationCategory: "BrowserApplication", operatingSystem: "Windows, macOS, Linux", browserRequirements: "Chrome, Brave, Edge, Opera, Firefox", inLanguage: LANGS,
     isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, license: "https://opensource.org/license/mit",
     ...(version ? { softwareVersion: version } : {}), sameAs: [FOOTER[0][0], STORE, MOZILLA],
-  }).replaceAll("<", "\\u003c");
+  }] }).replaceAll("<", "\\u003c");
 
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
@@ -80,6 +93,7 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${safe(t.title)}</title>
 <meta name="description" content="${safe(t.desc)}">
+<meta name="robots" content="max-image-preview:large">
 <meta name="theme-color" content="#062b2e">
 <meta property="og:title" content="${safe(t.title)}">
 <meta property="og:description" content="${safe(t.desc)}">
@@ -237,6 +251,14 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
       <dl>${privacy}</dl>
     </div>
   </section>
+
+  <section class="night" id="questions">
+    <div class="wrap">
+      <h2>${safe(t.faqTitle)}</h2>
+      <dl class="faq">${faq}</dl>
+    </div>
+  </section>
+${guides}
 </main>
 
 <div class="closing">

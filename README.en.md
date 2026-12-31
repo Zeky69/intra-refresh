@@ -29,7 +29,7 @@
 
 <br>
 
-<img src="server/public/img/origine.webp" alt="42 Intra Refresh preview on the 42 intra" width="100%">
+<img src="docs/assets/arrivees.webp" alt="The openings of the Sakura, Anime, Sky whale and Dragon themes" width="100%">
 
 </div>
 
@@ -99,6 +99,18 @@ The website and the extension are available in English, French, Spanish, Portugu
 <img src="server/public/img/clusters.webp" alt="Clusters view" width="70%"><br>
 <sub><b>Clusters</b>: the seat map, rethought</sub>
 </div>
+
+<img src="docs/assets/trait.svg" alt="" width="100%">
+
+## 42 intra guides
+
+- [42 intra: login and addresses](https://42intra.codeky.fr/en/42-intra)
+- [Extensions for the 42 intra](https://42intra.codeky.fr/en/42-intra-extensions)
+- [Themes and dark mode](https://42intra.codeky.fr/en/42-intra-themes)
+- [The v3 profile](https://42intra.codeky.fr/en/42-intra-v3)
+- [Logtime](https://42intra.codeky.fr/en/42-logtime)
+- [The Holy Graph](https://42intra.codeky.fr/en/42-holy-graph)
+- [Clusters](https://42intra.codeky.fr/en/42-clusters)
 
 <img src="docs/assets/trait.svg" alt="" width="100%">
 

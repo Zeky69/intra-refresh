@@ -4,12 +4,14 @@ import { lastBackup } from "./backup.js";
 import { isOld, PUBLIC_URL, VERSION } from "./config.js";
 import { sql } from "./database.js";
 import { downloads, people } from "./compteur.js";
+import { findGuide } from "./guides/index.js";
 import { bodyOf, json, limit, page, Refusal } from "./http.js";
 import { LANGS, preferred } from "./langues/index.js";
 import { informed, markList, opened } from "./marques.js";
 import { isUp, writable } from "./miroir.js";
-import { robots, sitemap } from "./moteurs.js";
+import { indexKey, KEY_PATH, robots, sitemap } from "./moteurs.js";
 import { home } from "./pages/accueil.js";
+import { guidePage } from "./pages/guide.js";
 import { stylePage } from "./pages/style.js";
 import { dropPicture, keepPicture, myPicture, PICTURES, publicPicture } from "./pictures.js";
 import { profileList, profileOf, publish, unpublish } from "./profiles.js";
@@ -40,6 +42,7 @@ const ROUTES = {
   "GET /health": () => json(health()),
   "GET /robots.txt": robots,
   "GET /sitemap.xml": sitemap,
+  [`GET ${KEY_PATH}`]: indexKey,
   "GET /api/update": async () => json({ ...(await latestRelease()), store: storeVersion() }, { "cache-control": "public, max-age=300" }),
   "GET /auth/start": (request, { url }) => start(request, url),
   "GET /auth/callback": (request, { url }) => callback(request, url),
@@ -87,6 +90,13 @@ export async function answer(request) {
     return { status: 302, body: "", headers: { location: `/${lang}`, vary: "Accept-Language", "cache-control": "no-store" } };
   }
   if (spoken) return homePage(spoken);
+  // « /fr/ » est la même page que « /fr » : une seule adresse compte pour les moteurs de recherche.
+  const bare = get && url.pathname.replace(/\/+$/, "");
+  if (bare && bare !== url.pathname && (LANGS.includes(bare.slice(1)) || findGuide(bare))) {
+    return { status: 301, body: "", headers: { location: PUBLIC_URL + bare, "cache-control": "public, max-age=3600" } };
+  }
+  const guide = get && findGuide(url.pathname);
+  if (guide) return page(200, guidePage(guide.lang, guide.id, PUBLIC_URL), { "cache-control": "public, max-age=300" });
   if (route === "GET /style") return sharedStyle(preferred(request.headers["accept-language"]), { vary: "Accept-Language" });
   const styled = get && LANGS.find((lang) => url.pathname === `/style/${lang}`);
   if (styled) return sharedStyle(styled);
