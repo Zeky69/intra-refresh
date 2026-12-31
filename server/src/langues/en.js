@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Make an entrance.",
-    "A full-screen animation plays when someone with the extension opens your profile. Pick one of twenty, or none.",
-    "Video of the Sakura, Anime, Sky whale, Dragon, Kitsune and Manga openings on a 42 intra profile",
+    "When someone with the extension opens your profile, an animation takes over their screen. Open one of these profiles to see it.",
+    "Pick a profile to open",
+    "The opening, then the profile, in the chosen theme",
   ],
   clustersTitle: "Clusters at a glance.",
   clustersText: "Spot free seats and online friends on a crisp, readable cluster map, keeping R1–R4 front and center with secondary zones right beside them.",

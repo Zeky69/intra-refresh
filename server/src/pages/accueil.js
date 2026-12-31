@@ -2,6 +2,7 @@
 import { flow, graph, lip, mark, signature, tile } from "../../marque.js";
 import { LANGS, NAMES, textsOf } from "../langues/index.js";
 import { MOZILLA, STORE } from "../langues/liens.js";
+import { stamped } from "../static.js";
 import { older } from "../store.js";
 import { GUIDE_LANGS, wordsOf } from "../guides/index.js";
 import { safe } from "./gabarit.js";
@@ -15,6 +16,9 @@ const LOOKS = [
 ];
 // Les couleurs proposées dans l'extension : ici, elles changent tout le site.
 const SEEDS = ["#00a7a6", "#3b82e0", "#3fa65a", "#d1579b", "#e0574f", "#e08a2e", "#d4d4d8"];
+
+// Les arrivées à essayer, et la couleur que prend alors le site. Vidéos et images : public/video.
+const OPENINGS = [["sakura", "#e889b5"], ["anime", "#27a8e8"], ["baleine", "#8a7bf0"], ["dragon", "#e09a35"], ["kitsune", "#7f8fe0"], ["manga", "#d8434a"]];
 
 // La mini-page à réorganiser : milestones, amis, logtime, calendrier, agenda.
 const bars = (list) => list.map((n) => `<i style="--n:${n}"></i>`).join("");
@@ -72,6 +76,7 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
       <ul class="guides">${guideList(lang)}</ul>
     </div>
   </section>` : "";
+  const visits = OPENINGS.map(([id, color]) => `<button type="button" data-id="${id}" data-color="${color}" aria-pressed="false"><img src="/video/${id}.webp" alt="" width="640" height="360" loading="lazy"><b>${safe(t.looks[id])}</b></button>`).join("");
   const footerLinks = FOOTER.map(([href, label]) => `<a href="${href}">${label}</a>`).join("");
   const here = (code) => (code === lang ? ` aria-current="page"` : "");
   const langs = LANGS.map((code) => `<a href="/${code}" lang="${code}" hreflang="${code}"${here(code)}>${NAMES[code]}</a>`).join("");
@@ -85,8 +90,8 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
     isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, license: "https://opensource.org/license/mit",
     ...(version ? { softwareVersion: version } : {}), sameAs: [FOOTER[0][0], STORE, MOZILLA],
   }, {
-    "@type": "VideoObject", name: `${NAME} : ${t.openings[0]}`, description: t.openings[2], thumbnailUrl: `${site}/video/arrivees.webp`, contentUrl: `${site}/video/arrivees.mp4`,
-    uploadDate: "2026-12-31T16:00:00+01:00", duration: "PT31S",
+    "@type": "VideoObject", name: `${NAME} : ${t.openings[0]}`, description: t.openings[1], thumbnailUrl: `${site}/video/sakura.webp`, contentUrl: `${site}/video/sakura.mp4`,
+    uploadDate: "2026-12-31T16:00:00+01:00", duration: "PT6S",
   }] }).replaceAll("<", "\\u003c");
 
   return `<!DOCTYPE html>
@@ -116,7 +121,7 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" sizes="128x128" type="image/png">
 <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="${stamped("/site.css")}">
 </head>
 <body>
 <div class="hero">
@@ -195,7 +200,8 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
     <div class="wrap openings">
       <h2>${safe(t.openings[0])}</h2>
       <p class="intro">${safe(t.openings[1])}</p>
-      <video src="/video/arrivees.mp4" data-poster="/video/arrivees.webp" width="1280" height="720" preload="none" muted loop playsinline controls aria-label="${safe(t.openings[2])}"></video>
+      <div class="visits" role="group" aria-label="${safe(t.openings[2])}">${visits}</div>
+      <div class="screen"><video src="/video/${OPENINGS[0][0]}.mp4" width="1600" height="900" preload="none" muted playsinline aria-label="${safe(t.openings[3])}"></video></div>
     </div>
     <div class="wrap duo turn">
       <img class="map" src="/img/clusters.webp" alt="${safe(t.clustersAlt)}" width="1720" height="1164" loading="lazy">
@@ -280,7 +286,7 @@ ${guides}
     <nav>${footerLinks}</nav>
   </footer>
 </div>
-<script src="/site.js" defer></script>
+<script src="${stamped("/site.js")}" defer></script>
 </body>
 </html>`;
 }

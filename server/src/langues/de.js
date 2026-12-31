@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Ein Auftritt, der auffällt.",
-    "Eine Animation im Vollbild läuft, wenn jemand mit der Erweiterung dein Profil öffnet. Wähle eine von zwanzig oder gar keine.",
-    "Video der Auftritte Sakura, Anime, Himmelswal, Drache, Kitsune und Manga auf einem Profil im 42-Intra",
+    "Wenn jemand mit der Erweiterung dein Profil öffnet, übernimmt eine Animation den ganzen Bildschirm. Öffne eines dieser Profile und sieh selbst.",
+    "Wähle ein Profil zum Öffnen",
+    "Der Auftritt und danach das Profil im gewählten Theme",
   ],
   clustersTitle: "Die Cluster auf einen Blick.",
   clustersText: "Finde freie Plätze und deine Freunde sofort auf einer gut lesbaren Karte, mit R1 bis R4 im Vordergrund und den Nebenzonen gleich daneben.",

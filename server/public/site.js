@@ -114,17 +114,67 @@
     live.textContent = `${tile.getAttribute("aria-label")} : ${tiles().indexOf(tile) + 1} / ${list.length}`;
   });
 
-  // ---------- Arrivées : la vidéo n'est demandée qu'en approchant, et ne joue qu'à l'écran ----------
-  const film = $(".openings video");
-  new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { film.poster = film.dataset.poster; watch.disconnect(); } }, { rootMargin: "600px" }).observe(film);
-  // Mouvement réduit ou économie de données : elle attend un clic sur lecture. Mise en pause à la main, elle le reste.
+  // ---------- Arrivées : ouvrir un profil. L'animation prend tout l'écran, puis se range dans son cadre ----------
+  const film = $(".screen video");
+  const visits = [...document.querySelectorAll(".visits button")];
+  const REVEALED = 3.35; // secondes : l'animation est finie, le profil est là
+  const RETURN = { duration: 620, easing: "cubic-bezier(.3, 0, .1, 1)" };
+  let chosen = null, homing = null;
+  // Du plein écran vers le cadre.
+  function settle() {
+    if (homing || !film.classList.contains("wide")) return;
+    const to = film.parentElement.getBoundingClientRect();
+    homing = film.animate([
+      { inset: "auto", top: 0, left: 0, width: `${innerWidth}px`, height: `${innerHeight}px`, borderRadius: "0px" },
+      { inset: "auto", top: `${to.top}px`, left: `${to.left}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: getComputedStyle(film.parentElement).borderRadius },
+    ], RETURN);
+    homing.finished.catch(() => {}).then(() => { film.classList.remove("wide"); homing = null; });
+  }
+  const loaded = () => new Promise((done, fail) => {
+    if (film.readyState >= 3) return done();
+    film.addEventListener("canplay", done, { once: true });
+    film.addEventListener("error", fail, { once: true });
+  });
+  async function visit(button, wide) {
+    chosen = button;
+    homing?.finish();
+    film.classList.remove("wide");
+    for (const other of visits) { other.setAttribute("aria-pressed", String(other === button)); other.classList.toggle("wait", other === button); }
+    const url = `/video/${button.dataset.id}.mp4`;
+    film.poster = `/video/${button.dataset.id}.webp`;
+    if (!film.src.endsWith(url)) film.src = url;
+    film.preload = "auto";
+    if (film.readyState === 0) film.load();
+    try { film.currentTime = 0; await loaded(); } catch { button.classList.remove("wait"); return; }
+    if (chosen !== button) return; // un autre a été choisi entre-temps
+    button.classList.remove("wait");
+    if (wide) {
+      film.parentElement.scrollIntoView({ block: "end", behavior: "instant" });
+      film.classList.add("wide");
+    }
+    film.play().catch(settle);
+  }
+  film.addEventListener("timeupdate", () => { if (film.currentTime >= REVEALED) settle(); });
+  for (const event of ["ended", "error", "click"]) film.addEventListener(event, settle);
+  addEventListener("keydown", (event) => { if (event.key === "Escape") settle(); });
+  for (const event of ["wheel", "resize"]) addEventListener(event, settle, { passive: true });
+  for (const button of visits) button.addEventListener("click", () => {
+    for (const input of document.querySelectorAll(".seeds input")) input.checked = false;
+    paint(button.dataset.color); // tout le site prend la couleur du thème
+    // Mouvement réduit : le profil déjà ouvert, sans animation. Écran en hauteur : l'arrivée reste dans le cadre, qui est vu en entier.
+    if (calm.matches) return still(button);
+    if (innerWidth < innerHeight) film.parentElement.scrollIntoView({ block: "center", behavior: "smooth" });
+    visit(button, innerWidth >= innerHeight);
+  });
+  async function still(button) {
+    await visit(button, false);
+    film.pause();
+    film.currentTime = REVEALED + 1;
+  }
+  // En approchant : l'image du premier. À l'écran : il s'ouvre une fois, dans son cadre.
+  new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { film.poster ||= `/video/${visits[0].dataset.id}.webp`; watch.disconnect(); } }, { rootMargin: "600px" }).observe(film.parentElement);
   if (!calm.matches && !navigator.connection?.saveData) {
-    let ours = false, stopped = false;
-    film.addEventListener("pause", () => { if (!ours) stopped = true; ours = false; });
-    film.addEventListener("play", () => { stopped = false; });
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { if (!stopped) film.play().catch(() => {}); } else if (!film.paused) { ours = true; film.pause(); }
-    }, { threshold: .35 }).observe(film);
+    new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { watch.disconnect(); if (!chosen) visit(visits[0], false); } }, { threshold: .6 }).observe(film.parentElement);
   }
 
   // ---------- Installation ----------

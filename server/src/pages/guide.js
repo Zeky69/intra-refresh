@@ -3,6 +3,7 @@ import { flow, graph, signature, tile } from "../../marque.js";
 import { filled, GUIDE_LANGS, guideOf, IDS, pathOf, UPDATED, wordsOf } from "../guides/index.js";
 import { NAMES, textsOf } from "../langues/index.js";
 import { MOZILLA, STORE } from "../langues/liens.js";
+import { stamped } from "../static.js";
 import { safe } from "./gabarit.js";
 
 const NAME = "42 Intra Refresh";
@@ -61,7 +62,7 @@ ${GUIDE_LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${sa
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon.png" sizes="128x128" type="image/png">
 <link rel="preload" href="/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="${stamped("/site.css")}">
 </head>
 <body class="guide">
 <header class="wrap">

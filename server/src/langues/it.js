@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Un ingresso che si nota.",
-    "Un'animazione a schermo intero parte quando qualcuno con l'estensione apre il tuo profilo. Scegline una tra venti, o nessuna.",
-    "Video degli ingressi Sakura, Anime, Balena, Drago, Kitsune e Manga su un profilo dell'intra 42",
+    "Quando qualcuno con l'estensione apre il tuo profilo, un'animazione invade lo schermo. Apri uno di questi profili per vederla.",
+    "Scegli un profilo da aprire",
+    "L'ingresso e poi il profilo, con il tema scelto",
   ],
   clustersTitle: "I cluster a colpo d'occhio.",
   clustersText: "Trova subito i posti liberi e i tuoi amici su una mappa leggibile, con R1-R4 in primo piano e le zone secondarie sempre a portata di mano.",

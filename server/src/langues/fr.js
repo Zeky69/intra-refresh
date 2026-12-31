@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Une arrivée qui se remarque.",
-    "Une animation plein écran se joue quand quelqu'un qui a l'extension ouvre ton profil. Tu en choisis une parmi vingt, ou aucune.",
-    "Vidéo des arrivées Sakura, Anime, Baleine céleste, Dragon, Kitsune et Manga sur un profil de l'intra 42",
+    "Quand quelqu'un qui a l'extension ouvre ton profil, une animation envahit son écran. Ouvre un de ces profils pour voir.",
+    "Choisis un profil à ouvrir",
+    "L'arrivée puis le profil, avec le thème choisi",
   ],
   clustersTitle: "Les clusters en un coup d'œil.",
   clustersText: "Repère immédiatement les postes libres et tes amis sur une carte lisible, avec R1 à R4 mis en avant et les zones secondaires toujours à portée.",

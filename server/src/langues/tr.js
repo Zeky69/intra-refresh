@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Fark edilen bir giriş.",
-    "Eklentiyi kullanan biri profilini açtığında tam ekran bir animasyon oynar. Yirmi animasyondan birini seç ya da hiçbirini seçme.",
-    "42 intra profilinde Sakura, Anime, Gök balinası, Ejderha, Kitsune ve Manga girişlerinin videosu",
+    "Eklentiyi kullanan biri profilini açtığında bir animasyon ekranını kaplar. Görmek için bu profillerden birini aç.",
+    "Açılacak bir profil seç",
+    "Seçilen temayla önce giriş, sonra profil",
   ],
   clustersTitle: "Cluster’lar bir bakışta.",
   clustersText: "Boş yerleri ve arkadaşlarını okunaklı bir haritada hemen bul. R1–R4 ön planda, diğer bölgeler hemen yanında.",

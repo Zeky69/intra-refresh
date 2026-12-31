@@ -1,4 +1,5 @@
 // Les fichiers du site (server/public) : feuille de style, script, polices, images.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { PUBLIC_DIR } from "./config.js";
@@ -9,6 +10,12 @@ const MIME = {
   ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".mp4": "video/mp4",
 };
+// L'adresse d'un fichier avec l'empreinte de son contenu : après une mise en ligne, une page neuve ne reçoit jamais l'ancien style ou script gardé en mémoire.
+const stamps = new Map();
+export function stamped(path) {
+  if (!stamps.has(path)) stamps.set(path, createHash("sha256").update(readFileSync(resolve(PUBLIC_DIR, path.slice(1)))).digest("hex").slice(0, 8));
+  return `${path}?${stamps.get(path)}`;
+}
 // Safari ne lit une vidéo que par morceaux (« Range: bytes=0-1 ») : la réponse est alors 206, avec la partie demandée.
 function part(body, headers, range) {
   const [, from, to] = /^bytes=(\d*)-(\d*)$/.exec(range ?? "") ?? [];

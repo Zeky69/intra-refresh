@@ -219,9 +219,21 @@ section { position: relative; }
 .lines { display: grid; gap: 9px; color: var(--mist); font-size: 14.5px; line-height: 1.25; }
 .lines i { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
-/* ---------- Les arrivées, en vidéo ---------- */
-.openings video { display: block; width: 100%; height: auto; margin-top: 44px; aspect-ratio: 16 / 9; border-radius: 28px; background: var(--n1); box-shadow: 0 0 0 12px var(--n3), 0 0 0 24px var(--n2), 0 0 0 36px var(--n1); }
-.night > .openings { padding-bottom: 104px; }
+/* ---------- Les arrivées : on ouvre un profil, l'animation prend tout l'écran puis se range dans le cadre ---------- */
+.night > .openings { padding-bottom: 88px; }
+.screen { margin-top: 68px; scroll-margin-bottom: 52px; aspect-ratio: 16 / 9; border-radius: 28px; background: var(--n1); box-shadow: 0 0 0 12px var(--n3), 0 0 0 24px var(--n2), 0 0 0 36px var(--n1); }
+.screen video { display: block; width: 100%; height: 100%; border-radius: 28px; object-fit: cover; background: #05070f; }
+.screen video.wide { position: fixed; z-index: 100; inset: 0; width: 100vw; height: 100%; border-radius: 0; cursor: pointer; }
+.visits { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: 36px; }
+.visits button { display: block; padding: 0; border: 0; background: none; text-align: left; }
+.visits img { display: block; width: 100%; height: auto; border-radius: 16px; transition: translate .25s cubic-bezier(.2, .8, .2, 1), box-shadow .25s; }
+.visits b { display: block; margin-top: 12px; font-size: 16px; font-weight: 650; }
+.visits button:hover img { translate: 0 -5px; }
+.visits button:hover img, .visits button:focus-visible img { box-shadow: 0 0 0 4px var(--n3); }
+.visits button[aria-pressed="true"] img { box-shadow: 0 0 0 4px #fff; }
+.visits button:focus-visible { outline: 0; }
+.visits .wait img { animation: wait .7s ease-in-out infinite alternate; }
+@keyframes wait { to { opacity: .45; } }
 
 /* ---------- Holy Graph ---------- */
 .rings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
@@ -391,8 +403,11 @@ footer a { text-decoration: none; }
   .table :is(th, td) { padding: 12px 14px 12px 0; }
   .drawing { padding: 14px; border-radius: 20px; }
   .map { width: calc(100% - 20px); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
-  .openings video { width: calc(100% - 20px); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
-  .night > .openings { padding-bottom: 72px; }
+  .night > .openings { padding-bottom: 64px; }
+  .screen { width: calc(100% - 20px); margin: 46px auto 0; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
+  .screen video { border-radius: 16px; }
+  .visits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 12px; margin-top: 28px; }
+  .visits b { margin-top: 8px; font-size: 15px; }
   .steps li { flex-direction: column; gap: 18px; }
   .versions { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-inline: 14px; }
   .graph text { font-size: 28px; }

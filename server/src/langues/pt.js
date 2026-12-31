@@ -33,8 +33,9 @@ export default {
   ],
   openings: [
     "Uma entrada marcante.",
-    "Uma animação em tela cheia toca quando alguém com a extensão abre o seu perfil. Escolha uma entre vinte, ou nenhuma.",
-    "Vídeo das entradas Sakura, Anime, Baleia, Dragão, Kitsune e Mangá em um perfil da intra 42",
+    "Quando alguém com a extensão abre o seu perfil, uma animação toma conta da tela. Abra um destes perfis para ver.",
+    "Escolha um perfil para abrir",
+    "A entrada e depois o perfil, com o tema escolhido",
   ],
   clustersTitle: "Os clusters num relance.",
   clustersText: "Encontre na hora os lugares livres e os seus amigos num mapa legível, com R1 a R4 em destaque e as zonas secundárias sempre por perto.",
