@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { LANGS } from "../../../server/src/langues/index.js";
 import { INDEX_KEY, KEY_PATH } from "../../../server/src/moteurs.js";
+import { OPENINGS } from "../../../server/src/arrivees.js";
 import { filled, findGuide, GUIDE_LANGS, guideOf, IDS, pathOf } from "../../../server/src/guides/index.js";
 import { home } from "../../../server/src/pages/accueil.js";
 import { guidePage } from "../../../server/src/pages/guide.js";
@@ -97,10 +98,30 @@ test("la vidéo d'une arrivée se lit en entier ou par morceaux, et n'est jamais
   assert.match(toute.headers["content-security-policy"], /media-src 'self'/);
   for (const lang of LANGS) {
     const page = home(lang);
-    assert.match(page, /<video [^>]*preload="none" muted playsinline aria-label="[^"]+"/, lang);
-    const choix = [...page.matchAll(/data-id="(\w+)" data-color="#[\da-f]{6}" aria-pressed="false"><img src="\/video\/(\w+)\.webp"[^>]*><b>([^<]+)</g)];
-    assert.equal(new Set(choix.map(([, id]) => id)).size, 6, lang);
-    for (const [, id, image, nom] of choix) { assert.equal(id, image); assert.notEqual(nom, "undefined"); }
-    if (lang === "fr") for (const [, id] of choix) for (const fin of ["mp4", "webp"]) assert.equal((await b.call("HEAD", `/video/${id}.${fin}`)).status, 200, id);
+    assert.match(page, /<video [^>]*preload="none" muted playsinline hidden aria-label="[^"]+"/, lang);
+    const choix = [...page.matchAll(/data-id="(\w+)" data-color="#[\da-f]{6}" data-mark="[\da-f]{8}" data-place='([^']+)' aria-pressed="false"><img src="\/video\/(\w+)\.webp"[^>]*><b>([^<]+)</g)];
+    assert.deepEqual(choix.map(([, id]) => id).sort(), [...OPENINGS].sort(), lang);
+    for (const [, id, place, image, nom] of choix) { assert.equal(id, image); assert.notEqual(nom, "undefined"); assert.deepEqual(Object.keys(JSON.parse(place)), ["cover", "photo", "pose"]); }
   }
+});
+
+test("les vraies arrivées : le code de l'extension, un paquet par thème, avec leur image et leur vidéo de secours", async (t) => {
+  const b = await bench(t);
+  await b.start();
+  assert.ok(OPENINGS.length >= 6);
+  for (const id of ["moteur", ...OPENINGS]) {
+    const { status, headers, body } = await b.call("GET", `/arrivees/${id}.js`);
+    assert.deepEqual([status, headers["content-type"]], [200, "text/javascript; charset=utf-8"], id);
+    new Function(body); // se lit sans erreur
+    if (id !== "moteur") {
+      assert.ok(body.includes(`I42.signature.add("${id}"`), id);
+      for (const path of [`/arrivees/${id}.webp`, `/video/${id}.webp`, `/video/${id}.mp4`]) assert.equal((await b.call("HEAD", path)).status, 200, path);
+    }
+  }
+  const petit = await b.call("HEAD", "/arrivees/moteur.js", { headers: { "accept-encoding": "gzip, br" } });
+  assert.deepEqual([petit.headers["content-encoding"], petit.headers.vary], ["gzip", "Accept-Encoding"]);
+  assert.equal((await b.call("GET", "/arrivees/manga-planches.json")).status, 200);
+  assert.equal((await b.call("GET", "/arrivees.js")).status, 200);
+  assert.match(petit.headers["content-security-policy"], /connect-src 'self'/);
+  for (const path of ["/arrivees/oni.js", "/arrivees/toString.js", "/arrivees/engine.js", "/arrivees/../server.js", "/arrivees/moteur.json"]) assert.equal((await b.call("GET", path)).status, 404, path);
 });

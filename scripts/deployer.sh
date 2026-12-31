@@ -19,8 +19,8 @@ case "$mode" in
   *) echo "Options : --essai (par défaut) ou --pour-de-vrai"; exit 2 ;;
 esac
 
-# Seulement ce que le serveur lit : lui-même, ce qu'il partage avec l'extension, et le manifeste pour le numéro de version.
-A_ENVOYER=(manifest.json src/shared server)
+# Seulement ce que le serveur lit : lui-même, ce qu'il partage avec l'extension (réglages et arrivées), et le manifeste pour le numéro de version.
+A_ENVOYER=(manifest.json src/shared src/effects/signature server)
 SANS=(--exclude=.env --exclude=/server/data --exclude=node_modules --exclude=.DS_Store)
 envoyer() { rsync -e "ssh -l $COMPTE" -rlptzR "${SANS[@]}" "$@" "${A_ENVOYER[@]}" "$HOTE:$DOSSIER/"; }
 # Lance sur le Pi le script reçu en entrée. Dedans, sudo et node reçoivent « < /dev/null » : ils pourraient sinon avaler la suite du script.
@@ -29,7 +29,7 @@ sur_le_pi() { ssh -l "$COMPTE" "$HOTE" bash -s -- "$DOSSIER" "$COPIES" "$NOM" "$
 for fichier in "${A_ENVOYER[@]}" server/server.js; do
   [ -e "$fichier" ] || { echo "Il manque $fichier : rien n'est envoyé."; exit 1; }
 done
-while IFS= read -r fichier; do node --check "$fichier"; done < <(find server src/shared -name data -prune -o -name node_modules -prune -o \( -name '*.js' -o -name '*.mjs' \) -print)
+while IFS= read -r fichier; do node --check "$fichier"; done < <(find server src/shared src/effects/signature -name data -prune -o -name node_modules -prune -o \( -name '*.js' -o -name '*.mjs' \) -print)
 
 if [ "$mode" = --essai ]; then
   echo "Essai : voici ce qui serait envoyé. Rien ne change sur le Pi."

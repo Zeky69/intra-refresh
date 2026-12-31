@@ -114,68 +114,90 @@
     live.textContent = `${tile.getAttribute("aria-label")} : ${tiles().indexOf(tile) + 1} / ${list.length}`;
   });
 
-  // ---------- Arrivées : ouvrir un profil. L'animation prend tout l'écran, puis se range dans son cadre ----------
-  const film = $(".screen video");
+  // ---------- Arrivées : ouvrir un profil. L'animation prend tout l'écran, puis le profil se range dans son cadre ----------
+  // Les vraies animations de l'extension (arrivees.js). Si la machine ne peut pas les dessiner, la même arrivée en vidéo.
+  const screen = $(".screen"), profile = $(".profile"), film = $(".screen video");
   const visits = [...document.querySelectorAll(".visits button")];
-  const REVEALED = 3.35; // secondes : l'animation est finie, le profil est là
-  const RETURN = { duration: 620, easing: "cubic-bezier(.3, 0, .1, 1)" };
-  let chosen = null, homing = null;
-  // Du plein écran vers le cadre.
+  const RETURN = { duration: 640, easing: "cubic-bezier(.3, 0, .1, 1)" };
+  const thumb = ({ dataset: { id } }) => `/video/${id}.webp`;
+  let chosen = null, show = null, homing = null, onlyFilm = Boolean(navigator.connection?.saveData), player = null;
+
+  // Le profil agrandi couvre l'écran ; il garde ses proportions, le bas dépasse s'il le faut.
+  function spread() {
+    const at = screen.getBoundingClientRect(), k = Math.max(innerWidth / at.width, innerHeight / at.height);
+    return `translate(${(innerWidth - at.width * k) / 2 - at.x}px, ${-at.y}px) scale(${k})`;
+  }
   function settle() {
-    if (homing || !film.classList.contains("wide")) return;
-    const to = film.parentElement.getBoundingClientRect();
-    homing = film.animate([
-      { inset: "auto", top: 0, left: 0, width: `${innerWidth}px`, height: `${innerHeight}px`, borderRadius: "0px" },
-      { inset: "auto", top: `${to.top}px`, left: `${to.left}px`, width: `${to.width}px`, height: `${to.height}px`, borderRadius: getComputedStyle(film.parentElement).borderRadius },
-    ], RETURN);
-    homing.finished.catch(() => {}).then(() => { film.classList.remove("wide"); homing = null; });
+    if (homing || !profile.classList.contains("wide")) return;
+    homing = profile.animate([{ transform: spread(), borderRadius: "0px" }, { transform: "none", borderRadius: getComputedStyle(screen).borderRadius }], RETURN);
+    homing.finished.catch(() => {}).then(() => { profile.classList.remove("wide"); profile.style.transform = ""; homing = null; });
   }
-  const loaded = () => new Promise((done, fail) => {
-    if (film.readyState >= 3) return done();
-    film.addEventListener("canplay", done, { once: true });
-    film.addEventListener("error", fail, { once: true });
-  });
-  async function visit(button, wide) {
-    chosen = button;
-    homing?.finish();
-    film.classList.remove("wide");
-    for (const other of visits) { other.setAttribute("aria-pressed", String(other === button)); other.classList.toggle("wait", other === button); }
-    const url = `/video/${button.dataset.id}.mp4`;
-    film.poster = `/video/${button.dataset.id}.webp`;
-    if (!film.src.endsWith(url)) film.src = url;
-    film.preload = "auto";
-    if (film.readyState === 0) film.load();
-    try { film.currentTime = 0; await loaded(); } catch { button.classList.remove("wait"); return; }
-    if (chosen !== button) return; // un autre a été choisi entre-temps
-    button.classList.remove("wait");
+  const leave = () => { show?.skip(); settle(); film.classList.remove("wide"); };
+
+  const loadPlayer = () => (player ??= new Promise((done, fail) => {
+    const script = Object.assign(document.createElement("script"), { src: screen.dataset.player, onload: done, onerror: fail });
+    script.dataset.engine = screen.dataset.engine;
+    document.head.append(script);
+  }));
+  const get = (button) => loadPlayer().then(() => ARRIVEES.fetch(button.dataset.id, button.dataset.mark)).catch(() => {});
+
+  async function real(button, wide, still) {
+    await loadPlayer();
+    const next = await ARRIVEES.prepare({ id: button.dataset.id, mark: button.dataset.mark, place: JSON.parse(button.dataset.place), profile, host: screen, wide, still });
+    if (chosen !== button) return next.drop();
+    show = next;
+    film.pause(); film.hidden = true; profile.hidden = false;
     if (wide) {
-      film.parentElement.scrollIntoView({ block: "end", behavior: "instant" });
-      film.classList.add("wide");
+      screen.scrollIntoView({ block: "end", behavior: "instant" });
+      profile.style.transform = spread();
+      profile.classList.add("wide");
     }
-    film.play().catch(settle);
+    next.play(settle);
   }
-  film.addEventListener("timeupdate", () => { if (film.currentTime >= REVEALED) settle(); });
-  for (const event of ["ended", "error", "click"]) film.addEventListener(event, settle);
-  addEventListener("keydown", (event) => { if (event.key === "Escape") settle(); });
-  for (const event of ["wheel", "resize"]) addEventListener(event, settle, { passive: true });
-  for (const button of visits) button.addEventListener("click", () => {
-    for (const input of document.querySelectorAll(".seeds input")) input.checked = false;
-    paint(button.dataset.color); // tout le site prend la couleur du thème
-    // Mouvement réduit : le profil déjà ouvert, sans animation. Écran en hauteur : l'arrivée reste dans le cadre, qui est vu en entier.
-    if (calm.matches) return still(button);
-    if (innerWidth < innerHeight) film.parentElement.scrollIntoView({ block: "center", behavior: "smooth" });
-    visit(button, innerWidth >= innerHeight);
-  });
-  async function still(button) {
-    await visit(button, false);
-    film.pause();
-    film.currentTime = REVEALED + 1;
+  async function filmed(button, wide, still) {
+    globalThis.ARRIVEES?.close();
+    film.hidden = false; profile.hidden = true;
+    film.poster = thumb(button);
+    film.src = `/video/${button.dataset.id}.mp4`;
+    await new Promise((done, fail) => { film.addEventListener("canplay", done, { once: true }); film.addEventListener("error", fail, { once: true }); film.load(); });
+    if (chosen !== button) return;
+    if (still) { film.currentTime = 4.5; return; }
+    if (wide) { screen.scrollIntoView({ block: "end", behavior: "instant" }); film.classList.add("wide"); }
+    await film.play();
   }
-  // En approchant : l'image du premier. À l'écran : il s'ouvre une fois, dans son cadre.
-  new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { film.poster ||= `/video/${visits[0].dataset.id}.webp`; watch.disconnect(); } }, { rootMargin: "600px" }).observe(film.parentElement);
-  if (!calm.matches && !navigator.connection?.saveData) {
-    new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { watch.disconnect(); if (!chosen) visit(visits[0], false); } }, { threshold: .6 }).observe(film.parentElement);
+  film.addEventListener("timeupdate", () => { if (film.currentTime > 3.4) film.classList.remove("wide"); });
+
+  async function visit(button, { wide = false, still = false } = {}) {
+    leave();
+    homing?.finish();
+    chosen = button;
+    for (const other of visits) { other.setAttribute("aria-pressed", String(other === button)); other.classList.toggle("wait", other === button); }
+    try {
+      if (onlyFilm) await filmed(button, wide, still);
+      else await real(button, wide, still).catch((error) => { console.debug("Arrivée en vidéo :", error.message); if (chosen !== button) return; onlyFilm = true; return filmed(button, wide, still); });
+    } catch {} finally { button.classList.remove("wait"); }
   }
+  for (const node of [profile, film]) node.addEventListener("click", leave);
+  addEventListener("keydown", (event) => { if (event.key === "Escape") leave(); });
+  for (const event of ["wheel", "resize"]) addEventListener(event, () => { if ($(".screen > .wide")) leave(); }, { passive: true });
+  for (const button of visits) {
+    for (const event of ["pointerenter", "focus"]) button.addEventListener(event, () => { if (!onlyFilm) get(button); });
+    button.addEventListener("click", () => {
+      for (const input of document.querySelectorAll(".seeds input")) input.checked = false;
+      paint(button.dataset.color); // tout le site prend la couleur du thème
+      const wide = innerWidth >= innerHeight && !calm.matches; // écran en hauteur : dans le cadre, où l'arrivée se voit en entier
+      if (!wide) screen.scrollIntoView({ block: "center", behavior: calm.matches ? "auto" : "smooth" });
+      visit(button, { wide, still: calm.matches });
+    });
+  }
+  // En approchant : le premier se prépare. À l'écran : il s'ouvre une fois, dans son cadre.
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    profile.style.backgroundImage = `url(${thumb(visits[0])})`;
+    if (!onlyFilm) get(visits[0]);
+  }, { rootMargin: "600px" }).observe(screen);
+  if (!onlyFilm) new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { watch.disconnect(); if (!chosen) visit(visits[0], { still: calm.matches }); } }, { threshold: .6 }).observe(screen);
 
   // ---------- Installation ----------
   const agent = navigator.userAgent;

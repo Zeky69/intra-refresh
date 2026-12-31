@@ -148,3 +148,9 @@ node --test "tests/unit/server/*.test.mjs"
 
 - Les guides (`server/src/guides/`) répondent chacun à une recherche, en français et en anglais. Ils sont ajoutés tout seuls à l'accueil, au plan du site et aux tests. En changeant un texte, changer aussi `UPDATED`.
 - `scripts/annoncer.mjs` annonce les pages à Bing et aux autres moteurs IndexNow après chaque mise en ligne. Google lit le plan du site : `https://42intra.codeky.fr/sitemap.xml`, à déclarer une fois dans Search Console.
+
+## Les arrivées sur l'accueil du site
+
+- Ce sont les vraies animations : `server/src/arrivees.js` sert le code de `src/effects/signature/` tel quel, un paquet par thème, et `server/public/arrivees.js` le joue. Un changement dans ce dossier se voit donc aussi sur le site, à la mise en ligne suivante.
+- `server/public/arrivees/<thème>.webp` : le profil en image, transparent là où passe la bannière. `server/src/arrivees.json` : où poser la bannière et la photo.
+- `server/public/video/<thème>.mp4` : la même arrivée en vidéo, quand la machine ne peut pas dessiner l'animation (ou économise les données).

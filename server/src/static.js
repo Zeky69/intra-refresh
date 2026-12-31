@@ -5,7 +5,7 @@ import { extname, resolve } from "node:path";
 import { PUBLIC_DIR } from "./config.js";
 
 // Seules ces adresses existent : aucun autre fichier du disque ne peut sortir.
-const ALLOWED = /^\/(?:site\.(?:css|js)|style\.js|icon\.(?:png|svg)|partage(?:-[a-z]{2})?\.png|fonts\/[\w-]+\.woff2|(?:img|video)\/[\w-]+\.webp|video\/[\w-]+\.mp4)$/;
+const ALLOWED = /^\/(?:(?:site|arrivees)\.(?:css|js)|style\.js|icon\.(?:png|svg)|partage(?:-[a-z]{2})?\.png|fonts\/[\w-]+\.woff2|(?:img|video|arrivees)\/[\w-]+\.webp|video\/[\w-]+\.mp4)$/;
 const MIME = {
   ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
   ".png": "image/png", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".mp4": "video/mp4",

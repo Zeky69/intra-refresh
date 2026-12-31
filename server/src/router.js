@@ -1,4 +1,5 @@
 // Quelle adresse fait quoi.
+import { openingAsset } from "./arrivees.js";
 import { callback, claim, eraseAccount, signOut, signOutAll, start, userOf } from "./auth.js";
 import { lastBackup } from "./backup.js";
 import { isOld, PUBLIC_URL, VERSION } from "./config.js";
@@ -111,6 +112,8 @@ export async function answer(request) {
 
   const asset = get && staticAsset(url.pathname, request.headers.range);
   if (asset) return asset;
+  const opening = get && openingAsset(url.pathname, request.headers["accept-encoding"]);
+  if (opening) return opening;
   const login = get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})$/)?.[1];
   const profile = login && profileOf(login);
   if (profile) return json(profile);

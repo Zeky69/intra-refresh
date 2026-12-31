@@ -5,7 +5,7 @@ name: Site en production
 on:
   push:
     branches: [production]
-    paths: ["server/**", "src/shared/**", "scripts/deployer.sh", ".github/workflows/site.yml"]
+    paths: ["server/**", "src/shared/**", "src/effects/signature/**", "scripts/deployer.sh", ".github/workflows/site.yml"]
   workflow_dispatch: # le bouton « Run workflow », en choisissant la branche production
 
 permissions:
