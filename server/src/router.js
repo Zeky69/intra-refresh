@@ -109,7 +109,7 @@ export async function answer(request) {
     return json(await MINE[route](user, request));
   }
 
-  const asset = get && staticAsset(url.pathname);
+  const asset = get && staticAsset(url.pathname, request.headers.range);
   if (asset) return asset;
   const login = get && url.pathname.match(/^\/api\/profiles\/([\w-]{1,40})$/)?.[1];
   const profile = login && profileOf(login);

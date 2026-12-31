@@ -31,6 +31,11 @@ export default {
     ["Calendar", "Activity"],
     ["Agenda", "Agenda", ["23 Dec · Exam", "23 Jan · Orientation", "25 Jan · Workshop"]],
   ],
+  openings: [
+    "Make an entrance.",
+    "A full-screen animation plays when someone with the extension opens your profile. Pick one of twenty, or none.",
+    "Video of the Sakura, Anime, Sky whale, Dragon, Kitsune and Manga openings on a 42 intra profile",
+  ],
   clustersTitle: "Clusters at a glance.",
   clustersText: "Spot free seats and online friends on a crisp, readable cluster map, keeping R1–R4 front and center with secondary zones right beside them.",
   clustersAlt: "Redesigned 42 clusters map in 42 Intra Refresh",

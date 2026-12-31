@@ -31,6 +31,11 @@ export default {
     ["Calendario", "Attività"],
     ["Agenda", "Agenda", ["23 dic · Esame", "23 gen · Orientamento", "25 gen · Workshop"]],
   ],
+  openings: [
+    "Un ingresso che si nota.",
+    "Un'animazione a schermo intero parte quando qualcuno con l'estensione apre il tuo profilo. Scegline una tra venti, o nessuna.",
+    "Video degli ingressi Sakura, Anime, Balena, Drago, Kitsune e Manga su un profilo dell'intra 42",
+  ],
   clustersTitle: "I cluster a colpo d'occhio.",
   clustersText: "Trova subito i posti liberi e i tuoi amici su una mappa leggibile, con R1-R4 in primo piano e le zone secondarie sempre a portata di mano.",
   clustersAlt: "Mappa dei cluster di 42 ridisegnata con 42 Intra Refresh",

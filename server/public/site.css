@@ -219,6 +219,10 @@ section { position: relative; }
 .lines { display: grid; gap: 9px; color: var(--mist); font-size: 14.5px; line-height: 1.25; }
 .lines i { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
+/* ---------- Les arrivées, en vidéo ---------- */
+.openings video { display: block; width: 100%; height: auto; margin-top: 44px; aspect-ratio: 16 / 9; border-radius: 28px; background: var(--n1); box-shadow: 0 0 0 12px var(--n3), 0 0 0 24px var(--n2), 0 0 0 36px var(--n1); }
+.night > .openings { padding-bottom: 104px; }
+
 /* ---------- Holy Graph ---------- */
 .rings { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 .graph { display: block; width: 100%; max-width: 700px; justify-self: end; overflow: visible; }
@@ -387,6 +391,8 @@ footer a { text-decoration: none; }
   .table :is(th, td) { padding: 12px 14px 12px 0; }
   .drawing { padding: 14px; border-radius: 20px; }
   .map { width: calc(100% - 20px); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
+  .openings video { width: calc(100% - 20px); margin-inline: auto; border-radius: 16px; box-shadow: 0 0 0 7px var(--n3), 0 0 0 14px var(--n2), 0 0 0 21px var(--n1); }
+  .night > .openings { padding-bottom: 72px; }
   .steps li { flex-direction: column; gap: 18px; }
   .versions { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-inline: 14px; }
   .graph text { font-size: 28px; }

@@ -4,6 +4,7 @@
 // tiles suit l'ordre milestones, amis, logtime, calendrier, agenda ; steps donne trois étapes [titre, texte], et stepsFirefox les deux premières pour Firefox (la dernière est la même).
 // people et downloads : le nombre de personnes et de téléchargements, au singulier puis au pluriel.
 // latest : quand le Store est en retard sur GitHub, le choix entre les deux versions ({v} : la plus récente).
+// openings : la vidéo des arrivées, [titre, texte, description].
 // faq : des paires [question, réponse].
 // style : la page d'un style partagé (pages/style.js).
 import { NAMES, TEXTS } from "../partage.js";

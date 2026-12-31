@@ -84,6 +84,9 @@ export function home(lang = "fr", version = "", site = "", numbers = {}, store =
     applicationCategory: "BrowserApplication", operatingSystem: "Windows, macOS, Linux", browserRequirements: "Chrome, Brave, Edge, Opera, Firefox", inLanguage: LANGS,
     isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "EUR" }, license: "https://opensource.org/license/mit",
     ...(version ? { softwareVersion: version } : {}), sameAs: [FOOTER[0][0], STORE, MOZILLA],
+  }, {
+    "@type": "VideoObject", name: `${NAME} : ${t.openings[0]}`, description: t.openings[2], thumbnailUrl: `${site}/video/arrivees.webp`, contentUrl: `${site}/video/arrivees.mp4`,
+    uploadDate: "2026-12-31T16:00:00+01:00", duration: "PT31S",
   }] }).replaceAll("<", "\\u003c");
 
   return `<!DOCTYPE html>
@@ -189,6 +192,11 @@ ${LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${safe(sit
   </section>
 
   <section class="night">
+    <div class="wrap openings">
+      <h2>${safe(t.openings[0])}</h2>
+      <p class="intro">${safe(t.openings[1])}</p>
+      <video src="/video/arrivees.mp4" data-poster="/video/arrivees.webp" width="1280" height="720" preload="none" muted loop playsinline controls aria-label="${safe(t.openings[2])}"></video>
+    </div>
     <div class="wrap duo turn">
       <img class="map" src="/img/clusters.webp" alt="${safe(t.clustersAlt)}" width="1720" height="1164" loading="lazy">
       <div>

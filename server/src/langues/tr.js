@@ -31,6 +31,11 @@ export default {
     ["Takvim", "Etkinlik"],
     ["Ajanda", "Ajanda", ["23 Ara · Sınav", "23 Oca · Oryantasyon", "25 Oca · Atölye"]],
   ],
+  openings: [
+    "Fark edilen bir giriş.",
+    "Eklentiyi kullanan biri profilini açtığında tam ekran bir animasyon oynar. Yirmi animasyondan birini seç ya da hiçbirini seçme.",
+    "42 intra profilinde Sakura, Anime, Gök balinası, Ejderha, Kitsune ve Manga girişlerinin videosu",
+  ],
   clustersTitle: "Cluster’lar bir bakışta.",
   clustersText: "Boş yerleri ve arkadaşlarını okunaklı bir haritada hemen bul. R1–R4 ön planda, diğer bölgeler hemen yanında.",
   clustersAlt: "42 Intra Refresh ile yeniden tasarlanan 42 cluster haritası",

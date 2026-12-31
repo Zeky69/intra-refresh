@@ -83,3 +83,17 @@ test("les guides, la clé IndexNow et les adresses finies par « / » répondent
   }
   for (const path of ["/fr/rien", "/es/logtime-42", "/xx/"]) assert.equal((await b.call("GET", path)).status, 404, path);
 });
+
+test("la vidéo des arrivées se lit en entier ou par morceaux, et n'est jamais chargée d'avance", async (t) => {
+  const b = await bench(t);
+  await b.start();
+  const lire = (range) => b.call("GET", "/video/arrivees.mp4", { headers: range ? { range } : {} });
+  const toute = await lire(), debut = await lire("bytes=0-1"), fin = await lire("bytes=-5"), trop = await lire("bytes=999999999-");
+  assert.deepEqual([toute.status, toute.headers["content-type"], toute.headers["accept-ranges"]], [200, "video/mp4", "bytes"]);
+  const taille = debut.headers["content-range"].split("/")[1];
+  assert.deepEqual([debut.status, debut.headers["content-range"]], [206, `bytes 0-1/${taille}`]);
+  assert.deepEqual([fin.status, fin.headers["content-range"]], [206, `bytes ${taille - 5}-${taille - 1}/${taille}`]);
+  assert.equal(trop.status, 416);
+  assert.match(toute.headers["content-security-policy"], /media-src 'self'/);
+  for (const lang of LANGS) assert.match(home(lang), /<video [^>]*preload="none" muted loop playsinline controls aria-label="[^"]+"/, lang);
+});

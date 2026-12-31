@@ -31,6 +31,11 @@ export default {
     ["Calendrier", "Activité"],
     ["Agenda", "Agenda", ["23 déc. · Exam", "23 janv. · Orientation", "25 janv. · Stage"]],
   ],
+  openings: [
+    "Une arrivée qui se remarque.",
+    "Une animation plein écran se joue quand quelqu'un qui a l'extension ouvre ton profil. Tu en choisis une parmi vingt, ou aucune.",
+    "Vidéo des arrivées Sakura, Anime, Baleine céleste, Dragon, Kitsune et Manga sur un profil de l'intra 42",
+  ],
   clustersTitle: "Les clusters en un coup d'œil.",
   clustersText: "Repère immédiatement les postes libres et tes amis sur une carte lisible, avec R1 à R4 mis en avant et les zones secondaires toujours à portée.",
   clustersAlt: "Carte des clusters 42 repensée avec 42 Intra Refresh",

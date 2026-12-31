@@ -114,6 +114,19 @@
     live.textContent = `${tile.getAttribute("aria-label")} : ${tiles().indexOf(tile) + 1} / ${list.length}`;
   });
 
+  // ---------- Arrivées : la vidéo n'est demandée qu'en approchant, et ne joue qu'à l'écran ----------
+  const film = $(".openings video");
+  new IntersectionObserver(([entry], watch) => { if (entry.isIntersecting) { film.poster = film.dataset.poster; watch.disconnect(); } }, { rootMargin: "600px" }).observe(film);
+  // Mouvement réduit ou économie de données : elle attend un clic sur lecture. Mise en pause à la main, elle le reste.
+  if (!calm.matches && !navigator.connection?.saveData) {
+    let ours = false, stopped = false;
+    film.addEventListener("pause", () => { if (!ours) stopped = true; ours = false; });
+    film.addEventListener("play", () => { stopped = false; });
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { if (!stopped) film.play().catch(() => {}); } else if (!film.paused) { ours = true; film.pause(); }
+    }, { threshold: .35 }).observe(film);
+  }
+
   // ---------- Installation ----------
   const agent = navigator.userAgent;
   const phone = /Android|iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
